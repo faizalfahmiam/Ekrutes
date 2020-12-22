@@ -40,7 +40,7 @@
                     android:id="@+id/iv_score"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/icon_score"
+                    android:src="@drawable/icon_loker"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -52,7 +52,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_6sdp"
-                    android:text="@string/str_score"
+                    android:text="@string/str_loker"
                     android:textAllCaps="true"
                     android:textColor="@color/md_white_1000"
                     app:layout_constraintBottom_toBottomOf="@id/iv_score"
@@ -165,7 +165,8 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.viewpager2.widget.ViewPager2
-        android:background="@color/md_white_1000"
+        android:id="@+id/vp_main"
+        android:background="@drawable/bg_rounded_main"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
