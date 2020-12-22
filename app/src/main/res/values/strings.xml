@@ -5,4 +5,11 @@
     <string name="str_home">Home</string>
     <string name="str_test">Test</string>
     <string name="str_loker">Loker</string>
+    <string name="str_ekrutes_indonesia">Ekrutes Indonesia</string>
+    <string name="str_android_developer">Android Developer</string>
+    <string name="str_lamaran">Lamaran</string>
+    <string name="str_bookmark">Bookmark</string>
+    <string name="str_profile">Profile</string>
+    <string name="str_0">0</string>
+    <string name="str_persen_0">0%</string>
 </resources>
