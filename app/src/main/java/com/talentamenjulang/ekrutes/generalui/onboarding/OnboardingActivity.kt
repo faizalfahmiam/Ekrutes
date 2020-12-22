@@ -11,7 +11,7 @@ class OnboardingActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.onboarding_activity)
+        setContentView(R.layout.menu_industri_fragment)
     }
 
     override fun onInit() {

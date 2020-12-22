@@ -5,6 +5,8 @@
     <color name="colorOnPrimary">#ffffff</color>
     <color name="colorOnNight">#000000</color>
 
+    <color name="colorMenuPressed">#288577</color>
+
     <!--Status Color-->
     <color name="colorWarning">#F2994A</color>
     <color name="colorDanger">#EB5757</color>
