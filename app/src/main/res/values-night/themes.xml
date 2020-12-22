@@ -1,0 +1,128 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.Ekrutes" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/colorVariant</item>
+        <item name="colorPrimaryVariant">@color/colorVariant</item>
+        <item name="colorOnPrimary">@color/colorOnNight</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/colorVariant</item>
+        <item name="colorSecondaryVariant">@color/colorVariant</item>
+        <item name="colorOnSecondary">@color/colorOnNight</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
+        <!-- Customize your theme here. -->
+        <item name="fontFamily">@font/baijamjuree_regular</item>
+        <item name="android:textSize">@dimen/_12ssp</item>
+    </style>
+
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+      <style name="clickableBorder">
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="fontExtraSmall">
+        <item name="android:textSize">@dimen/_12ssp</item>
+    </style>
+
+    <style name="fontSmall">
+        <item name="android:textSize">@dimen/_14ssp</item>
+    </style>
+
+    <style name="fontNormal">
+        <item name="android:textSize">@dimen/_16ssp</item>
+    </style>
+
+    <style name="fontMedium">
+        <item name="android:textSize">@dimen/_18ssp</item>
+    </style>
+
+    <style name="fontLarge">
+        <item name="android:textSize">@dimen/_20ssp</item>
+    </style>
+
+    <style name="fontExtraLarge">
+        <item name="android:textSize">@dimen/_22ssp</item>
+    </style>
+
+    //baijamjuree regular
+    <style name="baijamJureeExtraSmall" parent="fontExtraSmall">
+        <item name="fontFamily">@font/baijamjuree_regular</item>
+    </style>
+
+    <style name="baijamJureeSmall" parent="fontSmall">
+        <item name="fontFamily">@font/baijamjuree_regular</item>
+    </style>
+
+    <style name="baijamJureeNormal" parent="fontNormal">
+        <item name="fontFamily">@font/baijamjuree_regular</item>
+    </style>
+
+    <style name="baijamJureeMedium" parent="fontMedium">
+        <item name="fontFamily">@font/baijamjuree_regular</item>
+    </style>
+
+    <style name="baijamJureeLarge" parent="fontLarge">
+        <item name="fontFamily">@font/baijamjuree_regular</item>
+    </style>
+
+    <style name="baijamJureeExtraLarge" parent="fontExtraLarge">
+        <item name="fontFamily">@font/baijamjuree_regular</item>
+    </style>
+
+    //baijamjuree medium
+    <style name="baijamJureeMedExtraSmall" parent="fontExtraSmall">
+        <item name="fontFamily">@font/baijamjuree_medium</item>
+    </style>
+
+    <style name="baijamJureeMedSmall" parent="fontSmall">
+        <item name="fontFamily">@font/baijamjuree_medium</item>
+    </style>
+
+    <style name="baijamJureeMedNormal" parent="fontNormal">
+        <item name="fontFamily">@font/baijamjuree_medium</item>
+    </style>
+
+    <style name="baijamJureeMedMedium" parent="fontMedium">
+        <item name="fontFamily">@font/baijamjuree_medium</item>
+    </style>
+
+    <style name="baijamJureeMedLarge" parent="fontLarge">
+        <item name="fontFamily">@font/baijamjuree_medium</item>
+    </style>
+
+    <style name="baijamJureeMedExtraLarge" parent="fontExtraLarge">
+        <item name="fontFamily">@font/baijamjuree_medium</item>
+    </style>
+
+    //baijamjuree bold
+    <style name="baijamJureeBoldExtraSmall" parent="fontExtraSmall">
+        <item name="fontFamily">@font/baijamjuree_bold</item>
+    </style>
+
+    <style name="baijamJureeBoldSmall" parent="fontSmall">
+        <item name="fontFamily">@font/baijamjuree_bold</item>
+    </style>
+
+    <style name="baijamJureeBoldNormal" parent="fontNormal">
+        <item name="fontFamily">@font/baijamjuree_bold</item>
+    </style>
+
+    <style name="baijamJureeBoldMedium" parent="fontMedium">
+        <item name="fontFamily">@font/baijamjuree_bold</item>
+    </style>
+
+    <style name="baijamJureeBoldLarge" parent="fontLarge">
+        <item name="fontFamily">@font/baijamjuree_bold</item>
+    </style>
+
+    <style name="baijamJureeBoldExtraLarge" parent="fontExtraLarge">
+        <item name="fontFamily">@font/baijamjuree_bold</item>
+    </style>
+
+</resources>
