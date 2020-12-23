@@ -6,6 +6,12 @@
     <color name="colorOnNight">#000000</color>
 
     <color name="colorMenuPressed">#288577</color>
+    <color name="colorSoftPrimary">#f4fafb</color>
+    <color name="colorSoftGrey">#e4e4e4</color>
+
+    <color name="colorDarkGrayDisable">#cecece</color>
+    <color name="colorTextDisabled">#aeaeae</color>
+    <color name="colorHeaderHome">#808080</color>
 
     <!--Status Color-->
     <color name="colorWarning">#F2994A</color>
@@ -293,9 +299,6 @@
     <color name="md_grey_900">#212121</color>
     <color name="md_black_1000">#000000</color>
     <color name="md_white_1000">#ffffff</color>
-
-    <color name="colorDarkGrayDisable">#cecece</color>
-    <color name="colorTextDisabled">#aeaeae</color>
 
     <!--blue grey-->
     <color name="md_blue_grey_50">#ECEFF1</color>

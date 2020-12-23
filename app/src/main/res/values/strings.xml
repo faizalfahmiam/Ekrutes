@@ -4,7 +4,7 @@
     <string name="str_score">Score</string>
     <string name="str_home">Home</string>
     <string name="str_test">Test</string>
-    <string name="str_loker">Loker</string>
+    <string name="str_loker">Job</string>
     <string name="str_ekrutes_indonesia">Ekrutes Indonesia</string>
     <string name="str_android_developer">Android Developer</string>
     <string name="str_lamaran">Lamaran</string>
@@ -14,4 +14,8 @@
     <string name="str_persen_0">0%</string>
     <string name="str_jadwal_wawancara">Jadwal Wawancara</string>
     <string name="str_belum_ada_wawancara">Belum ada wawancara</string>
+    <string name="str_akumulasi_skor">Akumulasi Skor</string>
+    <string name="str_basic_test">Basic Test</string>
+    <string name="str_career_test">Career Test</string>
+    <string name="str_management_career">Management Career</string>
 </resources>

@@ -9,7 +9,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_menu"
         android:layout_width="0dp"
-        android:layout_height="@dimen/_56sdp"
+        android:layout_height="@dimen/_50sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -38,7 +38,7 @@
                 app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
-                    android:id="@+id/iv_score"
+                    android:id="@+id/iv_job"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:src="@drawable/icon_loker"
@@ -48,7 +48,7 @@
                     tools:ignore="ContentDescription" />
 
                 <TextView
-                    android:id="@+id/tv_score"
+                    android:id="@+id/tv_job"
                     style="@style/baijamJureeMedExtraSmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -56,9 +56,9 @@
                     android:text="@string/str_loker"
                     android:textAllCaps="true"
                     android:textColor="@color/md_white_1000"
-                    app:layout_constraintBottom_toBottomOf="@id/iv_score"
-                    app:layout_constraintStart_toEndOf="@id/iv_score"
-                    app:layout_constraintTop_toTopOf="@id/iv_score" />
+                    app:layout_constraintBottom_toBottomOf="@id/iv_job"
+                    app:layout_constraintStart_toEndOf="@id/iv_job"
+                    app:layout_constraintTop_toTopOf="@id/iv_job" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

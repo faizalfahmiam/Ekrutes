@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/iv_user"
@@ -15,15 +19,15 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <ImageView
-        android:id="@+id/iv_more_menu"
-        android:layout_width="@dimen/_24sdp"
-        android:layout_height="@dimen/_24sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
-        android:background="@drawable/ic_menu_drawer"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/iv_user"
-        tools:ignore="ContentDescription" />
+        <ImageView
+            android:id="@+id/iv_more_menu"
+            android:layout_width="@dimen/_24sdp"
+            android:layout_height="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/_16sdp"
+            android:background="@drawable/ic_menu_drawer"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tv_nama"
+            tools:ignore="ContentDescription" />
 
     <TextView
         android:id="@+id/tv_nama"
@@ -56,6 +60,7 @@
         android:layout_width="0dp"
         android:layout_height="@dimen/_72sdp"
         android:layout_marginTop="@dimen/_32sdp"
+        style="@style/clickableBorder"
         app:cardCornerRadius="@dimen/_5sdp"
         app:cardElevation="2dp"
         app:cardMaxElevation="2dp"
@@ -105,6 +110,7 @@
         android:layout_height="@dimen/_72sdp"
         android:layout_marginStart="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_8sdp"
+        style="@style/clickableBorder"
         app:cardCornerRadius="@dimen/_5sdp"
         app:cardElevation="2dp"
         app:cardMaxElevation="2dp"
@@ -156,6 +162,7 @@
         app:cardCornerRadius="@dimen/_5sdp"
         app:cardElevation="2dp"
         app:cardMaxElevation="2dp"
+        style="@style/clickableBorder"
         app:layout_constraintEnd_toEndOf="@+id/iv_more_menu"
         app:layout_constraintHorizontal_chainStyle="packed"
         app:layout_constraintStart_toEndOf="@id/cv_bookmark"
@@ -205,6 +212,7 @@
         app:cardCornerRadius="@dimen/_5sdp"
         app:cardElevation="2dp"
         app:cardMaxElevation="2dp"
+        style="@style/clickableBorderless"
         app:layout_constraintEnd_toEndOf="@+id/cv_profil"
         app:layout_constraintStart_toStartOf="@+id/cv_lamaran"
         app:layout_constraintTop_toBottomOf="@+id/cv_bookmark">
@@ -235,8 +243,157 @@
                 app:layout_constraintStart_toStartOf="@+id/tv_header_wawancara"
                 app:layout_constraintTop_toBottomOf="@+id/tv_header_wawancara" />
 
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_count_message"
+                android:layout_width="@dimen/_50sdp"
+                android:layout_height="@dimen/_50sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:background="@drawable/bg_rounded_message"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/iv_mail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_mail_white"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="ContentDescription" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.cardview.widget.CardView>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView
+        android:id="@+id/textView"
+        style="@style/baijamJureeMedExtraSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:text="@string/str_akumulasi_skor"
+        android:textColor="@color/colorHeaderHome"
+        app:layout_constraintStart_toStartOf="@+id/cv_wawancara"
+        app:layout_constraintTop_toBottomOf="@+id/cv_wawancara" />
+
+    <HorizontalScrollView
+        android:id="@+id/horizontal_sv"
+        android:scrollbars="none"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_20sdp"
+        app:layout_constraintEnd_toEndOf="@+id/cv_profil"
+        app:layout_constraintStart_toStartOf="@+id/cv_lamaran"
+        app:layout_constraintTop_toBottomOf="@+id/textView">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_basictest"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_rounded_soft"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    style="@style/baijamJureeMedExtraSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/_16sdp"
+                    android:paddingTop="@dimen/_10sdp"
+                    android:paddingEnd="@dimen/_16sdp"
+                    android:paddingBottom="@dimen/_10sdp"
+                    android:text="@string/str_basic_test"
+                    android:textAllCaps="false"
+                    android:textColor="@color/colorPrimary"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_careertest"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_rounded_softgrey"
+                app:layout_constraintBottom_toBottomOf="@+id/cl_basictest"
+                app:layout_constraintStart_toEndOf="@+id/cl_basictest"
+                app:layout_constraintTop_toTopOf="@+id/cl_basictest">
+
+                <TextView
+                    style="@style/baijamJureeMedExtraSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/_16sdp"
+                    android:paddingTop="@dimen/_10sdp"
+                    android:paddingEnd="@dimen/_16sdp"
+                    android:paddingBottom="@dimen/_10sdp"
+                    android:text="@string/str_career_test"
+                    android:textAllCaps="false"
+                    android:textColor="@color/colorTextDisabled"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_managementcareer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_rounded_softgrey"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/cl_careertest"
+                app:layout_constraintTop_toTopOf="@+id/cl_careertest">
+
+                <TextView
+                    style="@style/baijamJureeMedExtraSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/_16sdp"
+                    android:paddingTop="@dimen/_10sdp"
+                    android:paddingEnd="@dimen/_16sdp"
+                    android:paddingBottom="@dimen/_10sdp"
+                    android:text="@string/str_management_career"
+                    android:textAllCaps="false"
+                    android:textColor="@color/colorTextDisabled"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </HorizontalScrollView>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_marginBottom="@dimen/_24sdp"
+        android:id="@+id/vp_scoretest"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/cv_profil"
+        app:layout_constraintStart_toStartOf="@+id/cv_lamaran"
+        app:layout_constraintTop_toBottomOf="@+id/horizontal_sv" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>
