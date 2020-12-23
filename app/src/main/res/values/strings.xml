@@ -12,4 +12,6 @@
     <string name="str_profile">Profile</string>
     <string name="str_0">0</string>
     <string name="str_persen_0">0%</string>
+    <string name="str_jadwal_wawancara">Jadwal Wawancara</string>
+    <string name="str_belum_ada_wawancara">Belum ada wawancara</string>
 </resources>
