@@ -2,11 +2,13 @@
 <resources>
     <color name="colorPrimary">#39beaa</color>
     <color name="colorVariant">#33ab99</color>
+    <color name="colorSecondVariant">#3198aa</color>
     <color name="colorOnPrimary">#ffffff</color>
     <color name="colorOnNight">#000000</color>
 
     <color name="colorMenuPressed">#288577</color>
     <color name="colorSoftPrimary">#f4fafb</color>
+    <color name="colorSoftPrimarySecond">#f5fcfb</color>
     <color name="colorSoftGrey">#e4e4e4</color>
 
     <color name="colorDarkGrayDisable">#cecece</color>

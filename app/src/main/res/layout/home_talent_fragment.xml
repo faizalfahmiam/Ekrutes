@@ -43,7 +43,7 @@
         app:layout_constraintTop_toTopOf="@+id/iv_user" />
 
     <TextView
-        android:id="@+id/tv_kemampuan"
+        android:id="@+id/tv_bidang"
         style="@style/baijamJureeMedExtraSmall"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

@@ -18,4 +18,12 @@
     <string name="str_basic_test">Basic Test</string>
     <string name="str_career_test">Career Test</string>
     <string name="str_management_career">Management Career</string>
+    <string name="str_gaji_diharapkan">Gaji diharapkan</string>
+    <string name="str_lokasi_diharapkan">Lokasi diharapkan</string>
+    <string name="str_pengalaman">Pengalaman</string>
+    <string name="str_belum_ada_data">Belum ada data</string>
+    <string name="str_pendidikan">Pendidikan</string>
+    <string name="str_bahasa">Bahasa</string>
+    <string name="str_keahlian">Keahlian</string>
+    <string name="str_informasi_pribadi">Informasi Pribadi</string>
 </resources>

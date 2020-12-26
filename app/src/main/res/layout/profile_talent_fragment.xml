@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:ignore="ContentDescription">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/iv_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:src="@drawable/bg_gradient_primary"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/iv_back"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:src="@drawable/ic_icon_back_white"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/iv_edit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:src="@drawable/ic_icon_edit_white"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/iv_profile"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_marginTop="16dp"
+                android:src="@drawable/img_profil_default"
+                app:civ_border_width="2dp"
+                app:civ_border_color="@color/md_white_1000"
+                app:layout_constraintEnd_toEndOf="@+id/iv_edit"
+                app:layout_constraintStart_toStartOf="@+id/iv_back"
+                app:layout_constraintTop_toBottomOf="@+id/iv_back" />
+
+            <TextView
+                android:id="@+id/tv_nama"
+                style="@style/baijamJureeBoldMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Ekrutes Indonesia"
+                android:textColor="@color/md_white_1000"
+                app:layout_constraintEnd_toEndOf="@+id/iv_profile"
+                app:layout_constraintStart_toStartOf="@+id/iv_profile"
+                app:layout_constraintTop_toBottomOf="@+id/iv_profile" />
+
+            <TextView
+                android:id="@+id/tv_bidang"
+                style="@style/baijamJureeSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Android Developer"
+                android:textColor="@color/md_white_1000"
+                app:layout_constraintEnd_toEndOf="@+id/tv_nama"
+                app:layout_constraintStart_toStartOf="@+id/tv_nama"
+                app:layout_constraintTop_toBottomOf="@+id/tv_nama" />
+
+            <TextView
+                android:id="@+id/tv_umur"
+                style="@style/baijamJureeExtraSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp"
+                android:text="23 Tahun"
+                android:textColor="@color/md_white_1000"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/tv_bidang"
+                app:layout_constraintStart_toStartOf="@+id/tv_bidang"
+                app:layout_constraintTop_toBottomOf="@+id/tv_bidang" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_gajilokasi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="2dp"
+            app:cardMaxElevation="2dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cl_header">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/iv_salary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:src="@drawable/ic_icon_salary_green"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_header_gaji"
+                    style="@style/baijamJureeExtraSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/str_gaji_diharapkan"
+                    android:textColor="@color/colorTextDisabled"
+                    app:layout_constraintBottom_toBottomOf="@+id/iv_salary"
+                    app:layout_constraintStart_toEndOf="@+id/iv_salary"
+                    app:layout_constraintTop_toTopOf="@+id/iv_salary" />
+
+                <ImageView
+                    android:id="@+id/iv_lokasi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:src="@drawable/ic_icon_location_green"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/iv_salary"
+                    app:layout_constraintTop_toBottomOf="@+id/iv_salary" />
+
+                <TextView
+                    android:id="@+id/tv_header_lokasi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/str_lokasi_diharapkan"
+                    android:textColor="@color/colorTextDisabled"
+                    app:layout_constraintBottom_toBottomOf="@+id/iv_lokasi"
+                    app:layout_constraintStart_toEndOf="@+id/iv_salary"
+                    app:layout_constraintStart_toStartOf="@+id/tv_header_gaji"
+                    app:layout_constraintTop_toTopOf="@+id/iv_lokasi" />
+
+                <TextView
+                    android:id="@+id/tv_salary"
+                    style="@style/baijamJureeBoldExtraSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="48dp"
+                    android:layout_marginEnd="16dp"
+                    android:gravity="end"
+                    android:text="Rp 7.000.000"
+                    android:textColor="@color/colorPrimary"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_header_gaji"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/tv_header_gaji"
+                    app:layout_constraintTop_toTopOf="@+id/tv_header_gaji" />
+
+                <TextView
+                    android:id="@+id/tv_lokasi"
+                    style="@style/baijamJureeExtraSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:gravity="end"
+                    android:text="Bandung, Jawa Barat"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_header_lokasi"
+                    app:layout_constraintEnd_toEndOf="@+id/tv_salary"
+                    app:layout_constraintStart_toStartOf="@+id/tv_salary"
+                    app:layout_constraintTop_toTopOf="@+id/tv_header_lokasi" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_pengalaman"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="2dp"
+            app:cardMaxElevation="2dp"
+            app:layout_constraintEnd_toEndOf="@+id/cv_gajilokasi"
+            app:layout_constraintStart_toStartOf="@+id/cv_gajilokasi"
+            app:layout_constraintTop_toBottomOf="@+id/cv_gajilokasi">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/iv_soft_pengalaman"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:background="@color/colorSoftPrimarySecond"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    style="@style/baijamJureeBoldExtraSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:drawablePadding="10dp"
+                    android:textAllCaps="true"
+                    android:text="@string/str_pengalaman"
+                    app:drawableStartCompat="@drawable/ic_icon_pengalaman_black"
+                    app:layout_constraintBottom_toBottomOf="@+id/iv_soft_pengalaman"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/iv_soft_pengalaman" />
+
+                <include
+                    android:id="@+id/inc_no_data_pengalaman"
+                    layout="@layout/layout_no_data"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="32dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/iv_soft_pengalaman" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_pendidikan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="2dp"
+            app:cardMaxElevation="2dp"
+            app:layout_constraintEnd_toEndOf="@+id/cv_gajilokasi"
+            app:layout_constraintStart_toStartOf="@+id/cv_gajilokasi"
+            app:layout_constraintTop_toBottomOf="@+id/cv_pengalaman">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/iv_soft_pendidikan"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:background="@color/colorSoftPrimarySecond"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    style="@style/baijamJureeBoldExtraSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAllCaps="true"
+                    android:layout_marginStart="16dp"
+                    android:drawablePadding="10dp"
+                    android:text="@string/str_pendidikan"
+                    app:drawableStartCompat="@drawable/ic_icon_pendidikan_black"
+                    app:layout_constraintBottom_toBottomOf="@+id/iv_soft_pendidikan"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/iv_soft_pendidikan" />
+
+                <include
+                    android:id="@+id/inc_no_data_pendidikan"
+                    layout="@layout/layout_no_data"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="32dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/iv_soft_pendidikan" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_keahlian"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="2dp"
+            app:cardMaxElevation="2dp"
+            app:layout_constraintEnd_toEndOf="@+id/cv_gajilokasi"
+            app:layout_constraintStart_toStartOf="@+id/cv_gajilokasi"
+            app:layout_constraintTop_toBottomOf="@+id/cv_pendidikan">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/iv_soft_keahlian"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:background="@color/colorSoftPrimarySecond"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    style="@style/baijamJureeBoldExtraSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAllCaps="true"
+                    android:layout_marginStart="16dp"
+                    android:drawablePadding="10dp"
+                    android:text="@string/str_keahlian"
+                    app:drawableStartCompat="@drawable/ic_icon_keahlian_black"
+                    app:layout_constraintBottom_toBottomOf="@+id/iv_soft_keahlian"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/iv_soft_keahlian" />
+
+                <include
+                    android:id="@+id/inc_no_data_keahlian"
+                    layout="@layout/layout_no_data"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="32dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/iv_soft_keahlian" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_bahasa"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="2dp"
+            app:cardMaxElevation="2dp"
+            app:layout_constraintEnd_toEndOf="@+id/cv_gajilokasi"
+            app:layout_constraintStart_toStartOf="@+id/cv_gajilokasi"
+            app:layout_constraintTop_toBottomOf="@+id/cv_keahlian">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/iv_soft_bahasa"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:background="@color/colorSoftPrimarySecond"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    style="@style/baijamJureeBoldExtraSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:drawablePadding="10dp"
+                    android:text="@string/str_bahasa"
+                    android:textAllCaps="true"
+                    app:drawableStartCompat="@drawable/ic_icon_bahasa_black"
+                    app:layout_constraintBottom_toBottomOf="@+id/iv_soft_bahasa"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/iv_soft_bahasa" />
+
+                <include
+                    android:id="@+id/inc_no_data_bahasa"
+                    layout="@layout/layout_no_data"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="32dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/iv_soft_bahasa" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_infopribadi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="2dp"
+            app:cardMaxElevation="2dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/cv_gajilokasi"
+            app:layout_constraintStart_toStartOf="@+id/cv_gajilokasi"
+            app:layout_constraintTop_toBottomOf="@+id/cv_bahasa">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/iv_soft_infopribadi"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:background="@color/colorSoftPrimarySecond"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/textView3"
+                    style="@style/baijamJureeBoldExtraSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:drawablePadding="10dp"
+                    android:text="@string/str_informasi_pribadi"
+                    android:textAllCaps="true"
+                    app:drawableStartCompat="@drawable/ic_icon_profil_black"
+                    app:layout_constraintBottom_toBottomOf="@+id/iv_soft_infopribadi"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/iv_soft_infopribadi" />
+
+                <TextView
+                    android:id="@+id/tv_nohp"
+                    style="@style/baijamJureeSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginEnd="16dp"
+                    android:drawablePadding="10dp"
+                    android:text="081221223224"
+                    app:drawableStartCompat="@drawable/ic_icon_phone_grey"
+                    app:layout_constraintEnd_toEndOf="@+id/iv_soft_infopribadi"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/textView3" />
+
+                <TextView
+                    android:id="@+id/tv_email"
+                    style="@style/baijamJureeSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:drawablePadding="10dp"
+                    android:text="ekrutesindonesia@gmail.com"
+                    app:drawableStartCompat="@drawable/ic_icon_email_grey"
+                    app:layout_constraintEnd_toEndOf="@+id/tv_nohp"
+                    app:layout_constraintStart_toStartOf="@+id/tv_nohp"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_nohp" />
+
+                <TextView
+                    android:id="@+id/tv_alamat"
+                    style="@style/baijamJureeSmall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:drawablePadding="10dp"
+                    app:layout_constraintEnd_toEndOf="@+id/tv_nohp"
+                    android:text="Kutawaringin Industrial Park Kav. 266, Jelegong, Kutawaringin, Jelegong, Kec. Kutawaringin, Bandung, Jawa Barat 40911"
+                    app:drawableStartCompat="@drawable/ic_icon_location_grey"
+                    app:layout_constraintStart_toStartOf="@+id/tv_nohp"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_email"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:layout_marginBottom="24dp"/>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>
