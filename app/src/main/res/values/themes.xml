@@ -22,6 +22,11 @@
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 
+    <style name="Toolbar.TitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:textSize">18sp</item>
+        <item name="fontFamily">@font/baijamjuree_regular</item>
+    </style>
+
     <style name="clickableBorder">
         <item name="android:foreground">?attr/selectableItemBackground</item>
         <item name="android:clickable">true</item>
@@ -32,6 +37,53 @@
         <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
+    </style>
+
+    <style name="editTextSelect">
+        <item name="android:fontFamily">@font/baijamjuree_regular</item>
+        <item name="android:textColor">@color/md_black_1000</item>
+        <item name="android:textColorHint">@color/colorTextDisabled</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:background">@drawable/bg_rounded_rectangle</item>
+        <item name="android:focusable">false</item>
+        <item name="android:drawableEnd">@drawable/ic_icon_arrow_drop_down</item>
+        <item name="android:drawablePadding">@dimen/_4sdp</item>
+        <item name="android:paddingStart">@dimen/_12sdp</item>
+        <item name="android:paddingEnd">@dimen/_12sdp</item>
+        <item name="android:inputType">text</item>
+        <item name="android:maxLength">100</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="editTextInput">
+        <item name="android:fontFamily">@font/baijamjuree_regular</item>
+        <item name="android:textColor">@color/md_black_1000</item>
+        <item name="android:textColorHint">@color/colorTextDisabled</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:background">@drawable/bg_rounded_rectangle</item>
+        <item name="android:drawablePadding">@dimen/_4sdp</item>
+        <item name="android:paddingStart">@dimen/_12sdp</item>
+        <item name="android:paddingEnd">@dimen/_12sdp</item>
+        <item name="android:inputType">text</item>
+        <item name="android:maxLength">100</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="textwhite" parent="baijamJureeExtraSmall">
+        <item name="android:textColor">@color/md_white_1000</item>
+    </style>
+
+    <style name="textblack" parent="baijamJureeExtraSmall">
+        <item name="android:textColor">@color/md_black_1000</item>
+    </style>
+
+    <style name="MaterialRoundedPrimaryStyle" parent="Widget.MaterialComponents.Button">
+        <item name="cornerRadius">25dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/baijamjuree_bold</item>
+        <item name="android:textColor">@color/md_white_1000</item>
+        <item name="rippleColor">@android:color/transparent</item>
     </style>
 
     <style name="fontExtraSmall">

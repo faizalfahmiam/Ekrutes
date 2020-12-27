@@ -11,7 +11,7 @@ class OnboardingActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.profile_talent_fragment)
+        setContentView(R.layout.edit_talent_activity)
     }
 
     override fun onInit() {

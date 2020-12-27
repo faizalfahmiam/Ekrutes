@@ -26,4 +26,19 @@
     <string name="str_bahasa">Bahasa</string>
     <string name="str_keahlian">Keahlian</string>
     <string name="str_informasi_pribadi">Informasi Pribadi</string>
+    <string name="str_nama_lengkap">Nama Lengkap</string>
+    <string name="str_nama_depan">Nama Depan</string>
+    <string name="str_nama_belakang">Nama Belakang</string>
+    <string name="str_min">-</string>
+    <string name="str_jenis_kelamin">Jenis Kelamin</string>
+    <string name="str_alamat">Alamat</string>
+    <string name="str_provinsi">Provinsi</string>
+    <string name="str_kota_kabupaten">Kota/Kabupaten</string>
+    <string name="str_kecamatan">Kecamatan</string>
+    <string name="str_kode_pos">Kode Pos</string>
+    <string name="str_alamat_lengkap">Alamat Lengkap</string>
+    <string name="str_email">Email</string>
+    <string name="str_no_telepon">No. Telepon</string>
+    <string name="str_berikutnya">Berikutnya</string>
+    <string name="str_ekspektasi">Ekspektasi</string>
 </resources>

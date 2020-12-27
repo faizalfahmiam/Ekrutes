@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            app:navigationIcon="@drawable/ic_icon_back_white"
+            android:layout_height="?android:attr/actionBarSize"
+            app:title="Edit Profile"
+            app:titleTextAppearance="@style/Toolbar.TitleText"
+            app:titleTextColor="@color/md_white_1000"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/tv_pengalaman"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:drawablePadding="15dp"
+            android:gravity="center_vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/str_pengalaman"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            style="@style/baijamJureeSmall"
+            app:drawableStartCompat="@drawable/ic_icon_pengalaman_black"
+            app:drawableTint="@color/colorTextDisabled" />
+
+        <View
+            android:id="@+id/view1"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/colorSoftGrey"
+            app:layout_constraintEnd_toEndOf="@+id/tv_pengalaman"
+            app:layout_constraintStart_toStartOf="@+id/tv_pengalaman"
+            app:layout_constraintTop_toBottomOf="@+id/tv_pengalaman" />
+
+        <TextView
+            android:id="@+id/tv_pendidikan"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:drawablePadding="15dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/str_pendidikan"
+            style="@style/baijamJureeSmall"
+            app:drawableStartCompat="@drawable/ic_icon_pendidikan_black"
+            app:drawableTint="@color/colorTextDisabled"
+            app:layout_constraintEnd_toEndOf="@+id/view1"
+            app:layout_constraintStart_toStartOf="@+id/view1"
+            app:layout_constraintTop_toBottomOf="@+id/view1" />
+
+        <View
+            android:id="@+id/view2"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/colorSoftGrey"
+            app:layout_constraintEnd_toEndOf="@+id/tv_pendidikan"
+            app:layout_constraintStart_toStartOf="@+id/tv_pendidikan"
+            app:layout_constraintTop_toBottomOf="@+id/tv_pendidikan" />
+
+        <TextView
+            android:id="@+id/tv_keahlian"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:drawablePadding="15dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/str_keahlian"
+            style="@style/baijamJureeSmall"
+            app:drawableStartCompat="@drawable/ic_icon_keahlian_black"
+            app:drawableTint="@color/colorTextDisabled"
+            app:layout_constraintEnd_toEndOf="@+id/view2"
+            app:layout_constraintStart_toStartOf="@+id/view2"
+            app:layout_constraintTop_toBottomOf="@+id/view2" />
+
+        <View
+            android:id="@+id/view3"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/colorSoftGrey"
+            app:layout_constraintEnd_toEndOf="@+id/tv_keahlian"
+            app:layout_constraintStart_toStartOf="@+id/tv_keahlian"
+            app:layout_constraintTop_toBottomOf="@+id/tv_keahlian" />
+
+        <TextView
+            android:id="@+id/tv_bahasa"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:drawablePadding="15dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/str_bahasa"
+            style="@style/baijamJureeSmall"
+            app:drawableStartCompat="@drawable/ic_icon_bahasa_black"
+            app:drawableTint="@color/colorTextDisabled"
+            app:layout_constraintEnd_toEndOf="@+id/view3"
+            app:layout_constraintStart_toStartOf="@+id/view3"
+            app:layout_constraintTop_toBottomOf="@+id/view3" />
+
+        <View
+            android:id="@+id/view4"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/colorSoftGrey"
+            app:layout_constraintEnd_toEndOf="@+id/tv_bahasa"
+            app:layout_constraintStart_toStartOf="@+id/tv_bahasa"
+            app:layout_constraintTop_toBottomOf="@+id/tv_bahasa" />
+
+        <TextView
+            android:id="@+id/tv_ekspektasi"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:drawablePadding="15dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/str_ekspektasi"
+            style="@style/baijamJureeSmall"
+            app:drawableStartCompat="@drawable/ic_icon_salary_green"
+            app:drawableTint="@color/colorTextDisabled"
+            app:layout_constraintEnd_toEndOf="@+id/view4"
+            app:layout_constraintStart_toStartOf="@+id/view4"
+            app:layout_constraintTop_toBottomOf="@+id/view4" />
+
+        <View
+            android:id="@+id/view5"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/colorSoftGrey"
+            app:layout_constraintEnd_toEndOf="@+id/tv_ekspektasi"
+            app:layout_constraintStart_toStartOf="@+id/tv_ekspektasi"
+            app:layout_constraintTop_toBottomOf="@+id/tv_ekspektasi" />
+
+        <TextView
+            android:id="@+id/tv_infopribadi"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:drawablePadding="15dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/str_informasi_pribadi"
+            style="@style/baijamJureeSmall"
+            app:drawableStartCompat="@drawable/ic_icon_profil_black"
+            app:drawableTint="@color/colorTextDisabled"
+            app:layout_constraintEnd_toEndOf="@+id/view5"
+            app:layout_constraintStart_toStartOf="@+id/view5"
+            app:layout_constraintTop_toBottomOf="@+id/view5" />
+
+        <View
+            android:id="@+id/view6"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/colorSoftGrey"
+            app:layout_constraintEnd_toEndOf="@+id/tv_infopribadi"
+            app:layout_constraintStart_toStartOf="@+id/tv_infopribadi"
+            app:layout_constraintTop_toBottomOf="@+id/tv_infopribadi" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

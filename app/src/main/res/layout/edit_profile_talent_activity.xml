@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            app:navigationIcon="@drawable/ic_icon_back_white"
+            android:layout_height="?android:attr/actionBarSize"
+            app:title="Informasi Pribadi"
+            app:titleTextAppearance="@style/Toolbar.TitleText"
+            app:titleTextColor="@color/md_white_1000"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_foto"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_marginTop="32dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/civ_foto"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/img_profil_default"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/civ_upload_foto"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/icon_camera"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/header1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="20dp"
+                android:text="@string/str_nama_lengkap"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cl_foto" />
+
+            <EditText
+                android:id="@+id/et_namadepan"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="4dp"
+                android:inputType="textPersonName"
+                android:maxLines="1"
+                android:maxLength="30"
+                android:textSize="12sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                style="@style/textblack"
+                android:background="@drawable/bg_rounded_rectangle"
+                android:hint="@string/str_nama_depan"
+                android:importantForAutofill="no"
+                app:layout_constraintEnd_toStartOf="@+id/et_namabelakang"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="@+id/header1"
+                app:layout_constraintTop_toBottomOf="@+id/header1" />
+
+            <EditText
+                android:id="@+id/et_namabelakang"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="24dp"
+                style="@style/textblack"
+                android:hint="@string/str_nama_belakang"
+                android:imeOptions="actionDone"
+                android:textSize="12sp"
+                android:maxLines="1"
+                android:maxLength="30"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:inputType="textPersonName"
+                android:background="@drawable/bg_rounded_rectangle"
+                app:layout_constraintBottom_toBottomOf="@+id/et_namadepan"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/et_namadepan"
+                app:layout_constraintTop_toTopOf="@+id/et_namadepan"
+                android:importantForAutofill="no" />
+
+            <TextView
+                android:id="@+id/header2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Tanggal Lahir"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="@+id/et_namadepan"
+                app:layout_constraintTop_toBottomOf="@+id/et_namadepan" />
+
+            <EditText
+                android:id="@+id/et_tanggallahir"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                style="@style/editTextSelect"
+                android:importantForAutofill="no"
+                android:hint="@string/str_min"
+                app:layout_constraintEnd_toEndOf="@+id/et_namabelakang"
+                app:layout_constraintStart_toStartOf="@+id/header2"
+                app:layout_constraintTop_toBottomOf="@+id/header2" />
+
+            <TextView
+                android:id="@+id/header3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/str_jenis_kelamin"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="@+id/et_tanggallahir"
+                app:layout_constraintTop_toBottomOf="@+id/et_tanggallahir" />
+
+            <EditText
+                android:id="@+id/et_jeniskelamin"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                style="@style/editTextSelect"
+                android:hint="@string/str_min"
+                android:importantForAutofill="no"
+                app:layout_constraintEnd_toEndOf="@+id/et_tanggallahir"
+                app:layout_constraintStart_toStartOf="@+id/header3"
+                app:layout_constraintTop_toBottomOf="@+id/header3" />
+
+            <TextView
+                android:id="@+id/header4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/str_alamat"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="@+id/et_jeniskelamin"
+                app:layout_constraintTop_toBottomOf="@+id/et_jeniskelamin" />
+
+            <EditText
+                android:id="@+id/et_provinsi"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                style="@style/editTextSelect"
+                android:hint="@string/str_provinsi"
+                android:importantForAutofill="no"
+                app:layout_constraintEnd_toEndOf="@+id/et_jeniskelamin"
+                app:layout_constraintStart_toStartOf="@+id/header4"
+                app:layout_constraintTop_toBottomOf="@+id/header4" />
+
+            <EditText
+                android:id="@+id/et_kota"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                style="@style/editTextSelect"
+                android:enabled="false"
+                android:hint="@string/str_kota_kabupaten"
+                android:importantForAutofill="no"
+                app:layout_constraintEnd_toEndOf="@+id/et_provinsi"
+                app:layout_constraintStart_toStartOf="@+id/et_provinsi"
+                app:layout_constraintTop_toBottomOf="@+id/et_provinsi" />
+
+            <EditText
+                android:id="@+id/et_kecamatan"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                style="@style/editTextSelect"
+                android:enabled="false"
+                android:hint="@string/str_kecamatan"
+                android:importantForAutofill="no"
+                app:layout_constraintEnd_toEndOf="@+id/et_kota"
+                app:layout_constraintStart_toStartOf="@+id/et_kota"
+                app:layout_constraintTop_toBottomOf="@+id/et_kota" />
+
+            <EditText
+                android:visibility="gone"
+                android:id="@+id/et_kodepos"
+                style="@style/textblack"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_rounded_rectangle"
+                android:hint="@string/str_kode_pos"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="10"
+                android:maxLines="1"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColorHint="@color/colorTextDisabled"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="@+id/et_kecamatan"
+                app:layout_constraintStart_toStartOf="@+id/et_kecamatan"
+                app:layout_constraintTop_toBottomOf="@+id/et_kecamatan" />
+
+            <EditText
+                android:id="@+id/et_alamat"
+                style="@style/textblack"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_rounded_rectangle"
+                android:gravity="top|start"
+                android:hint="@string/str_alamat_lengkap"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine"
+                android:lines="3"
+                android:maxLength="100"
+                android:maxLines="3"
+                android:padding="16dp"
+                android:textColorHint="@color/colorTextDisabled"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="@+id/et_kecamatan"
+                app:layout_constraintStart_toStartOf="@+id/et_kecamatan"
+                app:layout_constraintTop_toBottomOf="@+id/et_kodepos" />
+
+            <TextView
+                android:id="@+id/header5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/str_email"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="@+id/et_alamat"
+                app:layout_constraintTop_toBottomOf="@+id/et_alamat" />
+
+            <EditText
+                android:id="@+id/et_email"
+                style="@style/textblack"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:drawablePadding="5dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_rounded_rectangle"
+                android:hint="@string/str_min"
+                android:importantForAutofill="no"
+                android:inputType="textEmailAddress"
+                android:maxLength="100"
+                android:maxLines="1"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColorHint="@color/colorTextDisabled"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="@+id/et_alamat"
+                app:layout_constraintStart_toStartOf="@+id/header5"
+                app:layout_constraintTop_toBottomOf="@+id/header5" />
+
+            <TextView
+                android:id="@+id/header6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/str_no_telepon"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="@+id/et_email"
+                app:layout_constraintTop_toBottomOf="@+id/et_email" />
+
+            <EditText
+                android:id="@+id/et_nohp"
+                style="@style/textblack"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_rounded_rectangle"
+                android:drawablePadding="5dp"
+                android:hint="@string/str_min"
+                android:importantForAutofill="no"
+                android:inputType="phone"
+                android:maxLength="13"
+                android:maxLines="1"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColorHint="@color/colorTextDisabled"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="@+id/et_email"
+                app:layout_constraintStart_toStartOf="@+id/header6"
+                app:layout_constraintTop_toBottomOf="@+id/header6" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_berikutnya"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="30dp"
+                android:layout_marginBottom="24dp"
+                style="@style/MaterialRoundedPrimaryStyle"
+                android:text="@string/str_berikutnya"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/et_email"
+                app:layout_constraintStart_toStartOf="@+id/et_email"
+                app:layout_constraintTop_toBottomOf="@+id/et_nohp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
