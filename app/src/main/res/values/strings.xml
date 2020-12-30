@@ -18,7 +18,6 @@
     <string name="str_basic_test">Basic Test</string>
     <string name="str_career_test">Career Test</string>
     <string name="str_management_career">Management Career</string>
-    <string name="str_gaji_diharapkan">Gaji diharapkan</string>
     <string name="str_lokasi_diharapkan">Lokasi diharapkan</string>
     <string name="str_pengalaman">Pengalaman</string>
     <string name="str_belum_ada_data">Belum ada data</string>
@@ -41,4 +40,8 @@
     <string name="str_no_telepon">No. Telepon</string>
     <string name="str_berikutnya">Berikutnya</string>
     <string name="str_ekspektasi">Ekspektasi</string>
+    <string name="str_gaji_diharapkan">Gaji diharapkan</string>
+    <string name="str_tambah_lokasi">Tambah Lokasi</string>
+    <string name="str_gaji">Gaji</string>
+    <string name="str_tambahkan">Tambahkan</string>
 </resources>

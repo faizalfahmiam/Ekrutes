@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            app:navigationIcon="@drawable/ic_icon_back_white"
+            android:layout_height="?android:attr/actionBarSize"
+            app:title="Tambah Lokasi"
+            app:titleTextAppearance="@style/Toolbar.TitleText"
+            app:titleTextColor="@color/md_white_1000"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/tv_provinsi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:text="@string/str_provinsi"
+            android:textColor="@color/colorHeaderHome"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <EditText
+            android:id="@+id/et_provinsi"
+            style="@style/editTextSelect"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="16dp"
+            android:hint="@string/str_provinsi"
+            android:importantForAutofill="no"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/tv_provinsi"
+            app:layout_constraintTop_toBottomOf="@+id/tv_provinsi" />
+
+        <TextView
+            android:id="@+id/tv_kota"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/str_kota_kabupaten"
+            android:textColor="@color/colorHeaderHome"
+            app:layout_constraintStart_toStartOf="@+id/et_provinsi"
+            app:layout_constraintTop_toBottomOf="@+id/et_provinsi" />
+
+        <EditText
+            android:id="@+id/et_kota"
+            style="@style/editTextSelect"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:enabled="false"
+            android:hint="@string/str_kota_kabupaten"
+            android:importantForAutofill="no"
+            app:layout_constraintEnd_toEndOf="@+id/et_provinsi"
+            app:layout_constraintStart_toStartOf="@+id/et_provinsi"
+            app:layout_constraintTop_toBottomOf="@+id/tv_kota" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_berikutnya"
+            style="@style/MaterialRoundedPrimaryStyle"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="24dp"
+            android:text="@string/str_tambahkan"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/et_kota"
+            app:layout_constraintStart_toStartOf="@+id/et_kota" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
