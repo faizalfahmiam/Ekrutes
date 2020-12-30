@@ -44,4 +44,18 @@
     <string name="str_tambah_lokasi">Tambah Lokasi</string>
     <string name="str_gaji">Gaji</string>
     <string name="str_tambahkan">Tambahkan</string>
+    <string name="str_tambah_bahasa">Tambah Bahasa</string>
+    <string name="str_lv">Lv.</string>
+    <string name="str_lisan">Lisan</string>
+    <string name="str_tulisan">Tulisan</string>
+    <string name="str_tambah_keahlian">Tambah Keahlian</string>
+    <string name="str_keahlian">Keahlian</string>
+    <string name="str_tambah_pendidikan">Tambah Pendidikan</string>
+    <string name="str_nama_instansi">Nama Instansi</string>
+    <string name="str_jenjang_pendidikan">Jenjang Pendidikan</string>
+    <string name="str_pilih_jenjang">Pilih Jenjang</string>
+    <string name="str_program_studi">Program Studi</string>
+    <string name="str_pilih_jurusan">Pilih Jurusan</string>
+    <string name="str_tahun_kelulusan">Tahun Kelulusan</string>
+    <string name="str_nama_universitas_sekolah">Nama Universitas/Sekolah</string>
 </resources>

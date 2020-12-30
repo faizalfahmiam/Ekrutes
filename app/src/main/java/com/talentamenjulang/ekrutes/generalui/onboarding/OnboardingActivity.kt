@@ -11,7 +11,7 @@ class OnboardingActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.tambah_lokasi_activity)
+        setContentView(R.layout.kelola_bahasa_activity)
     }
 
     override fun onInit() {

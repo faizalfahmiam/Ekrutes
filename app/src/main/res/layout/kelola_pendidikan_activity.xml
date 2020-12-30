@@ -1,0 +1,158 @@
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            app:navigationIcon="@drawable/ic_icon_back_white"
+            android:layout_height="?android:attr/actionBarSize"
+            app:title="Tambah Pendidikan"
+            app:titleTextAppearance="@style/Toolbar.TitleText"
+            app:titleTextColor="@color/md_white_1000"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/header1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:text="@string/str_nama_instansi"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <EditText
+                android:id="@+id/et_nama_instansi"
+                style="@style/baijamJureeExtraSmall"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_rounded_rectangle"
+                android:drawablePadding="5dp"
+                android:hint="@string/str_nama_universitas_sekolah"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLength="100"
+                android:maxLines="1"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/md_black_1000"
+                android:textColorHint="@color/colorTextDisabled"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/header1"
+                app:layout_constraintTop_toBottomOf="@+id/header1" />
+
+            <TextView
+                android:id="@+id/header2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/str_jenjang_pendidikan"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="@+id/header1"
+                app:layout_constraintTop_toBottomOf="@+id/et_nama_instansi" />
+
+            <EditText
+                android:id="@+id/et_jenjang_pendidikan"
+                style="@style/editTextSelect"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:hint="@string/str_pilih_jenjang"
+                android:importantForAutofill="no"
+                android:fontFamily="@font/baijamjuree_regular"
+                android:textColor="@color/md_black_1000"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="@+id/et_nama_instansi"
+                app:layout_constraintStart_toStartOf="@+id/et_nama_instansi"
+                app:layout_constraintTop_toBottomOf="@+id/header2" />
+
+            <TextView
+                android:id="@+id/header3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/str_program_studi"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="@+id/header1"
+                app:layout_constraintTop_toBottomOf="@+id/et_jenjang_pendidikan" />
+
+            <EditText
+                android:id="@+id/et_program_studi"
+                style="@style/editTextSelect"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/baijamjuree_regular"
+                android:hint="@string/str_pilih_jurusan"
+                android:importantForAutofill="no"
+                android:textColor="@color/md_black_1000"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="@+id/et_nama_instansi"
+                app:layout_constraintStart_toStartOf="@+id/et_nama_instansi"
+                app:layout_constraintTop_toBottomOf="@+id/header3" />
+
+            <TextView
+                android:id="@+id/header4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/str_tahun_kelulusan"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="@+id/header1"
+                app:layout_constraintTop_toBottomOf="@+id/et_program_studi" />
+
+
+            <EditText
+                android:id="@+id/et_kelulusan"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_rounded_rectangle"
+                android:drawableEnd="@drawable/ic_icon_arrow_drop_down"
+                android:drawablePadding="5dp"
+                android:focusable="false"
+                android:hint="@string/str_min"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLength="100"
+                android:maxLines="1"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColorHint="@color/colorTextDisabled"
+                android:fontFamily="@font/baijamjuree_regular"
+                android:textColor="@color/md_black_1000"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="@+id/et_nama_instansi"
+                app:layout_constraintStart_toStartOf="@+id/header1"
+                app:layout_constraintTop_toBottomOf="@+id/header4" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_berikutnya"
+                style="@style/MaterialRoundedPrimaryStyle"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginBottom="24dp"
+                android:text="@string/str_tambahkan"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/et_kelulusan"
+                app:layout_constraintStart_toStartOf="@+id/et_kelulusan" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
