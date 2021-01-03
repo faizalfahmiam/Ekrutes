@@ -23,7 +23,6 @@
     <string name="str_belum_ada_data">Belum ada data</string>
     <string name="str_pendidikan">Pendidikan</string>
     <string name="str_bahasa">Bahasa</string>
-    <string name="str_keahlian">Keahlian</string>
     <string name="str_informasi_pribadi">Informasi Pribadi</string>
     <string name="str_nama_lengkap">Nama Lengkap</string>
     <string name="str_nama_depan">Nama Depan</string>
@@ -58,4 +57,15 @@
     <string name="str_pilih_jurusan">Pilih Jurusan</string>
     <string name="str_tahun_kelulusan">Tahun Kelulusan</string>
     <string name="str_nama_universitas_sekolah">Nama Universitas/Sekolah</string>
+    <string name="str_tambah_pengalaman">Tambah Pengalaman</string>
+    <string name="str_nama_perusahaan">Nama Perusahaan</string>
+    <string name="str_posisi">Posisi</string>
+    <string name="str_level_struktural">Level Struktural</string>
+    <string name="str_gaji_bulanan">Gaji Bulanan</string>
+    <string name="str_nominal_gaji">Nominal Gaji</string>
+    <string name="str_deskripsi_pekerjaan">Deskripsi Pekerjaan</string>
+    <string name="str_mulai_bekerja">Mulai Bekerja</string>
+    <string name="str_tanggal_mulai">Tanggal Mulai</string>
+    <string name="str_sampai">Sampai</string>
+    <string name="str_tanggal_berhenti">Tanggal Berhenti</string>
 </resources>
