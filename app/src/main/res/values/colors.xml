@@ -15,6 +15,7 @@
     <color name="colorTextDisabled">#aeaeae</color>
     <color name="colorHeaderHome">#808080</color>
     <color name="colorAdd">#3198aa</color>
+    <color name="colorLogout">#ff7272</color>
 
     <!--Status Color-->
     <color name="colorWarning">#F2994A</color>

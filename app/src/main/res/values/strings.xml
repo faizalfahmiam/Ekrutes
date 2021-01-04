@@ -68,4 +68,16 @@
     <string name="str_tanggal_mulai">Tanggal Mulai</string>
     <string name="str_sampai">Sampai</string>
     <string name="str_tanggal_berhenti">Tanggal Berhenti</string>
+    <string name="str_format_file">Format file berupa .doc, .docx, atau .pdf \n Ukuran file tidak lebih dari 2 MB</string>
+    <string name="str_pilih_file">Pilih File</string>
+    <string name="str_akun">Akun</string>
+    <string name="str_point_saya">Point Saya</string>
+    <string name="str_pengaturan">Pengaturan</string>
+    <string name="str_undang_teman">Undang Teman</string>
+    <string name="str_lainnya">Lainnya</string>
+    <string name="str_bantuan">Bantuan</string>
+    <string name="str_info_aplikasi">Info Aplikasi</string>
+    <string name="str_keluar">Keluar</string>
+    <string name="str_cari_lowongan">Cari Lowongan</string>
+    <string name="str_filter">Filter</string>
 </resources>
