@@ -68,4 +68,6 @@
     <string name="str_tanggal_mulai">Tanggal Mulai</string>
     <string name="str_sampai">Sampai</string>
     <string name="str_tanggal_berhenti">Tanggal Berhenti</string>
+    <string name="masuk">Masuk</string>
+    <string name="password">Password</string>
 </resources>
