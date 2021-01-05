@@ -39,7 +39,7 @@
     <string name="str_no_telepon">No. Telepon</string>
     <string name="str_berikutnya">Berikutnya</string>
     <string name="str_ekspektasi">Ekspektasi</string>
-    <string name="str_gaji_diharapkan">Gaji diharapkan</string>
+    <string name="str_gaji_diharapkan">Gaji Diharapkan</string>
     <string name="str_tambah_lokasi">Tambah Lokasi</string>
     <string name="str_gaji">Gaji</string>
     <string name="str_tambahkan">Tambahkan</string>
@@ -68,6 +68,29 @@
     <string name="str_tanggal_mulai">Tanggal Mulai</string>
     <string name="str_sampai">Sampai</string>
     <string name="str_tanggal_berhenti">Tanggal Berhenti</string>
+<<<<<<< HEAD
     <string name="masuk">Masuk</string>
     <string name="password">Password</string>
+=======
+    <string name="str_format_file">Format file berupa .doc, .docx, atau .pdf \n Ukuran file tidak lebih dari 2 MB</string>
+    <string name="str_pilih_file">Pilih File</string>
+    <string name="str_akun">Akun</string>
+    <string name="str_point_saya">Point Saya</string>
+    <string name="str_pengaturan">Pengaturan</string>
+    <string name="str_undang_teman">Undang Teman</string>
+    <string name="str_lainnya">Lainnya</string>
+    <string name="str_bantuan">Bantuan</string>
+    <string name="str_info_aplikasi">Info Aplikasi</string>
+    <string name="str_keluar">Keluar</string>
+    <string name="str_cari_lowongan">Cari Lowongan</string>
+    <string name="str_filter">Filter</string>
+    <string name="str_0_lowongan_disimpan">0 Lowongan Disimpan</string>
+    <string name="str_edit_profile">Edit Profile</string>
+    <string name="str_cv_terbaru">CV Terbaru</string>
+    <string name="str_promosikan_diri_anda">Promosikan Diri Anda</string>
+    <string name="str_berikan_penjelasan_kepada_perusahaan_mengapa_anda_layak_mengisi_posisi_ini">Berikan penjelasan kepada perusahaan, mengapa Anda layak mengisi posisi ini.</string>
+    <string name="str_deskripsi">Deskripsi</string>
+    <string name="str_dengan_mengirim_lamaran_berarti_anda_telah_menyetujui_syarat_dan_ketentuan_ekrutes">Dengan mengirim lamaran, berarti Anda telah menyetujui syarat dan ketentuan Ekrutes.</string>
+    <string name="str_kirim_lamaran">Kirim Lamaran</string>
+>>>>>>> f46ad6151ee8c06cba487a650937a1ce4e80a0c1
 </resources>

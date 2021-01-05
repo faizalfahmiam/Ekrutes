@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            app:navigationIcon="@drawable/ic_icon_back_white"
+            android:layout_height="?android:attr/actionBarSize"
+            app:title="Upload CV"
+            app:titleTextAppearance="@style/Toolbar.TitleText"
+            app:titleTextColor="@color/md_white_1000"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/iv_upload"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_icon_upload_file"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/tv_format"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:gravity="center"
+                android:text="Format file berupa .doc, .docx, atau .pdf \n Ukuran file tidak lebih dari 2 MB"
+                android:textColor="@color/colorTextDisabled"
+                app:layout_constraintEnd_toEndOf="@+id/iv_upload"
+                app:layout_constraintStart_toStartOf="@+id/iv_upload"
+                app:layout_constraintTop_toBottomOf="@+id/iv_upload" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_pilih_file"
+                style="@style/MaterialRoundedPrimaryStyle"
+                app:strokeWidth="1dp"
+                android:elevation="1dp"
+                app:strokeColor="@color/colorPrimary"
+                android:textColor="@color/colorPrimary"
+                android:backgroundTint="@color/md_white_1000"
+                android:layout_width="120dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="16dp"
+                android:text="@string/str_pilih_file"
+                android:textAllCaps="false"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/iv_upload"
+                app:layout_constraintStart_toStartOf="@+id/iv_upload"
+                app:layout_constraintTop_toBottomOf="@+id/tv_format" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

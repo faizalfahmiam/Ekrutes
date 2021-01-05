@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            app:navigationIcon="@drawable/ic_icon_back_white"
+            android:layout_height="?android:attr/actionBarSize"
+            app:title="Kirim Lamaran"
+            app:titleTextAppearance="@style/Toolbar.TitleText"
+            app:titleTextColor="@color/md_white_1000"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/iv_user"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/img_profil_default"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_nama"
+            style="@style/baijamJureeExtraSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintBottom_toTopOf="@id/tv_umur"
+            app:layout_constraintEnd_toStartOf="@+id/btn_edit_profile"
+            app:layout_constraintStart_toEndOf="@+id/iv_user"
+            app:layout_constraintTop_toTopOf="@+id/iv_user"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="Yudi Kurniyawan" />
+
+        <TextView
+            android:id="@+id/tv_umur"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textColor="@color/colorTextDisabled"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintBottom_toBottomOf="@+id/iv_user"
+            app:layout_constraintEnd_toEndOf="@+id/tv_nama"
+            app:layout_constraintStart_toStartOf="@+id/tv_nama"
+            app:layout_constraintTop_toBottomOf="@+id/tv_nama"
+            tools:text="23 Tahun" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_edit_profile"
+            style="@style/MaterialRoundedPrimaryStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
+            android:backgroundTint="@color/md_white_1000"
+            android:text="@string/str_edit_profile"
+            android:textAllCaps="false"
+            android:textColor="@color/md_black_1000"
+            app:layout_constraintBottom_toBottomOf="@+id/iv_user"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/iv_user"
+            app:strokeColor="@color/colorDarkGrayDisable"
+            app:strokeWidth="1dp" />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_profile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="5dp"
+            app:cardElevation="2dp"
+            app:cardMaxElevation="2dp"
+            app:layout_constraintEnd_toEndOf="@+id/btn_edit_profile"
+            app:layout_constraintStart_toStartOf="@+id/iv_user"
+            app:layout_constraintTop_toBottomOf="@id/iv_user">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/header_pengalaman"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:textColor="@color/colorTextDisabled"
+                    android:text="@string/str_pengalaman"
+                    app:layout_constraintEnd_toStartOf="@id/tv_pengalaman"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_pengalaman"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/header_pengalaman"
+                    app:layout_constraintTop_toTopOf="@+id/header_pengalaman"
+                    tools:text="Android Developer" />
+
+                <TextView
+                    android:id="@+id/header_pendidikan"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/str_pendidikan"
+                    android:textColor="@color/colorTextDisabled"
+                    app:layout_constraintEnd_toStartOf="@id/tv_pengalaman"
+                    app:layout_constraintStart_toStartOf="@+id/header_pengalaman"
+                    app:layout_constraintTop_toBottomOf="@+id/header_pengalaman" />
+
+                <TextView
+                    android:id="@+id/tv_pendidikan"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    app:layout_constraintEnd_toEndOf="@+id/tv_pengalaman"
+                    app:layout_constraintStart_toEndOf="@+id/header_pengalaman"
+                    app:layout_constraintTop_toTopOf="@+id/header_pendidikan"
+                    tools:text="S1 Teknik Informatika" />
+
+                <TextView
+                    android:id="@+id/header_gaji"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/str_gaji_diharapkan"
+                    android:textColor="@color/colorTextDisabled"
+                    app:layout_constraintEnd_toStartOf="@id/tv_pengalaman"
+                    app:layout_constraintStart_toStartOf="@+id/header_pengalaman"
+                    app:layout_constraintTop_toBottomOf="@+id/header_pendidikan" />
+
+                <TextView
+                    android:id="@+id/tv_gaji"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    app:layout_constraintEnd_toEndOf="@+id/tv_pengalaman"
+                    app:layout_constraintStart_toEndOf="@+id/header_gaji"
+                    app:layout_constraintTop_toTopOf="@+id/header_gaji"
+                    tools:text="Rp 15.000.000" />
+
+                <TextView
+                    android:id="@+id/header_nomor"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/str_no_telepon"
+                    android:textColor="@color/colorTextDisabled"
+                    app:layout_constraintEnd_toStartOf="@id/tv_pengalaman"
+                    app:layout_constraintStart_toStartOf="@+id/header_gaji"
+                    app:layout_constraintTop_toBottomOf="@+id/header_gaji" />
+
+                <TextView
+                    android:id="@+id/tv_nohp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    app:layout_constraintEnd_toEndOf="@+id/tv_pengalaman"
+                    app:layout_constraintStart_toEndOf="@+id/header_nomor"
+                    app:layout_constraintTop_toTopOf="@+id/header_nomor"
+                    tools:text="081221630634" />
+
+                <TextView
+                    android:id="@+id/header_email"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/str_email"
+                    android:textColor="@color/colorTextDisabled"
+                    app:layout_constraintEnd_toStartOf="@id/tv_pengalaman"
+                    app:layout_constraintStart_toStartOf="@+id/header_nomor"
+                    app:layout_constraintTop_toBottomOf="@+id/header_nomor" />
+
+                <TextView
+                    android:id="@+id/tv_email"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    app:layout_constraintEnd_toEndOf="@+id/tv_pengalaman"
+                    app:layout_constraintStart_toEndOf="@+id/header_email"
+                    app:layout_constraintTop_toTopOf="@+id/header_email"
+                    tools:text="yudikryn@gmail.com" />
+
+                <TextView
+                    android:id="@+id/header_cv"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:text="@string/str_cv_terbaru"
+                    android:textColor="@color/colorTextDisabled"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/tv_pengalaman"
+                    app:layout_constraintStart_toStartOf="@+id/header_email"
+                    app:layout_constraintTop_toBottomOf="@+id/header_email" />
+
+                <TextView
+                    android:id="@+id/tv_cv"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/colorAdd"
+                    app:layout_constraintEnd_toEndOf="@+id/tv_pengalaman"
+                    app:layout_constraintStart_toEndOf="@+id/header_cv"
+                    app:layout_constraintTop_toTopOf="@+id/header_cv"
+                    tools:text="CV Yudi.pdf" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:id="@+id/header_promosi"
+            style="@style/baijamJureeBoldNormal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/str_promosikan_diri_anda"
+            app:layout_constraintStart_toStartOf="@+id/iv_user"
+            app:layout_constraintTop_toBottomOf="@+id/cv_profile" />
+
+        <TextView
+            android:id="@+id/tv_subheader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/str_berikan_penjelasan_kepada_perusahaan_mengapa_anda_layak_mengisi_posisi_ini"
+            android:textColor="@color/colorTextDisabled"
+            app:layout_constraintEnd_toEndOf="@id/btn_edit_profile"
+            app:layout_constraintStart_toStartOf="@+id/header_promosi"
+            app:layout_constraintTop_toBottomOf="@+id/header_promosi" />
+
+        <EditText
+            android:id="@+id/et_deskripsi"
+            style="@style/textblack"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_rounded_grey"
+            android:gravity="top|start"
+            android:hint="@string/str_deskripsi"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine"
+            android:lines="5"
+            android:maxLength="100"
+            android:maxLines="4"
+            android:padding="16dp"
+            android:textColorHint="@color/colorTextDisabled"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="@+id/tv_subheader"
+            app:layout_constraintStart_toStartOf="@+id/tv_subheader"
+            app:layout_constraintTop_toBottomOf="@+id/tv_subheader" />
+
+        <TextView
+            android:id="@+id/tv_subheaders"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/str_dengan_mengirim_lamaran_berarti_anda_telah_menyetujui_syarat_dan_ketentuan_ekrutes"
+            android:textColor="@color/colorTextDisabled"
+            app:layout_constraintEnd_toEndOf="@id/et_deskripsi"
+            app:layout_constraintStart_toStartOf="@+id/et_deskripsi"
+            app:layout_constraintTop_toBottomOf="@+id/et_deskripsi" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_kirimlamaran"
+            style="@style/MaterialRoundedPrimaryStyle"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            android:text="@string/str_kirim_lamaran"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/tv_subheaders"
+            app:layout_constraintStart_toStartOf="@+id/tv_subheaders"
+            app:layout_constraintTop_toBottomOf="@+id/tv_subheaders" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
