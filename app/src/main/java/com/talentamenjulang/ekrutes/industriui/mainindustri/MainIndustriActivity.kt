@@ -1,6 +1,8 @@
 package com.talentamenjulang.ekrutes.industriui.mainindustri
 
+import android.content.Intent
 import android.os.Bundle
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 
@@ -15,6 +17,22 @@ class MainIndustriActivity : BaseActivity(){
     }
 
     override fun onInit() {
-
+        refreshHomeTalent()
     }
+
+    fun refreshHomeTalent() {
+        val intent = Intent("hometalent")
+        LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
+    }
+
+    fun refreshJobTalent() {
+        val intent = Intent("jobtalent")
+        LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
+    }
+
+    fun refreshTestTalent() {
+        val intent = Intent("testtalent")
+        LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
+    }
+
 }
