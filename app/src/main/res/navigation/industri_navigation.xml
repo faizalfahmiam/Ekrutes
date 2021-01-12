@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/industri_navigation"
+    app:startDestination="@id/menuIndustriFragment">
+
+    <fragment
+        android:id="@+id/menuIndustriFragment"
+        android:name="com.talentamenjulang.ekrutes.industriui.menuindustri.MenuIndustriFragment"
+        android:label="MenuIndustriFragment"
+        tools:layout="@layout/menu_industri_fragment"/>
+
+
+</navigation>
