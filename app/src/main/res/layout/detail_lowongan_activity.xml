@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:ignore="contentDescription">
+
+    <androidx.core.widget.NestedScrollView
+        android:background="@color/colorSoftlessGrey"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/md_white_1000"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/cl_job"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/iv_banner"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/img_banner_company"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/iv_back"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:src="@drawable/icon_back_light"
+                        app:layout_constraintStart_toStartOf="@+id/civ_perusahaan"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/civ_perusahaan"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_marginStart="16dp"
+                        android:src="@drawable/ic_img_profil_lowongan"
+                        android:translationY="65dp"
+                        app:layout_constraintBottom_toBottomOf="@+id/iv_banner"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tv_namaperusahaan"
+                        style="@style/baijamJureeBoldSmall"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/colorSecondVariant"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/civ_perusahaan"
+                        app:layout_constraintTop_toBottomOf="@+id/iv_banner"
+                        tools:text="PT Comtronics System" />
+
+                    <TextView
+                        android:id="@+id/tv_bidangperusahaan"
+                        style="@style/baijamJureeExtraSmall"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/colorTextDisabled"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_namaperusahaan"
+                        app:layout_constraintStart_toStartOf="@+id/tv_namaperusahaan"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_namaperusahaan"
+                        tools:text="IT Solution" />
+
+                    <View
+                        android:id="@+id/view1"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="24dp"
+                        android:background="@color/colorSoftlessGrey"
+                        app:layout_constraintEnd_toEndOf="@id/tv_bidangperusahaan"
+                        app:layout_constraintStart_toStartOf="@+id/civ_perusahaan"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_bidangperusahaan" />
+
+                    <TextView
+                        android:id="@+id/tv_posisi"
+                        style="@style/baijamJureeBoldNormal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:maxLines="2"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_namaperusahaan"
+                        app:layout_constraintStart_toStartOf="@+id/civ_perusahaan"
+                        app:layout_constraintTop_toBottomOf="@id/view1"
+                        tools:text="Android Developer" />
+
+                    <TextView
+                        android:id="@+id/tv_kota"
+                        style="@style/baijamJureeExtraSmall"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:drawablePadding="16dp"
+                        android:textColor="@color/colorHeaderHome"
+                        app:drawableStartCompat="@drawable/ic_icon_location_grey"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_posisi"
+                        app:layout_constraintStart_toStartOf="@+id/tv_posisi"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_posisi"
+                        tools:text="Kota Bandung" />
+
+                    <TextView
+                        android:id="@+id/tv_salary"
+                        style="@style/baijamJureeExtraSmall"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:drawablePadding="16dp"
+                        android:textColor="@color/colorPrimary"
+                        app:drawableStartCompat="@drawable/ic_icon_salary_green"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_kota"
+                        app:layout_constraintStart_toStartOf="@+id/tv_kota"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_kota"
+                        tools:text="Rp 10.000.000 - Rp 15.000.000" />
+
+                    <TextView
+                        android:id="@+id/tv_waktu_publikasi"
+                        style="@style/baijamJureeExtraSmall"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:layout_marginBottom="16dp"
+                        android:textColor="@color/colorTextDisabled"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="@+id/tv_salary"
+                        app:layout_constraintStart_toStartOf="@+id/tv_salary"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_salary"
+                        tools:text="Dipublikasikan: 3 jam lalu" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

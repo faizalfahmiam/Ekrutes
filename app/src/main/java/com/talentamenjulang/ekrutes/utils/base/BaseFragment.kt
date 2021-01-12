@@ -17,9 +17,5 @@ abstract class BaseFragment: Fragment() {
         onInit()
     }
 
-    /*fun onUnexpectedError() {
-        getBaseActivity().onUnexpectedError()
-    }*/
-
     abstract fun onInit()
 }
