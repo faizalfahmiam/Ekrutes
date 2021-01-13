@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
+import androidx.viewpager.widget.ViewPager
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
@@ -15,6 +16,7 @@ import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.bottom_sheet_login_talent.*
 import kotlinx.android.synthetic.main.onboarding_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import java.util.ArrayList
 
 /**
  * Created by Yudi Kurniyawan on 22/12/2020
@@ -32,6 +34,7 @@ class OnBoardingActivity : BaseActivity() {
 
     override fun onInit() {
         initViewModel()
+        onBoardingSetup()
         initBottomSheet()
         initClick()
     }
@@ -71,19 +74,62 @@ class OnBoardingActivity : BaseActivity() {
     }
 
     private fun initClick() {
-        btn_buatakun.setOnClickListener {
-
+        btn_login_talent.setOnClickListener {
+            bottomSheetBehavior.expand(compositeDisposable)
         }
-
+        btn_login_employee.setOnClickListener {
+            bottomSheetBehavior.expand(compositeDisposable)
+        }
         btn_login.setOnClickListener {
             bottomSheetBehavior.expand(compositeDisposable)
         }
-
         btn_masuk.setOnClickListener {
             postLoginTalent()
         }
     }
+    private fun getDataList(): ArrayList<OnboardingModel> {
+        val dataList = ArrayList<OnboardingModel>()
+        val item1 = OnboardingModel(R.drawable.img_onboard_talent, "Ekrutes For Talent","Portal lowongan pekerjaan yang menghubungkan para kandidat dengan perusahaan sesuai bakat, minat, dan kebutuhan.")
+        val item2 = OnboardingModel(R.drawable.img_onboard_company, "Ekrutes For Company","Memudahkan perusahaan membentuk tim impian dengan menyesuaikan potensi para karyawan sesuai fungsi dan jabatan.")
+        val item3 = OnboardingModel(R.drawable.img_onboard_education, "Ekrutes For Academy","Menilai bakat dan minat siswa agar dapat memaksimalkan potensinya, serta melakukan penyesuaian gaya mengajar para guru.")
 
+        dataList.add(item1)
+        dataList.add(item2)
+        dataList.add(item3)
+
+        return dataList
+    }
+    private fun onBoardingSetup(){
+        val boardingItem = OnBoardingAdapter(getDataList())
+
+        boardingPager.adapter = boardingItem
+        indicator.setViewPager(boardingPager)
+        boardingPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
+
+            override fun onPageScrollStateChanged(state: Int) {
+            }
+
+            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
+
+            }
+            override fun onPageSelected(position: Int) {
+                if(position==0){
+                    academy.visibility = View.GONE
+                    company.visibility = View.VISIBLE
+                    employee.visibility = View.GONE
+                }else if(position==1){
+                    company.visibility = View.GONE
+                    employee.visibility = View.VISIBLE
+                    academy.visibility = View.GONE
+                }else{
+                    academy.visibility = View.VISIBLE
+                    company.visibility = View.GONE
+                    employee.visibility = View.GONE
+                }
+            }
+
+        })
+    }
     private fun initBottomSheet() {
         bottomSheetBehavior = BottomSheetBehavior.from(cl_bottomsheet)
         bottomSheetBehavior.addBottomSheetCallback(object :

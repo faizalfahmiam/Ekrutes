@@ -98,4 +98,5 @@
     <string name="str_password">Password</string>
     <string name="str_masuk">Masuk</string>
     <string name="str_lupa_password">Lupa password?</string>
+    <string name="login_sebagai_karyawan">Login Sebagai Karyawan</string>
 </resources>

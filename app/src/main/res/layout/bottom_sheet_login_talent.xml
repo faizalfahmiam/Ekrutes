@@ -6,7 +6,7 @@
     android:id="@+id/cl_bottomsheet"
     app:behavior_hideable="true"
     app:behavior_peekHeight="56dp"
-    android:background="@color/md_white_1000"
+    android:background="@drawable/bg_rounded_top"
     app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 

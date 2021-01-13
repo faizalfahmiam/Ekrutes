@@ -4,88 +4,97 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
-
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-    <ImageView
-        android:id="@+id/iv_imgonboarding"
-        android:layout_width="213dp"
-        android:layout_height="200dp"
-        android:layout_marginTop="48dp"
-        android:src="@drawable/img_onboard_talent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:ignore="ContentDescription" />
+        <androidx.viewpager.widget.ViewPager
+            android:id="@+id/boardingPager"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_100sdp"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:orientation="vertical">
 
-    <ImageView
-        android:id="@+id/iv_logoonboarding"
-        android:src="@drawable/logo_ekrutes_warna"
-        android:layout_width="128dp"
-        android:layout_height="128dp"
-        android:layout_marginTop="32dp"
-        app:layout_constraintEnd_toEndOf="@+id/iv_imgonboarding"
-        app:layout_constraintStart_toStartOf="@+id/iv_imgonboarding"
-        app:layout_constraintTop_toBottomOf="@+id/iv_imgonboarding"
-        tools:ignore="ContentDescription" />
+            <me.relex.circleindicator.CircleIndicator
+                android:id="@+id/indicator"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginStart="24dp"
+                app:ci_drawable="@drawable/bg_selected"
+                app:ci_drawable_unselected="@drawable/bg_unselected"/>
 
-    <TextView
-        android:id="@+id/tv_judulonboarding"
-        style="@style/baijamJureeBoldLarge"
-        android:layout_marginTop="32dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="@+id/iv_logoonboarding"
-        app:layout_constraintStart_toStartOf="@+id/iv_logoonboarding"
-        app:layout_constraintTop_toBottomOf="@+id/iv_logoonboarding"
-        android:text="Ekrutes for Talent" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/company"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                tools:ignore="MissingConstraints">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_buatakun_talent"
+                    style="@style/MaterialRoundedBorderPrimaryStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:text="@string/str_buat_akun"
+                    app:layout_constraintEnd_toStartOf="@id/btn_login_talent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
 
-    <TextView
-        android:id="@+id/tv_desconboarding"
-        style="@style/baijamJureeExtraSmall"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="16dp"
-        android:gravity="center"
-        android:text="Portal lowongan pekerjaan yang menghubungkan para kandidat dengan perusahaan sesuai bakat, minat, dan kebutuhan."
-        android:textColor="@color/colorTextDisabled"
-        app:layout_constraintBottom_toTopOf="@+id/btn_buatakun"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tv_judulonboarding"
-        app:layout_constraintVertical_bias="0.0" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_login_talent"
+                    style="@style/MaterialRoundedPrimaryStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="24dp"
+                    android:text="@string/str_login"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/btn_buatakun_talent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/employee"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_gravity="center_horizontal"
+                android:orientation="horizontal"
+                tools:ignore="MissingConstraints">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_login_employee"
+                    style="@style/MaterialRoundedPrimaryStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/login_sebagai_karyawan"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/academy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:ignore="MissingConstraints">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_buatakun"
-        style="@style/MaterialRoundedBorderPrimaryStyle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginBottom="16dp"
-        android:text="@string/str_buat_akun"
-        app:layout_constraintEnd_toStartOf="@id/btn_login"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_login"
-        style="@style/MaterialRoundedPrimaryStyle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="16dp"
-        android:text="@string/str_login"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/btn_buatakun" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_login"
+                    style="@style/MaterialRoundedPrimaryStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Login Sebagai Siswa/Guru"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
+    </RelativeLayout>
 
     <include layout="@layout/bottom_sheet_login_talent" />
 
