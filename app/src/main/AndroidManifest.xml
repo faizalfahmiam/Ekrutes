@@ -18,6 +18,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Ekrutes"
         tools:ignore="AllowBackup">
+        <activity android:name=".industriui.registertalent.RegisterTalentActivity"/>
         <activity android:name=".industriui.mainindustri.MainIndustriActivity"/>
         <activity android:name=".generalui.onboarding.OnBoardingActivity"/>
         <activity android:name=".generalui.splash.SplashActivity"

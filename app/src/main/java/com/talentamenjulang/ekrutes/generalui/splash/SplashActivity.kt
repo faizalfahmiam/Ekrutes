@@ -10,6 +10,7 @@ import com.karumi.dexter.listener.multi.MultiplePermissionsListener
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.generalui.onboarding.OnBoardingActivity
 import com.talentamenjulang.ekrutes.industriui.mainindustri.MainIndustriActivity
+import com.talentamenjulang.ekrutes.industriui.registertalent.RegisterTalentActivity
 import com.talentamenjulang.ekrutes.utils.AppConstants
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import com.talentamenjulang.ekrutes.utils.ext.delay
@@ -81,7 +82,7 @@ class SplashActivity : BaseActivity() {
     }
 
     private fun initIndustri() {
-        startActivityWithFade(this, MainIndustriActivity::class.java)
+        startActivityWithFade(this, RegisterTalentActivity::class.java)
         finish()
     }
 

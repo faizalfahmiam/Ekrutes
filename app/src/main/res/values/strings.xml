@@ -99,4 +99,10 @@
     <string name="str_masuk">Masuk</string>
     <string name="str_lupa_password">Lupa password?</string>
     <string name="login_sebagai_karyawan">Login Sebagai Karyawan</string>
+    <string name="str_buat_akun_talent">Buat Akun Talent</string>
+    <string name="str_memulai_perjalanan_karir_idaman">Memulai perjalanan karir idaman.</string>
+    <string name="str_masukkan_kode_referal">Masukkan Kode Referal</string>
+    <string name="str_kode_tidak_valid">Kode tidak valid</string>
+    <string name="str_referrer">Referrer</string>
+    <string name="str_ganti_kode">Ganti Kode</string>
 </resources>
