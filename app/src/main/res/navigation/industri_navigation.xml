@@ -9,7 +9,57 @@
         android:id="@+id/menuIndustriFragment"
         android:name="com.talentamenjulang.ekrutes.industriui.menuindustri.MenuIndustriFragment"
         android:label="MenuIndustriFragment"
-        tools:layout="@layout/menu_industri_fragment"/>
+        tools:layout="@layout/menu_industri_fragment">
+        <action
+            android:id="@+id/action_menuIndustriFragment_to_profileTalentFragment"
+            app:destination="@id/profileTalentFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+        <action
+            android:id="@+id/action_menuIndustriFragment_to_bookmarkTalentFragment"
+            app:destination="@id/bookmarkTalentFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim"/>
+        <action
+            android:id="@+id/action_menuIndustriFragment_to_lamaranTalentFragment"
+            app:destination="@id/lamaranTalentFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim"/>
+        <action
+            android:id="@+id/action_menuIndustriFragment_to_wawancaraTalentFragment"
+            app:destination="@id/wawancaraTalentFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileTalentFragment"
+        android:name="com.talentamenjulang.ekrutes.industriui.profiletalent.ProfileTalentFragment"
+        android:label="ProfileTalentFragment"
+        tools:layout="@layout/profile_talent_fragment"/>
+    <fragment
+        android:id="@+id/bookmarkTalentFragment"
+        android:name="com.talentamenjulang.ekrutes.industriui.bookmarktalent.BookmarkTalentFragment"
+        android:label="BookmarkTalentFragment"
+        tools:layout="@layout/bookmark_talent_fragment"/>
+    <fragment
+        android:id="@+id/wawancaraTalentFragment"
+        android:name="com.talentamenjulang.ekrutes.industriui.wawancaratalent.WawancaraTalentFragment"
+        android:label="WawancaraTalentFragment"
+        tools:layout="@layout/wawancara_talent_fragment"/>
+    <fragment
+        android:id="@+id/lamaranTalentFragment"
+        android:name="com.talentamenjulang.ekrutes.industriui.lamarantalent.LamaranTalentFragment"
+        android:label="LamaranTalentFragment"
+        tools:layout="@layout/lamaran_talent_fragment"/>
 
 
 </navigation>

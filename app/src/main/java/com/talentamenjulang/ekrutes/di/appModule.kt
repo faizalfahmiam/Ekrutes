@@ -10,6 +10,9 @@ import com.talentamenjulang.ekrutes.data.remote.RemoteSource
 import com.talentamenjulang.ekrutes.data.repository.EkrutesRepository
 import com.talentamenjulang.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.talentamenjulang.ekrutes.generalui.splash.SplashViewModel
+import com.talentamenjulang.ekrutes.industriui.bookmarktalent.BookmarkViewModel
+import com.talentamenjulang.ekrutes.industriui.lamarantalent.LamaranViewModel
+import com.talentamenjulang.ekrutes.industriui.wawancaratalent.WawancaraViewModel
 import com.talentamenjulang.ekrutes.utils.AppConstants
 import com.talentamenjulang.ekrutes.utils.ext.baseUrl
 import io.reactivex.schedulers.Schedulers
@@ -88,6 +91,9 @@ val repositoryModule = module {
 val viewModelModule = module {
     viewModel { SplashViewModel(get())}
     viewModel { OnBoardingViewModel(get())}
+    viewModel { BookmarkViewModel(get())}
+    viewModel { LamaranViewModel(get())}
+    viewModel { WawancaraViewModel(get())}
 }
 
 val appModule =
