@@ -23,6 +23,16 @@
     <color name="colorDanger">#EB5757</color>
     <color name="colorSuccess">#27AE60</color>
 
+
+    <color name="colorLineSukses">#39beaa</color>
+    <color name="colorBackgroundSukses">#ebf9f6</color>
+    <color name="colorLineWarning">#fcb900</color>
+    <color name="colorBackgroundWarning">#fef7e4</color>
+    <color name="colorLineDanger">#ff7272</color>
+    <color name="colorBackgroundDanger">#fff1f1</color>
+    <color name="colorLineDisable">#aeaeae</color>
+    <color name="colorBackgroundDisable">#f4f4f4</color>
+
     <!--reds-->
     <color name="md_red_50">#FFEBEE</color>
     <color name="md_red_100">#FFCDD2</color>
