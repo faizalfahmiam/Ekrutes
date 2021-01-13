@@ -106,4 +106,14 @@
     <string name="str_referrer">Referrer</string>
     <string name="str_ganti_kode">Ganti Kode</string>
     <string name="str_akan_hadir">Akan Hadir</string>
+    <string name="str_tanggapi_undangan">Tanggapi Undangan</string>
+    <string name="str_tanggapan_yang_anda_pilih_tidak_dapat_diubah_kembali_pastikan_anda_memilih_tanggapan_yang_tepat">Tanggapan yang Anda pilih tidak dapat diubah kembali. Pastikan Anda memilih tanggapan yang tepat.</string>
+    <string name="str_tolak">Tolak</string>
+    <string name="str_ganti_jadwal">Ganti Jadwal</string>
+    <string name="str_hadiri">Hadiri</string>
+    <string name="str_tanggal">Tanggal</string>
+    <string name="str_waktu">Waktu</string>
+    <string name="str_berikan_alasan_kepada_perusahaan_kenapa_anda_ingin_mengganti_jadwal_ini">Berikan alasan kepada perusahaan kenapa Anda ingin mengganti jadwal ini.</string>
+    <string name="str_kirim_tanggapan">Kirim Tanggapan</string>
+    <string name="str_tolak_undangan">Tolak Undangan</string>
 </resources>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="300dp"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="2dp"
+    app:cardMaxElevation="2dp"
+    android:background="@color/md_white_1000"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/tv_header_popup"
+        style="@style/baijamJureeBoldMedium"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Header" />
+
+        <TextView
+            android:id="@+id/tv_subheader_popup"
+            style="@style/baijamJureeSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:textColor="@color/colorHeaderHome"
+            app:layout_constraintEnd_toEndOf="@id/tv_header_popup"
+            app:layout_constraintStart_toStartOf="@+id/tv_header_popup"
+            app:layout_constraintTop_toBottomOf="@+id/tv_header_popup"
+            tools:text="Anda yakin untuk ganti jadwal undangan wawancara ini?" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_white"
+            style="@style/MaterialRoundedBorderPrimaryStyle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:text="@string/str_tolak"
+            android:textColor="@color/md_black_1000"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btn_primary"
+            app:layout_constraintStart_toStartOf="@+id/tv_subheader_popup"
+            app:layout_constraintTop_toBottomOf="@+id/tv_subheader_popup"
+            app:strokeColor="@color/colorDarkGrayDisable" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_primary"
+            style="@style/MaterialRoundedPrimaryStyle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/str_ganti_jadwal"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="@+id/tv_subheader_popup"
+            app:layout_constraintStart_toEndOf="@id/btn_white"
+            app:layout_constraintTop_toTopOf="@+id/btn_white" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>
