@@ -8,4 +8,7 @@ class RemoteSource(private val remote: RemoteInterface) {
         email: String,
         password: String
     ) = remote.postLoginTalent(email, password)
+
+    fun getHomeTalent( token: String) = remote.getHomeTalent(token)
+    fun getJobTalent( token: String) = remote.getJobTalent(token)
 }

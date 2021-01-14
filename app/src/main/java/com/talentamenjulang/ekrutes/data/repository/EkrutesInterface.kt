@@ -1,5 +1,7 @@
 package com.talentamenjulang.ekrutes.data.repository
 
+import com.talentamenjulang.ekrutes.data.model.Home
+import com.talentamenjulang.ekrutes.data.model.Job
 import com.talentamenjulang.ekrutes.data.model.Token
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
 import io.reactivex.Observable
@@ -13,4 +15,6 @@ interface EkrutesInterface {
     fun setToken(token: String)
 
     fun postLoginTalent(email: String, password: String): Observable<ApiDataResponse<Token>>
+    fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>>
+    fun getJobTalent(token: String): Observable<ApiDataResponse<Job>>
 }

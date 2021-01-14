@@ -1,6 +1,8 @@
 package com.talentamenjulang.ekrutes.data.repository
 
 import com.talentamenjulang.ekrutes.data.local.LocalSource
+import com.talentamenjulang.ekrutes.data.model.Home
+import com.talentamenjulang.ekrutes.data.model.Job
 import com.talentamenjulang.ekrutes.data.model.Token
 import com.talentamenjulang.ekrutes.data.pref.PrefSource
 import com.talentamenjulang.ekrutes.data.remote.RemoteSource
@@ -19,5 +21,7 @@ class EkrutesRepository constructor(
     override fun getToken(): String? = pref.getToken()
     override fun setToken(token: String) = pref.setToken(token)
     override fun postLoginTalent(email: String, password: String): Observable<ApiDataResponse<Token>> = remote.postLoginTalent(email, password)
+    override fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>> = remote.getHomeTalent(token)
+    override fun getJobTalent(token: String): Observable<ApiDataResponse<Job>> = remote.getJobTalent(token)
 
 }

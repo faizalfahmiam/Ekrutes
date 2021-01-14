@@ -17,6 +17,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Ekrutes"
+        android:usesCleartextTraffic="true"
         tools:ignore="AllowBackup">
         <activity android:name=".industriui.registertalent.RegisterTalentActivity"/>
         <activity android:name=".industriui.mainindustri.MainIndustriActivity"/>
