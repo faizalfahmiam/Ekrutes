@@ -393,26 +393,29 @@
         app:layout_constraintStart_toStartOf="@+id/cv_lamaran"
         app:layout_constraintTop_toBottomOf="@+id/horizontal_sv" />
 
-        <ImageView
-            android:id="@+id/iv_nodata"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/img_no_data"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/vp_scoretest"
-            tools:ignore="MissingConstraints" />
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_nodata"
+            android:layout_width="0dp"
+            android:layout_height="200dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/cv_wawancara"
+            app:layout_constraintStart_toStartOf="@+id/cv_wawancara"
+            app:layout_constraintTop_toBottomOf="@+id/horizontal_sv">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/str_belum_ada_data"
-            app:layout_constraintEnd_toEndOf="parent"
-            style="@style/baijamJureeMedExtraSmall"
-            android:textColor="@color/colorTextDisabled"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/iv_nodata"
-            tools:ignore="MissingConstraints" />
+            <include
+                layout="@layout/layout_no_data"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.core.widget.NestedScrollView>

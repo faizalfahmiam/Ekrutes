@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.hometalent
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -32,6 +33,7 @@ class HomeTalentFragment : BaseFragment() {
         initViewModel()
     }
 
+    @SuppressLint("SetTextI18n")
     private fun initViewModel() {
         viewModel.homeData.observe(this, Observer {
             if (it!=null) {
@@ -40,7 +42,7 @@ class HomeTalentFragment : BaseFragment() {
                 tv_jumlah_lamaran.text = it.jumlahLamaran.toString()
                 tv_jumlah_bookmark.text = it.jumlahBookmark.toString()
                 tv_jumlah_profile.text = it.persentase.toString()+"%"
-                if(it.jadwalUndanganTerdekat.isNullOrEmpty()){
+                if(it.jadwalUndanganTerdekat?.isNotEmpty() as Boolean){
                     tv_belum_ada_wawancara.text = it.jadwalUndanganTerdekat
                 }
                 else{

@@ -117,4 +117,12 @@
     <string name="str_kirim_tanggapan">Kirim Tanggapan</string>
     <string name="str_tolak_undangan">Tolak Undangan</string>
     <string name="str_batalkan_lamaran">Batalkan Lamaran</string>
+    <string name="str_bidang_pekerjaan">Bidang Pekerjaan</string>
+    <string name="str_lokasi">Lokasi</string>
+    <string name="str_kisaran_gaji">Kisaran Gaji</string>
+    <string name="str_minimal">Minimal</string>
+    <string name="str_rp">Rp</string>
+    <string name="str_maksimal">Maksimal</string>
+    <string name="str_tipe_pekerjaan">Tipe Pekerjaan</string>
+    <string name="str_level_jabatan">Level Jabatan</string>
 </resources>

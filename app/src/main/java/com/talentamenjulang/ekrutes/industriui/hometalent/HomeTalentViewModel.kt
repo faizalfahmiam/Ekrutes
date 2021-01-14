@@ -25,7 +25,7 @@ class HomeTalentViewModel(private val repository: EkrutesRepository) : BaseViewM
         compositeDisposable.route(repository.getHomeTalent(bearer),
             io = {
                 if (it.status) {
-                    _homeData.postValue(it?.data)
+                    _homeData.postValue(it.data)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
