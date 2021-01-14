@@ -11,7 +11,7 @@ class RegisterTalentActivity : BaseActivity(){
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.item_lamaran)
+        setContentView(R.layout.register_talent_activity)
     }
 
     override fun onInit() {
