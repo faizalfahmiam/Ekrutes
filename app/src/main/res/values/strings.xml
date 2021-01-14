@@ -116,4 +116,5 @@
     <string name="str_berikan_alasan_kepada_perusahaan_kenapa_anda_ingin_mengganti_jadwal_ini">Berikan alasan kepada perusahaan kenapa Anda ingin mengganti jadwal ini.</string>
     <string name="str_kirim_tanggapan">Kirim Tanggapan</string>
     <string name="str_tolak_undangan">Tolak Undangan</string>
+    <string name="str_batalkan_lamaran">Batalkan Lamaran</string>
 </resources>
