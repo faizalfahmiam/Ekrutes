@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/civ_perusahaan"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:src="@drawable/ic_img_profil_lowongan"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_tanggal_post"
+        style="@style/baijamJureeExtraSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:textColor="@color/colorTextDisabled"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/civ_perusahaan"
+        tools:text="21 Mar" />
+
+    <TextView
+        android:id="@+id/tv_bidang"
+        style="@style/baijamJureeMedSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintEnd_toStartOf="@+id/tv_tanggal_post"
+        app:layout_constraintStart_toEndOf="@+id/civ_perusahaan"
+        app:layout_constraintTop_toTopOf="@+id/civ_perusahaan"
+        tools:text="Android Developer" />
+
+    <TextView
+        android:id="@+id/tv_perusahaan"
+        style="@style/baijamJureeExtraSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:textColor="@color/colorTextDisabled"
+        app:layout_constraintEnd_toEndOf="@+id/tv_bidang"
+        app:layout_constraintStart_toStartOf="@+id/tv_bidang"
+        app:layout_constraintTop_toBottomOf="@+id/tv_bidang"
+        tools:text="PT Comtronics System" />
+
+    <TextView
+        android:id="@+id/tv_penempatan"
+        style="@style/baijamJureeExtraSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:textColor="@color/md_black_1000"
+        app:layout_constraintEnd_toEndOf="@+id/tv_bidang"
+        app:layout_constraintStart_toStartOf="@+id/tv_bidang"
+        app:layout_constraintTop_toBottomOf="@+id/tv_perusahaan"
+        tools:text="Kota Bandung" />
+
+    <TextView
+        android:id="@+id/tv_salary"
+        style="@style/baijamJureeMedExtraSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="16dp"
+        android:textColor="@color/colorPrimary"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/tv_bidang"
+        app:layout_constraintStart_toStartOf="@+id/tv_bidang"
+        app:layout_constraintTop_toBottomOf="@+id/tv_penempatan"
+        tools:text="Rp 5.000.000 - Rp 7.000.000" />
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/icon_bookmark_grey"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_salary"
+        app:layout_constraintEnd_toEndOf="@+id/tv_tanggal_post"
+        app:layout_constraintStart_toStartOf="@+id/tv_tanggal_post"
+        app:layout_constraintTop_toBottomOf="@+id/tv_tanggal_post"
+        tools:ignore="ContentDescription" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

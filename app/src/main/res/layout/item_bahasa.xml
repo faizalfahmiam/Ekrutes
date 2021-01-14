@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:clickable="true"
+    android:focusable="true"
+    android:background="?android:attr/selectableItemBackground">
+
+    <TextView
+        android:id="@+id/tv_nama_bahasa"
+        style="@style/baijamJureeMedSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="16dp"
+        tools:text="Bahasa Indonesia"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/header1"
+        android:layout_width="50dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="13dp"
+        android:text="@string/str_lisan"
+        app:layout_constraintStart_toStartOf="@+id/tv_nama_bahasa"
+        app:layout_constraintTop_toBottomOf="@+id/tv_nama_bahasa" />
+
+    <TextView
+        android:id="@+id/tv_score_lisan"
+        style="@style/baijamJureeBoldSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="24dp"
+        tools:text="@string/str_0"
+        android:textColor="@color/colorPrimary"
+        app:layout_constraintBottom_toBottomOf="@+id/pb_lisan"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/pb_lisan" />
+
+
+    <ProgressBar
+        android:id="@+id/pb_lisan"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_3sdp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="24dp"
+        android:max="10"
+        android:progressTint="@color/colorPrimary"
+        app:layout_constraintEnd_toStartOf="@+id/tv_score_lisan"
+        app:layout_constraintStart_toStartOf="@+id/header1"
+        app:layout_constraintTop_toBottomOf="@id/header1" />
+
+    <TextView
+        android:id="@+id/header2"
+        android:layout_width="50dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/str_tulisan"
+        app:layout_constraintStart_toStartOf="@+id/tv_nama_bahasa"
+        app:layout_constraintTop_toBottomOf="@+id/pb_lisan" />
+
+    <TextView
+        android:id="@+id/tv_score_tulisan"
+        style="@style/baijamJureeBoldSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="24dp"
+        tools:text="@string/str_0"
+        android:textColor="@color/colorPrimary"
+        app:layout_constraintBottom_toBottomOf="@+id/pb_tulisan"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/pb_tulisan" />
+
+
+    <ProgressBar
+        android:id="@+id/pb_tulisan"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_3sdp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="16dp"
+        android:max="10"
+        android:progressTint="@color/colorPrimary"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/tv_score_lisan"
+        app:layout_constraintStart_toStartOf="@+id/header1"
+        app:layout_constraintTop_toBottomOf="@+id/header2"
+        app:layout_constraintVertical_bias="0.0" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

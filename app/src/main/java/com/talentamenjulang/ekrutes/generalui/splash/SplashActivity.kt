@@ -82,7 +82,7 @@ class SplashActivity : BaseActivity() {
     }
 
     private fun initIndustri() {
-        startActivityWithFade(this, MainIndustriActivity::class.java)
+        startActivityWithFade(this, RegisterTalentActivity::class.java)
         finish()
     }
 
