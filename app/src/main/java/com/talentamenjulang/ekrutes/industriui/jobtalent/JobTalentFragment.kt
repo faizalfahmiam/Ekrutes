@@ -4,9 +4,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
+import android.widget.TextView.OnEditorActionListener
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.Lowongan
@@ -17,30 +18,27 @@ import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
 import kotlinx.android.synthetic.main.job_talent_fragment.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
+
 /**
  * Created by Yudi Kurniyawan on 12/01/2021
  */
 class JobTalentFragment : BaseFragment() {
     private val viewModel by viewModel<JobTalentViewModel>()
     private lateinit var adapter:JobAdapter
+    private  var lowongan_: List<Lowongan> = ArrayList()
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? = inflater.inflate(R.layout.job_talent_fragment, container, false)
 
     override fun onInit() {
+        lowongan_ = ArrayList()
         setupUI()
         initViewModel()
     }
     private fun setupUI() {
         rv_lowongan.layoutManager = LinearLayoutManager(context)
-        adapter = JobAdapter(arrayListOf())
-        rv_lowongan.addItemDecoration(
-            DividerItemDecoration(
-                rv_lowongan.context,
-                (rv_lowongan.layoutManager as LinearLayoutManager).orientation
-            )
-        )
+        adapter = JobAdapter(arrayListOf(), viewModel)
         rv_lowongan.adapter = adapter
     }
     private fun renderList(lowongan: List<Lowongan>) {
@@ -49,7 +47,7 @@ class JobTalentFragment : BaseFragment() {
     }
     private fun initViewModel() {
         viewModel.homeData.observe(this, Observer {
-            if (it!=null) {
+            if (it != null) {
                 it.result?.let { it1 -> renderList(it1) }
             }
         })
@@ -62,7 +60,12 @@ class JobTalentFragment : BaseFragment() {
         viewModel.networkStateIndustri.observe(this, Observer {
             when (it) {
                 NetworkState.LOADING -> {
-                    context?.let { it1 -> showProgressDialog(it1, getString(R.string.str_menuunggu)) }
+                    context?.let { it1 ->
+                        showProgressDialog(
+                            it1,
+                            getString(R.string.str_menuunggu)
+                        )
+                    }
                 }
                 NetworkState.SUCCESS -> {
                     dismissProgressDialog()
@@ -80,6 +83,19 @@ class JobTalentFragment : BaseFragment() {
         })
 
         viewModel.getJobTalent()
+        et_cari_lowongan.setOnEditorActionListener(OnEditorActionListener { v, actionId, event ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                var judul = et_cari_lowongan.text.toString()
+                if(judul.length>3){
+                    viewModel.searchJobTalent(judul)
+                }
+                else{
+                    Toast.makeText(context, "Harus lebih dari 3 karakter", Toast.LENGTH_SHORT).show()
+                }
+                return@OnEditorActionListener true
+            }
+            false
+        })
     }
 
 }

@@ -77,8 +77,9 @@
         tools:text="Rp 5.000.000 - Rp 7.000.000" />
 
     <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:id="@+id/iv_bookmark"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
         android:src="@drawable/icon_bookmark_grey"
         app:layout_constraintBottom_toBottomOf="@+id/tv_salary"
         app:layout_constraintEnd_toEndOf="@+id/tv_tanggal_post"

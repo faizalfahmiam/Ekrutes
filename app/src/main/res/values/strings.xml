@@ -125,4 +125,6 @@
     <string name="str_maksimal">Maksimal</string>
     <string name="str_tipe_pekerjaan">Tipe Pekerjaan</string>
     <string name="str_level_jabatan">Level Jabatan</string>
+    <string name="str_daftar_tes">Daftar Tes</string>
+    <string name="str_undangan_test">Undangan Test</string>
 </resources>
