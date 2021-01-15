@@ -4,6 +4,8 @@ import com.talentamenjulang.ekrutes.data.model.Home
 import com.talentamenjulang.ekrutes.data.model.Job
 import com.talentamenjulang.ekrutes.data.model.Token
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
+import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
+import com.talentamenjulang.ekrutes.utils.base.ApiResponseString
 import io.reactivex.Observable
 
 /**
@@ -17,4 +19,7 @@ interface EkrutesInterface {
     fun postLoginTalent(email: String, password: String): Observable<ApiDataResponse<Token>>
     fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>>
     fun getJobTalent(token: String): Observable<ApiDataResponse<Job>>
+    fun bookJobTalent(token: String,id_lwowongan:String): Observable<ApiResponseArray>
+    fun deleteBookJobTalent(token: String,id_lowongan:String): Observable<ApiResponseArray>
+    fun searchJobTalent(token: String,nama_judul:String): Observable<ApiDataResponse<Job>>
 }

@@ -11,4 +11,7 @@ class RemoteSource(private val remote: RemoteInterface) {
 
     fun getHomeTalent( token: String) = remote.getHomeTalent(token)
     fun getJobTalent( token: String) = remote.getJobTalent(token)
+    fun bookJobTalent(token: String,id_lowongan: String) = remote.bookJobTalent(token,id_lowongan)
+    fun deleteBookJobTalent(token: String,id_lowongan: String) = remote.deleteBookJobTalent(token,id_lowongan)
+    fun searchJobTalent(token: String,nama_judul: String) = remote.searchJobTalent(token,nama_judul)
 }

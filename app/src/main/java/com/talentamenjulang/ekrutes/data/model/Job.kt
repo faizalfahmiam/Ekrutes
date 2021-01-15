@@ -18,7 +18,7 @@ data class Lowongan(
     @SerializedName("judul")
     var judul: String? = null,
 
-    @SerializedName("logo_perusahaan")
+    @SerializedName("url_logo")
     var logoPerusahaan: Any? = null,
 
     @SerializedName("nama_perusahaan")

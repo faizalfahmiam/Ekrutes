@@ -7,37 +7,72 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.Lowongan
-import kotlinx.android.synthetic.main.item_job.view.*
+import com.talentamenjulang.ekrutes.utils.CurrencyHelper
+import kotlinx.android.synthetic.main.item_lowongan.view.*
 
 class JobAdapter(
-    private val users: ArrayList<Lowongan>
+    private val lowongan: ArrayList<Lowongan>,
+    private val viewModel: JobTalentViewModel
 ) : RecyclerView.Adapter<JobAdapter.DataViewHolder>() {
 
     class DataViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        fun bind(user: Lowongan) {
-            itemView.textViewUserName.text = user.judul
-            itemView.textViewUserEmail.text = user.namaPerusahaan
-            Glide.with(itemView.imageViewAvatar.context)
-                .load(user.logoPerusahaan)
-                .into(itemView.imageViewAvatar)
+        fun bind(low: Lowongan, viewModel: JobTalentViewModel) {
+            itemView.tv_bidang.text = low.judul
+            itemView.tv_perusahaan.text = low.namaPerusahaan
+            itemView.tv_tanggal_post.text = low.tanggal
+            val list: ArrayList<String> = ArrayList()
+            for (i in low.alamat!!.indices){
+                low.alamat!![i].namaKota?.let { list.add(it) }
+            }
+            var alamat_harapan ="-"
+            if(list.size>0) alamat_harapan = list!!.joinToString(",")
+            itemView.tv_penempatan.text = alamat_harapan
+            itemView.tv_salary.text = CurrencyHelper.RupiahFormat( low.gajiDari.toString() )+" - "+ CurrencyHelper.RupiahFormat(low.gajiSampai.toString())
+            Glide.with(itemView.civ_perusahaan.context)
+                .load(low.logoPerusahaan)
+                .error(R.drawable.ic_img_profil_lowongan)
+                .into(itemView.civ_perusahaan)
+            var isbook = low.isBookmark
+            if(isbook==1){
+                Glide.with(itemView.iv_bookmark.context)
+                    .load(R.drawable.icon_bookmark_active)
+                    .into(itemView.iv_bookmark)
+            }
+            itemView.iv_bookmark.setOnClickListener {
+                if(isbook==0){
+                    viewModel?.bookJobTalent(low.idLowongan.toString())
+                    Glide.with(itemView.iv_bookmark.context)
+                        .load(R.drawable.icon_bookmark_active)
+                        .into(itemView.iv_bookmark)
+                    isbook = 1
+                }
+                else{
+                    viewModel?.deleteBookJobTalent(low.idLowongan.toString())
+                    Glide.with(itemView.iv_bookmark.context)
+                        .load(R.drawable.icon_bookmark_grey)
+                        .into(itemView.iv_bookmark)
+                    isbook = 0
+                }
+            }
         }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
         DataViewHolder(
             LayoutInflater.from(parent.context).inflate(
-                R.layout.item_job, parent,
+                R.layout.item_lowongan, parent,
                 false
             )
         )
 
-    override fun getItemCount(): Int = users.size
+    override fun getItemCount(): Int = lowongan.size
 
     override fun onBindViewHolder(holder: DataViewHolder, position: Int) =
-        holder.bind(users[position])
+        holder.bind(lowongan[position],viewModel)
 
     fun addData(list: List<Lowongan>) {
-        users.addAll(list)
+        lowongan.clear()
+        lowongan.addAll(list)
     }
 
 }
