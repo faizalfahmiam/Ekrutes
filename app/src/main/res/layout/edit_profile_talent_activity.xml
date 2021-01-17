@@ -197,6 +197,34 @@
             app:layout_constraintStart_toStartOf="@+id/tv_infopribadi"
             app:layout_constraintTop_toBottomOf="@+id/tv_infopribadi" />
 
+        <TextView
+            android:id="@+id/tv_cv"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:drawablePadding="15dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/str_upload_cv"
+            style="@style/baijamJureeSmall"
+            app:drawableStartCompat="@drawable/icon_cv_grey"
+            app:drawableTint="@color/colorTextDisabled"
+            app:layout_constraintEnd_toEndOf="@+id/view6"
+            app:layout_constraintStart_toStartOf="@+id/view6"
+            app:layout_constraintTop_toBottomOf="@+id/view6" />
+
+        <View
+            android:id="@+id/view7"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/colorSoftGrey"
+            app:layout_constraintEnd_toEndOf="@+id/tv_cv"
+            app:layout_constraintStart_toStartOf="@+id/tv_cv"
+            app:layout_constraintTop_toBottomOf="@+id/tv_cv" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.core.widget.NestedScrollView>
