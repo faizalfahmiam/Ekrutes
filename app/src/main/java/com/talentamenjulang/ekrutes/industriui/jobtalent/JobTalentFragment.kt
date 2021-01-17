@@ -1,5 +1,9 @@
 package com.talentamenjulang.ekrutes.industriui.jobtalent
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,6 +12,7 @@ import android.view.inputmethod.EditorInfo
 import android.widget.TextView.OnEditorActionListener
 import android.widget.Toast
 import androidx.lifecycle.Observer
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.Lowongan
@@ -32,6 +37,7 @@ class JobTalentFragment : BaseFragment() {
     ): View? = inflater.inflate(R.layout.job_talent_fragment, container, false)
 
     override fun onInit() {
+        initLocalBroadcast()
         lowongan_ = ArrayList()
         setupUI()
         initViewModel()
@@ -96,6 +102,23 @@ class JobTalentFragment : BaseFragment() {
             }
             false
         })
+    }
+
+    private fun initLocalBroadcast() {
+        context?.let {
+            LocalBroadcastManager.getInstance(it).registerReceiver(
+                mMessageReceiver,
+                IntentFilter("jobtalent")
+            )
+        }
+    }
+
+    private val mMessageReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent) {
+            if (context != null && isAdded) {
+                viewModel.getJobTalent()
+            }
+        }
     }
 
 }
