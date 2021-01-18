@@ -1,9 +1,8 @@
 package com.talentamenjulang.ekrutes.data.remote
 
-import com.talentamenjulang.ekrutes.data.model.Home
-import com.talentamenjulang.ekrutes.data.model.Job
-import com.talentamenjulang.ekrutes.data.model.Token
+import com.talentamenjulang.ekrutes.data.model.*
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
+import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseString
 import io.reactivex.Observable
@@ -42,5 +41,45 @@ interface RemoteInterface {
     @POST(RemoteEndPoint.ENDPOINT_SEARCH_JOB_TALENT)
     fun searchJobTalent(@Header("Authorization") token : String,
                             @Field("nama_judul") nama_judul: String
+    ): Observable<ApiDataResponse<Job>>
+
+    @GET(RemoteEndPoint.ENDPOINT_ALL_BAHASA_TALENT)
+    fun getAllBahasa(@Header("Authorization") token : String
+    ): Observable<ApiListResponse<Bahasa>>
+
+    @GET(RemoteEndPoint.ENDPOINT_BAHASA_TALENT)
+    fun getBahasaUser(@Header("Authorization") token : String
+    ): Observable<ApiListResponse<BahasaUser>>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_ADD_BAHASA_TALENT)
+    fun addBahasa(@Header("Authorization") token : String,
+                            @Field("id_bahasa_ref") idRef: Int,
+                  @Field("score_lisan") lisan: Int,
+                  @Field("score_tulisan") tulisan: Int
+    ): Observable<ApiResponseArray>
+
+    @GET(RemoteEndPoint.ENDPOINT_BAHASA_TALENT)
+    fun getBahasTalent(@Header("Authorization") token : String
+    ): Observable<ApiDataResponse<Job>>
+
+    @GET(RemoteEndPoint.ENDPOINT_KEAHLIAN_TALENT)
+    fun geKeahlianTalent(@Header("Authorization") token : String
+    ): Observable<ApiDataResponse<Job>>
+
+    @GET(RemoteEndPoint.ENDPOINT_PENDIDIKAN_TALENT)
+    fun getPendidikanTalent(@Header("Authorization") token : String
+    ): Observable<ApiDataResponse<Job>>
+
+    @GET(RemoteEndPoint.ENDPOINT_PENGALAMAN_TALENT)
+    fun getPengalmanTalent(@Header("Authorization") token : String
+    ): Observable<ApiDataResponse<Job>>
+
+    @GET(RemoteEndPoint.ENDPOINT_EKSPEKTASI_TALENT)
+    fun getEkspektasiTalent(@Header("Authorization") token : String
+    ): Observable<ApiDataResponse<Job>>
+
+    @GET(RemoteEndPoint.ENDPOINT_INFO_TALENT)
+    fun getInfoTalent(@Header("Authorization") token : String
     ): Observable<ApiDataResponse<Job>>
 }

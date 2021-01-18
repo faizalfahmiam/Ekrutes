@@ -14,6 +14,7 @@ import com.talentamenjulang.ekrutes.industriui.bookmarktalent.BookmarkViewModel
 import com.talentamenjulang.ekrutes.industriui.hometalent.HomeTalentViewModel
 import com.talentamenjulang.ekrutes.industriui.jobtalent.JobTalentViewModel
 import com.talentamenjulang.ekrutes.industriui.lamarantalent.LamaranViewModel
+import com.talentamenjulang.ekrutes.industriui.profiletalent.editprofiletalent.EditProfileTalentViewModel
 import com.talentamenjulang.ekrutes.industriui.wawancaratalent.WawancaraViewModel
 import com.talentamenjulang.ekrutes.utils.AppConstants
 import com.talentamenjulang.ekrutes.utils.ext.baseUrl
@@ -98,6 +99,7 @@ val viewModelModule = module {
     viewModel { WawancaraViewModel(get())}
     viewModel { HomeTalentViewModel(get())}
     viewModel { JobTalentViewModel(get()) }
+    viewModel { EditProfileTalentViewModel(get()) }
 }
 
 val appModule =

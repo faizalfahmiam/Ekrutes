@@ -49,7 +49,7 @@
         <item name="android:textColorHint">@color/colorTextDisabled</item>
         <item name="android:textSize">12sp</item>
         <item name="android:background">@drawable/bg_rounded_rectangle</item>
-        <item name="android:focusable">false</item>
+        <item name="android:focusable">true</item>
         <item name="android:drawableEnd">@drawable/ic_icon_arrow_drop_down</item>
         <item name="android:drawablePadding">@dimen/_4sdp</item>
         <item name="android:paddingStart">@dimen/_12sdp</item>

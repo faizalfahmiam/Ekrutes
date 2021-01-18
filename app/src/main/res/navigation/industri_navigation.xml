@@ -44,7 +44,15 @@
         android:id="@+id/profileTalentFragment"
         android:name="com.talentamenjulang.ekrutes.industriui.profiletalent.ProfileTalentFragment"
         android:label="ProfileTalentFragment"
-        tools:layout="@layout/profile_talent_fragment"/>
+        tools:layout="@layout/profile_talent_fragment">
+        <action
+            android:id="@+id/profileTalentFragmenttoeditTalent"
+            app:destination="@id/profiletalentact"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right"
+            app:popEnterAnim="@anim/fragment_open_enter"
+            app:popExitAnim="@anim/fragment_open_exit"/>
+    </fragment>
     <fragment
         android:id="@+id/bookmarkTalentFragment"
         android:name="com.talentamenjulang.ekrutes.industriui.bookmarktalent.BookmarkTalentFragment"
@@ -60,6 +68,11 @@
         android:name="com.talentamenjulang.ekrutes.industriui.lamarantalent.LamaranTalentFragment"
         android:label="LamaranTalentFragment"
         tools:layout="@layout/lamaran_talent_fragment"/>
-
+    <activity
+        android:id="@+id/profiletalentact"
+        android:name="com.talentamenjulang.ekrutes.industriui.profiletalent.editprofiletalent.EditTalentActivty"
+        android:label="edittalentact"
+        tools:layout="@layout/edit_talent_activity">
+    </activity>
 
 </navigation>

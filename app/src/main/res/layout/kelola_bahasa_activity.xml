@@ -25,7 +25,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <EditText
+        <AutoCompleteTextView
             android:id="@+id/et_bahasa"
             style="@style/editTextSelect"
             android:layout_width="0dp"
@@ -34,7 +34,6 @@
             android:layout_marginTop="16dp"
             android:layout_marginEnd="16dp"
             android:hint="@string/str_bahasa"
-            android:importantForAutofill="no"
             android:fontFamily="@font/baijamjuree_regular"
             android:textSize="12sp"
             android:textColor="@color/md_black_1000"

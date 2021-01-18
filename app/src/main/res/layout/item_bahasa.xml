@@ -28,18 +28,19 @@
         app:layout_constraintStart_toStartOf="@+id/tv_nama_bahasa"
         app:layout_constraintTop_toBottomOf="@+id/tv_nama_bahasa" />
 
+
     <TextView
         android:id="@+id/tv_score_lisan"
         style="@style/baijamJureeBoldSmall"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="24dp"
-        tools:text="@string/str_0"
+        android:layout_marginEnd="20dp"
         android:textColor="@color/colorPrimary"
         app:layout_constraintBottom_toBottomOf="@+id/pb_lisan"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/pb_lisan" />
-
+        app:layout_constraintTop_toTopOf="@+id/pb_lisan"
+        app:layout_constraintVertical_bias="0.636"
+        tools:text="@string/str_0" />
 
     <ProgressBar
         android:id="@+id/pb_lisan"
@@ -92,4 +93,16 @@
         app:layout_constraintTop_toBottomOf="@+id/header2"
         app:layout_constraintVertical_bias="0.0" />
 
+    <TextView
+        android:id="@+id/tv_hapus"
+        style="@style/baijamJureeMedSmall"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/str_hapus"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="@color/colorDanger"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/pb_tulisan" />
 </androidx.constraintlayout.widget.ConstraintLayout>

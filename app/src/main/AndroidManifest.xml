@@ -19,8 +19,16 @@
         android:theme="@style/Theme.Ekrutes"
         android:usesCleartextTraffic="true"
         tools:ignore="AllowBackup,UnusedAttribute">
+        <activity android:name=".industriui.profiletalent.editprofiletalent.bahasa.BahasaTalentActivity"/>
+        <activity android:name=".industriui.profiletalent.editprofiletalent.bahasa.AddBahasaTalentActivity"/>
+        <activity android:name=".industriui.profiletalent.editprofiletalent.pendidikan.PendidikanTalentAcivity"/>
+        <activity android:name=".industriui.profiletalent.editprofiletalent.keahlian.KeahlianTalentActivity"/>
+        <activity android:name=".industriui.profiletalent.editprofiletalent.ekspektasi.EkspektasiTalentActivity"/>
+        <activity android:name=".industriui.profiletalent.editprofiletalent.pengalaman.PengalamanTalentActivity"/>
+        <activity android:name=".industriui.profiletalent.editprofiletalent.infopribadi.InfoPribadiActivity"/>
         <activity android:name=".industriui.registertalent.RegisterTalentActivity"/>
         <activity android:name=".industriui.mainindustri.MainIndustriActivity"/>
+        <activity android:name=".industriui.profiletalent.editprofiletalent.EditTalentActivty"/>
         <activity android:name=".generalui.onboarding.OnBoardingActivity"/>
         <activity android:name=".generalui.splash.SplashActivity"
             android:theme="@style/Launcher">

@@ -1,12 +1,11 @@
 package com.talentamenjulang.ekrutes.data.repository
 
 import com.talentamenjulang.ekrutes.data.local.LocalSource
-import com.talentamenjulang.ekrutes.data.model.Home
-import com.talentamenjulang.ekrutes.data.model.Job
-import com.talentamenjulang.ekrutes.data.model.Token
+import com.talentamenjulang.ekrutes.data.model.*
 import com.talentamenjulang.ekrutes.data.pref.PrefSource
 import com.talentamenjulang.ekrutes.data.remote.RemoteSource
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
+import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseString
 import io.reactivex.Observable
@@ -28,4 +27,8 @@ class EkrutesRepository constructor(
     override fun bookJobTalent(token: String, id_lwowongan: String): Observable<ApiResponseArray> = remote.bookJobTalent(token,id_lwowongan)
     override fun deleteBookJobTalent( token: String, id_lowongan: String ): Observable<ApiResponseArray> = remote.deleteBookJobTalent(token,id_lowongan)
     override fun searchJobTalent( token: String, nama_judul: String ): Observable<ApiDataResponse<Job>> = remote.searchJobTalent(token,nama_judul)
+    override fun getAllBahasa(token: String): Observable<ApiListResponse<Bahasa>> = remote.getAllBahasa(token)
+    override fun addBahasa( token: String, idref: Int,lisan:Int,tulisan:Int ): Observable<ApiResponseArray> = remote.addBahasa(token,idref,tulisan,lisan)
+    override fun getBahasaUser(token: String): Observable<ApiListResponse<BahasaUser>> = remote.getBahasaUser(token)
+
 }

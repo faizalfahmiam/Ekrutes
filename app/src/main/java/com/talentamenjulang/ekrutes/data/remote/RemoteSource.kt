@@ -4,14 +4,13 @@ package com.talentamenjulang.ekrutes.data.remote
  * Created by Yudi Kurniyawan on 11/01/2021
  */
 class RemoteSource(private val remote: RemoteInterface) {
-    fun postLoginTalent(
-        email: String,
-        password: String
-    ) = remote.postLoginTalent(email, password)
-
+    fun postLoginTalent(email: String,password: String) = remote.postLoginTalent(email, password)
     fun getHomeTalent( token: String) = remote.getHomeTalent(token)
     fun getJobTalent( token: String) = remote.getJobTalent(token)
     fun bookJobTalent(token: String,id_lowongan: String) = remote.bookJobTalent(token,id_lowongan)
     fun deleteBookJobTalent(token: String,id_lowongan: String) = remote.deleteBookJobTalent(token,id_lowongan)
     fun searchJobTalent(token: String,nama_judul: String) = remote.searchJobTalent(token,nama_judul)
+    fun getAllBahasa(token: String) = remote.getAllBahasa(token)
+    fun addBahasa( token: String, idref: Int,lisan:Int,tulisan:Int ) = remote.addBahasa( token, idref,lisan,tulisan )
+    fun getBahasaUser(token: String) = remote.getBahasaUser(token)
 }

@@ -1,0 +1,25 @@
+package com.talentamenjulang.ekrutes.data.model
+
+import com.google.gson.annotations.SerializedName
+data class Bahasa (
+    @SerializedName("id_bahasa_ref")
+    var idBahasaRef: Int? = null,
+    @SerializedName("nama_bahasa")
+    var namaBahasa: String? = null,
+    @SerializedName("kode")
+    var kode: String? = null
+)
+data class BahasaUser (
+    @SerializedName("id_user_bahasa")
+    var idUserBahasa: Int? = null,
+    @SerializedName("id_bahasa_ref")
+    var idBahasaRef: Int? = null,
+    @SerializedName("nama_bahasa")
+    var namaBahasa: String? = null,
+    @SerializedName("kode")
+    var kode: String? = null,
+    @SerializedName("score_lisan")
+    var scoreLisan: Int? = null,
+    @SerializedName("score_tulisan")
+    var scoreTulisan: Int? = null
+)

@@ -1,9 +1,8 @@
 package com.talentamenjulang.ekrutes.data.repository
 
-import com.talentamenjulang.ekrutes.data.model.Home
-import com.talentamenjulang.ekrutes.data.model.Job
-import com.talentamenjulang.ekrutes.data.model.Token
+import com.talentamenjulang.ekrutes.data.model.*
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
+import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseString
 import io.reactivex.Observable
@@ -22,4 +21,7 @@ interface EkrutesInterface {
     fun bookJobTalent(token: String,id_lwowongan:String): Observable<ApiResponseArray>
     fun deleteBookJobTalent(token: String,id_lowongan:String): Observable<ApiResponseArray>
     fun searchJobTalent(token: String,nama_judul:String): Observable<ApiDataResponse<Job>>
+    fun getAllBahasa(token: String): Observable<ApiListResponse<Bahasa>>
+    fun addBahasa(token: String,idref:Int,lisan:Int,tulisan:Int): Observable<ApiResponseArray>
+    fun getBahasaUser(token: String): Observable<ApiListResponse<BahasaUser>>
 }

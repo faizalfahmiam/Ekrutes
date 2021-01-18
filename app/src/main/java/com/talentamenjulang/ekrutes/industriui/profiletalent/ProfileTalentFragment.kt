@@ -29,6 +29,9 @@ class ProfileTalentFragment : BaseFragment() {
         iv_back.setOnClickListener {
             findNavController().popBackStack()
         }
+        iv_edit.setOnClickListener {
+            findNavController().navigate(R.id.profileTalentFragmenttoeditTalent)
+        }
     }
 
     private fun handleBackPressed() {

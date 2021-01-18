@@ -11,4 +11,12 @@ object RemoteEndPoint {
     const val ENDPOINT_BOOKMARK_JOB_TALENT = "industry/add-bookmark-lowongan"
     const val ENDPOINT_DELETE_BOOKMARK_JOB_TALENT = "industry/delete-bookmark-lowongan"
     const val ENDPOINT_SEARCH_JOB_TALENT = "industry/search-lowongan"
+    const val ENDPOINT_ALL_BAHASA_TALENT = "industry/get-all-bahasa"
+    const val ENDPOINT_BAHASA_TALENT = "industry/get-bahasa"
+    const val ENDPOINT_ADD_BAHASA_TALENT = "industry/add-bahasa"
+    const val ENDPOINT_PENGALAMAN_TALENT = "industry/get-pengalaman"
+    const val ENDPOINT_KEAHLIAN_TALENT = "industry/get-keahlian"
+    const val ENDPOINT_PENDIDIKAN_TALENT = "industry/get-penndidikan"
+    const val ENDPOINT_INFO_TALENT = "industry/get-info-pribadi-talent"
+    const val ENDPOINT_EKSPEKTASI_TALENT = "industry/get-ekspektasi"
 }
