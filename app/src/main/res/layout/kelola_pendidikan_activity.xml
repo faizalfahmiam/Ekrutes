@@ -1,4 +1,5 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto">
@@ -46,7 +47,7 @@
                 android:drawablePadding="5dp"
                 android:hint="@string/str_nama_universitas_sekolah"
                 android:importantForAutofill="no"
-                android:inputType="text"
+                android:inputType="text|textCapWords"
                 android:maxLength="100"
                 android:maxLines="1"
                 android:paddingStart="16dp"
@@ -141,6 +142,33 @@
                 app:layout_constraintEnd_toEndOf="@+id/et_nama_instansi"
                 app:layout_constraintStart_toStartOf="@+id/header1"
                 app:layout_constraintTop_toBottomOf="@+id/header4" />
+
+            <TextView
+                android:id="@+id/header5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/str_ipk"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="@+id/header1"
+                app:layout_constraintTop_toBottomOf="@+id/et_kelulusan" />
+
+            <EditText
+                android:id="@+id/et_ipk"
+                style="@style/editTextInput"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:inputType="numberDecimal"
+                android:maxLength="5"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/baijamjuree_regular"
+                android:importantForAutofill="no"
+                android:textColor="@color/md_black_1000"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="@+id/et_nama_instansi"
+                app:layout_constraintStart_toStartOf="@+id/et_nama_instansi"
+                app:layout_constraintTop_toBottomOf="@+id/header5"
+                tools:ignore="LabelFor" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_berikutnya"

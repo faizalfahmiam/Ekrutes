@@ -64,4 +64,8 @@ interface RemoteInterface {
     fun delBahasaTalent(@Header("Authorization") token : String,
                         @Field("id_user_bahasa") id_user_bahasa: Int
     ): Observable<ApiResponseArray>
+
+    @GET(RemoteEndPoint.ENDPOINT_ALL_PROGRAM_STUDI)
+    fun getProgramStudi(@Header("Authorization") token : String
+    ): Observable<ApiDataResponse<ProgramStudiRespose>>
 }

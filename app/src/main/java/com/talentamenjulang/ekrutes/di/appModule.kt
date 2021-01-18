@@ -8,6 +8,7 @@ import com.talentamenjulang.ekrutes.data.pref.PrefSource
 import com.talentamenjulang.ekrutes.data.remote.RemoteInterface
 import com.talentamenjulang.ekrutes.data.remote.RemoteSource
 import com.talentamenjulang.ekrutes.data.repository.EkrutesRepository
+import com.talentamenjulang.ekrutes.generalui.list.ListViewModel
 import com.talentamenjulang.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.talentamenjulang.ekrutes.generalui.splash.SplashViewModel
 import com.talentamenjulang.ekrutes.industriui.bookmarktalent.BookmarkViewModel
@@ -100,6 +101,7 @@ val viewModelModule = module {
     viewModel { HomeTalentViewModel(get())}
     viewModel { JobTalentViewModel(get()) }
     viewModel { EditProfileTalentViewModel(get()) }
+    viewModel { ListViewModel(get()) }
 }
 
 val appModule =

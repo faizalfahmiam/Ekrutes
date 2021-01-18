@@ -14,4 +14,5 @@ class RemoteSource(private val remote: RemoteInterface) {
     fun addBahasa( token: String, idref: Int,lisan:Int,tulisan:Int ) = remote.addBahasa( token, idref,lisan,tulisan )
     fun getBahasaUser(token: String) = remote.getBahasaUser(token)
     fun delBahasaTalent(token: String,id_user_bahasa: Int)  = remote.delBahasaTalent(token,id_user_bahasa)
+    fun getProgramStudi(token: String) = remote.getProgramStudi(token)
 }
