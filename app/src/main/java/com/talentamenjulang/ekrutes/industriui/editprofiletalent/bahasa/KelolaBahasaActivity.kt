@@ -88,7 +88,6 @@ class KelolaBahasaActivity : BaseActivity(){
             et_bahasa.setOnItemClickListener { adapterView, view, position, l ->
                 val lang = dat.find { it -> it.namaBahasa!! == adapterView.getItemAtPosition(position) }
                 idBahasaRef =lang?.idBahasaRef!!
-                Toast.makeText(this,idBahasaRef.toString(), Toast.LENGTH_LONG).show()
             }
         })
         viewModel.networkStateIndustri.observe(this, Observer {

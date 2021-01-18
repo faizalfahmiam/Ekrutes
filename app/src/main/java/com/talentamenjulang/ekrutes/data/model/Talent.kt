@@ -23,3 +23,17 @@ data class BahasaUser (
     @SerializedName("score_tulisan")
     var scoreTulisan: Int? = null
 )
+data class Keahlian(
+    @SerializedName("id_keahlian_ref")
+    var idKeahlianRef: Int? = null,
+    @SerializedName("nama_keahlian")
+    var namaKeahlian: String? = null
+)
+data class KeahlianUser(
+    @SerializedName("id_keahlian_ref")
+    var idKeahlianRef: Int? = null,
+    @SerializedName("nama_keahlian")
+    var namaKeahlian: String? = null,
+    @SerializedName("score_keahlian")
+    var scoreKeahlian: Int? = null
+)

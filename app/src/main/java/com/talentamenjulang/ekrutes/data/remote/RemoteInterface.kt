@@ -59,27 +59,9 @@ interface RemoteInterface {
                   @Field("score_tulisan") tulisan: Int
     ): Observable<ApiResponseArray>
 
-    @GET(RemoteEndPoint.ENDPOINT_BAHASA_TALENT)
-    fun getBahasTalent(@Header("Authorization") token : String
-    ): Observable<ApiDataResponse<Job>>
-
-    @GET(RemoteEndPoint.ENDPOINT_KEAHLIAN_TALENT)
-    fun geKeahlianTalent(@Header("Authorization") token : String
-    ): Observable<ApiDataResponse<Job>>
-
-    @GET(RemoteEndPoint.ENDPOINT_PENDIDIKAN_TALENT)
-    fun getPendidikanTalent(@Header("Authorization") token : String
-    ): Observable<ApiDataResponse<Job>>
-
-    @GET(RemoteEndPoint.ENDPOINT_PENGALAMAN_TALENT)
-    fun getPengalmanTalent(@Header("Authorization") token : String
-    ): Observable<ApiDataResponse<Job>>
-
-    @GET(RemoteEndPoint.ENDPOINT_EKSPEKTASI_TALENT)
-    fun getEkspektasiTalent(@Header("Authorization") token : String
-    ): Observable<ApiDataResponse<Job>>
-
-    @GET(RemoteEndPoint.ENDPOINT_INFO_TALENT)
-    fun getInfoTalent(@Header("Authorization") token : String
-    ): Observable<ApiDataResponse<Job>>
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_DEL_BAHASA_TALENT)
+    fun delBahasaTalent(@Header("Authorization") token : String,
+                        @Field("id_user_bahasa") id_user_bahasa: Int
+    ): Observable<ApiResponseArray>
 }

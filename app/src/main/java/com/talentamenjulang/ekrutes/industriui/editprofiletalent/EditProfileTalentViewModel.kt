@@ -105,10 +105,10 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     fun deleteBahasaTalent(idUserBahasa: Int?) {
         val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
-        compositeDisposable.route(repository.getJobTalent(bearer),
+        compositeDisposable.route(repository.delBahasaTalent(bearer,idUserBahasa!!),
             io = {
                 if (it.status) {
-                    _homeData.postValue(it?.data)
+                    _message.postValue(it?.message)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
