@@ -31,4 +31,8 @@ class EkrutesRepository constructor(
     override fun addBahasa( token: String, idref: Int,lisan:Int,tulisan:Int ): Observable<ApiResponseArray> = remote.addBahasa(token,idref,tulisan,lisan)
     override fun getBahasaUser(token: String): Observable<ApiListResponse<BahasaUser>> = remote.getBahasaUser(token)
     override fun delBahasaTalent(token: String, id_user_bahasa: Int): Observable<ApiResponseArray> = remote.delBahasaTalent(token,id_user_bahasa)
+    override fun getAllKeahlian(token: String): Observable<ApiListResponse<Keahlian>> = remote.getAllKeahlian(token)
+    override fun addKeahlian( token: String, id_keahlian_ref: Int,  score_keahlian: Int): Observable<ApiResponseArray> = remote.addKeahlian(token,id_keahlian_ref,score_keahlian)
+    override fun getKeahlianUser(token: String): Observable<ApiListResponse<KeahlianUser>> = remote.getKeahlianUser(token)
+    override fun delKeahlianTalent(    token: String,id_user_keahlian: Int): Observable<ApiResponseArray> = remote.delKeahlianTalent(token,id_user_keahlian)
 }

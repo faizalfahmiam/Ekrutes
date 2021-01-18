@@ -64,4 +64,26 @@ interface RemoteInterface {
     fun delBahasaTalent(@Header("Authorization") token : String,
                         @Field("id_user_bahasa") id_user_bahasa: Int
     ): Observable<ApiResponseArray>
+
+    //
+    @GET(RemoteEndPoint.ENDPOINT_ALL_KEAHLIAN_TALENT)
+    fun getAllKeahlian(@Header("Authorization") token : String
+    ): Observable<ApiListResponse<Keahlian>>
+
+    @GET(RemoteEndPoint.ENDPOINT_KEAHLIAN_TALENT)
+    fun getKeahlianUser(@Header("Authorization") token : String
+    ): Observable<ApiListResponse<KeahlianUser>>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_ADD_KEAHLIAN_TALENT)
+    fun addKeahlian(@Header("Authorization") token : String,
+                  @Field("id_keahlian_ref") idRef: Int,
+                  @Field("score_keahlian") lisan: Int
+    ): Observable<ApiResponseArray>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_DEL_KEAHLIAN_TALENT)
+    fun delKeahlianTalent(@Header("Authorization") token : String,
+                        @Field("id_user_keahlian") id_user_keahlian: Int
+    ): Observable<ApiResponseArray>
 }

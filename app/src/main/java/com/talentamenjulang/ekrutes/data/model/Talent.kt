@@ -30,6 +30,8 @@ data class Keahlian(
     var namaKeahlian: String? = null
 )
 data class KeahlianUser(
+    @SerializedName("id_user_keahlian")
+    var idUserKeahlian: Int? = null,
     @SerializedName("id_keahlian_ref")
     var idKeahlianRef: Int? = null,
     @SerializedName("nama_keahlian")
