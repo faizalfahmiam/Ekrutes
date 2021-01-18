@@ -7,7 +7,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.KeahlianUser
 import com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
+import kotlinx.android.synthetic.main.item_bahasa.view.*
 import kotlinx.android.synthetic.main.item_keahlian.view.*
+import kotlinx.android.synthetic.main.item_keahlian.view.tv_hapus
 
 class KeahlianAdapter(
     private val keahliannya: ArrayList<KeahlianUser>,
@@ -18,6 +20,10 @@ class KeahlianAdapter(
         fun bind(keahlian: KeahlianUser, viewModel: EditProfileTalentViewModel) {
             itemView.tv_keahlian.text = keahlian.namaKeahlian
             itemView.pb_keahlian.progress = keahlian.scoreKeahlian!!
+            itemView.tv_score_keahlian.text = keahlian.scoreKeahlian!!.toString()
+            itemView.tv_hapus.setOnClickListener {
+                viewModel.deleteKeahlianTalent(keahlian.idUserKeahlian)
+            }
         }
     }
 

@@ -26,4 +26,8 @@ interface EkrutesInterface {
     fun getBahasaUser(token: String): Observable<ApiListResponse<BahasaUser>>
     fun delBahasaTalent(token: String,id_user_bahasa:Int): Observable<ApiResponseArray>
     fun getProgramStudi(token: String): Observable<ApiDataResponse<ProgramStudiRespose>>
+    fun getAllKeahlian(token: String): Observable<ApiListResponse<Keahlian>>
+    fun addKeahlian(token: String,id_keahlian_ref:Int,score_keahlian:Int): Observable<ApiResponseArray>
+    fun getKeahlianUser(token: String): Observable<ApiListResponse<KeahlianUser>>
+    fun delKeahlianTalent(token: String,id_user_keahlian:Int): Observable<ApiResponseArray>
 }

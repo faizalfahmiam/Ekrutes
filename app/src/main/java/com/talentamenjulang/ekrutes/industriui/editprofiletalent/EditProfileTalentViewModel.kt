@@ -1,9 +1,7 @@
 package com.talentamenjulang.ekrutes.industriui.editprofiletalent
 
 import androidx.lifecycle.MutableLiveData
-import com.talentamenjulang.ekrutes.data.model.Bahasa
-import com.talentamenjulang.ekrutes.data.model.BahasaUser
-import com.talentamenjulang.ekrutes.data.model.Job
+import com.talentamenjulang.ekrutes.data.model.*
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
 import com.talentamenjulang.ekrutes.data.repository.EkrutesRepository
 import com.talentamenjulang.ekrutes.utils.SingleLiveEvent
@@ -17,6 +15,12 @@ import org.json.JSONObject
 class EditProfileTalentViewModel (private val repository: EkrutesRepository) : BaseViewModel() {
     private var _homeData = SingleLiveEvent<Job>()
     val homeData: SingleLiveEvent<Job> get() = _homeData
+
+    private var _datakeahlianUser = MutableLiveData<List<KeahlianUser>>()
+    val datakeahlianUser: MutableLiveData<List<KeahlianUser>> get() = _datakeahlianUser
+
+    private var _datakeahlian = MutableLiveData<List<Keahlian>>()
+    val datakeahlian: MutableLiveData<List<Keahlian>> get() = _datakeahlian
 
     private var _dataBahasaUser = MutableLiveData<List<BahasaUser>>()
     val dataBahasaUser: MutableLiveData<List<BahasaUser>> get() = _dataBahasaUser
@@ -125,5 +129,102 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
             }
         )
     }
+
+    fun getKeahlian() {
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getAllKeahlian(bearer),
+            io = {
+                if (it.status) {
+                    _datakeahlian.postValue(it.data)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun addKeahlianTalent(idKeahlianRef:Int,Skor:Int) {
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.addKeahlian(bearer,idKeahlianRef,Skor),
+            io = {
+                if (it.status) {
+                    _message.postValue(it?.message)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun getKeahlianUser() {
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getKeahlianUser(bearer),
+            io = {
+                if (it.status) {
+                    _datakeahlianUser.postValue(it.data)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun deleteKeahlianTalent(idUserKeahlian: Int?) {
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.delKeahlianTalent(bearer,idUserKeahlian!!),
+            io = {
+                if (it.status) {
+                    _message.postValue(it?.message)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
 
 }
