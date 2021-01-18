@@ -1,4 +1,4 @@
-package com.talentamenjulang.ekrutes.industriui.profiletalent.editprofiletalent.bahasa
+package com.talentamenjulang.ekrutes.industriui.editprofiletalent.bahasa
 
 import android.view.LayoutInflater
 import android.view.View
@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.BahasaUser
-import com.talentamenjulang.ekrutes.industriui.profiletalent.editprofiletalent.EditProfileTalentViewModel
+import com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
 import kotlinx.android.synthetic.main.item_bahasa.view.*
 
 class BahasaAdapter(

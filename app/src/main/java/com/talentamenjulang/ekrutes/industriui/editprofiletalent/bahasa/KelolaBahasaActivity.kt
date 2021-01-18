@@ -1,4 +1,4 @@
-package com.talentamenjulang.ekrutes.industriui.profiletalent.editprofiletalent.bahasa
+package com.talentamenjulang.ekrutes.industriui.editprofiletalent.bahasa
 
 import android.os.Bundle
 import android.view.View
@@ -6,22 +6,21 @@ import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.SeekBar
 import android.widget.Toast
-import androidx.appcompat.widget.Toolbar
 import androidx.lifecycle.Observer
 import com.talentamenjulang.ekrutes.R
-import com.talentamenjulang.ekrutes.data.model.Lowongan
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
-import com.talentamenjulang.ekrutes.industriui.jobtalent.JobAdapter
-import com.talentamenjulang.ekrutes.industriui.profiletalent.editprofiletalent.EditProfileTalentViewModel
+import com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
 import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
 import kotlinx.android.synthetic.main.kelola_bahasa_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-
-class AddBahasaTalentActivity: BaseActivity(){
-
+/**
+ * Created by Yudi Kurniyawan on 17/01/2021
+ * ffam
+ */
+class KelolaBahasaActivity : BaseActivity(){
     private val viewModel by viewModel<EditProfileTalentViewModel>()
     var idBahasaRef = 0
     var lisan = 0
@@ -32,10 +31,7 @@ class AddBahasaTalentActivity: BaseActivity(){
     }
 
     override fun onInit() {
-        val toolbar: Toolbar = findViewById<View>(R.id.toolbar)  as Toolbar
-        setSupportActionBar(toolbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowHomeEnabled(true)
+        initClick()
         initViewModel()
         sb_level_lisan.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
 
@@ -92,7 +88,7 @@ class AddBahasaTalentActivity: BaseActivity(){
             et_bahasa.setOnItemClickListener { adapterView, view, position, l ->
                 val lang = dat.find { it -> it.namaBahasa!! == adapterView.getItemAtPosition(position) }
                 idBahasaRef =lang?.idBahasaRef!!
-                Toast.makeText(this,idBahasaRef.toString(),Toast.LENGTH_LONG).show()
+                Toast.makeText(this,idBahasaRef.toString(), Toast.LENGTH_LONG).show()
             }
         })
         viewModel.networkStateIndustri.observe(this, Observer {
@@ -119,4 +115,10 @@ class AddBahasaTalentActivity: BaseActivity(){
         })
         viewModel.getBahasa()
     }
+    private fun initClick(){
+        toolbar.setNavigationOnClickListener {
+            finish()
+        }
+    }
+
 }

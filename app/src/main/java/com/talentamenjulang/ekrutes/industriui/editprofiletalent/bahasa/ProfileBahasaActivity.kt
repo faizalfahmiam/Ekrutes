@@ -1,29 +1,25 @@
-package com.talentamenjulang.ekrutes.industriui.profiletalent.editprofiletalent.bahasa
+package com.talentamenjulang.ekrutes.industriui.editprofiletalent.bahasa
 
 import android.os.Bundle
 import android.view.View
-import android.view.inputmethod.EditorInfo
 import android.widget.Toast
-import androidx.appcompat.widget.Toolbar
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.BahasaUser
-import com.talentamenjulang.ekrutes.data.model.Lowongan
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
-import com.talentamenjulang.ekrutes.industriui.jobtalent.JobAdapter
-import com.talentamenjulang.ekrutes.industriui.profiletalent.editprofiletalent.EditProfileTalentViewModel
+import com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
 import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
 import com.talentamenjulang.ekrutes.utils.ext.startActivityWithFade
-import kotlinx.android.synthetic.main.job_talent_fragment.*
 import kotlinx.android.synthetic.main.profile_bahasa_activity.*
-import kotlinx.android.synthetic.main.profile_bahasa_activity.efab_tambah_bahasa
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class BahasaTalentActivity: BaseActivity(){
-
+/**
+ * Created by Yudi Kurniyawan on 17/01/2021
+ */
+class ProfileBahasaActivity : BaseActivity(){
     private val viewModel by viewModel<EditProfileTalentViewModel>()
     private lateinit var adapter: BahasaAdapter
     private  var bahasanya: List<BahasaUser> = ArrayList()
@@ -33,12 +29,9 @@ class BahasaTalentActivity: BaseActivity(){
     }
 
     override fun onInit() {
-        val toolbar: Toolbar = findViewById<View>(R.id.toolbar)  as Toolbar
-        setSupportActionBar(toolbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowHomeEnabled(true)
+        initClick()
         efab_tambah_bahasa.setOnClickListener {
-            startActivityWithFade(this, AddBahasaTalentActivity::class.java)
+            startActivityWithFade(this, KelolaBahasaActivity::class.java)
         }
         bahasanya= ArrayList()
         setupUI()
@@ -92,6 +85,14 @@ class BahasaTalentActivity: BaseActivity(){
         })
 
         viewModel.getBahasaUser()
+    }
+    private fun initClick(){
+        toolbar.setNavigationOnClickListener {
+            finish()
+        }
+        efab_tambah_bahasa.setOnClickListener {
+            startActivityWithFade(this, KelolaBahasaActivity::class.java)
+        }
     }
 
 }

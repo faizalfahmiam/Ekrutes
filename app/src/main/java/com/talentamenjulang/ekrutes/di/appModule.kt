@@ -11,10 +11,10 @@ import com.talentamenjulang.ekrutes.data.repository.EkrutesRepository
 import com.talentamenjulang.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.talentamenjulang.ekrutes.generalui.splash.SplashViewModel
 import com.talentamenjulang.ekrutes.industriui.bookmarktalent.BookmarkViewModel
+import com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
 import com.talentamenjulang.ekrutes.industriui.hometalent.HomeTalentViewModel
 import com.talentamenjulang.ekrutes.industriui.jobtalent.JobTalentViewModel
 import com.talentamenjulang.ekrutes.industriui.lamarantalent.LamaranViewModel
-import com.talentamenjulang.ekrutes.industriui.profiletalent.editprofiletalent.EditProfileTalentViewModel
 import com.talentamenjulang.ekrutes.industriui.wawancaratalent.WawancaraViewModel
 import com.talentamenjulang.ekrutes.utils.AppConstants
 import com.talentamenjulang.ekrutes.utils.ext.baseUrl
