@@ -39,3 +39,18 @@ data class KeahlianUser(
     @SerializedName("score_keahlian")
     var scoreKeahlian: Int? = null
 )
+
+data class Ekspektasi(
+    @SerializedName("gaji")
+    var gaji: Int? = null,
+    @SerializedName("lokasi_harapan")
+    var lokasiHarapan: List<lokasiHarapan>? = null
+)
+data class lokasiHarapan(
+    @SerializedName("id_user_lokasi_harapan")
+    var idUserLokasiHarapan: Int? = null,
+    @SerializedName("nama_provinsi")
+    var namaProvinsi: String? = null,
+    @SerializedName("nama_kota")
+    var namaKota: String? = null
+)

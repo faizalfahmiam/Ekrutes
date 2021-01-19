@@ -96,4 +96,9 @@ interface RemoteInterface {
                     @Field("tahun_kelulusan") tahunKelulusan: String,
                     @Field("ipk_diperoleh") ipkDiperoleh: String
     ): Observable<ApiResponseArray>
+
+    @GET(RemoteEndPoint.ENDPOINT_EKSPEKTASI_TALENT)
+    fun getEkspektasiTalent(@Header("Authorization") token : String
+    ): Observable<ApiListResponse<KeahlianUser>>
+
 }
