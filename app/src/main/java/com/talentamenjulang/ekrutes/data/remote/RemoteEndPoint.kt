@@ -6,6 +6,9 @@ package com.talentamenjulang.ekrutes.data.remote
 object RemoteEndPoint {
     //Auth Talent
     const val ENDPOINT_LOGIN = "industry/login"
+    const val ENDPOINT_PROVINSI = "industry/get-provinsi"
+    const val ENDPOINT_KOTA = "industry/get-kota"
+    const val ENDPOINT_KECAMATAN = "industry/get-kecamatan"
     const val ENDPOINT_HOME_TALENT = "industry/get-home-talent"
     const val ENDPOINT_JOB_TALENT = "industry/get-list-lowongan"
     const val ENDPOINT_BOOKMARK_JOB_TALENT = "industry/add-bookmark-lowongan"
@@ -20,7 +23,10 @@ object RemoteEndPoint {
     const val ENDPOINT_PENDIDIKAN_TALENT = "industry/get-penndidikan"
     const val ENDPOINT_INFO_TALENT = "industry/get-info-pribadi-talent"
     const val ENDPOINT_EKSPEKTASI_TALENT = "industry/get-ekspektasi"
+    const val ENDPOINT_UPDATE_EKSPEKTASI_TALENT = "industry/update-ekspektasi"
     const val ENDPOINT_ALL_PROGRAM_STUDI = "industry/get-prodi"
     const val ENDPOINT_ADD_KEAHLIAN_TALENT = "industry/add-keahlian"
     const val ENDPOINT_DEL_KEAHLIAN_TALENT = "industry/del-keahlian"
+    const val ENDPOINT_DEL_LOKASI_HARAPAN = "industry/delete-lokasi-harapan"
+    const val ENDPOINT_UPLOAD_CV = "industry/upload-cv"
 }

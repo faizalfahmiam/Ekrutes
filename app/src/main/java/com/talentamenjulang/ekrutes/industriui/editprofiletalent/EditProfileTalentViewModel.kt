@@ -7,6 +7,7 @@ import com.talentamenjulang.ekrutes.data.repository.EkrutesRepository
 import com.talentamenjulang.ekrutes.utils.SingleLiveEvent
 import com.talentamenjulang.ekrutes.utils.base.BaseViewModel
 import com.talentamenjulang.ekrutes.utils.ext.route
+import okhttp3.MultipartBody
 import org.json.JSONObject
 
 /**
@@ -15,6 +16,15 @@ import org.json.JSONObject
 class EditProfileTalentViewModel (private val repository: EkrutesRepository) : BaseViewModel() {
     private var _homeData = SingleLiveEvent<Job>()
     val homeData: SingleLiveEvent<Job> get() = _homeData
+
+    private var _ekpektasi = SingleLiveEvent<Ekspektasi>()
+    val ekpektasi: SingleLiveEvent<Ekspektasi> get() = _ekpektasi
+
+    private var _dataprov = MutableLiveData<List<ProvKot>>()
+    val dataprov: MutableLiveData<List<ProvKot>> get() = _dataprov
+
+    private var _kota = MutableLiveData<List<ProvKot>>()
+    val datakota: MutableLiveData<List<ProvKot>> get() = _kota
 
     private var _datakeahlianUser = MutableLiveData<List<KeahlianUser>>()
     val datakeahlianUser: MutableLiveData<List<KeahlianUser>> get() = _datakeahlianUser
@@ -249,5 +259,166 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
             }
         )
     }
+    fun getProvinsi() {
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getProvinsi(bearer),
+            io = {
+                if (it.status) {
+                    _dataprov.postValue(it.data)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
 
+    fun getKota(idprovinsi:Int){
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getKota(bearer,idprovinsi),
+            io = {
+                if (it.status) {
+                    _kota.postValue(it.data)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+    fun updateEkspektasiGaji(gaji:Int){
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.updateEkspektasiGaji(bearer,gaji),
+            io = {
+                if (it.status) {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+    fun updateEkspektasiLokasi(idprovinsi:Int,idkota:Int){
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.updateEkspektasiLokasi(bearer,idprovinsi,idkota),
+            io = {
+                if (it.status) {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+    fun getEkspektasiTalent(){
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getEkspektasiTalent(bearer),
+            io = {
+                if (it.status) {
+                    _ekpektasi.postValue(it.data)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+    fun deletLokasiHarapan(id_user_lokasi_harapan: Int?) {
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.delLokasiHarapan(bearer,id_user_lokasi_harapan!!),
+            io = {
+                if (it.status) {
+                    _message.postValue(it?.message)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+    fun uploadCv(file_cv: MultipartBody.Part) {
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.uploadCv(bearer,file_cv!!),
+            io = {
+                if (it.status) {
+                    _message.postValue(it?.message)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
 }

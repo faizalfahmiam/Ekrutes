@@ -7,8 +7,8 @@ import com.talentamenjulang.ekrutes.data.remote.RemoteSource
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
-import com.talentamenjulang.ekrutes.utils.base.ApiResponseString
 import io.reactivex.Observable
+import okhttp3.MultipartBody
 
 /**
  * Created by Yudi Kurniyawan on 11/01/2021
@@ -18,7 +18,6 @@ class EkrutesRepository constructor(
     private val pref: PrefSource,
     private val local: LocalSource
 ) : EkrutesInterface {
-
     override fun getToken(): String? = pref.getToken()
     override fun setToken(token: String) = pref.setToken(token)
     override fun postLoginTalent(email: String, password: String): Observable<ApiDataResponse<Token>> = remote.postLoginTalent(email, password)
@@ -36,4 +35,12 @@ class EkrutesRepository constructor(
     override fun addKeahlian( token: String, id_keahlian_ref: Int,  score_keahlian: Int): Observable<ApiResponseArray> = remote.addKeahlian(token,id_keahlian_ref,score_keahlian)
     override fun getKeahlianUser(token: String): Observable<ApiListResponse<KeahlianUser>> = remote.getKeahlianUser(token)
     override fun delKeahlianTalent(    token: String,id_user_keahlian: Int): Observable<ApiResponseArray> = remote.delKeahlianTalent(token,id_user_keahlian)
+    override fun getProvinsi(token: String): Observable<ApiListResponse<ProvKot>> = remote.getProvinsi(token)
+    override fun getKota(token: String,idprovinsi:Int): Observable<ApiListResponse<ProvKot>> = remote.getKota(token,idprovinsi)
+    override fun getKecamatan(token: String,idkota:Int): Observable<ApiListResponse<ProvKot>> = remote.getKecamatan(token,idkota)
+    override fun updateEkspektasiGaji(token: String, gaji: Int): Observable<ApiResponseArray> = remote.updateEkspektasiGaji(token,gaji)
+    override fun updateEkspektasiLokasi(token: String, idprovinsi: Int,idkota: Int): Observable<ApiResponseArray> = remote.updateEkspektasiLokasi(token,idprovinsi,idkota)
+    override fun getEkspektasiTalent(token: String): Observable<ApiDataResponse<Ekspektasi>> = remote.getEkspektasiTalent(token)
+    override fun delLokasiHarapan(token: String,id_user_lokasi_harapan: Int ): Observable<ApiResponseArray> = remote.delLokasiHarapan(token,id_user_lokasi_harapan)
+    override fun uploadCv( token: String,file_cv: MultipartBody.Part): Observable<ApiResponseArray> = remote.uploadCv(token,file_cv)!!
 }

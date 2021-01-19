@@ -46,6 +46,13 @@ data class Ekspektasi(
     @SerializedName("lokasi_harapan")
     var lokasiHarapan: List<lokasiHarapan>? = null
 )
+data class ProvKot(
+    @SerializedName("id")
+    var id: Int? = null,
+    @SerializedName("value")
+    var value: String? = null
+)
+
 data class lokasiHarapan(
     @SerializedName("id_user_lokasi_harapan")
     var idUserLokasiHarapan: Int? = null,

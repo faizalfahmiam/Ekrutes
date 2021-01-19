@@ -4,8 +4,8 @@ import com.talentamenjulang.ekrutes.data.model.*
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
-import com.talentamenjulang.ekrutes.utils.base.ApiResponseString
 import io.reactivex.Observable
+import okhttp3.MultipartBody
 
 /**
  * Created by Yudi Kurniyawan on 11/01/2021
@@ -30,4 +30,12 @@ interface EkrutesInterface {
     fun addKeahlian(token: String,id_keahlian_ref:Int,score_keahlian:Int): Observable<ApiResponseArray>
     fun getKeahlianUser(token: String): Observable<ApiListResponse<KeahlianUser>>
     fun delKeahlianTalent(token: String,id_user_keahlian:Int): Observable<ApiResponseArray>
+    fun getProvinsi(token: String): Observable<ApiListResponse<ProvKot>>
+    fun getKota(token: String,idprovinsi:Int): Observable<ApiListResponse<ProvKot>>
+    fun getKecamatan(token: String,idkota:Int): Observable<ApiListResponse<ProvKot>>
+    fun updateEkspektasiGaji(token: String,gaji:Int): Observable<ApiResponseArray>
+    fun updateEkspektasiLokasi(token: String,idprovinsi:Int,idkota: Int): Observable<ApiResponseArray>
+    fun getEkspektasiTalent(token: String): Observable<ApiDataResponse<Ekspektasi>>
+    fun delLokasiHarapan(token: String,id_user_lokasi_harapan:Int): Observable<ApiResponseArray>
+    fun uploadCv(token: String,file_cv: MultipartBody.Part): Observable<ApiResponseArray>
 }
