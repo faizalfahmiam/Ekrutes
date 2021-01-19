@@ -226,5 +226,28 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
         )
     }
 
+    fun getEkspektasi() {
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getKeahlianUser(bearer),
+            io = {
+                if (it.status) {
+                    _datakeahlianUser.postValue(it.data)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
 
 }

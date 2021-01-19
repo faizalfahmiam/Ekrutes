@@ -89,4 +89,9 @@ interface RemoteInterface {
     fun delKeahlianTalent(@Header("Authorization") token : String,
                         @Field("id_user_keahlian") id_user_keahlian: Int
     ): Observable<ApiResponseArray>
+
+    @GET(RemoteEndPoint.ENDPOINT_EKSPEKTASI_TALENT)
+    fun getEkspektasiTalent(@Header("Authorization") token : String
+    ): Observable<ApiListResponse<KeahlianUser>>
+
 }
