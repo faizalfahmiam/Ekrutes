@@ -11,8 +11,3 @@ data class ProgramStudi (
     @SerializedName("nama_program_studi")
     val namaProgramStudi : String
 )
-
-data class ProgramStudiRespose (
-    @SerializedName("prodi")
-    val listProgramStudi : List<ProgramStudi>
-)

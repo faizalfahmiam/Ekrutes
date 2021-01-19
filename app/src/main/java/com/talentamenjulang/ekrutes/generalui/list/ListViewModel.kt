@@ -29,7 +29,7 @@ class ListViewModel (private val repository: EkrutesRepository) : BaseViewModel(
         compositeDisposable.route(repository.getProgramStudi(token),
             io = {
                 if (it.status) {
-                    _dataProgramStudi.postValue(it.data?.listProgramStudi)
+                    _dataProgramStudi.postValue(it.data)
                     _message.postValue(it.message)
                     _networkState.postValue(NetworkState.SUCCESS)
                 } else {
