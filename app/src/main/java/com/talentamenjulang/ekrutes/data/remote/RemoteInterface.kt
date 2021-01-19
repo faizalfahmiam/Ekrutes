@@ -67,7 +67,7 @@ interface RemoteInterface {
 
     @GET(RemoteEndPoint.ENDPOINT_ALL_PROGRAM_STUDI)
     fun getProgramStudi(@Header("Authorization") token : String
-    ): Observable<ApiDataResponse<ProgramStudiRespose>>
+    ): Observable<ApiListResponse<ProgramStudi>>
     //
     @GET(RemoteEndPoint.ENDPOINT_ALL_KEAHLIAN_TALENT)
     fun getAllKeahlian(@Header("Authorization") token : String
