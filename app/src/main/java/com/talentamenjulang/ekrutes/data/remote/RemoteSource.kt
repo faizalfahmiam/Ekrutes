@@ -4,19 +4,39 @@ package com.talentamenjulang.ekrutes.data.remote
  * Created by Yudi Kurniyawan on 11/01/2021
  */
 class RemoteSource(private val remote: RemoteInterface) {
-    fun postLoginTalent(email: String,password: String) = remote.postLoginTalent(email, password)
-    fun getHomeTalent( token: String) = remote.getHomeTalent(token)
-    fun getJobTalent( token: String) = remote.getJobTalent(token)
-    fun bookJobTalent(token: String,id_lowongan: String) = remote.bookJobTalent(token,id_lowongan)
-    fun deleteBookJobTalent(token: String,id_lowongan: String) = remote.deleteBookJobTalent(token,id_lowongan)
-    fun searchJobTalent(token: String,nama_judul: String) = remote.searchJobTalent(token,nama_judul)
+    fun postLoginTalent(email: String, password: String) = remote.postLoginTalent(email, password)
+    fun getHomeTalent(token: String) = remote.getHomeTalent(token)
+    fun getJobTalent(token: String) = remote.getJobTalent(token)
+    fun bookJobTalent(token: String, id_lowongan: String) = remote.bookJobTalent(token, id_lowongan)
+    fun deleteBookJobTalent(token: String, id_lowongan: String) =
+        remote.deleteBookJobTalent(token, id_lowongan)
+
+    fun searchJobTalent(token: String, nama_judul: String) =
+        remote.searchJobTalent(token, nama_judul)
+
     fun getAllBahasa(token: String) = remote.getAllBahasa(token)
-    fun addBahasa( token: String, idref: Int,lisan:Int,tulisan:Int ) = remote.addBahasa( token, idref,lisan,tulisan )
+    fun addBahasa(token: String, idref: Int, lisan: Int, tulisan: Int) =
+        remote.addBahasa(token, idref, lisan, tulisan)
+
     fun getBahasaUser(token: String) = remote.getBahasaUser(token)
-    fun delBahasaTalent(token: String,id_user_bahasa: Int)  = remote.delBahasaTalent(token,id_user_bahasa)
+    fun delBahasaTalent(token: String, id_user_bahasa: Int) =
+        remote.delBahasaTalent(token, id_user_bahasa)
+
     fun getProgramStudi(token: String) = remote.getProgramStudi(token)
     fun getAllKeahlian(token: String) = remote.getAllKeahlian(token)
-    fun addKeahlian( token: String, id_keahlian_ref: Int,score_keahlian:Int ) = remote.addKeahlian( token, id_keahlian_ref,score_keahlian )
+    fun addKeahlian(token: String, id_keahlian_ref: Int, score_keahlian: Int) =
+        remote.addKeahlian(token, id_keahlian_ref, score_keahlian)
+
     fun getKeahlianUser(token: String) = remote.getKeahlianUser(token)
-    fun delKeahlianTalent(token: String,id_user_keahlian: Int)  = remote.delKeahlianTalent(token,id_user_keahlian)
+    fun delKeahlianTalent(token: String, id_user_keahlian: Int) =
+        remote.delKeahlianTalent(token, id_user_keahlian)
+
+    fun addPendidikan(
+        token: String,
+        idProgramStudiRef: String,
+        namaInstitusi: String,
+        jenjangPendidikan: String,
+        tahunKelulusan: String,
+        ipkDiperoleh: String
+    ) = remote.addPendidikan(token, idProgramStudiRef, namaInstitusi, jenjangPendidikan, tahunKelulusan, ipkDiperoleh)
 }

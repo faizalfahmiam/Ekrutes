@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
+import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.talentamenjulang.ekrutes.R
@@ -79,7 +80,7 @@ class ListActivity : BaseActivity() {
         listAdapter = ListAdapter(onItemClicked = { text, id ->
             val intent = Intent()
             intent.putExtra("text", text)
-            intent.putExtra("id", id)
+            intent.putExtra("id", id.toInt())
             setResult(RESULT_OK, intent)
             finish()
         })

@@ -1,10 +1,7 @@
 package com.talentamenjulang.ekrutes.data.repository
 
 import com.talentamenjulang.ekrutes.data.model.*
-import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
-import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
-import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
-import com.talentamenjulang.ekrutes.utils.base.ApiResponseString
+import com.talentamenjulang.ekrutes.utils.base.*
 import io.reactivex.Observable
 
 /**
@@ -30,4 +27,12 @@ interface EkrutesInterface {
     fun addKeahlian(token: String,id_keahlian_ref:Int,score_keahlian:Int): Observable<ApiResponseArray>
     fun getKeahlianUser(token: String): Observable<ApiListResponse<KeahlianUser>>
     fun delKeahlianTalent(token: String,id_user_keahlian:Int): Observable<ApiResponseArray>
+    fun addPendidikan(
+        token: String,
+        idProgramStudiRef: String,
+        namaInstitusi: String,
+        jenjangPendidikan: String,
+        tahunKelulusan: String,
+        ipkDiperoleh: String
+    ) : Observable<ApiResponseArray>
 }

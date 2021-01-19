@@ -13,9 +13,6 @@ import org.json.JSONObject
  * Created by Yudi Kurniyawan on 17/01/2021
  */
 class EditProfileTalentViewModel (private val repository: EkrutesRepository) : BaseViewModel() {
-    private var _homeData = SingleLiveEvent<Job>()
-    val homeData: SingleLiveEvent<Job> get() = _homeData
-
     private var _datakeahlianUser = MutableLiveData<List<KeahlianUser>>()
     val datakeahlianUser: MutableLiveData<List<KeahlianUser>> get() = _datakeahlianUser
 
@@ -34,8 +31,9 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
 
+    private val bearer = "Bearer "+repository.getToken()
+
     fun getBahasa() {
-        val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.getAllBahasa(bearer),
             io = {
@@ -59,12 +57,11 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     }
 
     fun addBahasaTalent(idRef:Int,tulisan:Int,lisan:Int) {
-        val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.addBahasa(bearer,idRef,lisan,tulisan),
             io = {
                 if (it.status) {
-                    _message.postValue(it?.message)
+                    _message.postValue(it.message)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
@@ -83,7 +80,6 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     }
 
     fun getBahasaUser() {
-        val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.getBahasaUser(bearer),
             io = {
@@ -107,12 +103,11 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     }
 
     fun deleteBahasaTalent(idUserBahasa: Int?) {
-        val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.delBahasaTalent(bearer,idUserBahasa!!),
             io = {
                 if (it.status) {
-                    _message.postValue(it?.message)
+                    _message.postValue(it.message)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
@@ -131,7 +126,6 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     }
 
     fun getKeahlian() {
-        val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.getAllKeahlian(bearer),
             io = {
@@ -155,12 +149,11 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     }
 
     fun addKeahlianTalent(idKeahlianRef:Int,Skor:Int) {
-        val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.addKeahlian(bearer,idKeahlianRef,Skor),
             io = {
                 if (it.status) {
-                    _message.postValue(it?.message)
+                    _message.postValue(it.message)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
@@ -179,7 +172,6 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     }
 
     fun getKeahlianUser() {
-        val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.getKeahlianUser(bearer),
             io = {
@@ -203,12 +195,40 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     }
 
     fun deleteKeahlianTalent(idUserKeahlian: Int?) {
-        val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.delKeahlianTalent(bearer,idUserKeahlian!!),
             io = {
                 if (it.status) {
-                    _message.postValue(it?.message)
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun addPendidikan(
+        idProgramStudiRef: String,
+        namaInstitusi: String,
+        jenjangPendidikan: String,
+        tahunKelulusan: String,
+        ipkDiperoleh: String
+    ){
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.addPendidikan(bearer, idProgramStudiRef, namaInstitusi, jenjangPendidikan, tahunKelulusan, ipkDiperoleh),
+            io = {
+                if (it.status) {
+                    _message.postValue(it.message)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
