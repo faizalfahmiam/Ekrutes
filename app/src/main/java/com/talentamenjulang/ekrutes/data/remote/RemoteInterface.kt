@@ -5,7 +5,9 @@ import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
 import io.reactivex.Observable
+import okhttp3.MultipartBody
 import retrofit2.http.*
+
 
 /**
  * Created by Yudi Kurniyawan on 11/01/2021
@@ -128,6 +130,51 @@ interface RemoteInterface {
     @GET(RemoteEndPoint.ENDPOINT_EKSPEKTASI_TALENT)
     fun getEkspektasiTalent(
         @Header("Authorization") token: String
-    ): Observable<ApiListResponse<KeahlianUser>>
+    ): Observable<ApiDataResponse<Ekspektasi>>
 
+    @GET(RemoteEndPoint.ENDPOINT_PROVINSI)
+    fun getProvinsi(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<ProvKot>>
+
+    @GET(RemoteEndPoint.ENDPOINT_KOTA)
+    fun getKota(
+        @Header("Authorization") token: String,
+        @Query("id_provinsi") id_provinsi: Int
+    ): Observable<ApiListResponse<ProvKot>>
+
+    @GET(RemoteEndPoint.ENDPOINT_KECAMATAN)
+    fun getKecamatan(
+        @Header("Authorization") token: String,
+        @Query("id_kota") id_kota: Int
+    ): Observable<ApiListResponse<ProvKot>>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_UPDATE_EKSPEKTASI_TALENT)
+    fun updateEkspektasiGaji(
+        @Header("Authorization") token: String,
+        @Field("nominal_gaji") gaji: Int
+    ): Observable<ApiResponseArray>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_UPDATE_EKSPEKTASI_TALENT)
+    fun updateEkspektasiLokasi(
+        @Header("Authorization") token: String,
+        @Field("id_provinsi") id_provinsi: Int,
+        @Field("id_kota") id_kota: Int
+    ): Observable<ApiResponseArray>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_DEL_LOKASI_HARAPAN)
+    fun delLokasiHarapan(
+        @Header("Authorization") token: String,
+        @Field("id_user_lokasi_harapan") id_user_lokasi_harapan: Int
+    ): Observable<ApiResponseArray>
+
+    @Multipart
+    @POST(RemoteEndPoint.ENDPOINT_UPLOAD_CV)
+    fun uploadCv(
+        @Header("Authorization") token: String,
+        @Part file_cv: MultipartBody.Part
+    ): Observable<ApiResponseArray>?
 }

@@ -50,9 +50,9 @@ class ListAdapter(private val onItemClicked: (text: String, id: String) -> Unit)
                 }
 
                 if (data.ischecked) {
-                    iv_check.visibility = View.VISIBLE
+                    iv_hapus.visibility = View.VISIBLE
                 }else{
-                    iv_check.visibility = View.GONE
+                    iv_hapus.visibility = View.GONE
                 }
 
                 setOnClickListener {

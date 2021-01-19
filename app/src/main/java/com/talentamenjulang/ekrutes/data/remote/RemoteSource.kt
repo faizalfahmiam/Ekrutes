@@ -1,5 +1,7 @@
 package com.talentamenjulang.ekrutes.data.remote
 
+import okhttp3.MultipartBody
+
 /**
  * Created by Yudi Kurniyawan on 11/01/2021
  */
@@ -10,27 +12,28 @@ class RemoteSource(private val remote: RemoteInterface) {
     fun bookJobTalent(token: String, id_lowongan: String) = remote.bookJobTalent(token, id_lowongan)
     fun deleteBookJobTalent(token: String, id_lowongan: String) =
         remote.deleteBookJobTalent(token, id_lowongan)
-
     fun searchJobTalent(token: String, nama_judul: String) =
         remote.searchJobTalent(token, nama_judul)
-
     fun getAllBahasa(token: String) = remote.getAllBahasa(token)
     fun addBahasa(token: String, idref: Int, lisan: Int, tulisan: Int) =
         remote.addBahasa(token, idref, lisan, tulisan)
-
     fun getBahasaUser(token: String) = remote.getBahasaUser(token)
     fun delBahasaTalent(token: String, id_user_bahasa: Int) =
         remote.delBahasaTalent(token, id_user_bahasa)
-
     fun getProgramStudi(token: String) = remote.getProgramStudi(token)
     fun getAllKeahlian(token: String) = remote.getAllKeahlian(token)
     fun addKeahlian(token: String, id_keahlian_ref: Int, score_keahlian: Int) =
         remote.addKeahlian(token, id_keahlian_ref, score_keahlian)
-
     fun getKeahlianUser(token: String) = remote.getKeahlianUser(token)
-    fun delKeahlianTalent(token: String, id_user_keahlian: Int) =
-        remote.delKeahlianTalent(token, id_user_keahlian)
-
+    fun delKeahlianTalent(token: String,id_user_keahlian: Int)  = remote.delKeahlianTalent(token,id_user_keahlian)
+    fun getProvinsi(token: String) = remote.getProvinsi(token)
+    fun getKota(token: String,idprovinsi: Int) = remote.getKota(token,idprovinsi)
+    fun getKecamatan(token: String,idkota: Int) = remote.getKecamatan(token,idkota)
+    fun updateEkspektasiGaji(token: String,gaji: Int) = remote.updateEkspektasiGaji(token,gaji)
+    fun updateEkspektasiLokasi(token: String,idprovinsi: Int,idkota: Int) = remote.updateEkspektasiLokasi(token,idprovinsi,idkota)
+    fun getEkspektasiTalent(token: String) = remote.getEkspektasiTalent(token)
+    fun delLokasiHarapan(token: String,id_user_lokasi_harapan: Int)  = remote.delLokasiHarapan(token,id_user_lokasi_harapan)
+    fun uploadCv(token: String,file_cv: MultipartBody.Part)  = remote.uploadCv(token,file_cv)
     fun addPendidikan(
         token: String,
         idProgramStudiRef: String,
