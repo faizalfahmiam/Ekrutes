@@ -6,6 +6,7 @@ import com.talentamenjulang.ekrutes.data.pref.PrefSource
 import com.talentamenjulang.ekrutes.data.remote.RemoteSource
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
+import com.talentamenjulang.ekrutes.utils.base.ApiResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
 import io.reactivex.Observable
 import okhttp3.MultipartBody
@@ -43,4 +44,19 @@ class EkrutesRepository constructor(
     override fun getEkspektasiTalent(token: String): Observable<ApiDataResponse<Ekspektasi>> = remote.getEkspektasiTalent(token)
     override fun delLokasiHarapan(token: String,id_user_lokasi_harapan: Int ): Observable<ApiResponseArray> = remote.delLokasiHarapan(token,id_user_lokasi_harapan)
     override fun uploadCv( token: String,file_cv: MultipartBody.Part): Observable<ApiResponseArray> = remote.uploadCv(token,file_cv)!!
+    override fun addPendidikan(
+        token: String,
+        idProgramStudiRef: String,
+        namaInstitusi: String,
+        jenjangPendidikan: String,
+        tahunKelulusan: String,
+        ipkDiperoleh: String
+    ): Observable<ApiResponseArray> = remote.addPendidikan(
+        token,
+        idProgramStudiRef,
+        namaInstitusi,
+        jenjangPendidikan,
+        tahunKelulusan,
+        ipkDiperoleh
+    )
 }

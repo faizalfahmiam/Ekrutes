@@ -4,6 +4,7 @@ import com.talentamenjulang.ekrutes.data.model.*
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
+import com.talentamenjulang.ekrutes.utils.base.*
 import io.reactivex.Observable
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -103,6 +104,16 @@ interface RemoteInterface {
     fun delKeahlianTalent(
         @Header("Authorization") token: String,
         @Field("id_user_keahlian") id_user_keahlian: Int
+    ): Observable<ApiResponseArray>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_ADD_PENDIDIKAN)
+    fun addPendidikan(@Header("Authorization") token : String,
+                    @Field("id_program_studi_ref") idProgramStudiRef: String,
+                    @Field("nama_institusi") namaInstitusi: String,
+                    @Field("jenjang_pendidikan") jenjangPendidikan: String,
+                    @Field("tahun_kelulusan") tahunKelulusan: String,
+                    @Field("ipk_diperoleh") ipkDiperoleh: String
     ): Observable<ApiResponseArray>
 
     @GET(RemoteEndPoint.ENDPOINT_EKSPEKTASI_TALENT)

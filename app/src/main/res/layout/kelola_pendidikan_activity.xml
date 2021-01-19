@@ -84,6 +84,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/header2" />
 
             <TextView
+                android:visibility="gone"
                 android:id="@+id/header3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -94,6 +95,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/et_jenjang_pendidikan" />
 
             <EditText
+                android:visibility="gone"
                 android:id="@+id/et_program_studi"
                 style="@style/editTextSelect"
                 android:layout_width="0dp"
@@ -144,6 +146,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/header4" />
 
             <TextView
+                android:visibility="gone"
                 android:id="@+id/header5"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -154,12 +157,14 @@
                 app:layout_constraintTop_toBottomOf="@+id/et_kelulusan" />
 
             <EditText
+                android:visibility="gone"
                 android:id="@+id/et_ipk"
                 style="@style/editTextInput"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:inputType="numberDecimal"
                 android:maxLength="5"
+                android:imeOptions="actionDone"
                 android:layout_marginTop="8dp"
                 android:fontFamily="@font/baijamjuree_regular"
                 android:importantForAutofill="no"
@@ -171,15 +176,15 @@
                 tools:ignore="LabelFor" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_berikutnya"
+                android:id="@+id/btn_tambahkan"
                 style="@style/MaterialRoundedPrimaryStyle"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:layout_marginBottom="24dp"
                 android:text="@string/str_tambahkan"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="@+id/et_kelulusan"
-                app:layout_constraintStart_toStartOf="@+id/et_kelulusan" />
+                app:layout_constraintEnd_toEndOf="@+id/et_nama_instansi"
+                app:layout_constraintStart_toStartOf="@+id/et_nama_instansi" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

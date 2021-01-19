@@ -4,6 +4,7 @@ import com.talentamenjulang.ekrutes.data.model.*
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
+import com.talentamenjulang.ekrutes.utils.base.*
 import io.reactivex.Observable
 import okhttp3.MultipartBody
 
@@ -14,7 +15,6 @@ interface EkrutesInterface {
     //Pref
     fun getToken(): String?
     fun setToken(token: String)
-
     fun postLoginTalent(email: String, password: String): Observable<ApiDataResponse<Token>>
     fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>>
     fun getJobTalent(token: String): Observable<ApiDataResponse<Job>>
@@ -38,4 +38,12 @@ interface EkrutesInterface {
     fun getEkspektasiTalent(token: String): Observable<ApiDataResponse<Ekspektasi>>
     fun delLokasiHarapan(token: String,id_user_lokasi_harapan:Int): Observable<ApiResponseArray>
     fun uploadCv(token: String,file_cv: MultipartBody.Part): Observable<ApiResponseArray>
+    fun addPendidikan(
+        token: String,
+        idProgramStudiRef: String,
+        namaInstitusi: String,
+        jenjangPendidikan: String,
+        tahunKelulusan: String,
+        ipkDiperoleh: String
+    ) : Observable<ApiResponseArray>
 }

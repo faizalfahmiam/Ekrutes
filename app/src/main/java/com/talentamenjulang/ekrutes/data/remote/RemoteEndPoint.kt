@@ -25,6 +25,7 @@ object RemoteEndPoint {
     const val ENDPOINT_EKSPEKTASI_TALENT = "industry/get-ekspektasi"
     const val ENDPOINT_UPDATE_EKSPEKTASI_TALENT = "industry/update-ekspektasi"
     const val ENDPOINT_ALL_PROGRAM_STUDI = "industry/get-prodi"
+    const val ENDPOINT_ADD_PENDIDIKAN = "industry/add-pendidikan"
     const val ENDPOINT_ADD_KEAHLIAN_TALENT = "industry/add-keahlian"
     const val ENDPOINT_DEL_KEAHLIAN_TALENT = "industry/del-keahlian"
     const val ENDPOINT_DEL_LOKASI_HARAPAN = "industry/delete-lokasi-harapan"
