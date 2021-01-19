@@ -478,12 +478,11 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
         )
     }
     fun uploadCv(file_cv: MultipartBody.Part) {
-        val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.uploadCv(bearer,file_cv!!),
             io = {
                 if (it.status) {
-                    _message.postValue(it?.message)
+                    _message.postValue(it.message)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)

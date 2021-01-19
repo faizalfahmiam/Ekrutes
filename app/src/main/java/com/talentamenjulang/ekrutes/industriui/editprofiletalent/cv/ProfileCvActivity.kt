@@ -98,9 +98,9 @@ class ProfileCvActivity : BaseActivity(){
 
         if (requestCode == 111 && resultCode == RESULT_OK) {
             val selectedFile = data?.data
-            val file = File(selectedFile!!.path)
+            val file = File(selectedFile?.path as String)
             val requestBody: RequestBody = file.asRequestBody("application/pdf".toMediaTypeOrNull())
-            val fileToUpload: MultipartBody.Part = MultipartBody.Part.Companion.createFormData("file_cv", file.name, requestBody)
+            val fileToUpload: MultipartBody.Part = MultipartBody.Part.createFormData("file_cv", file.name, requestBody)
             viewModel.uploadCv(fileToUpload)
         }
     }
