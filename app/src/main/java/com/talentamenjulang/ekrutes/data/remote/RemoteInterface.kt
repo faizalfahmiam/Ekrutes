@@ -1,7 +1,9 @@
 package com.talentamenjulang.ekrutes.data.remote
 
 import com.talentamenjulang.ekrutes.data.model.*
-import com.talentamenjulang.ekrutes.utils.base.*
+import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
+import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
+import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
 import io.reactivex.Observable
 import retrofit2.http.*
 
@@ -17,88 +19,115 @@ interface RemoteInterface {
     ): Observable<ApiDataResponse<Token>>
 
     @GET(RemoteEndPoint.ENDPOINT_HOME_TALENT)
-    fun getHomeTalent(@Header("Authorization") token : String): Observable<ApiDataResponse<Home>>
+    fun getHomeTalent(@Header("Authorization") token: String): Observable<ApiDataResponse<Home>>
 
     @GET(RemoteEndPoint.ENDPOINT_JOB_TALENT)
-    fun getJobTalent(@Header("Authorization") token : String): Observable<ApiDataResponse<Job>>
+    fun getJobTalent(@Header("Authorization") token: String): Observable<ApiDataResponse<Job>>
 
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_BOOKMARK_JOB_TALENT)
-    fun bookJobTalent(@Header("Authorization") token : String,
+    fun bookJobTalent(
+        @Header("Authorization") token: String,
         @Field("id_lowongan") id_lowongan: String
     ): Observable<ApiResponseArray>
 
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_DELETE_BOOKMARK_JOB_TALENT)
-    fun deleteBookJobTalent(@Header("Authorization") token : String,
-                      @Field("id_lowongan") id_lowongan: String
+    fun deleteBookJobTalent(
+        @Header("Authorization") token: String,
+        @Field("id_lowongan") id_lowongan: String
     ): Observable<ApiResponseArray>
 
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_SEARCH_JOB_TALENT)
-    fun searchJobTalent(@Header("Authorization") token : String,
-                            @Field("nama_judul") nama_judul: String
+    fun searchJobTalent(
+        @Header("Authorization") token: String,
+        @Field("nama_judul") nama_judul: String
     ): Observable<ApiDataResponse<Job>>
 
     @GET(RemoteEndPoint.ENDPOINT_ALL_BAHASA_TALENT)
-    fun getAllBahasa(@Header("Authorization") token : String
+    fun getAllBahasa(
+        @Header("Authorization") token: String
     ): Observable<ApiListResponse<Bahasa>>
 
     @GET(RemoteEndPoint.ENDPOINT_BAHASA_TALENT)
-    fun getBahasaUser(@Header("Authorization") token : String
+    fun getBahasaUser(
+        @Header("Authorization") token: String
     ): Observable<ApiListResponse<BahasaUser>>
 
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_ADD_BAHASA_TALENT)
-    fun addBahasa(@Header("Authorization") token : String,
-                            @Field("id_bahasa_ref") idRef: Int,
-                  @Field("score_lisan") lisan: Int,
-                  @Field("score_tulisan") tulisan: Int
+    fun addBahasa(
+        @Header("Authorization") token: String,
+        @Field("id_bahasa_ref") idRef: Int,
+        @Field("score_lisan") lisan: Int,
+        @Field("score_tulisan") tulisan: Int
     ): Observable<ApiResponseArray>
 
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_DEL_BAHASA_TALENT)
-    fun delBahasaTalent(@Header("Authorization") token : String,
-                        @Field("id_user_bahasa") id_user_bahasa: Int
+    fun delBahasaTalent(
+        @Header("Authorization") token: String,
+        @Field("id_user_bahasa") id_user_bahasa: Int
     ): Observable<ApiResponseArray>
 
     @GET(RemoteEndPoint.ENDPOINT_ALL_PROGRAM_STUDI)
-    fun getProgramStudi(@Header("Authorization") token : String
+    fun getProgramStudi(
+        @Header("Authorization") token: String
     ): Observable<ApiListResponse<ProgramStudi>>
+
     //
     @GET(RemoteEndPoint.ENDPOINT_ALL_KEAHLIAN_TALENT)
-    fun getAllKeahlian(@Header("Authorization") token : String
+    fun getAllKeahlian(
+        @Header("Authorization") token: String
     ): Observable<ApiListResponse<Keahlian>>
 
     @GET(RemoteEndPoint.ENDPOINT_KEAHLIAN_TALENT)
-    fun getKeahlianUser(@Header("Authorization") token : String
+    fun getKeahlianUser(
+        @Header("Authorization") token: String
     ): Observable<ApiListResponse<KeahlianUser>>
 
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_ADD_KEAHLIAN_TALENT)
-    fun addKeahlian(@Header("Authorization") token : String,
-                  @Field("id_keahlian_ref") idRef: Int,
-                  @Field("score_keahlian") lisan: Int
+    fun addKeahlian(
+        @Header("Authorization") token: String,
+        @Field("id_keahlian_ref") idRef: Int,
+        @Field("score_keahlian") lisan: Int
     ): Observable<ApiResponseArray>
 
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_DEL_KEAHLIAN_TALENT)
-    fun delKeahlianTalent(@Header("Authorization") token : String,
-                        @Field("id_user_keahlian") id_user_keahlian: Int
+    fun delKeahlianTalent(
+        @Header("Authorization") token: String,
+        @Field("id_user_keahlian") id_user_keahlian: Int
     ): Observable<ApiResponseArray>
 
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_ADD_PENDIDIKAN)
-    fun addPendidikan(@Header("Authorization") token : String,
-                    @Field("id_program_studi_ref") idProgramStudiRef: String,
-                    @Field("nama_institusi") namaInstitusi: String,
-                    @Field("jenjang_pendidikan") jenjangPendidikan: String,
-                    @Field("tahun_kelulusan") tahunKelulusan: String,
-                    @Field("ipk_diperoleh") ipkDiperoleh: String
+    fun addPendidikan(
+        @Header("Authorization") token: String,
+        @Field("id_program_studi_ref") idProgramStudiRef: String,
+        @Field("nama_institusi") namaInstitusi: String,
+        @Field("jenjang_pendidikan") jenjangPendidikan: String,
+        @Field("tahun_kelulusan") tahunKelulusan: String,
+        @Field("ipk_diperoleh") ipkDiperoleh: String
+    ): Observable<ApiResponseArray>
+
+    @GET(RemoteEndPoint.ENDPOINT_PENDIDIKAN_TALENT)
+    fun getPendidikanTalent(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<Pendidikan>>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_DEL_PENDIDIKAN)
+    fun deletePendidikan(
+        @Header("Authorization") token: String,
+        @Field("id_user_pendidikan") idUserPendidikan: String
     ): Observable<ApiResponseArray>
 
     @GET(RemoteEndPoint.ENDPOINT_EKSPEKTASI_TALENT)
-    fun getEkspektasiTalent(@Header("Authorization") token : String
+    fun getEkspektasiTalent(
+        @Header("Authorization") token: String
     ): Observable<ApiListResponse<KeahlianUser>>
 
 }

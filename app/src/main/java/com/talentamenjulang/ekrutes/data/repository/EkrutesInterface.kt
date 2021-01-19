@@ -35,4 +35,6 @@ interface EkrutesInterface {
         tahunKelulusan: String,
         ipkDiperoleh: String
     ) : Observable<ApiResponseArray>
+    fun getPendidikanTalent(token: String): Observable<ApiListResponse<Pendidikan>>
+    fun deletePendidikan(token: String, idUserPendidikan: String): Observable<ApiResponseArray>
 }
