@@ -59,4 +59,6 @@ class EkrutesRepository constructor(
         tahunKelulusan,
         ipkDiperoleh
     )
+
+    override fun getPengalaman(token: String): Observable<ApiListResponse<Pengalaman>> = remote.getPengalaman(token)
 }

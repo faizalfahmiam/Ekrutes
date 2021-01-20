@@ -1,7 +1,8 @@
 package com.talentamenjulang.ekrutes.data.model
 
+import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
-data class Bahasa (
+data class Bahasa(
     @SerializedName("id_bahasa_ref")
     var idBahasaRef: Int? = null,
     @SerializedName("nama_bahasa")
@@ -9,7 +10,7 @@ data class Bahasa (
     @SerializedName("kode")
     var kode: String? = null
 )
-data class BahasaUser (
+data class BahasaUser(
     @SerializedName("id_user_bahasa")
     var idUserBahasa: Int? = null,
     @SerializedName("id_bahasa_ref")
@@ -61,3 +62,57 @@ data class lokasiHarapan(
     @SerializedName("nama_kota")
     var namaKota: String? = null
 )
+
+
+data class Pengalaman (
+    @SerializedName("id_user_pengalaman")
+    var idUserPengalaman: Int? = null,
+
+    @SerializedName("id_user")
+    var idUser: Int? = null,
+
+    @SerializedName("id_perusahaan")
+    var idPerusahaan: Int? = null,
+
+    @SerializedName("nama_perusahaan")
+    var namaPerusahaan: String? = null,
+
+    @SerializedName("id_industri_ref")
+    var idIndustriRef: Int? = null,
+
+    @SerializedName("id_jabatan_fungsional_ref")
+    var idJabatanFungsionalRef: Int? = null,
+
+    @SerializedName("id_negara")
+    var idNegara: Int? = null,
+
+    @SerializedName("id_mata_uang_ref")
+    var idMataUangRef: Int? = null,
+
+    @SerializedName("jabatan_struktural")
+    var jabatanStruktural: String? = null,
+
+    @SerializedName("nominal")
+    var nominal: String? = null,
+
+    @SerializedName("deskripsi")
+    var deskripsi: String? = null,
+
+    @SerializedName("mulai_bekerja")
+    var mulaiBekerja: String? = null,
+
+    @SerializedName("akhir_bekerja")
+    var akhirBekerja: Any? = null,
+
+    @SerializedName("total_tahun_bekerja")
+    var totalTahunBekerja: Any? = null,
+
+    @SerializedName("status_kerja")
+    var statusKerja: Int? = null,
+
+    @SerializedName("created_at")
+    var createdAt: String? = null,
+
+    @SerializedName("is_deleted")
+    var isDeleted: Int? = null
+    )

@@ -14,6 +14,10 @@ import org.json.JSONObject
  * Created by Yudi Kurniyawan on 17/01/2021
  */
 class EditProfileTalentViewModel (private val repository: EkrutesRepository) : BaseViewModel() {
+
+    private var _pengalaman = MutableLiveData<List<Pengalaman>>()
+    val pengalaman: MutableLiveData<List<Pengalaman>> get() = _pengalaman
+
     private var _homeData = SingleLiveEvent<Job>()
     val homeData: SingleLiveEvent<Job> get() = _homeData
 
@@ -428,6 +432,28 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
             io = {
                 if (it.status) {
                     _message.postValue(it?.message)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+    fun getPengalaman() {
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getPengalaman(bearer),
+            io = {
+                if (it.status) {
+                    _pengalaman.postValue(it.data)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)

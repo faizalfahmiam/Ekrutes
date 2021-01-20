@@ -166,4 +166,10 @@ interface RemoteInterface {
         @Header("Authorization") token: String,
         @Part file_cv: MultipartBody.Part
     ): Observable<ApiResponseArray>?
+
+    @GET(RemoteEndPoint.ENDPOINT_PENGALAMAN)
+    fun getPengalaman(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<Pengalaman>>
+
 }

@@ -46,4 +46,5 @@ interface EkrutesInterface {
         tahunKelulusan: String,
         ipkDiperoleh: String
     ) : Observable<ApiResponseArray>
+    fun getPengalaman(token: String): Observable<ApiListResponse<Pengalaman>>
 }
