@@ -43,4 +43,6 @@ class RemoteSource(private val remote: RemoteInterface) {
         ipkDiperoleh: String
     ) = remote.addPendidikan(token, idProgramStudiRef, namaInstitusi, jenjangPendidikan, tahunKelulusan, ipkDiperoleh)
     fun getPengalaman(token: String) = remote.getPengalaman(token)
+    fun getPendidikanTalent(token: String) = remote.getPendidikanTalent(token)
+    fun deletePendidikan(token: String, idUserPendidikan: String) = remote.deletePendidikan(token, idUserPendidikan)
 }

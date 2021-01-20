@@ -61,4 +61,10 @@ class EkrutesRepository constructor(
     )
 
     override fun getPengalaman(token: String): Observable<ApiListResponse<Pengalaman>> = remote.getPengalaman(token)
+    override fun getPendidikanTalent(token: String): Observable<ApiListResponse<Pendidikan>> = remote.getPendidikanTalent(token)
+
+    override fun deletePendidikan(
+        token: String,
+        idUserPendidikan: String
+    ): Observable<ApiResponseArray> = remote.deletePendidikan(token, idUserPendidikan)
 }

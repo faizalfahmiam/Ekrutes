@@ -4,11 +4,8 @@ import com.talentamenjulang.ekrutes.data.model.*
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
-import com.talentamenjulang.ekrutes.utils.base.*
 import io.reactivex.Observable
 import okhttp3.MultipartBody
-import okhttp3.RequestBody
-import okhttp3.ResponseBody
 import retrofit2.http.*
 
 
@@ -80,6 +77,7 @@ interface RemoteInterface {
     fun getProgramStudi(
         @Header("Authorization") token: String
     ): Observable<ApiListResponse<ProgramStudi>>
+
     //
     @GET(RemoteEndPoint.ENDPOINT_ALL_KEAHLIAN_TALENT)
     fun getAllKeahlian(
@@ -108,12 +106,25 @@ interface RemoteInterface {
 
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_ADD_PENDIDIKAN)
-    fun addPendidikan(@Header("Authorization") token : String,
-                    @Field("id_program_studi_ref") idProgramStudiRef: String,
-                    @Field("nama_institusi") namaInstitusi: String,
-                    @Field("jenjang_pendidikan") jenjangPendidikan: String,
-                    @Field("tahun_kelulusan") tahunKelulusan: String,
-                    @Field("ipk_diperoleh") ipkDiperoleh: String
+    fun addPendidikan(
+        @Header("Authorization") token: String,
+        @Field("id_program_studi_ref") idProgramStudiRef: String,
+        @Field("nama_institusi") namaInstitusi: String,
+        @Field("jenjang_pendidikan") jenjangPendidikan: String,
+        @Field("tahun_kelulusan") tahunKelulusan: String,
+        @Field("ipk_diperoleh") ipkDiperoleh: String
+    ): Observable<ApiResponseArray>
+
+    @GET(RemoteEndPoint.ENDPOINT_PENDIDIKAN_TALENT)
+    fun getPendidikanTalent(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<Pendidikan>>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_DEL_PENDIDIKAN)
+    fun deletePendidikan(
+        @Header("Authorization") token: String,
+        @Field("id_user_pendidikan") idUserPendidikan: String
     ): Observable<ApiResponseArray>
 
     @GET(RemoteEndPoint.ENDPOINT_EKSPEKTASI_TALENT)

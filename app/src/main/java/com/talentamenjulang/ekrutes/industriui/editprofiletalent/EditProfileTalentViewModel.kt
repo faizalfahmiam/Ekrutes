@@ -39,6 +39,9 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     private var _dataBahasaUser = MutableLiveData<List<BahasaUser>>()
     val dataBahasaUser: MutableLiveData<List<BahasaUser>> get() = _dataBahasaUser
 
+    private var _dataPendidikan = MutableLiveData<List<Pendidikan>>()
+    val dataPendidikan: MutableLiveData<List<Pendidikan>> get() = _dataPendidikan
+
     private var _dataBahasa = MutableLiveData<List<Bahasa>>()
     val dataBahasa: MutableLiveData<List<Bahasa>> get() = _dataBahasa
 
@@ -48,7 +51,14 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
 
+    private var _isDeletePendidikan = SingleLiveEvent<Boolean>()
+    val isDeletePendidikan: SingleLiveEvent<Boolean> get() = _isDeletePendidikan
+
     private val bearer = "Bearer "+repository.getToken()
+
+    init {
+        _isDeletePendidikan.postValue(false)
+    }
 
     fun getBahasa() {
         _networkStateIndustri.postValue(NetworkState.LOADING)
@@ -263,6 +273,52 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
         )
     }
 
+    fun getPendidikanTalent() {
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getPendidikanTalent(bearer),
+            io = {
+                if (it.status) {
+                    _dataPendidikan.postValue(it.data)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun deletePendidikan(idPendidikanUser: String) {
+        compositeDisposable.route(repository.deletePendidikan(bearer, idPendidikanUser),
+            io = {
+                if (it.status) {
+                    _isDeletePendidikan.postValue(true)
+                    _message.postValue(it.message)
+                } else {
+                    _isDeletePendidikan.postValue(false)
+                    _message.postValue(it.message)
+                }
+            },
+            error = { _, code, http ->
+                _isDeletePendidikan.postValue(false)
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
     fun getEkspektasi() {
         val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
@@ -426,12 +482,11 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
         )
     }
     fun uploadCv(file_cv: MultipartBody.Part) {
-        val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.uploadCv(bearer,file_cv!!),
             io = {
                 if (it.status) {
-                    _message.postValue(it?.message)
+                    _message.postValue(it.message)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
