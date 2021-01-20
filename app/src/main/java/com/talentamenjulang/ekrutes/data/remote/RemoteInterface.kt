@@ -183,4 +183,19 @@ interface RemoteInterface {
         @Header("Authorization") token: String
     ): Observable<ApiListResponse<Pengalaman>>
 
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_ADD_PENGALAMAN)
+    fun addPengalaman(
+        @Header("Authorization") token: String,
+        @Field("id_perusahaan") idPerusahaan: String,
+        @Field("nama_perusahaan") namaPerusahaan: String,
+        @Field("id_posisi") idPosisi: String,
+        @Field("id_struktural") idStruktural: String,
+        @Field("nominal") nominal: String,
+        @Field("deskripsi") deskripsi: String,
+        @Field("mulai_bekerja") mulaiKekerja: String,
+        @Field("berhenti_bekerja") berhentiBekerja: String,
+        @Field("status_kerja") statusKerja: String
+    ): Observable<ApiResponseArray>
+
 }

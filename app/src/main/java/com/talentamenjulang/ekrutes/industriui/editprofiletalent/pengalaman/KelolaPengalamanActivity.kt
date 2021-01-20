@@ -2,6 +2,7 @@ package com.talentamenjulang.ekrutes.industriui.editprofiletalent.pengalaman
 
 import android.os.Bundle
 import com.talentamenjulang.ekrutes.R
+import com.talentamenjulang.ekrutes.utils.Helper.showDatePicker
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import kotlinx.android.synthetic.main.kelola_pengalaman_activity.*
 
@@ -23,6 +24,15 @@ class KelolaPengalamanActivity : BaseActivity(){
         toolbar.setNavigationOnClickListener {
             finish()
         }
+
+        et_tanggalmulai.setOnClickListener {
+            showDatePicker(this, et_tanggalmulai)
+        }
+
+        et_tanggalberhenti.setOnClickListener {
+            showDatePicker(this, et_tanggalberhenti)
+        }
+
     }
 
 }

@@ -32,4 +32,5 @@ object RemoteEndPoint {
     const val ENDPOINT_DEL_LOKASI_HARAPAN = "industry/delete-lokasi-harapan"
     const val ENDPOINT_UPLOAD_CV = "industry/upload-cv"
     const val ENDPOINT_PENGALAMAN = "industry/get-pengalaman"
+    const val ENDPOINT_ADD_PENGALAMAN = "industry/add-pengalaman"
 }

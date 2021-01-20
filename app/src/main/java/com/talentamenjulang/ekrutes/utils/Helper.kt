@@ -1,16 +1,20 @@
 package com.talentamenjulang.ekrutes.utils
 
 import android.app.Activity
+import android.app.DatePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.widget.EditText
 import android.widget.Toast
 import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.google.i18n.phonenumbers.Phonenumber
 import com.talentamenjulang.ekrutes.data.pref.UserSession
 import com.talentamenjulang.ekrutes.generalui.splash.SplashActivity
+import com.talentamenjulang.ekrutes.utils.ext.DateTimeHelper
 import com.talentamenjulang.ekrutes.utils.ext.startActivityWithFade
 import java.net.URLEncoder
+import java.util.*
 
 /**
  * Created by Yudi Kurniyawan on 04/10/2020
@@ -39,6 +43,22 @@ object Helper {
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    fun showDatePicker(context: Context, editText: EditText) {
+        val newCalendar = Calendar.getInstance()
+        val dpd = DatePickerDialog(
+            context,
+            DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+                val newDate = Calendar.getInstance()
+                newDate.set(year, monthOfYear, dayOfMonth)
+                editText.setText(DateTimeHelper.dateFormatDefaultReverse.format(newDate.time))
+            },
+            newCalendar.get(Calendar.YEAR),
+            newCalendar.get(Calendar.MONTH),
+            newCalendar.get(Calendar.DAY_OF_MONTH)
+        )
+        dpd.show()
     }
 
     fun logout(activity: Activity) {
