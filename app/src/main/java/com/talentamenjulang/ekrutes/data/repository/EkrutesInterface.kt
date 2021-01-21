@@ -51,4 +51,19 @@ interface EkrutesInterface {
     fun getInfoPribadi(token: String): Observable<ApiDataResponse<InformasiPribadi>>
     fun getProfileTalent(token: String): Observable<ApiDataResponse<ProfileTalent>>
     fun getDetailLowongan(token: String, id_lowongan: Int): Observable<ApiDataResponse<Loker>>
+    fun getLevelStruktural(token: String): Observable<ApiListResponse<LevelStruktural>>
+    fun getPosisi(token: String, namaPosisi: String): Observable<ApiListResponse<Posisi>>
+    fun getPerusahaan(token: String, namaPerusahaan: String): Observable<ApiListResponse<Perusahaan>>
+    fun addPengalaman(
+        token: String,
+        idPerusahaan: String,
+        namaPerusahaan: String,
+        idPosisi: String,
+        idStruktural: String,
+        nominal: String,
+        deskripsi: String,
+        mulaiKekerja: String,
+        berhentiBekerja: String,
+        statusKerja: String
+    ): Observable<ApiResponseArray>
 }

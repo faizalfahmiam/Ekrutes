@@ -1,6 +1,8 @@
 package com.talentamenjulang.ekrutes.data.remote
 
 import okhttp3.MultipartBody
+import retrofit2.http.Field
+import retrofit2.http.Header
 
 /**
  * Created by Yudi Kurniyawan on 11/01/2021
@@ -48,4 +50,19 @@ class RemoteSource(private val remote: RemoteInterface) {
     fun getInfoPribadi(token: String) = remote.getInfoPribadi(token)
     fun getProfileTalent(token: String) = remote.getProfileTalent(token)
     fun getDetailLowongan(token: String, id_lowongan: Int) = remote.getDetailLowongan(token, id_lowongan)
+    fun getLevelStruktural(token: String) = remote.getLevelStruktural(token)
+    fun getPosisi(token: String, namaPosisi: String) = remote.getPosisi(token, namaPosisi)
+    fun getPerusahaan(token: String, namaPerusahaan: String) = remote.getPerusahaan(token, namaPerusahaan)
+    fun addPengalaman(
+        token: String,
+        idPerusahaan: String,
+        namaPerusahaan: String,
+        idPosisi: String,
+        idStruktural: String,
+        nominal: String,
+        deskripsi: String,
+        mulaiKekerja: String,
+        berhentiBekerja: String,
+        statusKerja: String
+    ) = remote.addPengalaman(token, idPerusahaan, namaPerusahaan, idPosisi, idStruktural, nominal, deskripsi, mulaiKekerja, berhentiBekerja, statusKerja)
 }

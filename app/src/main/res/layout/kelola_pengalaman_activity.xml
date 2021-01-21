@@ -104,7 +104,7 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="8dp"
                 android:fontFamily="@font/baijamjuree_regular"
-                android:hint="@string/str_pilih_jenjang"
+                android:hint="@string/str_pilih_level"
                 android:importantForAutofill="no"
                 android:textColor="@color/md_black_1000"
                 android:textSize="12sp"

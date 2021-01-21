@@ -5,6 +5,8 @@
     android:layout_height="match_parent"
     android:background="@color/md_white_1000"
     android:id="@+id/cl_menu_talent"
+    android:clickable="true"
+    android:focusable="true"
     android:visibility="gone"
     xmlns:tools="http://schemas.android.com/tools">
 

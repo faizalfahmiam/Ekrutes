@@ -234,6 +234,14 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/iv_soft_pengalaman" />
 
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_pengalaman"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/iv_soft_pengalaman" />
+
                 <include
                     android:id="@+id/inc_no_data_pengalaman"
                     layout="@layout/layout_no_data"
@@ -287,6 +295,14 @@
                     app:layout_constraintBottom_toBottomOf="@+id/iv_soft_pendidikan"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/iv_soft_pendidikan" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_pendidikan"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/iv_soft_pendidikan" />
 
                 <include
                     android:id="@+id/inc_no_data_pendidikan"
@@ -342,6 +358,14 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/iv_soft_keahlian" />
 
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_keahlian"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/iv_soft_keahlian" />
+
                 <include
                     android:id="@+id/inc_no_data_keahlian"
                     layout="@layout/layout_no_data"
@@ -395,6 +419,14 @@
                     app:layout_constraintBottom_toBottomOf="@+id/iv_soft_bahasa"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/iv_soft_bahasa" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_bahasa"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/iv_soft_bahasa" />
 
                 <include
                     android:id="@+id/inc_no_data_bahasa"

@@ -1,21 +1,36 @@
 package com.talentamenjulang.ekrutes.industriui.profiletalent
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.talentamenjulang.ekrutes.R
+import com.talentamenjulang.ekrutes.data.model.*
+import com.talentamenjulang.ekrutes.data.remote.NetworkState
 import com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity
+import com.talentamenjulang.ekrutes.industriui.profiletalent.adapter.ProfileBahasaAdapter
+import com.talentamenjulang.ekrutes.industriui.profiletalent.adapter.ProfileKeahlianAdapter
+import com.talentamenjulang.ekrutes.industriui.profiletalent.adapter.ProfilePendidikanAdapter
+import com.talentamenjulang.ekrutes.industriui.profiletalent.adapter.ProfilePengalamanAdapter
 import com.talentamenjulang.ekrutes.utils.base.BaseFragment
+import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
+import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
 import com.talentamenjulang.ekrutes.utils.ext.startActivityWithFade
 import kotlinx.android.synthetic.main.profile_talent_fragment.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
  * Created by Yudi Kurniyawan on 14/01/2021
  */
 class ProfileTalentFragment : BaseFragment() {
+
+    private val viewModel by viewModel<ProfileTalentViewModel>()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -24,16 +39,170 @@ class ProfileTalentFragment : BaseFragment() {
 
     override fun onInit() {
         handleBackPressed()
+        initViewModel()
         initClick()
     }
 
-    private fun initClick(){
+    private fun initClick() {
         iv_back.setOnClickListener {
             findNavController().popBackStack()
         }
         iv_edit.setOnClickListener {
             startActivityWithFade(requireActivity(), EditProfileTalentActivity::class.java)
         }
+    }
+
+    private fun initViewModel() {
+
+        viewModel.profileTalent.observe(this, Observer {
+            if (it != null) {
+                initView(it)
+            }
+        })
+
+        viewModel.message.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                Toast.makeText(activity, it, Toast.LENGTH_SHORT).show()
+            }
+        })
+
+        viewModel.networkStateIndustri.observe(this, Observer {
+            when (it) {
+                NetworkState.LOADING -> {
+                    showProgressDialog(requireContext(), getString(R.string.str_menuunggu))
+                }
+                NetworkState.SUCCESS -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.FAILED -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.ERROR -> {
+                    dismissProgressDialog()
+                }
+                else -> {
+
+                }
+            }
+        })
+
+    }
+
+    @SuppressLint("SetTextI18n")
+    private fun initView(profileTalent: ProfileTalent) {
+        tv_nama.text = profileTalent.infoPribadiProfile.namaLengkap
+        tv_umur.text = profileTalent.infoPribadiProfile.umur + " Tahun"
+        tv_salary.text = "Rp " + profileTalent.infoPribadiProfile.gajiHarapan
+        tv_lokasi.text = profileTalent.infoPribadiProfile.lokasiHarapan
+        tv_nohp.text = profileTalent.infoPribadiProfile.notelpon
+        tv_alamat.text = profileTalent.infoPribadiProfile.alamatLengkap
+        tv_email.text = profileTalent.infoPribadiProfile.email
+
+        if (profileTalent.infoPribadiProfile.posisi != null) {
+            tv_bidang.text = profileTalent.infoPribadiProfile.posisi
+        }
+
+        if (profileTalent.pengalamanProfile.isNotEmpty()) {
+            inc_no_data_pengalaman.visibility = View.GONE
+            initAdapterPengalaman(profileTalent.pengalamanProfile)
+        } else {
+            inc_no_data_pengalaman.visibility = View.VISIBLE
+        }
+
+        if (profileTalent.pendidikanProfile.isNotEmpty()) {
+            inc_no_data_pendidikan.visibility = View.GONE
+            initAdapterPendidikan(profileTalent.pendidikanProfile)
+        } else {
+            inc_no_data_pendidikan.visibility = View.VISIBLE
+        }
+
+        if (profileTalent.keahlianProfile.isNotEmpty()) {
+            inc_no_data_keahlian.visibility = View.GONE
+            initAdapterKeahlian(profileTalent.keahlianProfile)
+        } else {
+            inc_no_data_keahlian.visibility = View.VISIBLE
+        }
+
+        if (profileTalent.bahasaProfile.isNotEmpty()) {
+            inc_no_data_bahasa.visibility = View.GONE
+            initAdapterBahasa(profileTalent.bahasaProfile)
+        } else {
+            inc_no_data_bahasa.visibility = View.VISIBLE
+        }
+
+
+    }
+
+    private fun initAdapterPengalaman(data: List<PengalamanProfile>) {
+        val profilePengalamanAdapter = ProfilePengalamanAdapter(
+            onItemClicked = { _, _ ->
+
+            }
+        )
+
+        profilePengalamanAdapter.setData(data)
+
+        rv_pengalaman.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = profilePengalamanAdapter
+        }
+
+    }
+
+    private fun initAdapterPendidikan(data: List<PendidikanProfile>) {
+        val profilePendidikanAdapter = ProfilePendidikanAdapter(
+            onItemClicked = { _, _ ->
+
+            }
+        )
+
+        profilePendidikanAdapter.setData(data)
+
+        rv_pendidikan.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = profilePendidikanAdapter
+        }
+
+    }
+
+    private fun initAdapterKeahlian(data: List<KeahlianProfile>) {
+        val profileKeahlianAdapter = ProfileKeahlianAdapter(
+            onItemClicked = { _, _ ->
+
+            }
+        )
+
+        profileKeahlianAdapter.setData(data)
+
+        rv_keahlian.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = profileKeahlianAdapter
+        }
+
+    }
+
+    private fun initAdapterBahasa(data: List<BahasaProfile>) {
+        val profileBahasaAdapter = ProfileBahasaAdapter(
+            onItemClicked = { _, _ ->
+
+            }
+        )
+
+        profileBahasaAdapter.setData(data)
+
+        rv_bahasa.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = profileBahasaAdapter
+        }
+
+    }
+
+    private fun initData() {
+        viewModel.getProfileTalent()
     }
 
     private fun handleBackPressed() {
@@ -47,6 +216,7 @@ class ProfileTalentFragment : BaseFragment() {
 
     override fun onResume() {
         super.onResume()
+        initData()
         handleBackPressed()
     }
 }

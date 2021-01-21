@@ -36,6 +36,8 @@ data class InfoPribadiProfile (
     val alamatLengkap : String,
     @SerializedName("kode_pos")
     val kodePos : String,
+    @SerializedName("email")
+    val email : String,
     @SerializedName("notelpon")
     val notelpon : String,
     @SerializedName("url_foto_thumbnail")
@@ -96,8 +98,6 @@ data class PengalamanProfile (
     val namaPerusahaan : String,
     @SerializedName("url_logo")
     val urlLogo : String,
-    @SerializedName("nama_industri")
-    val namaIndustri : String,
-    @SerializedName("nama")
-    val nama : String
+    @SerializedName("posisi_kerja")
+    val posisiKerja : String
 )

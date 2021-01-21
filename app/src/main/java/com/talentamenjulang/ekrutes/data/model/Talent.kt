@@ -92,6 +92,9 @@ data class Pengalaman (
     @SerializedName("jabatan_struktural")
     var jabatanStruktural: String? = null,
 
+    @SerializedName("posisi_kerja")
+    var posisiKerja: String? = null,
+
     @SerializedName("nominal")
     var nominal: String? = null,
 

@@ -211,4 +211,21 @@ interface RemoteInterface {
     @GET(RemoteEndPoint.ENDPOINT_DETAIL_LOWONGAN)
     fun getDetailLowongan(@Header("Authorization") token: String,@Query("id_lowongan")  id_lowongan: Int): Observable<ApiDataResponse<Loker>>
 
+    @GET(RemoteEndPoint.ENDPOINT_LEVEL_STRUKTURAL)
+    fun getLevelStruktural(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<LevelStruktural>>
+
+    @GET(RemoteEndPoint.ENDPOINT_POSISI)
+    fun getPosisi(
+        @Header("Authorization") token: String,
+        @Query("nama_posisi") namaPosisi: String
+    ): Observable<ApiListResponse<Posisi>>
+
+    @GET(RemoteEndPoint.ENDPOINT_PERUSAHAAN)
+    fun getPerusahaan(
+        @Header("Authorization") token: String,
+        @Query("nama_perusahaan") namaPerusahaan: String
+    ): Observable<ApiListResponse<Perusahaan>>
+
 }

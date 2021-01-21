@@ -8,6 +8,7 @@ import android.view.View
 import androidx.activity.OnBackPressedCallback
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.talentamenjulang.ekrutes.R
+import com.talentamenjulang.ekrutes.data.model.ProfileTalent
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import com.talentamenjulang.ekrutes.utils.ext.doExitApp
 import kotlinx.android.synthetic.main.main_industri_activity.*
@@ -78,4 +79,7 @@ class MainIndustriActivity : BaseActivity() {
         onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
     }
 
+    override fun onResume() {
+        super.onResume()
+    }
 }

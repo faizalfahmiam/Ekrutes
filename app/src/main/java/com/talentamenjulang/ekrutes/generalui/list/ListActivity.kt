@@ -9,7 +9,9 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.talentamenjulang.ekrutes.R
+import com.talentamenjulang.ekrutes.data.model.LevelStruktural
 import com.talentamenjulang.ekrutes.data.model.ListData
+import com.talentamenjulang.ekrutes.data.model.Posisi
 import com.talentamenjulang.ekrutes.data.model.ProgramStudi
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import kotlinx.android.synthetic.main.kelola_pendidikan_activity.toolbar
@@ -64,6 +66,8 @@ class ListActivity : BaseActivity() {
     private fun initData() {
         when (type) {
             "programstudi" -> viewModel.getProgramStudi()
+            "levelstruktural" -> viewModel.getLevelStruktural()
+            "posisi" -> viewModel.getPosisi("")
             "jenjangpendidikan" -> initAdapterJenjangPendidikan()
         }
     }
@@ -72,6 +76,18 @@ class ListActivity : BaseActivity() {
         viewModel.dataProgramStudi.observe(this, Observer {
             if (it.isNotEmpty()) {
                 initAdapterProgramStudi(it)
+            }
+        })
+
+        viewModel.dataLevelStruktural.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                initAdapterLevelStruktural(it)
+            }
+        })
+
+        viewModel.dataPosisi.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                initAdapterPosisi(it)
             }
         })
     }
@@ -87,6 +103,116 @@ class ListActivity : BaseActivity() {
 
         for (i in data.indices){
             val datas = ListData(data[i].idProgramStudi, data[i].namaProgramStudi, false)
+            listData.add(datas)
+        }
+
+        listAdapter.setData(listData)
+
+        rv_search.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = listAdapter
+        }
+
+        et_search.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                val listDataSearch: ArrayList<ListData> = ArrayList()
+
+                if (listData.isNotEmpty()) {
+
+                    for (i in listData.indices) {
+                        if (listData[i].text?.toLowerCase(Locale.getDefault())?.contains(s.toString()) as Boolean) {
+                            listDataSearch.add(listData[i])
+                        }
+                    }
+
+                    listAdapter.setData(listDataSearch)
+
+                    rv_search.apply {
+                        layoutManager = LinearLayoutManager(context)
+                        setHasFixedSize(true)
+                        adapter = listAdapter
+                    }
+                }
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+
+            }
+        })
+
+    }
+
+    private fun initAdapterLevelStruktural(data: List<LevelStruktural>) {
+        listAdapter = ListAdapter(onItemClicked = { text, id ->
+            val intent = Intent()
+            intent.putExtra("text", text)
+            intent.putExtra("id", id.toInt())
+            setResult(RESULT_OK, intent)
+            finish()
+        })
+
+        for (i in data.indices){
+            val datas = ListData(data[i].idLevel, data[i].namaLevel, false)
+            listData.add(datas)
+        }
+
+        listAdapter.setData(listData)
+
+        rv_search.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = listAdapter
+        }
+
+        et_search.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                val listDataSearch: ArrayList<ListData> = ArrayList()
+
+                if (listData.isNotEmpty()) {
+
+                    for (i in listData.indices) {
+                        if (listData[i].text?.toLowerCase(Locale.getDefault())?.contains(s.toString()) as Boolean) {
+                            listDataSearch.add(listData[i])
+                        }
+                    }
+
+                    listAdapter.setData(listDataSearch)
+
+                    rv_search.apply {
+                        layoutManager = LinearLayoutManager(context)
+                        setHasFixedSize(true)
+                        adapter = listAdapter
+                    }
+                }
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+
+            }
+        })
+
+    }
+
+    private fun initAdapterPosisi(data: List<Posisi>) {
+        listAdapter = ListAdapter(onItemClicked = { text, id ->
+            val intent = Intent()
+            intent.putExtra("text", text)
+            intent.putExtra("id", id.toInt())
+            setResult(RESULT_OK, intent)
+            finish()
+        })
+
+        for (i in data.indices){
+            val datas = ListData(data[i].idPosisi, data[i].posisi, false)
             listData.add(datas)
         }
 

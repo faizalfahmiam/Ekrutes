@@ -35,4 +35,7 @@ object RemoteEndPoint {
     const val ENDPOINT_PENGALAMAN = "industry/get-pengalaman"
     const val ENDPOINT_ADD_PENGALAMAN = "industry/add-pengalaman"
     const val ENDPOINT_DETAIL_LOWONGAN = "industry/get-detail-lowongan"
+    const val ENDPOINT_LEVEL_STRUKTURAL = "industry/get-level-struktural"
+    const val ENDPOINT_POSISI = "industry/nama-posisi"
+    const val ENDPOINT_PERUSAHAAN = "industry/nama-perusahaan"
 }

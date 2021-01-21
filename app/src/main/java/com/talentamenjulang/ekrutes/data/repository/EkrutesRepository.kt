@@ -70,4 +70,19 @@ class EkrutesRepository constructor(
     override fun getInfoPribadi(token: String): Observable<ApiDataResponse<InformasiPribadi>> = remote.getInfoPribadi(token)
     override fun getProfileTalent(token: String): Observable<ApiDataResponse<ProfileTalent>> = remote.getProfileTalent(token)
     override fun getDetailLowongan(token: String, id_lowongan: Int): Observable<ApiDataResponse<Loker>> = remote.getDetailLowongan(token, id_lowongan)
+    override fun getLevelStruktural(token: String): Observable<ApiListResponse<LevelStruktural>> = remote.getLevelStruktural(token)
+    override fun getPosisi(token: String, namaPosisi: String): Observable<ApiListResponse<Posisi>> = remote.getPosisi(token, namaPosisi)
+    override fun getPerusahaan(token: String, namaPerusahaan: String): Observable<ApiListResponse<Perusahaan>> = remote.getPerusahaan(token, namaPerusahaan)
+    override fun addPengalaman(
+        token: String,
+        idPerusahaan: String,
+        namaPerusahaan: String,
+        idPosisi: String,
+        idStruktural: String,
+        nominal: String,
+        deskripsi: String,
+        mulaiKekerja: String,
+        berhentiBekerja: String,
+        statusKerja: String
+    ): Observable<ApiResponseArray> = remote.addPengalaman(token, idPerusahaan, namaPerusahaan, idPosisi, idStruktural, nominal, deskripsi, mulaiKekerja, berhentiBekerja, statusKerja)
 }

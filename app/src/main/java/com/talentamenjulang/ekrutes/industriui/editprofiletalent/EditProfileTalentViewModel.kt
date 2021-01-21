@@ -48,8 +48,14 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     private var _dataInfoPribadi = MutableLiveData<InformasiPribadi>()
     val dataInfoPribadi: MutableLiveData<InformasiPribadi> get() = _dataInfoPribadi
 
+    private var _dataPerusahaan = SingleLiveEvent<List<Perusahaan>>()
+    val dataPerusahaan: SingleLiveEvent<List<Perusahaan>> get() = _dataPerusahaan
+
     private var _networkStateIndustri = SingleLiveEvent<NetworkState>()
     val networkStateIndustri: SingleLiveEvent<NetworkState> get() = _networkStateIndustri
+
+    private var _networkStatePengalaman = SingleLiveEvent<NetworkState>()
+    val networkStatePengalaman: SingleLiveEvent<NetworkState> get() = _networkStatePengalaman
 
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
@@ -552,4 +558,61 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
             }
         )
     }
+
+    fun getPerusahaan(namaPerusahaan : String) {
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getPerusahaan(bearer, namaPerusahaan),
+            io = {
+                if (it.status) {
+                    _dataPerusahaan.postValue(it.data)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun addPengalaman(
+        idPerusahaan: String,
+        namaPerusahaan: String,
+        idPosisi: String,
+        idStruktural: String,
+        nominal: String,
+        deskripsi: String,
+        mulaiKekerja: String,
+        berhentiBekerja: String,
+        statusKerja: String
+    ){
+        _networkStatePengalaman.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.addPengalaman(bearer, idPerusahaan, namaPerusahaan, idPosisi, idStruktural, nominal, deskripsi, mulaiKekerja, berhentiBekerja, statusKerja),
+            io = {
+                if (it.status) {
+                    _message.postValue(it.message)
+                    _networkStatePengalaman.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStatePengalaman.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStatePengalaman.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
 }

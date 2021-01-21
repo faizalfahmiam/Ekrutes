@@ -37,7 +37,7 @@ class ProfilePengalamanActivity : BaseActivity(){
     }
     private fun setupUI() {
         rv_pengalaman.layoutManager = LinearLayoutManager(this)
-        adapter = PengalamanAdapter(arrayListOf(), viewModel)
+        adapter = PengalamanAdapter(arrayListOf(), viewModel, true)
         rv_pengalaman.adapter = adapter
     }
     private fun renderList(bahasaUser: List<Pengalaman>) {
@@ -81,8 +81,6 @@ class ProfilePengalamanActivity : BaseActivity(){
                 }
             }
         })
-
-        viewModel.getPengalaman()
     }
 
     private fun initClick(){
@@ -94,4 +92,8 @@ class ProfilePengalamanActivity : BaseActivity(){
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.getPengalaman()
+    }
 }

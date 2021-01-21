@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content">
 
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/civ_perusahaan"
@@ -25,7 +25,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/civ_perusahaan"
         app:layout_constraintTop_toTopOf="@+id/civ_perusahaan"
-        tools:text="Android Developer" />
+        tools:text="PT Comtronics System" />
 
     <TextView
         android:id="@+id/tv_posisi"
@@ -36,73 +36,76 @@
         app:layout_constraintEnd_toEndOf="@+id/tv_nama_perusahaan"
         app:layout_constraintStart_toStartOf="@+id/tv_nama_perusahaan"
         app:layout_constraintTop_toBottomOf="@+id/tv_nama_perusahaan"
-        tools:text="PT Comtronics System" />
+        tools:text="Android Developer" />
 
     <TextView
+        android:visibility="gone"
         android:id="@+id/tv_lamabekerja"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="5dp"
         android:drawablePadding="12dp"
-        app:layout_constraintEnd_toEndOf="@+id/tv_posisi"
         android:textColor="@color/colorTextDisabled"
-        app:layout_constraintStart_toStartOf="@+id/tv_posisi"
+        app:layout_constraintEnd_toEndOf="@+id/tv_nama_perusahaan"
+        app:layout_constraintStart_toStartOf="@+id/tv_nama_perusahaan"
         app:layout_constraintTop_toBottomOf="@+id/tv_posisi"
-        tools:text="Lamaran Terkirim" />
+        tools:text="Lama Kerja" />
 
     <TextView
+        android:visibility="gone"
         android:id="@+id/tv_status_bekerja"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:drawablePadding="12dp"
         android:textColor="@color/colorTextDisabled"
-        app:layout_constraintEnd_toEndOf="@+id/tv_posisi"
-        app:layout_constraintStart_toStartOf="@+id/tv_posisi"
+        app:layout_constraintEnd_toEndOf="@+id/tv_nama_perusahaan"
+        app:layout_constraintStart_toStartOf="@+id/tv_nama_perusahaan"
         app:layout_constraintTop_toBottomOf="@+id/tv_lamabekerja"
-        tools:text="100 Kandidat" />
+        tools:text="Level Struktural" />
+
     <TextView
         android:id="@+id/tv_gaji"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="6dp"
         android:textColor="@color/colorTextDisabled"
-        app:layout_constraintEnd_toEndOf="@+id/tv_status_bekerja"
-        app:layout_constraintStart_toStartOf="@+id/tv_status_bekerja"
+        app:layout_constraintEnd_toEndOf="@+id/tv_nama_perusahaan"
+        app:layout_constraintStart_toStartOf="@+id/tv_nama_perusahaan"
         app:layout_constraintTop_toBottomOf="@+id/tv_status_bekerja"
         tools:text="RP 100.00.0" />
+
     <TextView
         android:id="@+id/tv_deskripsi"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        app:layout_constraintEnd_toEndOf="@+id/tv_gaji"
-        app:layout_constraintStart_toStartOf="@+id/tv_gaji"
+        android:layout_marginTop="6dp"
+        app:layout_constraintEnd_toEndOf="@+id/tv_nama_perusahaan"
+        app:layout_constraintStart_toStartOf="@+id/tv_nama_perusahaan"
         app:layout_constraintTop_toBottomOf="@+id/tv_gaji"
-        tools:text="Perusahaan sedang memproses lamaran" />
+        tools:text="Deskripsi Pekerjaan" />
 
     <TextView
-        android:id="@+id/btn_batalkan_lamaran"
-        style="@style/MaterialRoundedBorderPrimaryStyle"
+        android:id="@+id/btn_hapus"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="Hapus"
+        android:text="@string/str_hapus"
         android:textAllCaps="false"
         android:textColor="@color/md_red_900"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/tv_deskripsi"
+        app:layout_constraintEnd_toEndOf="@+id/tv_nama_perusahaan"
+        app:layout_constraintStart_toStartOf="@+id/civ_perusahaan"
         app:layout_constraintTop_toBottomOf="@+id/tv_deskripsi"
         app:strokeColor="@color/colorDarkGrayDisable" />
 
     <View
         android:layout_width="0dp"
         android:layout_height="1dp"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="16dp"
         android:background="@color/colorBackgroundDisable"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btn_batalkan_lamaran" />
+        app:layout_constraintTop_toBottomOf="@id/btn_hapus" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

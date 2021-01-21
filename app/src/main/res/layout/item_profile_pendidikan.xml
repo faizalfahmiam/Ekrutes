@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_pendidikan"
+        style="@style/clickableBorderless"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/civ_pendidikan"
+            android:src="@drawable/ic_img_profil_lowongan"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_kampus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            style="@style/baijamJureeMedSmall"
+            tools:text="Universitas Komputer Indonesia"
+            android:textColor="@color/colorPrimary"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/civ_pendidikan"
+            app:layout_constraintTop_toTopOf="@+id/civ_pendidikan" />
+
+        <TextView
+            android:id="@+id/tv_tahunlulus"
+            style="@style/baijamJureeExtraSmall"
+            android:layout_width="0dp"
+            android:layout_marginTop="5dp"
+            android:layout_height="wrap_content"
+            android:textColor="@color/colorTextDisabled"
+            tools:text="Lulus Februari 2000"
+            app:layout_constraintEnd_toEndOf="@+id/tv_kampus"
+            app:layout_constraintStart_toStartOf="@+id/tv_kampus"
+            app:layout_constraintTop_toBottomOf="@+id/tv_kampus" />
+
+        <TextView
+            android:id="@+id/tv_bidang"
+            style="@style/baijamJureeExtraSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintBottom_toTopOf="@id/tv_hapus"
+            app:layout_constraintEnd_toEndOf="@+id/tv_tahunlulus"
+            app:layout_constraintStart_toStartOf="@+id/tv_tahunlulus"
+            app:layout_constraintTop_toBottomOf="@+id/tv_tahunlulus"
+            tools:text="S1, Teknik Informatika" />
+
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/tv_hapus"
+            style="@style/baijamJureeMedSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:text="@string/str_hapus"
+            android:textColor="@color/colorDanger"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/tv_kampus"
+            app:layout_constraintStart_toStartOf="@+id/civ_pendidikan" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

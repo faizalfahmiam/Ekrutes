@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.editprofiletalent.pengalaman
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,16 +14,24 @@ import kotlinx.android.synthetic.main.item_pengalaman.view.*
 
 class PengalamanAdapter(
     private val bahasanya: ArrayList<Pengalaman>,
-    private val viewModel: EditProfileTalentViewModel
+    private val viewModel: EditProfileTalentViewModel,
+    private val isDelete: Boolean
 ) : RecyclerView.Adapter<PengalamanAdapter.DataViewHolder>() {
 
     class DataViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        fun bind(pengalaman: Pengalaman, viewModel: EditProfileTalentViewModel) {
+        @SuppressLint("SetTextI18n")
+        fun bind(pengalaman: Pengalaman, viewModel: EditProfileTalentViewModel, isDelete: Boolean) {
             itemView.tv_nama_perusahaan.text = pengalaman.namaPerusahaan
-            itemView.tv_posisi.text = pengalaman.jabatanStruktural
-            itemView.tv_gaji.text = pengalaman.nominal
+            itemView.tv_posisi.text = pengalaman.posisiKerja
+            itemView.tv_gaji.text = "Rp ${pengalaman.nominal}"
             itemView.tv_deskripsi.text = pengalaman.deskripsi
+
             itemView.tv_lamabekerja.text = pengalaman.mulaiBekerja+"-"+pengalaman.akhirBekerja
+
+            if (!isDelete){
+                itemView.btn_hapus.visibility = View.GONE
+            }
+
         }
     }
 
@@ -37,7 +46,7 @@ class PengalamanAdapter(
     override fun getItemCount(): Int = bahasanya.size
 
     override fun onBindViewHolder(holder: DataViewHolder, position: Int) =
-        holder.bind(bahasanya[position],viewModel)
+        holder.bind(bahasanya[position],viewModel, isDelete)
 
     fun addData(list: List<Pengalaman>) {
         bahasanya.clear()
