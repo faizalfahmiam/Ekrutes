@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.jobtalent
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -7,8 +8,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.Lowongan
+import com.talentamenjulang.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
 import com.talentamenjulang.ekrutes.utils.CurrencyHelper
 import kotlinx.android.synthetic.main.item_lowongan.view.*
+
 
 class JobAdapter(
     private val lowongan: ArrayList<Lowongan>,
@@ -27,7 +30,9 @@ class JobAdapter(
             var alamat_harapan ="-"
             if(list.size>0) alamat_harapan = list!!.joinToString(",")
             itemView.tv_penempatan.text = alamat_harapan
-            itemView.tv_salary.text = CurrencyHelper.RupiahFormat( low.gajiDari.toString() )+" - "+ CurrencyHelper.RupiahFormat(low.gajiSampai.toString())
+            itemView.tv_salary.text = CurrencyHelper.RupiahFormat(low.gajiDari.toString())+" - "+ CurrencyHelper.RupiahFormat(
+                low.gajiSampai.toString()
+            )
             Glide.with(itemView.civ_perusahaan.context)
                 .load(low.logoPerusahaan)
                 .error(R.drawable.ic_img_profil_lowongan)
@@ -54,6 +59,12 @@ class JobAdapter(
                     isbook = 0
                 }
             }
+            itemView.setOnClickListener {
+                var con = itemView.context
+                val myIntent = Intent(con, DetaiLowonganActivity::class.java)
+                myIntent.putExtra("id_lowongan", low.idLowongan)
+                con.startActivity(myIntent)
+            }
         }
     }
 
@@ -68,7 +79,7 @@ class JobAdapter(
     override fun getItemCount(): Int = lowongan.size
 
     override fun onBindViewHolder(holder: DataViewHolder, position: Int) =
-        holder.bind(lowongan[position],viewModel)
+        holder.bind(lowongan[position], viewModel)
 
     fun addData(list: List<Lowongan>) {
         lowongan.clear()

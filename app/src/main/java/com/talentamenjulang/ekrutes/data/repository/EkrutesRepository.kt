@@ -6,7 +6,6 @@ import com.talentamenjulang.ekrutes.data.pref.PrefSource
 import com.talentamenjulang.ekrutes.data.remote.RemoteSource
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
-import com.talentamenjulang.ekrutes.utils.base.ApiResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
 import io.reactivex.Observable
 import okhttp3.MultipartBody
@@ -70,4 +69,5 @@ class EkrutesRepository constructor(
 
     override fun getInfoPribadi(token: String): Observable<ApiDataResponse<InformasiPribadi>> = remote.getInfoPribadi(token)
     override fun getProfileTalent(token: String): Observable<ApiDataResponse<ProfileTalent>> = remote.getProfileTalent(token)
+    override fun getDetailLowongan(token: String, id_lowongan: Int): Observable<ApiDataResponse<Loker>> = remote.getDetailLowongan(token, id_lowongan)
 }

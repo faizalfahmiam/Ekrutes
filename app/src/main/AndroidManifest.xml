@@ -19,6 +19,7 @@
         android:theme="@style/Theme.Ekrutes"
         android:usesCleartextTraffic="true"
         tools:ignore="AllowBackup,UnusedAttribute">
+        <activity android:name=".industriui.detaillowongan.DetaiLowonganActivity"/>
         <activity android:name=".generalui.list.ListActivity"/>
         <activity android:name=".industriui.editprofiletalent.pengalaman.KelolaPengalamanActivity"/>
         <activity android:name=".industriui.editprofiletalent.pengalaman.ProfilePengalamanActivity"/>

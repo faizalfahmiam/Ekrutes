@@ -208,4 +208,7 @@ interface RemoteInterface {
         @Header("Authorization") token: String
     ): Observable<ApiDataResponse<ProfileTalent>>
 
+    @GET(RemoteEndPoint.ENDPOINT_DETAIL_LOWONGAN)
+    fun getDetailLowongan(@Header("Authorization") token: String,@Query("id_lowongan")  id_lowongan: Int): Observable<ApiDataResponse<Loker>>
+
 }

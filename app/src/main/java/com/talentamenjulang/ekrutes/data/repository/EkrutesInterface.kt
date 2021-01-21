@@ -4,7 +4,6 @@ import com.talentamenjulang.ekrutes.data.model.*
 import com.talentamenjulang.ekrutes.utils.base.ApiDataResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiListResponse
 import com.talentamenjulang.ekrutes.utils.base.ApiResponseArray
-import com.talentamenjulang.ekrutes.utils.base.*
 import io.reactivex.Observable
 import okhttp3.MultipartBody
 
@@ -51,4 +50,5 @@ interface EkrutesInterface {
     fun deletePendidikan(token: String, idUserPendidikan: String): Observable<ApiResponseArray>
     fun getInfoPribadi(token: String): Observable<ApiDataResponse<InformasiPribadi>>
     fun getProfileTalent(token: String): Observable<ApiDataResponse<ProfileTalent>>
+    fun getDetailLowongan(token: String, id_lowongan: Int): Observable<ApiDataResponse<Loker>>
 }

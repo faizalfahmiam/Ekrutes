@@ -1,0 +1,126 @@
+package com.talentamenjulang.ekrutes.industriui.detaillowongan
+
+import android.os.Build
+import android.os.Bundle
+import android.text.Html
+import android.widget.Toast
+import androidx.lifecycle.Observer
+import com.talentamenjulang.ekrutes.App.Companion.context
+import com.talentamenjulang.ekrutes.R
+import com.talentamenjulang.ekrutes.data.model.Loker
+import com.talentamenjulang.ekrutes.data.remote.NetworkState
+import com.talentamenjulang.ekrutes.utils.CurrencyHelper
+import com.talentamenjulang.ekrutes.utils.base.BaseActivity
+import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
+import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
+import kotlinx.android.synthetic.main.detail_lowongan_activity.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
+
+class DetaiLowonganActivity : BaseActivity() {
+    private val viewModel by viewModel<DetailLowonganViewModel>()
+    var idLowongan = 0
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.detail_lowongan_activity)
+    }
+    override fun onInit() {
+        idLowongan = intent.getIntExtra("id_lowongan",0)
+        iv_back.setOnClickListener { finish() }
+        initViewModel()
+    }
+    private fun initViewModel() {
+        viewModel.dataDetail.observe(this, Observer {
+            if (it != null) {
+                setData(it)
+            }
+        })
+        viewModel.message.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
+            }
+        })
+
+        viewModel.networkStateIndustri.observe(this, Observer {
+            when (it) {
+                NetworkState.LOADING -> {
+                    context?.let { it1 ->
+                        showProgressDialog(
+                            it1,
+                            getString(R.string.str_menuunggu)
+                        )
+                    }
+                }
+                NetworkState.SUCCESS -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.FAILED -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.ERROR -> {
+                    dismissProgressDialog()
+                }
+                else -> {
+
+                }
+            }
+        })
+        if(idLowongan!=0) viewModel.getDetailLowongan(idLowongan)
+        else finish()
+    }
+
+    private fun setData(it: Loker) {
+        tv_namaperusahaan.text = it.namaPerusahaan
+        tv_bidangperusahaan.text = it.bidang
+        tv_posisi.text = it.judul
+        tv_kota.text = it.alamat?.size.toString() +" Lokasi Penempatan"
+        tv_salary.text = "Rp "+CurrencyHelper.RupiahFormat( it.gajiDari.toString()) +" - "+ CurrencyHelper.RupiahFormat( it.gajiSampai.toString())
+        tv_waktu_publikasi.text = "Dupublikasi "+it.tanggal
+        tv_deskripsi.text = it.deskripsi
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            tv_deskripsi.text = Html.fromHtml(it.deskripsi, Html.FROM_HTML_MODE_LEGACY)
+        } else
+            tv_deskripsi.text = Html.fromHtml(it.deskripsi)
+        val arrayListPen = ArrayList<String>()
+        for (i in it.pendidikan!!.indices){
+            arrayListPen.add(it.pendidikan!![i].kualifikasi!!+" "+it.pendidikan!![i].namaProgramStudi!!)
+        }
+        tv_pendidikan.text =  arrayListPen.joinToString(",")
+        tv_pengalaman.text = it.minimumPengalaman.toString()+" Tahun"
+        val arrayListKeahlian = ArrayList<String>()
+        for (i in it.keahlian!!.indices){
+            arrayListKeahlian.add(it.keahlian!![i].namaKeahlian!!)
+        }
+        tv_keahlian.text=  arrayListKeahlian.joinToString(",")
+        val arrayListBahasa = ArrayList<String>()
+        for (i in it.bahasa!!.indices){
+            arrayListBahasa.add(it.bahasa!![i].namaBahasa!!)
+        }
+        tv_bahasa.text=  arrayListBahasa.joinToString(",")
+        tv_level.text= it.seniority
+        tv_posisi_kerja.text = ""
+        tv_waktukerja.text = it.workhour
+        tv_pakaian.text =  it.dressCode
+        tv_tipepekerjaan.text = it.tipePekerjaan
+        val arrayListTunjangan = ArrayList<String>()
+        for (i in it.tunjangan!!.indices){
+            arrayListTunjangan.add(it.tunjangan!![i].tunjangan!!)
+        }
+        tv_tunjangan.text=  arrayListTunjangan.joinToString(",")
+        val arrayListLokasi= ArrayList<String>()
+        for (i in it.alamat!!.indices){
+            arrayListLokasi.add(it.alamat!![i].namaKota!!)
+        }
+        tv_lokasi_penempatan.text=  arrayListLokasi.joinToString(",")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            tv_company_deskripsi.text = Html.fromHtml(it.deskripsi, Html.FROM_HTML_MODE_LEGACY)
+        } else
+            tv_company_deskripsi.text = Html.fromHtml(it.deskripsi)
+        tv_industri.text = it.bidang
+        tv_ukuran.text = it.kapasitasPerusahaan.toString()
+        tv_bahasa_digunakan.text=  arrayListBahasa.joinToString(",")
+        tv_situs.text = it.situsPerusahaan
+        tv_telepon.text = it.kontakPerusahaan
+        tv_email.text = it.emailPerusahaan
+        tv_jm_pelamar.text = it.applied.toString()
+    }
+}
