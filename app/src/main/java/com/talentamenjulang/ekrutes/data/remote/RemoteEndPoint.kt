@@ -21,6 +21,7 @@ object RemoteEndPoint {
     const val ENDPOINT_ALL_KEAHLIAN_TALENT = "industry/nama-keahlian"
     const val ENDPOINT_KEAHLIAN_TALENT = "industry/get-keahlian"
     const val ENDPOINT_PENDIDIKAN_TALENT = "industry/get-pendidikan"
+    const val ENDPOINT_PROFILE_TALENT = "industry/get-profile-talent"
     const val ENDPOINT_INFO_TALENT = "industry/get-info-pribadi-talent"
     const val ENDPOINT_EKSPEKTASI_TALENT = "industry/get-ekspektasi"
     const val ENDPOINT_UPDATE_EKSPEKTASI_TALENT = "industry/update-ekspektasi"
@@ -32,4 +33,5 @@ object RemoteEndPoint {
     const val ENDPOINT_DEL_LOKASI_HARAPAN = "industry/delete-lokasi-harapan"
     const val ENDPOINT_UPLOAD_CV = "industry/upload-cv"
     const val ENDPOINT_PENGALAMAN = "industry/get-pengalaman"
+    const val ENDPOINT_ADD_PENGALAMAN = "industry/add-pengalaman"
 }

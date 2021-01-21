@@ -45,6 +45,9 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     private var _dataBahasa = MutableLiveData<List<Bahasa>>()
     val dataBahasa: MutableLiveData<List<Bahasa>> get() = _dataBahasa
 
+    private var _dataInfoPribadi = MutableLiveData<InformasiPribadi>()
+    val dataInfoPribadi: MutableLiveData<InformasiPribadi> get() = _dataInfoPribadi
+
     private var _networkStateIndustri = SingleLiveEvent<NetworkState>()
     val networkStateIndustri: SingleLiveEvent<NetworkState> get() = _networkStateIndustri
 
@@ -503,12 +506,36 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
             }
         )
     }
+
     fun getPengalaman() {
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.getPengalaman(bearer),
             io = {
                 if (it.status) {
                     _pengalaman.postValue(it.data)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun getInfoPribadi() {
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getInfoPribadi(bearer),
+            io = {
+                if (it.status) {
+                    _dataInfoPribadi.postValue(it.data)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
