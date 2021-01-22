@@ -38,4 +38,6 @@ object RemoteEndPoint {
     const val ENDPOINT_LEVEL_STRUKTURAL = "industry/get-level-struktural"
     const val ENDPOINT_POSISI = "industry/nama-posisi"
     const val ENDPOINT_PERUSAHAAN = "industry/nama-perusahaan"
+    const val ENDPOINT_INFO_LAMARAN = "industry/get-info-lamaran"
+    const val ENDPOINT_KIRIM_LAMARAN = "industry/apply-lowongan"
 }

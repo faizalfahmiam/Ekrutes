@@ -85,4 +85,11 @@ class EkrutesRepository constructor(
         berhentiBekerja: String,
         statusKerja: String
     ): Observable<ApiResponseArray> = remote.addPengalaman(token, idPerusahaan, namaPerusahaan, idPosisi, idStruktural, nominal, deskripsi, mulaiKekerja, berhentiBekerja, statusKerja)
+
+    override fun getInfoLamaran(token: String): Observable<ApiDataResponse<infoLamaranUser>> = remote.getInfoLamaran(token)
+    override fun postKirimLamaran(
+        token: String,
+        id_lowongan: Int,
+        keterangan: String
+    ): Observable<ApiResponseArray> = remote.postKirimLamaran(token,id_lowongan,keterangan)
 }

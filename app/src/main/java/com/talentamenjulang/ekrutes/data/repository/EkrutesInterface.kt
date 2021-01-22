@@ -66,4 +66,6 @@ interface EkrutesInterface {
         berhentiBekerja: String,
         statusKerja: String
     ): Observable<ApiResponseArray>
+    fun getInfoLamaran(token: String):Observable<ApiDataResponse<infoLamaranUser>>
+    fun postKirimLamaran(token: String,id_lowongan: Int,keterangan:String): Observable<ApiResponseArray>
 }

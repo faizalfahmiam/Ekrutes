@@ -228,4 +228,16 @@ interface RemoteInterface {
         @Query("nama_perusahaan") namaPerusahaan: String
     ): Observable<ApiListResponse<Perusahaan>>
 
+    @GET(RemoteEndPoint.ENDPOINT_INFO_LAMARAN)
+    fun getInfoLamaran(
+        @Header("Authorization") token: String
+    ): Observable<ApiDataResponse<infoLamaranUser>>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_KIRIM_LAMARAN)
+    fun postKirimLamaran(
+        @Header("Authorization") token: String,
+        @Field("id_lowongan") id_lowongan: Int,
+        @Field("keterangan") keterangan: String
+    ): Observable<ApiResponseArray>
 }

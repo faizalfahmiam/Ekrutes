@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.detaillowongan
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.text.Html
@@ -9,6 +10,7 @@ import com.talentamenjulang.ekrutes.App.Companion.context
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.Loker
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
+import com.talentamenjulang.ekrutes.industriui.kirimlamaran.KirimiLamaranActivity
 import com.talentamenjulang.ekrutes.utils.CurrencyHelper
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
@@ -27,6 +29,11 @@ class DetaiLowonganActivity : BaseActivity() {
         idLowongan = intent.getIntExtra("id_lowongan",0)
         iv_back.setOnClickListener { finish() }
         initViewModel()
+        tv_lamar_sekarang.setOnClickListener {
+            val myIntent = Intent(this, KirimiLamaranActivity::class.java)
+            myIntent.putExtra("id_lowongan", idLowongan)
+            startActivity(myIntent)
+        }
     }
     private fun initViewModel() {
         viewModel.dataDetail.observe(this, Observer {
@@ -112,9 +119,9 @@ class DetaiLowonganActivity : BaseActivity() {
         }
         tv_lokasi_penempatan.text=  arrayListLokasi.joinToString(",")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            tv_company_deskripsi.text = Html.fromHtml(it.deskripsi, Html.FROM_HTML_MODE_LEGACY)
+            tv_company_deskripsi.text = Html.fromHtml(it.deskripsiPerusahaan, Html.FROM_HTML_MODE_LEGACY)
         } else
-            tv_company_deskripsi.text = Html.fromHtml(it.deskripsi)
+            tv_company_deskripsi.text = Html.fromHtml(it.deskripsiPerusahaan)
         tv_industri.text = it.bidang
         tv_ukuran.text = it.kapasitasPerusahaan.toString()
         tv_bahasa_digunakan.text=  arrayListBahasa.joinToString(",")

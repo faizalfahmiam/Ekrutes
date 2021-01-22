@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -925,5 +925,32 @@
                 </LinearLayout>
             </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true"
+        android:background="@color/md_white_1000"
+        android:gravity="center"
+        android:orientation="horizontal">
+        <TextView
+            android:layout_weight="60"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_margin="10dp"
+            style="@style/textblack"
+            android:background="@drawable/bg_rounded_line_blue"
+            android:gravity="center"
+            android:text="Simpan"/>
+        <TextView
+            android:id="@+id/tv_lamar_sekarang"
+            android:layout_weight="40"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_margin="10dp"
+            style="@style/textwhite"
+            android:background="@drawable/bg_rounded_bt"
+            android:gravity="center"
+            android:text="Lamar Sekarang"/>
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </LinearLayout>
+</RelativeLayout>

@@ -1,9 +1,10 @@
 package com.talentamenjulang.ekrutes.data.model
 
+import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 
 
-data class Loker (
+data class Loker(
     @SerializedName("id_lowongan")
 
     var idLowongan: String? = null,
@@ -126,14 +127,14 @@ data class Loker (
 )
 
 
-data class Keahlian_ (
+data class Keahlian_(
     @SerializedName("nama_keahlian")
 
     var namaKeahlian: String? = null
 )
 
 
-data class Pendidikan_ (
+data class Pendidikan_(
     @SerializedName("kualifikasi")
 
     var kualifikasi: String? = null,
@@ -144,22 +145,73 @@ data class Pendidikan_ (
 )
 
 
-data class Tunjangan (
+data class Tunjangan(
     @SerializedName("tunjangan")
 
     var tunjangan: String? = null
 )
 
 
-data class Bahasa_ (
+data class Bahasa_(
     @SerializedName("nama_bahasa")
 
     var namaBahasa: String? = null
 )
 
 
-data class Alamat_ (
+data class Alamat_(
     @SerializedName("nama_kota")
 
     var namaKota: String? = null
+)
+
+
+data class infoLamaranUser (
+    @SerializedName("id_user")
+
+    var idUser: Int? = null,
+
+    @SerializedName("nama_lengkap")
+
+    var namaLengkap: String? = null,
+
+    @SerializedName("email")
+
+    var email: String? = null,
+
+    @SerializedName("jenis_kelamin")
+
+    var jenisKelamin: Int? = null,
+
+    @SerializedName("umur")
+
+    var umur: Int? = null,
+
+    @SerializedName("notelpon")
+
+    var notelpon: String? = null,
+
+    @SerializedName("pendidikan")
+
+    var pendidikan: String? = null,
+
+    @SerializedName("pengalaman")
+
+    var pengalaman: String? = null,
+
+    @SerializedName("gaji")
+
+    var gaji: String? = null,
+
+    @SerializedName("cv")
+
+    var cv: String? = null,
+
+    @SerializedName("url_foto_thumbnail")
+
+    var urlFotoThumbnail: String? = null,
+
+    @SerializedName("url_foto_profile")
+
+    var urlFotoProfile: String? = null
 )

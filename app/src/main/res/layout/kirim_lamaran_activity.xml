@@ -277,6 +277,7 @@
             android:lines="5"
             android:maxLength="100"
             android:maxLines="4"
+            android:imeOptions="actionDone"
             android:padding="16dp"
             android:textColorHint="@color/colorTextDisabled"
             android:textSize="12sp"
