@@ -61,6 +61,43 @@ object Helper {
         dpd.show()
     }
 
+    fun generateBulan(kodeBulan : String) : String{
+        return when(kodeBulan){
+            "01" -> "Jan"
+            "02" -> "Feb"
+            "03" -> "Mar"
+            "04" -> "Apr"
+            "05" -> "Mei"
+            "06" -> "Jun"
+            "07" -> "Jul"
+            "08" -> "Aug"
+            "09" -> "Sep"
+            "10" -> "Okt"
+            "11" -> "Nov"
+            else -> "Des"
+        }
+    }
+
+    fun generateStatusWawancara(status : String) : String{
+        return when(status){
+            "-1" -> "Ditolak"
+            "1" -> "Akan Hadir"
+            else -> "Ganti Jadwal"
+        }
+    }
+
+    fun generateStatusLamaran(status : String) : String{
+        return when(status){
+            "-1" -> "Lamaran ditolak"
+            "0" -> "Lamaran dibatalkan"
+            "1" -> "Lamaran terkirim"
+            "2" -> "Lamaran ditandai"
+            "3" -> "Diundang wawancara"
+            "4" -> "Diundang tes"
+            else -> "Direkrut"
+        }
+    }
+
     fun logout(activity: Activity) {
         UserSession.clearSession()
         Toast.makeText(

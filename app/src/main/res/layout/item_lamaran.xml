@@ -86,6 +86,7 @@
         tools:text="Perusahaan sedang memproses lamaran" />
 
     <com.google.android.material.button.MaterialButton
+        android:visibility="gone"
         android:id="@+id/btn_batalkan_lamaran"
         style="@style/MaterialRoundedBorderPrimaryStyle"
         android:layout_width="wrap_content"

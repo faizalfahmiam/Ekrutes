@@ -240,4 +240,14 @@ interface RemoteInterface {
         @Field("id_lowongan") id_lowongan: Int,
         @Field("keterangan") keterangan: String
     ): Observable<ApiResponseArray>
+
+    @GET(RemoteEndPoint.ENDPOINT_LIST_WAWANCARA)
+    fun getListWawancara(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<ListWawancara>>
+
+    @GET(RemoteEndPoint.ENDPOINT_LIST_LAMARAN)
+    fun getListLamaran(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<ListWawancara>>
 }

@@ -92,4 +92,7 @@ class EkrutesRepository constructor(
         id_lowongan: Int,
         keterangan: String
     ): Observable<ApiResponseArray> = remote.postKirimLamaran(token,id_lowongan,keterangan)
+
+    override fun getListWawancara(token: String): Observable<ApiListResponse<ListWawancara>> = remote.getListWawancara(token)
+    override fun getListLamaran(token: String): Observable<ApiListResponse<ListWawancara>> = remote.getListLamaran(token)
 }

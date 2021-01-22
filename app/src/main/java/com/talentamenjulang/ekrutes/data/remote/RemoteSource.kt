@@ -67,4 +67,6 @@ class RemoteSource(private val remote: RemoteInterface) {
     ) = remote.addPengalaman(token, idPerusahaan, namaPerusahaan, idPosisi, idStruktural, nominal, deskripsi, mulaiKekerja, berhentiBekerja, statusKerja)
     fun getInfoLamaran(token: String) = remote.getInfoLamaran(token)
     fun postKirimLamaran(token: String,idLowongan:Int,keterangan:String) = remote.postKirimLamaran(token,idLowongan,keterangan)
+    fun getListWawancara(token: String) = remote.getListWawancara(token)
+    fun getListLamaran(token: String) = remote.getListLamaran(token)
 }
