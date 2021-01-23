@@ -20,29 +20,97 @@ class EkrutesRepository constructor(
 ) : EkrutesInterface {
     override fun getToken(): String? = pref.getToken()
     override fun setToken(token: String) = pref.setToken(token)
-    override fun postLoginTalent(email: String, password: String): Observable<ApiDataResponse<Token>> = remote.postLoginTalent(email, password)
-    override fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>> = remote.getHomeTalent(token)
-    override fun getJobTalent(token: String): Observable<ApiDataResponse<Job>> = remote.getJobTalent(token)
-    override fun bookJobTalent(token: String, id_lwowongan: String): Observable<ApiResponseArray> = remote.bookJobTalent(token,id_lwowongan)
-    override fun deleteBookJobTalent( token: String, id_lowongan: String ): Observable<ApiResponseArray> = remote.deleteBookJobTalent(token,id_lowongan)
-    override fun searchJobTalent( token: String, nama_judul: String ): Observable<ApiDataResponse<Job>> = remote.searchJobTalent(token,nama_judul)
-    override fun getAllBahasa(token: String): Observable<ApiListResponse<Bahasa>> = remote.getAllBahasa(token)
-    override fun addBahasa( token: String, idref: Int,lisan:Int,tulisan:Int ): Observable<ApiResponseArray> = remote.addBahasa(token,idref,tulisan,lisan)
-    override fun getBahasaUser(token: String): Observable<ApiListResponse<BahasaUser>> = remote.getBahasaUser(token)
-    override fun delBahasaTalent(token: String, id_user_bahasa: Int): Observable<ApiResponseArray> = remote.delBahasaTalent(token,id_user_bahasa)
-    override fun getProgramStudi(token: String): Observable<ApiListResponse<ProgramStudi>> = remote.getProgramStudi(token)
-    override fun getAllKeahlian(token: String): Observable<ApiListResponse<Keahlian>> = remote.getAllKeahlian(token)
-    override fun addKeahlian( token: String, id_keahlian_ref: Int,  score_keahlian: Int): Observable<ApiResponseArray> = remote.addKeahlian(token,id_keahlian_ref,score_keahlian)
-    override fun getKeahlianUser(token: String): Observable<ApiListResponse<KeahlianUser>> = remote.getKeahlianUser(token)
-    override fun delKeahlianTalent(    token: String,id_user_keahlian: Int): Observable<ApiResponseArray> = remote.delKeahlianTalent(token,id_user_keahlian)
-    override fun getProvinsi(token: String): Observable<ApiListResponse<ProvKot>> = remote.getProvinsi(token)
-    override fun getKota(token: String,idprovinsi:Int): Observable<ApiListResponse<ProvKot>> = remote.getKota(token,idprovinsi)
-    override fun getKecamatan(token: String,idkota:Int): Observable<ApiListResponse<ProvKot>> = remote.getKecamatan(token,idkota)
-    override fun updateEkspektasiGaji(token: String, gaji: Int): Observable<ApiResponseArray> = remote.updateEkspektasiGaji(token,gaji)
-    override fun updateEkspektasiLokasi(token: String, idprovinsi: Int,idkota: Int): Observable<ApiResponseArray> = remote.updateEkspektasiLokasi(token,idprovinsi,idkota)
-    override fun getEkspektasiTalent(token: String): Observable<ApiDataResponse<Ekspektasi>> = remote.getEkspektasiTalent(token)
-    override fun delLokasiHarapan(token: String,id_user_lokasi_harapan: Int ): Observable<ApiResponseArray> = remote.delLokasiHarapan(token,id_user_lokasi_harapan)
-    override fun uploadCv( token: String,file_cv: MultipartBody.Part): Observable<ApiResponseArray> = remote.uploadCv(token,file_cv)!!
+    override fun postLoginTalent(
+        email: String,
+        password: String
+    ): Observable<ApiDataResponse<Token>> = remote.postLoginTalent(email, password)
+
+    override fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>> =
+        remote.getHomeTalent(token)
+
+    override fun getJobTalent(token: String): Observable<ApiDataResponse<Job>> =
+        remote.getJobTalent(token)
+
+    override fun bookJobTalent(token: String, id_lwowongan: String): Observable<ApiResponseArray> =
+        remote.bookJobTalent(token, id_lwowongan)
+
+    override fun deleteBookJobTalent(
+        token: String,
+        id_lowongan: String
+    ): Observable<ApiResponseArray> = remote.deleteBookJobTalent(token, id_lowongan)
+
+    override fun searchJobTalent(
+        token: String,
+        nama_judul: String
+    ): Observable<ApiDataResponse<Job>> = remote.searchJobTalent(token, nama_judul)
+
+    override fun getAllBahasa(token: String): Observable<ApiListResponse<Bahasa>> =
+        remote.getAllBahasa(token)
+
+    override fun addBahasa(
+        token: String,
+        idref: Int,
+        lisan: Int,
+        tulisan: Int
+    ): Observable<ApiResponseArray> = remote.addBahasa(token, idref, tulisan, lisan)
+
+    override fun getBahasaUser(token: String): Observable<ApiListResponse<BahasaUser>> =
+        remote.getBahasaUser(token)
+
+    override fun delBahasaTalent(token: String, id_user_bahasa: Int): Observable<ApiResponseArray> =
+        remote.delBahasaTalent(token, id_user_bahasa)
+
+    override fun getProgramStudi(token: String): Observable<ApiListResponse<ProgramStudi>> =
+        remote.getProgramStudi(token)
+
+    override fun getAllKeahlian(token: String): Observable<ApiListResponse<Keahlian>> =
+        remote.getAllKeahlian(token)
+
+    override fun addKeahlian(
+        token: String,
+        id_keahlian_ref: Int,
+        score_keahlian: Int
+    ): Observable<ApiResponseArray> = remote.addKeahlian(token, id_keahlian_ref, score_keahlian)
+
+    override fun getKeahlianUser(token: String): Observable<ApiListResponse<KeahlianUser>> =
+        remote.getKeahlianUser(token)
+
+    override fun delKeahlianTalent(
+        token: String,
+        id_user_keahlian: Int
+    ): Observable<ApiResponseArray> = remote.delKeahlianTalent(token, id_user_keahlian)
+
+    override fun getProvinsi(token: String): Observable<ApiListResponse<ProvKot>> =
+        remote.getProvinsi(token)
+
+    override fun getKota(token: String, idprovinsi: Int): Observable<ApiListResponse<ProvKot>> =
+        remote.getKota(token, idprovinsi)
+
+    override fun getKecamatan(token: String, idkota: Int): Observable<ApiListResponse<ProvKot>> =
+        remote.getKecamatan(token, idkota)
+
+    override fun updateEkspektasiGaji(token: String, gaji: Int): Observable<ApiResponseArray> =
+        remote.updateEkspektasiGaji(token, gaji)
+
+    override fun updateEkspektasiLokasi(
+        token: String,
+        idprovinsi: Int,
+        idkota: Int
+    ): Observable<ApiResponseArray> = remote.updateEkspektasiLokasi(token, idprovinsi, idkota)
+
+    override fun getEkspektasiTalent(token: String): Observable<ApiDataResponse<Ekspektasi>> =
+        remote.getEkspektasiTalent(token)
+
+    override fun delLokasiHarapan(
+        token: String,
+        id_user_lokasi_harapan: Int
+    ): Observable<ApiResponseArray> = remote.delLokasiHarapan(token, id_user_lokasi_harapan)
+
+    override fun uploadCv(
+        token: String,
+        file_cv: MultipartBody.Part
+    ): Observable<ApiResponseArray> = remote.uploadCv(token, file_cv)!!
+
     override fun addPendidikan(
         token: String,
         idProgramStudiRef: String,
@@ -59,20 +127,39 @@ class EkrutesRepository constructor(
         ipkDiperoleh
     )
 
-    override fun getPengalaman(token: String): Observable<ApiListResponse<Pengalaman>> = remote.getPengalaman(token)
-    override fun getPendidikanTalent(token: String): Observable<ApiListResponse<Pendidikan>> = remote.getPendidikanTalent(token)
+    override fun getPengalaman(token: String): Observable<ApiListResponse<Pengalaman>> =
+        remote.getPengalaman(token)
+
+    override fun getPendidikanTalent(token: String): Observable<ApiListResponse<Pendidikan>> =
+        remote.getPendidikanTalent(token)
 
     override fun deletePendidikan(
         token: String,
         idUserPendidikan: String
     ): Observable<ApiResponseArray> = remote.deletePendidikan(token, idUserPendidikan)
 
-    override fun getInfoPribadi(token: String): Observable<ApiDataResponse<InformasiPribadi>> = remote.getInfoPribadi(token)
-    override fun getProfileTalent(token: String): Observable<ApiDataResponse<ProfileTalent>> = remote.getProfileTalent(token)
-    override fun getDetailLowongan(token: String, id_lowongan: Int): Observable<ApiDataResponse<Loker>> = remote.getDetailLowongan(token, id_lowongan)
-    override fun getLevelStruktural(token: String): Observable<ApiListResponse<LevelStruktural>> = remote.getLevelStruktural(token)
-    override fun getPosisi(token: String, namaPosisi: String): Observable<ApiListResponse<Posisi>> = remote.getPosisi(token, namaPosisi)
-    override fun getPerusahaan(token: String, namaPerusahaan: String): Observable<ApiListResponse<Perusahaan>> = remote.getPerusahaan(token, namaPerusahaan)
+    override fun getInfoPribadi(token: String): Observable<ApiDataResponse<InformasiPribadi>> =
+        remote.getInfoPribadi(token)
+
+    override fun getProfileTalent(token: String): Observable<ApiDataResponse<ProfileTalent>> =
+        remote.getProfileTalent(token)
+
+    override fun getDetailLowongan(
+        token: String,
+        id_lowongan: Int
+    ): Observable<ApiDataResponse<Loker>> = remote.getDetailLowongan(token, id_lowongan)
+
+    override fun getLevelStruktural(token: String): Observable<ApiListResponse<LevelStruktural>> =
+        remote.getLevelStruktural(token)
+
+    override fun getPosisi(token: String, namaPosisi: String): Observable<ApiListResponse<Posisi>> =
+        remote.getPosisi(token, namaPosisi)
+
+    override fun getPerusahaan(
+        token: String,
+        namaPerusahaan: String
+    ): Observable<ApiListResponse<Perusahaan>> = remote.getPerusahaan(token, namaPerusahaan)
+
     override fun addPengalaman(
         token: String,
         idPerusahaan: String,
@@ -84,15 +171,32 @@ class EkrutesRepository constructor(
         mulaiKekerja: String,
         berhentiBekerja: String,
         statusKerja: String
-    ): Observable<ApiResponseArray> = remote.addPengalaman(token, idPerusahaan, namaPerusahaan, idPosisi, idStruktural, nominal, deskripsi, mulaiKekerja, berhentiBekerja, statusKerja)
+    ): Observable<ApiResponseArray> = remote.addPengalaman(
+        token,
+        idPerusahaan,
+        namaPerusahaan,
+        idPosisi,
+        idStruktural,
+        nominal,
+        deskripsi,
+        mulaiKekerja,
+        berhentiBekerja,
+        statusKerja
+    )
 
-    override fun getInfoLamaran(token: String): Observable<ApiDataResponse<infoLamaranUser>> = remote.getInfoLamaran(token)
+    override fun getInfoLamaran(token: String): Observable<ApiDataResponse<infoLamaranUser>> =
+        remote.getInfoLamaran(token)
+
     override fun postKirimLamaran(
         token: String,
         id_lowongan: Int,
         keterangan: String
-    ): Observable<ApiResponseArray> = remote.postKirimLamaran(token,id_lowongan,keterangan)
+    ): Observable<ApiResponseArray> = remote.postKirimLamaran(token, id_lowongan, keterangan)
 
-    override fun getListWawancara(token: String): Observable<ApiListResponse<ListWawancara>> = remote.getListWawancara(token)
-    override fun getListLamaran(token: String): Observable<ApiListResponse<ListWawancara>> = remote.getListLamaran(token)
+    override fun getListWawancara(token: String): Observable<ApiListResponse<ListWawancara>> =
+        remote.getListWawancara(token)
+
+    override fun getListLamaran(token: String): Observable<ApiListResponse<ListLamaran>> = remote.getListLamaran(token)
+
+
 }

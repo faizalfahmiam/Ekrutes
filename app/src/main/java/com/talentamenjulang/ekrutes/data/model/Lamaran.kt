@@ -21,6 +21,8 @@ data class ListLamaran(
     val process : String,
     @SerializedName("tgl_apply")
     val tglApply : String,
-    @SerializedName("status")
-    val status : String
+    @SerializedName("status_aktif")
+    val statusAktif : String,
+    @SerializedName("status_lamaran")
+    val statusLamaran : String
 )

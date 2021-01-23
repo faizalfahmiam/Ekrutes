@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.lamarantalent
 
+import com.talentamenjulang.ekrutes.data.model.ListLamaran
 import com.talentamenjulang.ekrutes.data.model.ListWawancara
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
 import com.talentamenjulang.ekrutes.data.repository.EkrutesRepository
@@ -19,8 +20,8 @@ class LamaranViewModel (private val repository: EkrutesRepository) : BaseViewMod
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
 
-    private var _dataLamaran = SingleLiveEvent<List<ListWawancara>>()
-    val dataLamaran: SingleLiveEvent<List<ListWawancara>> get() = _dataLamaran
+    private var _dataLamaran = SingleLiveEvent<List<ListLamaran>>()
+    val dataLamaran: SingleLiveEvent<List<ListLamaran>> get() = _dataLamaran
 
     private val token = "Bearer "+repository.getToken()
 

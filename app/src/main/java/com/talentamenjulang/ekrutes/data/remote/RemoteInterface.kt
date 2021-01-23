@@ -249,5 +249,5 @@ interface RemoteInterface {
     @GET(RemoteEndPoint.ENDPOINT_LIST_LAMARAN)
     fun getListLamaran(
         @Header("Authorization") token: String
-    ): Observable<ApiListResponse<ListWawancara>>
+    ): Observable<ApiListResponse<ListLamaran>>
 }

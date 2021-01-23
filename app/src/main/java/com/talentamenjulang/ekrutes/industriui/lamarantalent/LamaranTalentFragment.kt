@@ -8,13 +8,19 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.talentamenjulang.ekrutes.R
+import com.talentamenjulang.ekrutes.data.model.ListLamaran
+import com.talentamenjulang.ekrutes.data.model.ListWawancara
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
+import com.talentamenjulang.ekrutes.industriui.wawancaratalent.WawancaraAdapter
 import com.talentamenjulang.ekrutes.utils.base.BaseFragment
 import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
 import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
+import kotlinx.android.synthetic.main.lamaran_talent_fragment.*
 import kotlinx.android.synthetic.main.lamaran_talent_fragment.inc_no_data
 import kotlinx.android.synthetic.main.lamaran_talent_fragment.toolbar
+import kotlinx.android.synthetic.main.wawancara_talent_fragment.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
@@ -32,6 +38,7 @@ class LamaranTalentFragment : BaseFragment() {
 
     override fun onInit() {
         handleBackPressed()
+        initViewModel()
         initToolbarClick()
     }
 
@@ -51,7 +58,7 @@ class LamaranTalentFragment : BaseFragment() {
         viewModel.dataLamaran.observe(this, Observer {
             if (it.isNotEmpty()){
                 inc_no_data.visibility = View.GONE
-                //initAdapterLamaran(it)
+                initAdapterLamaran(it)
             }else{
                 inc_no_data.visibility = View.VISIBLE
             }
@@ -80,6 +87,22 @@ class LamaranTalentFragment : BaseFragment() {
 
     private fun initData() {
         viewModel.getListLamaran()
+    }
+
+    private fun initAdapterLamaran(data: List<ListLamaran>) {
+        val lamaranAdapter = LamaranAdapter(
+            onItemClicked = { _, _ ->
+
+            }
+        )
+
+        lamaranAdapter.setData(data)
+
+        rv_lamaran.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = lamaranAdapter
+        }
     }
 
     private fun handleBackPressed() {
