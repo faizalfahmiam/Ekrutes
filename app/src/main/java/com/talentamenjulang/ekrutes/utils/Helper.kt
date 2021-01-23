@@ -10,6 +10,7 @@ import android.widget.Toast
 import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.google.i18n.phonenumbers.Phonenumber
 import com.talentamenjulang.ekrutes.data.pref.UserSession
+import com.talentamenjulang.ekrutes.generalui.onboarding.OnBoardingActivity
 import com.talentamenjulang.ekrutes.generalui.splash.SplashActivity
 import com.talentamenjulang.ekrutes.utils.ext.DateTimeHelper
 import com.talentamenjulang.ekrutes.utils.ext.startActivityWithFade
@@ -105,7 +106,7 @@ object Helper {
             "Sesi anda telah habis, silahkan login kembali",
             Toast.LENGTH_SHORT
         ).show()
-        startActivityWithFade(activity, SplashActivity::class.java)
+        startActivityWithFade(activity, OnBoardingActivity::class.java)
         activity.finish()
     }
 }

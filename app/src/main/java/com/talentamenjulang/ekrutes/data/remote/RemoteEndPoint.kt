@@ -5,7 +5,8 @@ package com.talentamenjulang.ekrutes.data.remote
  */
 object RemoteEndPoint {
     //Auth Talent
-    const val ENDPOINT_LOGIN = "industry/login-talent"
+    const val ENDPOINT_LOGIN = "industry/login"
+    const val ENDPOINT_REGISTER_TALENT = "register-talent"
     const val ENDPOINT_PROVINSI = "industry/get-provinsi"
     const val ENDPOINT_KOTA = "industry/get-kota"
     const val ENDPOINT_KECAMATAN = "industry/get-kecamatan"
@@ -42,4 +43,5 @@ object RemoteEndPoint {
     const val ENDPOINT_KIRIM_LAMARAN = "industry/apply-lowongan"
     const val ENDPOINT_LIST_WAWANCARA = "industry/get-undangan-wawancara"
     const val ENDPOINT_LIST_LAMARAN = "industry/get-list-lamaran"
+    const val ENDPOINT_BATALKAN_LAMARAN = "industry/batalkan-lamaran"
 }

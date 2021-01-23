@@ -23,7 +23,14 @@ class LamaranViewModel (private val repository: EkrutesRepository) : BaseViewMod
     private var _dataLamaran = SingleLiveEvent<List<ListLamaran>>()
     val dataLamaran: SingleLiveEvent<List<ListLamaran>> get() = _dataLamaran
 
+    private var _isUpdate = SingleLiveEvent<Boolean>()
+    val isUpdate: SingleLiveEvent<Boolean> get() = _isUpdate
+
     private val token = "Bearer "+repository.getToken()
+
+    init {
+        _isUpdate.postValue(false)
+    }
 
     fun getListLamaran() {
         _networkState.postValue(NetworkState.LOADING)
@@ -31,6 +38,30 @@ class LamaranViewModel (private val repository: EkrutesRepository) : BaseViewMod
             io = {
                 if (it.status) {
                     _dataLamaran.postValue(it.data)
+                    _networkState.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkState.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkState.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun postBatalkanLamaran(idApply: String) {
+        _networkState.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.postBatalkanLamaran(token, idApply),
+            io = {
+                if (it.status) {
+                    _isUpdate.postValue(true)
+                    _message.postValue(it.message)
                     _networkState.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)

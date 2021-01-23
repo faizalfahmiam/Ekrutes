@@ -8,4 +8,8 @@ class PrefSource {
     fun setToken(token: String) {
         UserSession.keyToken = token
     }
+    fun getName() : String? = UserSession.keyName
+    fun setName(name: String) {
+        UserSession.keyName = name
+    }
 }

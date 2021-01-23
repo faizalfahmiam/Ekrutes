@@ -20,6 +20,10 @@ class EkrutesRepository constructor(
 ) : EkrutesInterface {
     override fun getToken(): String? = pref.getToken()
     override fun setToken(token: String) = pref.setToken(token)
+    override fun getName(): String? = pref.getName()
+
+    override fun setName(name: String) = pref.setName(name)
+
     override fun postLoginTalent(
         email: String,
         password: String
@@ -196,7 +200,20 @@ class EkrutesRepository constructor(
     override fun getListWawancara(token: String): Observable<ApiListResponse<ListWawancara>> =
         remote.getListWawancara(token)
 
-    override fun getListLamaran(token: String): Observable<ApiListResponse<ListLamaran>> = remote.getListLamaran(token)
+    override fun getListLamaran(token: String): Observable<ApiListResponse<ListLamaran>> =
+        remote.getListLamaran(token)
+
+    override fun postBatalkanLamaran(token: String, idApply: String): Observable<ApiResponseArray> =
+        remote.postBatalkanLamaran(token, idApply)
+
+    override fun postRegisterTalent(
+        namaDepan: String,
+        namaBelakang: String,
+        noTelepon: String,
+        password: String,
+        email: String
+    ): Observable<ApiResponseArray> =
+        remote.postRegisterTalent(namaDepan, namaBelakang, noTelepon, password, email)
 
 
 }

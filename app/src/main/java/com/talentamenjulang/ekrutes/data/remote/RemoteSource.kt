@@ -69,4 +69,12 @@ class RemoteSource(private val remote: RemoteInterface) {
     fun postKirimLamaran(token: String,idLowongan:Int,keterangan:String) = remote.postKirimLamaran(token,idLowongan,keterangan)
     fun getListWawancara(token: String) = remote.getListWawancara(token)
     fun getListLamaran(token: String) = remote.getListLamaran(token)
+    fun postBatalkanLamaran(token: String, idApply:String) = remote.postBatalkanLamaran(token, idApply)
+    fun postRegisterTalent(
+        namaDepan: String,
+        namaBelakang: String,
+        noTelepon: String,
+        password: String,
+       email: String
+    ) = remote.postRegisterTalent(namaDepan, namaBelakang, noTelepon, password, email)
 }

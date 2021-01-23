@@ -49,6 +49,13 @@ class LamaranTalentFragment : BaseFragment() {
     }
 
     private fun initViewModel() {
+        viewModel.isUpdate.observe(this, Observer {
+            if (it) {
+                viewModel.isUpdate.postValue(false)
+                initData()
+            }
+        })
+
         viewModel.message.observe(this, Observer {
             if (it.isNotEmpty()) {
                 Toast.makeText(activity, it, Toast.LENGTH_SHORT).show()
@@ -91,8 +98,8 @@ class LamaranTalentFragment : BaseFragment() {
 
     private fun initAdapterLamaran(data: List<ListLamaran>) {
         val lamaranAdapter = LamaranAdapter(
-            onItemClicked = { _, _ ->
-
+            onItemClicked = { lamaran, _ ->
+                viewModel.postBatalkanLamaran(lamaran.idApply)
             }
         )
 

@@ -137,7 +137,7 @@ class LamaranAdapter(
                     }
                 }
                 
-                itemView.setOnClickListener {
+                btn_batalkan_lamaran.setOnClickListener {
                     onItemClicked(lamaran, position)
                 }
 
