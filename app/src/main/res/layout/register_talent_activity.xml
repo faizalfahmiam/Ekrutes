@@ -147,7 +147,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/str_masukkan_kode_referal"
-            android:visibility="visible"
+            android:visibility="invisible"
             app:cornerRadius="10dp"
             app:elevation="1dp"
             android:textColor="@color/md_black_1000"

@@ -77,7 +77,7 @@ interface EkrutesInterface {
         namaDepan: String,
         namaBelakang: String,
         noTelepon: String,
-        password: String,
-        email: String
+        email: String,
+        password: String
     ): Observable<ApiResponseArray>
 }

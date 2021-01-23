@@ -74,7 +74,7 @@ class RemoteSource(private val remote: RemoteInterface) {
         namaDepan: String,
         namaBelakang: String,
         noTelepon: String,
-        password: String,
-       email: String
-    ) = remote.postRegisterTalent(namaDepan, namaBelakang, noTelepon, password, email)
+        email: String,
+       password: String
+    ) = remote.postRegisterTalent(namaDepan, namaBelakang, noTelepon, email, password)
 }

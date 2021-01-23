@@ -26,8 +26,8 @@ interface RemoteInterface {
         @Field("nama_depan") namaDepan: String,
         @Field("nama_belakang") namaBelakang: String,
         @Field("no_telepon") noTelepon: String,
-        @Field("email") password: String,
-        @Field("password") email: String
+        @Field("email") email: String,
+        @Field("password") password: String
     ): Observable<ApiResponseArray>
 
     @GET(RemoteEndPoint.ENDPOINT_HOME_TALENT)

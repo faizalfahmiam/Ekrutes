@@ -6,7 +6,7 @@ package com.talentamenjulang.ekrutes.data.remote
 object RemoteEndPoint {
     //Auth Talent
     const val ENDPOINT_LOGIN = "industry/login"
-    const val ENDPOINT_REGISTER_TALENT = "register-talent"
+    const val ENDPOINT_REGISTER_TALENT = "industry/register-talent"
     const val ENDPOINT_PROVINSI = "industry/get-provinsi"
     const val ENDPOINT_KOTA = "industry/get-kota"
     const val ENDPOINT_KECAMATAN = "industry/get-kecamatan"

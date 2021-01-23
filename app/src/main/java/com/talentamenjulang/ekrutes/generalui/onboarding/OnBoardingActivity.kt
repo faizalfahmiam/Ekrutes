@@ -1,6 +1,7 @@
 package com.talentamenjulang.ekrutes.generalui.onboarding
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -10,6 +11,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
 import com.talentamenjulang.ekrutes.industriui.mainindustri.MainIndustriActivity
+import com.talentamenjulang.ekrutes.industriui.registertalent.RegisterTalentActivity
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import com.talentamenjulang.ekrutes.utils.ext.*
 import io.reactivex.disposables.CompositeDisposable
@@ -82,6 +84,10 @@ class OnBoardingActivity : BaseActivity() {
         }
         btn_login.setOnClickListener {
             bottomSheetBehavior.expand(compositeDisposable)
+        }
+        btn_buatakun_talent.setOnClickListener {
+            val intent = Intent(this, RegisterTalentActivity::class.java)
+            startActivity(intent)
         }
         btn_masuk.setOnClickListener {
             postLoginTalent()
