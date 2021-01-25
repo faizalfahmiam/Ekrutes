@@ -16,6 +16,9 @@ class DetailWawancaraViewModel(private val repository: EkrutesRepository) : Base
     private var _networkStateIndustri = SingleLiveEvent<NetworkState>()
     val networkStateIndustri: SingleLiveEvent<NetworkState> get() = _networkStateIndustri
 
+    private var _networkStateRespon = SingleLiveEvent<NetworkState>()
+    val networkStateRespon: SingleLiveEvent<NetworkState> get() = _networkStateRespon
+
     private var _dataDetailWawancara = SingleLiveEvent<DetailWawancara>()
     val dataDetailWawancara: SingleLiveEvent<DetailWawancara> get() = _dataDetailWawancara
 
@@ -25,9 +28,11 @@ class DetailWawancaraViewModel(private val repository: EkrutesRepository) : Base
     private val token = "Bearer " + repository.getToken()
 
     fun getDetailWawancara(idUndangan: String) {
+        _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.getDetailWawancara(token, idUndangan),
             io = {
                 if (it.status) {
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
                     _dataDetailWawancara.postValue(it.data)
                 } else {
                     _message.postValue(it.message)
@@ -46,19 +51,19 @@ class DetailWawancaraViewModel(private val repository: EkrutesRepository) : Base
     }
 
     fun postResponseWawancara(idUndangan: String, kodeJawaban: String, keterangan: String, reschedule: String) {
-        _networkStateIndustri.postValue(NetworkState.LOADING)
+        _networkStateRespon.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.postResponseWawancara(token, idUndangan, kodeJawaban, keterangan, reschedule),
             io = {
                 if (it.status) {
                     _message.postValue(it.message)
-                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                    _networkStateRespon.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
-                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                    _networkStateRespon.postValue(NetworkState.FAILED)
                 }
             },
             error = { _, code, http ->
-                _networkStateIndustri.postValue(NetworkState.ERROR)
+                _networkStateRespon.postValue(NetworkState.ERROR)
                 if (code == 400) {
                     val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
                     val userMessage: String = jsonObject.getString("error")

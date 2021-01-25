@@ -2,6 +2,7 @@ package com.talentamenjulang.ekrutes.industriui.detailwawancara
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
@@ -25,7 +26,7 @@ class DetailWawancaraActivity : BaseActivity() {
 
     private val viewModel by viewModel<DetailWawancaraViewModel>()
     private lateinit var idUndangan: String
-    private lateinit var statusUndangan: String
+    private var statusUndangan: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -71,6 +72,25 @@ class DetailWawancaraActivity : BaseActivity() {
                 }
                 NetworkState.SUCCESS -> {
                     dismissProgressDialog()
+                }
+                NetworkState.FAILED -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.ERROR -> {
+                    dismissProgressDialog()
+                }
+                else -> {
+
+                }
+            }
+        })
+        viewModel.networkStateRespon.observe(this, Observer {
+            when (it) {
+                NetworkState.LOADING -> {
+                    showProgressDialog(this, getString(R.string.str_menuunggu))
+                }
+                NetworkState.SUCCESS -> {
+                    dismissProgressDialog()
                     finish()
                 }
                 NetworkState.FAILED -> {
@@ -85,47 +105,56 @@ class DetailWawancaraActivity : BaseActivity() {
             }
         })
 
+
     }
 
     @SuppressLint("SetTextI18n")
     private fun initView(data: DetailWawancara) {
 
-        tv_status.text = generateStatusWawancara(statusUndangan)
+        if (statusUndangan != null) {
+            cl_status.visibility = View.VISIBLE
+            btn_tanggapi.visibility = View.GONE
+            tv_status.text = generateStatusWawancara(statusUndangan as String)
 
-        when (statusUndangan) {
-            "-1" -> {
-                val img = AppCompatResources.getDrawable(this, R.drawable.icon_lamaran_ditolak)
-                tv_status.setCompoundDrawablesWithIntrinsicBounds(
-                    img,
-                    null,
-                    null,
-                    null
-                )
-                cl_status.setBackgroundResource(R.drawable.bg_rounded_tolak)
-                tv_status.setTextColor(ContextCompat.getColor(this, R.color.colorLineDanger))
+            when (statusUndangan) {
+                "-1" -> {
+                    val img = AppCompatResources.getDrawable(this, R.drawable.icon_lamaran_ditolak)
+                    tv_status.setCompoundDrawablesWithIntrinsicBounds(
+                        img,
+                        null,
+                        null,
+                        null
+                    )
+                    cl_status.setBackgroundResource(R.drawable.bg_rounded_tolak)
+                    tv_status.setTextColor(ContextCompat.getColor(this, R.color.colorLineDanger))
+                }
+                "1" -> {
+                    val img =
+                        AppCompatResources.getDrawable(this, R.drawable.icon_check_circle_green)
+                    tv_status.setCompoundDrawablesWithIntrinsicBounds(
+                        img,
+                        null,
+                        null,
+                        null
+                    )
+                    cl_status.setBackgroundResource(R.drawable.bg_rounded_sukses)
+                    tv_status.setTextColor(ContextCompat.getColor(this, R.color.colorLineSukses))
+                }
+                else -> {
+                    val img = AppCompatResources.getDrawable(this, R.drawable.icon_ganti_jadwal)
+                    tv_status.setCompoundDrawablesWithIntrinsicBounds(
+                        img,
+                        null,
+                        null,
+                        null
+                    )
+                    cl_status.setBackgroundResource(R.drawable.bg_rounded_warning)
+                    tv_status.setTextColor(ContextCompat.getColor(this, R.color.colorLineWarning))
+                }
             }
-            "1" -> {
-                val img = AppCompatResources.getDrawable(this, R.drawable.icon_check_circle_green)
-                tv_status.setCompoundDrawablesWithIntrinsicBounds(
-                    img,
-                    null,
-                    null,
-                    null
-                )
-                cl_status.setBackgroundResource(R.drawable.bg_rounded_sukses)
-                tv_status.setTextColor(ContextCompat.getColor(this, R.color.colorLineSukses))
-            }
-            else -> {
-                val img = AppCompatResources.getDrawable(this, R.drawable.icon_ganti_jadwal)
-                tv_status.setCompoundDrawablesWithIntrinsicBounds(
-                    img,
-                    null,
-                    null,
-                    null
-                )
-                cl_status.setBackgroundResource(R.drawable.bg_rounded_warning)
-                tv_status.setTextColor(ContextCompat.getColor(this, R.color.colorLineWarning))
-            }
+        }else{
+            cl_status.visibility = View.GONE
+            btn_tanggapi.visibility = View.VISIBLE
         }
 
         val splitspasiMulai = data.waktuMulai.split(" ")
