@@ -134,4 +134,6 @@
     <string name="str_cari">Cari</string>
     <string name="str_hapus">Hapus</string>
     <string name="str_pilih_level">Pilih Level</string>
+    <string name="str_telah_melamar_posisi_ini">Telah melamar posisi ini</string>
+    <string name="str_lihat_perbandingan">Lihat Perbandingan</string>
 </resources>

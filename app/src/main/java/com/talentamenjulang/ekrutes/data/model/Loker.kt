@@ -123,7 +123,11 @@ data class Loker(
 
     @SerializedName("tunjangan")
 
-    var tunjangan: List<Tunjangan>? = null
+    var tunjangan: List<Tunjangan>? = null,
+
+    @SerializedName("gallery")
+
+    var gallery: List<gallery>? = null
 )
 
 
@@ -215,3 +219,10 @@ data class infoLamaranUser (
 
     var urlFotoProfile: String? = null
 )
+data class gallery(
+    @SerializedName("url_img")
+    var urlImg: String? = null,
+    @SerializedName("deskripsi")
+    var deskripsi: String? = null
+)
+

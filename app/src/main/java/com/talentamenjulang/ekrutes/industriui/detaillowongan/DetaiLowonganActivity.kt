@@ -6,21 +6,27 @@ import android.os.Bundle
 import android.text.Html
 import android.widget.Toast
 import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.talentamenjulang.ekrutes.App.Companion.context
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.Loker
+import com.talentamenjulang.ekrutes.data.model.Lowongan
+import com.talentamenjulang.ekrutes.data.model.gallery
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
+import com.talentamenjulang.ekrutes.industriui.bookmarktalent.BookmarkAdapter
 import com.talentamenjulang.ekrutes.industriui.kirimlamaran.KirimiLamaranActivity
 import com.talentamenjulang.ekrutes.utils.CurrencyHelper
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
 import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
+import kotlinx.android.synthetic.main.bookmark_talent_fragment.*
 import kotlinx.android.synthetic.main.detail_lowongan_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class DetaiLowonganActivity : BaseActivity() {
     private val viewModel by viewModel<DetailLowonganViewModel>()
     var idLowongan = 0
+    private lateinit var adapter:GalleryAdapter
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.detail_lowongan_activity)
@@ -34,6 +40,16 @@ class DetaiLowonganActivity : BaseActivity() {
             myIntent.putExtra("id_lowongan", idLowongan)
             startActivity(myIntent)
         }
+        setupUI()
+    }
+    private fun setupUI() {
+        rv_foto.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        adapter = GalleryAdapter(arrayListOf())
+        rv_foto.adapter = adapter
+    }
+    private fun renderList(lowongan: List<gallery>) {
+        adapter.addData(lowongan)
+        adapter.notifyDataSetChanged()
     }
     private fun initViewModel() {
         viewModel.dataDetail.observe(this, Observer {
@@ -128,6 +144,7 @@ class DetaiLowonganActivity : BaseActivity() {
         tv_situs.text = it.situsPerusahaan
         tv_telepon.text = it.kontakPerusahaan
         tv_email.text = it.emailPerusahaan
-        tv_jm_pelamar.text = it.applied.toString()
+        tv_jm_pelamar.text = it.applied.toString()+" Orang"
+        it.gallery?.let { it1 -> renderList(it1) }
     }
 }

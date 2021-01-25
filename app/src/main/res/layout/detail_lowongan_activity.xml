@@ -9,7 +9,8 @@
     <androidx.core.widget.NestedScrollView
         android:background="@color/colorSoftlessGrey"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="50dp">
 
 
         <LinearLayout
@@ -830,7 +831,6 @@
 
 
                         </LinearLayout>
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -842,7 +842,7 @@
                             android:gravity="center"
                             android:orientation="horizontal">
                             <LinearLayout
-                                android:layout_weight="40"
+                                android:layout_weight="50"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical">
@@ -866,35 +866,32 @@
                                         android:paddingTop="10sp"
                                         android:text="rang"/>
                                 </LinearLayout>
+
                                 <TextView
                                     android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:text="telah_melamar_posisi_ini"/>
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="50"
+                                    android:gravity="center"
+                                    android:text="@string/str_telah_melamar_posisi_ini" />
+
                             </LinearLayout>
-                            <LinearLayout
-                                android:visibility="invisible"
-                                android:layout_weight="60"
+
+                            <TextView
                                 android:layout_width="match_parent"
-                                android:layout_height="50sp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="50"
+                                android:background="@drawable/bg_rounded"
                                 android:gravity="center"
-                                android:layout_marginTop="10sp"
-                                android:layout_marginBottom="10sp"
-                                android:background="@color/md_white_1000">
+                                style="@style/textblack"
+                                android:text="@string/str_lihat_perbandingan" />
 
-                                <TextView
-                                    android:textColor="@android:color/black"
-                                    android:textAllCaps="false"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"/>
-
-                            </LinearLayout>
                         </LinearLayout>
-
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginBottom="50dp"
                             android:orientation="vertical"
-                            android:background="#f4f4f4">
+                            android:background="@color/md_white_1000">
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -905,7 +902,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="50"
-                                    android:text="galeri_foto" />
+                                    android:text="Galeri foto" />
 
                                 <TextView
                                     android:id="@+id/tv_lihat_semua"
@@ -914,7 +911,7 @@
                                     android:layout_height="wrap_content"
                                     android:gravity="end"
                                     android:textColor="@color/colorPrimary"
-                                    android:text="lihat_semua"/>
+                                    android:text="lihat semua"/>
                             </LinearLayout>
                             <androidx.recyclerview.widget.RecyclerView
                                 android:id="@+id/rv_foto"
