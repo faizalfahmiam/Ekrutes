@@ -5,15 +5,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
     <RelativeLayout
+        android:layout_marginTop="@dimen/_80sdp"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
         <androidx.viewpager.widget.ViewPager
             android:id="@+id/boardingPager"
+            android:layout_above="@id/ll_button"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_100sdp"/>
+            android:layout_height="wrap_content"/>
         <LinearLayout
+            android:id="@+id/ll_button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
@@ -23,8 +25,7 @@
                 android:id="@+id/indicator"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginStart="24dp"
+                android:layout_marginBottom="16dp"
                 app:ci_drawable="@drawable/bg_selected"
                 app:ci_drawable_unselected="@drawable/bg_unselected"/>
 
@@ -32,6 +33,7 @@
                 android:id="@+id/company"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
                 android:orientation="horizontal"
                 tools:ignore="MissingConstraints">
                 <com.google.android.material.button.MaterialButton
@@ -62,6 +64,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:visibility="gone"
+                android:layout_marginBottom="16dp"
                 android:layout_gravity="center_horizontal"
                 android:orientation="horizontal"
                 tools:ignore="MissingConstraints">
@@ -80,6 +83,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:orientation="horizontal"
+                android:layout_marginBottom="16dp"
                 android:visibility="gone"
                 tools:ignore="MissingConstraints">
 

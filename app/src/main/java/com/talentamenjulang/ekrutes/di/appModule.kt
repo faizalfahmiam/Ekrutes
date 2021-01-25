@@ -19,6 +19,7 @@ import com.talentamenjulang.ekrutes.industriui.jobtalent.JobTalentViewModel
 import com.talentamenjulang.ekrutes.industriui.kirimlamaran.KirimLamaranViewModel
 import com.talentamenjulang.ekrutes.industriui.lamarantalent.LamaranViewModel
 import com.talentamenjulang.ekrutes.industriui.profiletalent.ProfileTalentViewModel
+import com.talentamenjulang.ekrutes.industriui.registertalent.RegisterTalentViewModel
 import com.talentamenjulang.ekrutes.industriui.wawancaratalent.WawancaraViewModel
 import com.talentamenjulang.ekrutes.utils.AppConstants
 import com.talentamenjulang.ekrutes.utils.ext.baseUrl
@@ -98,6 +99,7 @@ val repositoryModule = module {
 val viewModelModule = module {
     viewModel { SplashViewModel(get())}
     viewModel { OnBoardingViewModel(get())}
+    viewModel { RegisterTalentViewModel(get())}
     viewModel { BookmarkViewModel(get())}
     viewModel { LamaranViewModel(get())}
     viewModel { WawancaraViewModel(get())}

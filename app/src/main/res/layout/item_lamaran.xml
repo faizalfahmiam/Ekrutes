@@ -2,8 +2,9 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/md_white_1000"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content">
 
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/civ_perusahaan"
@@ -75,6 +76,7 @@
         tools:text="100 Kandidat" />
 
     <TextView
+        android:visibility="gone"
         android:id="@+id/tv_deskripsi"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -95,7 +97,8 @@
         android:textAllCaps="false"
         android:textColor="@color/md_black_1000"
         android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@+id/tv_deskripsi"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="@+id/tv_bidang"
         app:layout_constraintTop_toBottomOf="@+id/tv_deskripsi"
         app:strokeColor="@color/colorDarkGrayDisable" />
 

@@ -20,6 +20,16 @@ interface RemoteInterface {
         @Field("password") password: String
     ): Observable<ApiDataResponse<Token>>
 
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_REGISTER_TALENT)
+    fun postRegisterTalent(
+        @Field("nama_depan") namaDepan: String,
+        @Field("nama_belakang") namaBelakang: String,
+        @Field("no_telepon") noTelepon: String,
+        @Field("email") email: String,
+        @Field("password") password: String
+    ): Observable<ApiResponseArray>
+
     @GET(RemoteEndPoint.ENDPOINT_HOME_TALENT)
     fun getHomeTalent(@Header("Authorization") token: String): Observable<ApiDataResponse<Home>>
 
@@ -242,4 +252,20 @@ interface RemoteInterface {
     ): Observable<ApiResponseArray>
     @GET(RemoteEndPoint.ENDPOINT_LIST_BOOKMARK)
     fun getlistBookmark(@Header("Authorization") token: String): Observable<ApiListResponse<Lowongan>>
+    @GET(RemoteEndPoint.ENDPOINT_LIST_WAWANCARA)
+    fun getListWawancara(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<ListWawancara>>
+
+    @GET(RemoteEndPoint.ENDPOINT_LIST_LAMARAN)
+    fun getListLamaran(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<ListLamaran>>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_BATALKAN_LAMARAN)
+    fun postBatalkanLamaran(
+        @Header("Authorization") token: String,
+        @Field("id_apply") idApply: String
+    ): Observable<ApiResponseArray>
 }

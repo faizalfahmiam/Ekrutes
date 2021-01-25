@@ -1,0 +1,27 @@
+package com.talentamenjulang.ekrutes.data.model
+
+import com.google.gson.annotations.SerializedName
+
+/**
+ * Created by Yudi Kurniyawan on 22/01/2021
+ */
+
+data class ListWawancara(
+    @SerializedName("id_undangan")
+    val idUndangan : String,
+    @SerializedName("id_lowongan")
+    val idLowongan : String,
+    @SerializedName("status_aktif")
+    val statusAktif : String,
+    @SerializedName("status_undangan")
+    val statusUndangan : String? = null,
+    @SerializedName("timestamp")
+    val timestamp : String,
+    @SerializedName("judul_lowongan")
+    val judulLowongan : String,
+    @SerializedName("waktu_mulai")
+    val waktuMulai : String,
+    @SerializedName("nama_perusahaan")
+    val namaPerusahaan : String
+)
+

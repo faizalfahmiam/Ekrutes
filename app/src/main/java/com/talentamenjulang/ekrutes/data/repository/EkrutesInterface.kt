@@ -14,6 +14,8 @@ interface EkrutesInterface {
     //Pref
     fun getToken(): String?
     fun setToken(token: String)
+    fun getName(): String?
+    fun setName(name: String)
     fun postLoginTalent(email: String, password: String): Observable<ApiDataResponse<Token>>
     fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>>
     fun getJobTalent(token: String): Observable<ApiDataResponse<Job>>
@@ -69,4 +71,14 @@ interface EkrutesInterface {
     fun getInfoLamaran(token: String):Observable<ApiDataResponse<infoLamaranUser>>
     fun postKirimLamaran(token: String,id_lowongan: Int,keterangan:String): Observable<ApiResponseArray>
     fun getlistBookmark(token: String): Observable<ApiListResponse<Lowongan>>
+    fun getListWawancara(token: String): Observable<ApiListResponse<ListWawancara>>
+    fun getListLamaran(token: String): Observable<ApiListResponse<ListLamaran>>
+    fun postBatalkanLamaran(token: String, idApply:String): Observable<ApiResponseArray>
+    fun postRegisterTalent(
+        namaDepan: String,
+        namaBelakang: String,
+        noTelepon: String,
+        email: String,
+        password: String
+    ): Observable<ApiResponseArray>
 }

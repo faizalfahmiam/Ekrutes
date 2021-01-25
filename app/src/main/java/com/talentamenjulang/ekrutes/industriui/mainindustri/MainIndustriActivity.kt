@@ -5,19 +5,26 @@ import android.os.Bundle
 import android.transition.AutoTransition
 import android.transition.TransitionManager
 import android.view.View
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.ProfileTalent
+import com.talentamenjulang.ekrutes.generalui.onboarding.OnBoardingViewModel
+import com.talentamenjulang.ekrutes.utils.Helper.logout
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import com.talentamenjulang.ekrutes.utils.ext.doExitApp
 import kotlinx.android.synthetic.main.main_industri_activity.*
 import kotlinx.android.synthetic.main.side_menu_talent.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
  * Created by Yudi Kurniyawan on 22/12/2020
  */
 class MainIndustriActivity : BaseActivity() {
+
+    private val viewModel by viewModel<OnBoardingViewModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,9 +32,22 @@ class MainIndustriActivity : BaseActivity() {
     }
 
     override fun onInit() {
+        initViewModel()
         handleBackPressed()
         initClick()
         refreshHomeTalent()
+    }
+
+    private fun initData(){
+        viewModel.getName()
+    }
+
+    private fun initViewModel(){
+        viewModel.name.observe(this, Observer {
+            if (it.isNotEmpty()){
+                tv_nama.text = it
+            }
+        })
     }
 
     fun refreshHomeTalent() {
@@ -68,6 +88,30 @@ class MainIndustriActivity : BaseActivity() {
                 cl_menu_talent.visibility = View.GONE
             }
         }
+
+        cl_pointsaya.setOnClickListener {
+            Toast.makeText(this, "Coming Soon", Toast.LENGTH_SHORT).show()
+        }
+
+        cl_pengaturan.setOnClickListener {
+            Toast.makeText(this, "Coming Soon", Toast.LENGTH_SHORT).show()
+        }
+
+        cl_undang.setOnClickListener {
+            Toast.makeText(this, "Coming Soon", Toast.LENGTH_SHORT).show()
+        }
+
+        cl_bantuan.setOnClickListener {
+            Toast.makeText(this, "Coming Soon", Toast.LENGTH_SHORT).show()
+        }
+
+        cl_infoapp.setOnClickListener {
+            Toast.makeText(this, "Coming Soon", Toast.LENGTH_SHORT).show()
+        }
+
+        cl_keluar.setOnClickListener {
+            logout(this)
+        }
     }
 
     private fun handleBackPressed() {
@@ -81,5 +125,6 @@ class MainIndustriActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
+        initData()
     }
 }
