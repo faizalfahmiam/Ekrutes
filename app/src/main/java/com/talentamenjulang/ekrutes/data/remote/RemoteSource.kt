@@ -1,8 +1,6 @@
 package com.talentamenjulang.ekrutes.data.remote
 
 import okhttp3.MultipartBody
-import retrofit2.http.Field
-import retrofit2.http.Header
 
 /**
  * Created by Yudi Kurniyawan on 11/01/2021
@@ -14,28 +12,39 @@ class RemoteSource(private val remote: RemoteInterface) {
     fun bookJobTalent(token: String, id_lowongan: String) = remote.bookJobTalent(token, id_lowongan)
     fun deleteBookJobTalent(token: String, id_lowongan: String) =
         remote.deleteBookJobTalent(token, id_lowongan)
+
     fun searchJobTalent(token: String, nama_judul: String) =
         remote.searchJobTalent(token, nama_judul)
+
     fun getAllBahasa(token: String) = remote.getAllBahasa(token)
     fun addBahasa(token: String, idref: Int, lisan: Int, tulisan: Int) =
         remote.addBahasa(token, idref, lisan, tulisan)
+
     fun getBahasaUser(token: String) = remote.getBahasaUser(token)
     fun delBahasaTalent(token: String, id_user_bahasa: Int) =
         remote.delBahasaTalent(token, id_user_bahasa)
+
     fun getProgramStudi(token: String) = remote.getProgramStudi(token)
     fun getAllKeahlian(token: String) = remote.getAllKeahlian(token)
     fun addKeahlian(token: String, id_keahlian_ref: Int, score_keahlian: Int) =
         remote.addKeahlian(token, id_keahlian_ref, score_keahlian)
+
     fun getKeahlianUser(token: String) = remote.getKeahlianUser(token)
-    fun delKeahlianTalent(token: String,id_user_keahlian: Int)  = remote.delKeahlianTalent(token,id_user_keahlian)
+    fun delKeahlianTalent(token: String, id_user_keahlian: Int) =
+        remote.delKeahlianTalent(token, id_user_keahlian)
+
     fun getProvinsi(token: String) = remote.getProvinsi(token)
-    fun getKota(token: String,idprovinsi: Int) = remote.getKota(token,idprovinsi)
-    fun getKecamatan(token: String,idkota: Int) = remote.getKecamatan(token,idkota)
-    fun updateEkspektasiGaji(token: String,gaji: Int) = remote.updateEkspektasiGaji(token,gaji)
-    fun updateEkspektasiLokasi(token: String,idprovinsi: Int,idkota: Int) = remote.updateEkspektasiLokasi(token,idprovinsi,idkota)
+    fun getKota(token: String, idprovinsi: Int) = remote.getKota(token, idprovinsi)
+    fun getKecamatan(token: String, idkota: Int) = remote.getKecamatan(token, idkota)
+    fun updateEkspektasiGaji(token: String, gaji: Int) = remote.updateEkspektasiGaji(token, gaji)
+    fun updateEkspektasiLokasi(token: String, idprovinsi: Int, idkota: Int) =
+        remote.updateEkspektasiLokasi(token, idprovinsi, idkota)
+
     fun getEkspektasiTalent(token: String) = remote.getEkspektasiTalent(token)
-    fun delLokasiHarapan(token: String,id_user_lokasi_harapan: Int)  = remote.delLokasiHarapan(token,id_user_lokasi_harapan)
-    fun uploadCv(token: String,file_cv: MultipartBody.Part)  = remote.uploadCv(token,file_cv)
+    fun delLokasiHarapan(token: String, id_user_lokasi_harapan: Int) =
+        remote.delLokasiHarapan(token, id_user_lokasi_harapan)
+
+    fun uploadCv(token: String, file_cv: MultipartBody.Part) = remote.uploadCv(token, file_cv)
     fun addPendidikan(
         token: String,
         idProgramStudiRef: String,
@@ -43,16 +52,30 @@ class RemoteSource(private val remote: RemoteInterface) {
         jenjangPendidikan: String,
         tahunKelulusan: String,
         ipkDiperoleh: String
-    ) = remote.addPendidikan(token, idProgramStudiRef, namaInstitusi, jenjangPendidikan, tahunKelulusan, ipkDiperoleh)
+    ) = remote.addPendidikan(
+        token,
+        idProgramStudiRef,
+        namaInstitusi,
+        jenjangPendidikan,
+        tahunKelulusan,
+        ipkDiperoleh
+    )
+
     fun getPengalaman(token: String) = remote.getPengalaman(token)
     fun getPendidikanTalent(token: String) = remote.getPendidikanTalent(token)
-    fun deletePendidikan(token: String, idUserPendidikan: String) = remote.deletePendidikan(token, idUserPendidikan)
+    fun deletePendidikan(token: String, idUserPendidikan: String) =
+        remote.deletePendidikan(token, idUserPendidikan)
+
     fun getInfoPribadi(token: String) = remote.getInfoPribadi(token)
     fun getProfileTalent(token: String) = remote.getProfileTalent(token)
-    fun getDetailLowongan(token: String, id_lowongan: Int) = remote.getDetailLowongan(token, id_lowongan)
+    fun getDetailLowongan(token: String, id_lowongan: Int) =
+        remote.getDetailLowongan(token, id_lowongan)
+
     fun getLevelStruktural(token: String) = remote.getLevelStruktural(token)
     fun getPosisi(token: String, namaPosisi: String) = remote.getPosisi(token, namaPosisi)
-    fun getPerusahaan(token: String, namaPerusahaan: String) = remote.getPerusahaan(token, namaPerusahaan)
+    fun getPerusahaan(token: String, namaPerusahaan: String) =
+        remote.getPerusahaan(token, namaPerusahaan)
+
     fun addPengalaman(
         token: String,
         idPerusahaan: String,
@@ -64,18 +87,47 @@ class RemoteSource(private val remote: RemoteInterface) {
         mulaiKekerja: String,
         berhentiBekerja: String,
         statusKerja: String
-    ) = remote.addPengalaman(token, idPerusahaan, namaPerusahaan, idPosisi, idStruktural, nominal, deskripsi, mulaiKekerja, berhentiBekerja, statusKerja)
+    ) = remote.addPengalaman(
+        token,
+        idPerusahaan,
+        namaPerusahaan,
+        idPosisi,
+        idStruktural,
+        nominal,
+        deskripsi,
+        mulaiKekerja,
+        berhentiBekerja,
+        statusKerja
+    )
+
     fun getInfoLamaran(token: String) = remote.getInfoLamaran(token)
-    fun postKirimLamaran(token: String,idLowongan:Int,keterangan:String) = remote.postKirimLamaran(token,idLowongan,keterangan)
+    fun postKirimLamaran(token: String, idLowongan: Int, keterangan: String) =
+        remote.postKirimLamaran(token, idLowongan, keterangan)
+
     fun getlistBookmark(token: String) = remote.getlistBookmark(token)
     fun getListWawancara(token: String) = remote.getListWawancara(token)
     fun getListLamaran(token: String) = remote.getListLamaran(token)
-    fun postBatalkanLamaran(token: String, idApply:String) = remote.postBatalkanLamaran(token, idApply)
+    fun postBatalkanLamaran(token: String, idApply: String) =
+        remote.postBatalkanLamaran(token, idApply)
+
     fun postRegisterTalent(
         namaDepan: String,
         namaBelakang: String,
         noTelepon: String,
         email: String,
-       password: String
+        password: String
     ) = remote.postRegisterTalent(namaDepan, namaBelakang, noTelepon, email, password)
+
+    fun getDetailWawancara(
+        token: String,
+        idUndangan: String
+    ) = remote.getDetailWawancara(token, idUndangan)
+
+    fun postResponseWawancara(
+        token: String,
+        idUndangan: String,
+        kodeJawaban: String,
+        keterangan: String,
+        reschedule: String
+    ) = remote.postResponseWawancara(token, idUndangan, kodeJawaban, keterangan, reschedule)
 }

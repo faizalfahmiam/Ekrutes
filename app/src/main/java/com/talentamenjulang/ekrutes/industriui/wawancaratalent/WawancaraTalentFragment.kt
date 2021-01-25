@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.wawancaratalent
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.ListWawancara
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
+import com.talentamenjulang.ekrutes.industriui.detailwawancara.DetailWawancaraActivity
 import com.talentamenjulang.ekrutes.utils.base.BaseFragment
 import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
 import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
@@ -85,8 +87,11 @@ class WawancaraTalentFragment : BaseFragment() {
 
     private fun initAdapterWawancara(data: List<ListWawancara>) {
         val wawancaraAdapter = WawancaraAdapter(
-            onItemClicked = { _, _ ->
-
+            onItemClicked = { wawancara, _ ->
+                val intent = Intent(activity, DetailWawancaraActivity::class.java)
+                intent.putExtra("idUndangan", wawancara.idUndangan)
+                intent.putExtra("statusUndangan", wawancara.statusUndangan)
+                startActivity(intent)
             }
         )
 

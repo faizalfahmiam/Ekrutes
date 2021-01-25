@@ -215,4 +215,17 @@ class EkrutesRepository constructor(
         password: String
     ): Observable<ApiResponseArray> =
         remote.postRegisterTalent(namaDepan, namaBelakang, noTelepon, email, password)
+
+    override fun getDetailWawancara(
+        token: String,
+        idUndangan: String
+    ): Observable<ApiDataResponse<DetailWawancara>> = remote.getDetailWawancara(token, idUndangan)
+
+    override fun postResponseWawancara(
+        token: String,
+        idUndangan: String,
+        kodeJawaban: String,
+        keterangan: String,
+        reschedule: String
+    ): Observable<ApiResponseArray> = remote.postResponseWawancara(token, idUndangan, kodeJawaban, keterangan, reschedule)
 }

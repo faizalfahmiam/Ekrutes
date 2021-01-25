@@ -250,8 +250,10 @@ interface RemoteInterface {
         @Field("id_lowongan") id_lowongan: Int,
         @Field("keterangan") keterangan: String
     ): Observable<ApiResponseArray>
+
     @GET(RemoteEndPoint.ENDPOINT_LIST_BOOKMARK)
     fun getlistBookmark(@Header("Authorization") token: String): Observable<ApiListResponse<Lowongan>>
+
     @GET(RemoteEndPoint.ENDPOINT_LIST_WAWANCARA)
     fun getListWawancara(
         @Header("Authorization") token: String
@@ -267,5 +269,21 @@ interface RemoteInterface {
     fun postBatalkanLamaran(
         @Header("Authorization") token: String,
         @Field("id_apply") idApply: String
+    ): Observable<ApiResponseArray>
+
+    @GET(RemoteEndPoint.ENDPOINT_DETAIL_WAWANCARA)
+    fun getDetailWawancara(
+        @Header("Authorization") token: String,
+        @Query("id_undangan") idUndangan: String
+    ): Observable<ApiDataResponse<DetailWawancara>>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_BATALKAN_LAMARAN)
+    fun postResponseWawancara(
+        @Header("Authorization") token: String,
+        @Field("id_undangan") idUndangan: String,
+        @Field("kode_jawaban") kodeJawaban: String,
+        @Field("keterangan") keterangan: String,
+        @Field("reschedule") reschedule: String
     ): Observable<ApiResponseArray>
 }

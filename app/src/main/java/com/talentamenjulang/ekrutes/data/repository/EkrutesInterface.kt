@@ -81,4 +81,15 @@ interface EkrutesInterface {
         email: String,
         password: String
     ): Observable<ApiResponseArray>
+    fun getDetailWawancara(
+        token: String,
+        idUndangan: String
+    ):Observable<ApiDataResponse<DetailWawancara>>
+    fun postResponseWawancara(
+        token: String,
+        idUndangan: String,
+        kodeJawaban: String,
+        keterangan: String,
+        reschedule: String
+    ): Observable<ApiResponseArray>
 }

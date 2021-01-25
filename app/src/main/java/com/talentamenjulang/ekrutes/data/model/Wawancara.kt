@@ -25,3 +25,31 @@ data class ListWawancara(
     val namaPerusahaan : String
 )
 
+data class DetailWawancara(
+    @SerializedName("id_undangan")
+    val idUndangan : String,
+    @SerializedName("id_perusahaan")
+    val idPerusahaan : String,
+    @SerializedName("nama_perusahaan")
+    val namaPerusahaan : String,
+    @SerializedName("logo_perusahaan")
+    val logoPerusahaan : String? = null,
+    @SerializedName("timestamp")
+    val timestamp : String,
+    @SerializedName("nama_pic")
+    val namaPic : String,
+    @SerializedName("kontak")
+    val kontak : String,
+    @SerializedName("waktu_mulai")
+    val waktuMulai : String,
+    @SerializedName("waktu_selesai")
+    val waktuSelesai : String,
+    @SerializedName("alamat")
+    val alamat : String,
+    @SerializedName("keterangan_alamat")
+    val keteranganAlamat : String,
+    @SerializedName("deskripsi")
+    val deskripsi : String,
+    @SerializedName("log_terakhir")
+    val logTerakhir : String
+)
