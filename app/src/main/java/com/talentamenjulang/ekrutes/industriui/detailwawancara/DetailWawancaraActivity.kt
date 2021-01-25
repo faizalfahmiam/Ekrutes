@@ -8,14 +8,18 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.text.HtmlCompat
 import androidx.lifecycle.Observer
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.DetailWawancara
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
 import com.talentamenjulang.ekrutes.utils.Helper.generateBulan
 import com.talentamenjulang.ekrutes.utils.Helper.generateStatusWawancara
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
-import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
-import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
+import com.talentamenjulang.ekrutes.utils.ext.*
+import io.reactivex.disposables.CompositeDisposable
+import kotlinx.android.synthetic.main.bottom_sheet_ganti_jadwal.*
+import kotlinx.android.synthetic.main.bottom_sheet_tanggapi.*
+import kotlinx.android.synthetic.main.bottom_sheet_tolak.*
 import kotlinx.android.synthetic.main.detail_wawancara_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -25,6 +29,11 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class DetailWawancaraActivity : BaseActivity() {
 
     private val viewModel by viewModel<DetailWawancaraViewModel>()
+    private val compositeDisposable by lazy { CompositeDisposable() }
+    private lateinit var bottomSheetTanggapiBehavior: BottomSheetBehavior<*>
+    private lateinit var bottomSheetTolakBehavior: BottomSheetBehavior<*>
+    private lateinit var bottomSheetRescheduleBehavior: BottomSheetBehavior<*>
+
     private lateinit var idUndangan: String
     private var statusUndangan: String? = null
 
@@ -35,6 +44,7 @@ class DetailWawancaraActivity : BaseActivity() {
 
     override fun onInit() {
         initIntent()
+        initBottomSheet()
         initClick()
         initViewModel()
     }
@@ -52,6 +62,31 @@ class DetailWawancaraActivity : BaseActivity() {
         toolbar.setNavigationOnClickListener {
             finish()
         }
+
+        btn_tanggapi.setOnClickListener {
+            bottomSheetTanggapiBehavior.expand(compositeDisposable)
+            ll_transparant.visibility = View.VISIBLE
+        }
+
+        btn_hadiri.setOnClickListener {
+            bottomSheetTanggapiBehavior.hide()
+            ll_transparant.visibility = View.GONE
+        }
+
+        btn_tolak.setOnClickListener {
+            bottomSheetTolakBehavior.expand(compositeDisposable)
+            bottomSheetTanggapiBehavior.hide()
+        }
+
+        btn_gantijadwal.setOnClickListener {
+            bottomSheetRescheduleBehavior.expand(compositeDisposable)
+            bottomSheetTanggapiBehavior.hide()
+        }
+
+        ll_transparant.setOnClickListener {
+            cekState()
+        }
+
     }
 
     private fun initViewModel() {
@@ -108,12 +143,68 @@ class DetailWawancaraActivity : BaseActivity() {
 
     }
 
+    private fun initBottomSheet() {
+        bottomSheetTanggapiBehavior = BottomSheetBehavior.from(cl_bottomsheet_tanggapi)
+        bottomSheetTanggapiBehavior.addBottomSheetCallback(object :
+            BottomSheetBehavior.BottomSheetCallback() {
+            override fun onSlide(p0: View, p1: Float) {
+            }
+
+            @SuppressLint("SwitchIntDef")
+            override fun onStateChanged(p0: View, p1: Int) {
+                when (p1) {
+                    BottomSheetBehavior.STATE_COLLAPSED -> {
+                        bottomSheetTanggapiBehavior.hide()
+                    }
+                }
+            }
+
+        })
+        bottomSheetTanggapiBehavior.hide()
+
+        bottomSheetTolakBehavior = BottomSheetBehavior.from(cl_bottomsheet_tolak)
+        bottomSheetTolakBehavior.addBottomSheetCallback(object :
+            BottomSheetBehavior.BottomSheetCallback() {
+            override fun onSlide(p0: View, p1: Float) {
+            }
+
+            @SuppressLint("SwitchIntDef")
+            override fun onStateChanged(p0: View, p1: Int) {
+                when (p1) {
+                    BottomSheetBehavior.STATE_COLLAPSED -> {
+                        bottomSheetTolakBehavior.hide()
+                    }
+                }
+            }
+
+        })
+        bottomSheetTolakBehavior.hide()
+
+        bottomSheetRescheduleBehavior = BottomSheetBehavior.from(cl_bottomsheet_reschedule)
+        bottomSheetRescheduleBehavior.addBottomSheetCallback(object :
+            BottomSheetBehavior.BottomSheetCallback() {
+            override fun onSlide(p0: View, p1: Float) {
+            }
+
+            @SuppressLint("SwitchIntDef")
+            override fun onStateChanged(p0: View, p1: Int) {
+                when (p1) {
+                    BottomSheetBehavior.STATE_COLLAPSED -> {
+                        bottomSheetRescheduleBehavior.hide()
+                    }
+                }
+            }
+
+        })
+        bottomSheetRescheduleBehavior.hide()
+    }
+
     @SuppressLint("SetTextI18n")
     private fun initView(data: DetailWawancara) {
 
         if (statusUndangan != null) {
             cl_status.visibility = View.VISIBLE
-            btn_tanggapi.visibility = View.GONE
+            btn_tanggapi.visibility = View.VISIBLE
             tv_status.text = generateStatusWawancara(statusUndangan as String)
 
             when (statusUndangan) {
@@ -170,8 +261,31 @@ class DetailWawancaraActivity : BaseActivity() {
 
     }
 
+    private fun cekState(){
+        if (bottomSheetTolakBehavior.isHidden() && bottomSheetRescheduleBehavior.isHidden()){
+            bottomSheetTanggapiBehavior.hide()
+            ll_transparant.visibility = View.GONE
+        }
+        else if (bottomSheetTanggapiBehavior.isHidden() && bottomSheetRescheduleBehavior.isHidden()){
+            bottomSheetTolakBehavior.hide()
+            ll_transparant.visibility = View.GONE
+        }
+        else if (bottomSheetTanggapiBehavior.isHidden() && bottomSheetTolakBehavior.isHidden()){
+            bottomSheetRescheduleBehavior.hide()
+            ll_transparant.visibility = View.GONE
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         initData()
+    }
+
+    override fun onBackPressed() {
+        if (ll_transparant.visibility == View.VISIBLE) {
+            cekState()
+            return
+        }
+        super.onBackPressed()
     }
 }

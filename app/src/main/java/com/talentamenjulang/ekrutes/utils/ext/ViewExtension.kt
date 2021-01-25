@@ -43,7 +43,7 @@ fun Activity.makeStatusBarTransparentFullScreen() {
 }
 
 fun BottomSheetBehavior<*>.expand(composite: CompositeDisposable) {
-    composite.delay(500) {
+    composite.delay(200) {
         state = BottomSheetBehavior.STATE_EXPANDED
     }
 }

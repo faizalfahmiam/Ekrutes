@@ -201,7 +201,22 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
 
+        <LinearLayout
+            android:id="@+id/ll_transparant"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="#99000000"
+            android:orientation="vertical"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <include layout="@layout/bottom_sheet_ganti_jadwal"/>
+    <include layout="@layout/bottom_sheet_tolak"/>
+    <include layout="@layout/bottom_sheet_tanggapi"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
