@@ -57,7 +57,8 @@
         android:id="@+id/bookmarkTalentFragment"
         android:name="com.talentamenjulang.ekrutes.industriui.bookmarktalent.BookmarkTalentFragment"
         android:label="BookmarkTalentFragment"
-        tools:layout="@layout/bookmark_talent_fragment"/>
+        tools:layout="@layout/bookmark_talent_fragment">
+    </fragment>
     <fragment
         android:id="@+id/wawancaraTalentFragment"
         android:name="com.talentamenjulang.ekrutes.industriui.wawancaratalent.WawancaraTalentFragment"
@@ -70,9 +71,9 @@
         tools:layout="@layout/lamaran_talent_fragment"/>
     <activity
         android:id="@+id/profiletalentact"
-        android:name="com.talentamenjulang.ekrutes.industriui.profiletalent.editprofiletalent.EditTalentActivty"
+        android:name="com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity"
         android:label="edittalentact"
-        tools:layout="@layout/edit_talent_activity">
+        tools:layout="@layout/edit_profile_talent_activity">
     </activity>
 
 </navigation>

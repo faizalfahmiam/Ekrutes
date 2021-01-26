@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.transition.AutoTransition
 import android.transition.TransitionManager
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
@@ -35,7 +36,6 @@ class MainIndustriActivity : BaseActivity() {
         initViewModel()
         handleBackPressed()
         initClick()
-        refreshHomeTalent()
     }
 
     private fun initData(){

@@ -29,8 +29,8 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
  */
 class JobTalentFragment : BaseFragment() {
     private val viewModel by viewModel<JobTalentViewModel>()
-    private lateinit var adapter:JobAdapter
-    private  var lowongan_: List<Lowongan> = ArrayList()
+    private lateinit var adapter: JobAdapter
+    private var lowongan_: List<Lowongan> = ArrayList()
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -41,16 +41,20 @@ class JobTalentFragment : BaseFragment() {
         lowongan_ = ArrayList()
         setupUI()
         initViewModel()
+        initData()
     }
+
     private fun setupUI() {
         rv_lowongan.layoutManager = LinearLayoutManager(context)
         adapter = JobAdapter(arrayListOf(), viewModel)
         rv_lowongan.adapter = adapter
     }
+
     private fun renderList(lowongan: List<Lowongan>) {
         adapter.addData(lowongan)
         adapter.notifyDataSetChanged()
     }
+
     private fun initViewModel() {
         viewModel.homeData.observe(this, Observer {
             if (it != null) {
@@ -88,20 +92,23 @@ class JobTalentFragment : BaseFragment() {
             }
         })
 
-        viewModel.getJobTalent()
         et_cari_lowongan.setOnEditorActionListener(OnEditorActionListener { v, actionId, event ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 var judul = et_cari_lowongan.text.toString()
-                if(judul.length>3){
+                if (judul.length > 3) {
                     viewModel.searchJobTalent(judul)
-                }
-                else{
-                    Toast.makeText(context, "Harus lebih dari 3 karakter", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(context, "Harus lebih dari 3 karakter", Toast.LENGTH_SHORT)
+                        .show()
                 }
                 return@OnEditorActionListener true
             }
             false
         })
+    }
+
+    private fun initData() {
+        viewModel.getJobTalent()
     }
 
     private fun initLocalBroadcast() {
