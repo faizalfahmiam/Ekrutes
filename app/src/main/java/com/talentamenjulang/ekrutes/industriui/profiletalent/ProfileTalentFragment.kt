@@ -18,6 +18,7 @@ import com.talentamenjulang.ekrutes.industriui.profiletalent.adapter.ProfileBaha
 import com.talentamenjulang.ekrutes.industriui.profiletalent.adapter.ProfileKeahlianAdapter
 import com.talentamenjulang.ekrutes.industriui.profiletalent.adapter.ProfilePendidikanAdapter
 import com.talentamenjulang.ekrutes.industriui.profiletalent.adapter.ProfilePengalamanAdapter
+import com.talentamenjulang.ekrutes.utils.CurrencyHelper.RupiahFormat
 import com.talentamenjulang.ekrutes.utils.base.BaseFragment
 import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
 import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
@@ -92,7 +93,7 @@ class ProfileTalentFragment : BaseFragment() {
     private fun initView(profileTalent: ProfileTalent) {
         tv_nama.text = profileTalent.infoPribadiProfile.namaLengkap
         tv_umur.text = profileTalent.infoPribadiProfile.umur + " Tahun"
-        tv_salary.text = "Rp " + profileTalent.infoPribadiProfile.gajiHarapan
+        tv_salary.text = RupiahFormat(profileTalent.infoPribadiProfile.gajiHarapan)
         tv_lokasi.text = profileTalent.infoPribadiProfile.lokasiHarapan
         tv_nohp.text = profileTalent.infoPribadiProfile.notelpon
         tv_alamat.text = profileTalent.infoPribadiProfile.alamatLengkap

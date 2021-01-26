@@ -9,6 +9,8 @@ import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.BahasaUser
 import com.talentamenjulang.ekrutes.data.model.Pengalaman
 import com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
+import com.talentamenjulang.ekrutes.utils.CurrencyHelper
+import com.talentamenjulang.ekrutes.utils.CurrencyHelper.RupiahFormat
 import kotlinx.android.synthetic.main.item_bahasa.view.*
 import kotlinx.android.synthetic.main.item_pengalaman.view.*
 
@@ -23,7 +25,7 @@ class PengalamanAdapter(
         fun bind(pengalaman: Pengalaman, viewModel: EditProfileTalentViewModel, isDelete: Boolean) {
             itemView.tv_nama_perusahaan.text = pengalaman.namaPerusahaan
             itemView.tv_posisi.text = pengalaman.posisiKerja
-            itemView.tv_gaji.text = "Rp ${pengalaman.nominal}"
+            itemView.tv_gaji.text = RupiahFormat(pengalaman.nominal as String)
             itemView.tv_deskripsi.text = pengalaman.deskripsi
 
             itemView.tv_lamabekerja.text = pengalaman.mulaiBekerja+"-"+pengalaman.akhirBekerja
