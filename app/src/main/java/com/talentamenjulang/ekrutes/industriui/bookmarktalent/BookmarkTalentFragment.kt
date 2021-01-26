@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.bookmarktalent
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -24,7 +25,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class BookmarkTalentFragment : BaseFragment() {
     private val viewModel by viewModel<BookmarkViewModel>()
     private lateinit var adapter: BookmarkAdapter
-    private  var lowongan_: List<Lowongan> = ArrayList()
+    private var lowongan_: List<Lowongan> = ArrayList()
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -37,19 +38,24 @@ class BookmarkTalentFragment : BaseFragment() {
         setupUI()
         initViewModel()
     }
+
     private fun setupUI() {
         rv_bookmark.layoutManager = LinearLayoutManager(context)
         adapter = BookmarkAdapter(arrayListOf(), viewModel)
         rv_bookmark.adapter = adapter
     }
+
     private fun renderList(lowongan: List<Lowongan>) {
         adapter.addData(lowongan)
         adapter.notifyDataSetChanged()
     }
+
+    @SuppressLint("SetTextI18n")
     private fun initViewModel() {
         viewModel.homeData.observe(this, Observer {
-            if (it != null) {
-                it?.let { it1 -> renderList(it1) }
+            if (it.isNotEmpty()) {
+                tv_lowongan_disimpan.text = it.size.toString() + " Lowongan Disimpan"
+                renderList(it)
             }
         })
         viewModel.message.observe(this, Observer {
@@ -87,7 +93,7 @@ class BookmarkTalentFragment : BaseFragment() {
     }
 
 
-    private fun initToolbarClick(){
+    private fun initToolbarClick() {
         toolbar.setNavigationOnClickListener {
             findNavController().popBackStack()
         }
