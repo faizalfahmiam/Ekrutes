@@ -34,6 +34,8 @@ data class DetailWawancara(
     val namaPerusahaan : String,
     @SerializedName("logo_perusahaan")
     val logoPerusahaan : String? = null,
+    @SerializedName("judul_lowongan")
+    val judulLowongan : String,
     @SerializedName("timestamp")
     val timestamp : String,
     @SerializedName("nama_pic")

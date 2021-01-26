@@ -46,7 +46,7 @@
         app:layout_constraintTop_toBottomOf="@+id/tv_header" />
 
     <EditText
-        android:id="@+id/et_deskripsi"
+        android:id="@+id/et_deskripsi_tolak"
         style="@style/textblack"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -67,7 +67,7 @@
         app:layout_constraintTop_toBottomOf="@+id/tv_subheader" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_kirimtanggapan"
+        android:id="@+id/btn_kirimtanggapan_tolak"
         style="@style/MaterialRoundedPrimaryStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -77,8 +77,8 @@
         android:textAllCaps="false"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/et_deskripsi"
-        app:layout_constraintStart_toStartOf="@+id/et_deskripsi"
-        app:layout_constraintTop_toBottomOf="@+id/et_deskripsi" />
+        app:layout_constraintEnd_toEndOf="@+id/et_deskripsi_tolak"
+        app:layout_constraintStart_toStartOf="@+id/et_deskripsi_tolak"
+        app:layout_constraintTop_toBottomOf="@+id/et_deskripsi_tolak" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

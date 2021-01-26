@@ -97,7 +97,7 @@
                     tools:text="PT Comtronics System" />
 
                 <TextView
-                    android:visibility="gone"
+                    android:visibility="visible"
                     android:id="@+id/tv_bidangperusahaan"
                     style="@style/baijamJureeExtraSmall"
                     android:layout_width="0dp"

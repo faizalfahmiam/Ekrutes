@@ -74,7 +74,7 @@
         app:layout_constraintTop_toBottomOf="@+id/et_tanggal" />
 
     <EditText
-        android:id="@+id/et_deskripsi"
+        android:id="@+id/et_deskripsi_reschedule"
         style="@style/textblack"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -95,7 +95,7 @@
         app:layout_constraintTop_toBottomOf="@+id/tv_subheader" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_kirimtanggapan"
+        android:id="@+id/btn_kirimtanggapan_reschedule"
         style="@style/MaterialRoundedPrimaryStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -105,8 +105,8 @@
         android:textAllCaps="false"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/et_deskripsi"
-        app:layout_constraintStart_toStartOf="@+id/et_deskripsi"
-        app:layout_constraintTop_toBottomOf="@+id/et_deskripsi" />
+        app:layout_constraintEnd_toEndOf="@+id/et_deskripsi_reschedule"
+        app:layout_constraintStart_toStartOf="@+id/et_deskripsi_reschedule"
+        app:layout_constraintTop_toBottomOf="@+id/et_deskripsi_reschedule" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

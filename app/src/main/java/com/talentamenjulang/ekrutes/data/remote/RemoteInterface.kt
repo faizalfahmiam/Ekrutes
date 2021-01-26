@@ -278,7 +278,7 @@ interface RemoteInterface {
     ): Observable<ApiDataResponse<DetailWawancara>>
 
     @FormUrlEncoded
-    @POST(RemoteEndPoint.ENDPOINT_BATALKAN_LAMARAN)
+    @POST(RemoteEndPoint.ENDPOINT_RESPONSE_WAWANCARA)
     fun postResponseWawancara(
         @Header("Authorization") token: String,
         @Field("id_undangan") idUndangan: String,

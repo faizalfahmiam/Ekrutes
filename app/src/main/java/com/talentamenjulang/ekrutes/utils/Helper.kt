@@ -2,10 +2,12 @@ package com.talentamenjulang.ekrutes.utils
 
 import android.app.Activity
 import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.google.i18n.phonenumbers.Phonenumber
@@ -15,6 +17,7 @@ import com.talentamenjulang.ekrutes.generalui.splash.SplashActivity
 import com.talentamenjulang.ekrutes.utils.ext.DateTimeHelper
 import com.talentamenjulang.ekrutes.utils.ext.startActivityWithFade
 import java.net.URLEncoder
+import java.text.SimpleDateFormat
 import java.util.*
 
 /**
@@ -60,6 +63,22 @@ object Helper {
             newCalendar.get(Calendar.DAY_OF_MONTH)
         )
         dpd.show()
+    }
+
+    fun showTimePicker(context: Context, editText: EditText){
+
+        val cal = Calendar.getInstance()
+
+        val timeSetListener = TimePickerDialog.OnTimeSetListener { timePicker, hour, minute ->
+            cal.set(Calendar.HOUR_OF_DAY, hour)
+            cal.set(Calendar.MINUTE, minute)
+
+            editText.setText(SimpleDateFormat("HH:mm", Locale.getDefault()).format(cal.time))
+        }
+
+        editText.setOnClickListener {
+            TimePickerDialog(context, timeSetListener, cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), true).show()
+        }
     }
 
     fun generateBulan(kodeBulan : String) : String{

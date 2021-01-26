@@ -12,8 +12,11 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.DetailWawancara
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
+import com.talentamenjulang.ekrutes.utils.Helper
 import com.talentamenjulang.ekrutes.utils.Helper.generateBulan
 import com.talentamenjulang.ekrutes.utils.Helper.generateStatusWawancara
+import com.talentamenjulang.ekrutes.utils.Helper.showDatePicker
+import com.talentamenjulang.ekrutes.utils.Helper.showTimePicker
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import com.talentamenjulang.ekrutes.utils.ext.*
 import io.reactivex.disposables.CompositeDisposable
@@ -69,6 +72,7 @@ class DetailWawancaraActivity : BaseActivity() {
         }
 
         btn_hadiri.setOnClickListener {
+            postKirimTanggapan("hadiri")
             bottomSheetTanggapiBehavior.hide()
             ll_transparant.visibility = View.GONE
         }
@@ -83,10 +87,69 @@ class DetailWawancaraActivity : BaseActivity() {
             bottomSheetTanggapiBehavior.hide()
         }
 
+        et_tanggal.setOnClickListener {
+            showDatePicker(this, et_tanggal)
+        }
+
+        et_waktu.setOnClickListener {
+            showTimePicker(this, et_waktu)
+        }
+
+        btn_kirimtanggapan_reschedule.setOnClickListener {
+            postKirimTanggapan("reschedule")
+        }
+
+        btn_kirimtanggapan_tolak.setOnClickListener {
+            postKirimTanggapan("tolak")
+        }
+
         ll_transparant.setOnClickListener {
             cekState()
         }
 
+    }
+
+    private fun postKirimTanggapan(tanggapan : String){
+        val statusUndangan : String
+        when (tanggapan) {
+            "hadiri" -> {
+                statusUndangan = "1"
+                viewModel.postResponseWawancara(idUndangan, statusUndangan, "-", "-")
+            }
+            "tolak" -> {
+                statusUndangan = "-1"
+                val deskripsi = et_deskripsi_tolak.text.toString().trim()
+                if (deskripsi.isEmpty()){
+                    viewModel.postResponseWawancara(idUndangan, statusUndangan, "-", "-")
+                }else{
+                    viewModel.postResponseWawancara(idUndangan, statusUndangan, deskripsi, "-")
+                }
+            }
+            "reschedule" -> {
+                statusUndangan = "2"
+                val deskripsi = et_deskripsi_reschedule.text.toString().trim()
+                val tanggal = et_tanggal.text.toString().trim()
+                val waktu = et_waktu.text.toString().trim()
+
+                if (tanggal.isEmpty()){
+                    Toast.makeText(this, "Tanggal tidak boleh kosong", Toast.LENGTH_SHORT).show()
+                    return
+                }
+
+                if (waktu.isEmpty()){
+                    Toast.makeText(this, "Tanggal tidak boleh kosong", Toast.LENGTH_SHORT).show()
+                    return
+                }
+
+                val reschedule = "$tanggal $waktu:00"
+
+                if (deskripsi.isEmpty()){
+                    viewModel.postResponseWawancara(idUndangan, statusUndangan, "-", reschedule)
+                }else{
+                    viewModel.postResponseWawancara(idUndangan, statusUndangan, deskripsi, reschedule)
+                }
+            }
+        }
     }
 
     private fun initViewModel() {
@@ -254,6 +317,7 @@ class DetailWawancaraActivity : BaseActivity() {
         val bulan = generateBulan(splitwaktuMulai[1])
 
         tv_tanggal.text = splitwaktuMulai[2]+" $bulan "+splitwaktuMulai[0]+", "+splitjamMulai[0]+":"+splitjamMulai[1]
+        tv_bidangperusahaan.text = data.judulLowongan
         tv_namaperusahaan.text = data.namaPerusahaan
         tv_kontak.text = "${data.kontak} (${data.namaPic})"
         tv_alamat.text = data.alamat
