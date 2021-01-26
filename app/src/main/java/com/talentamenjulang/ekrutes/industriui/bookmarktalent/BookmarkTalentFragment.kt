@@ -49,7 +49,6 @@ class BookmarkTalentFragment : BaseFragment() {
     private fun initViewModel() {
         viewModel.homeData.observe(this, Observer {
             if (it != null) {
-                Toast.makeText(context,it?.size.toString(),Toast.LENGTH_LONG).show()
                 it?.let { it1 -> renderList(it1) }
             }
         })

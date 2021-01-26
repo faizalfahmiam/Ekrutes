@@ -63,6 +63,7 @@ class JobAdapter(
                 var con = itemView.context
                 val myIntent = Intent(con, DetaiLowonganActivity::class.java)
                 myIntent.putExtra("id_lowongan", low.idLowongan)
+                myIntent.putExtra("is_hide", false)
                 con.startActivity(myIntent)
             }
         }

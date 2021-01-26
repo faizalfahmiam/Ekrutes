@@ -1,6 +1,7 @@
 package com.talentamenjulang.ekrutes.industriui.lamarantalent
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,6 +9,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.recyclerview.widget.RecyclerView
 import com.talentamenjulang.ekrutes.R
 import com.talentamenjulang.ekrutes.data.model.ListLamaran
+import com.talentamenjulang.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
 import com.talentamenjulang.ekrutes.utils.Helper.generateStatusLamaran
 import kotlinx.android.synthetic.main.item_lamaran.view.*
 
@@ -135,6 +137,13 @@ class LamaranAdapter(
                             null
                         )
                     }
+                }
+
+                setOnClickListener {
+                    val intent = Intent(context, DetaiLowonganActivity::class.java)
+                    intent.putExtra("id_lowongan", lamaran.idLowongan.toInt())
+                    intent.putExtra("is_hide", true)
+                    context.startActivity(intent)
                 }
                 
                 btn_batalkan_lamaran.setOnClickListener {

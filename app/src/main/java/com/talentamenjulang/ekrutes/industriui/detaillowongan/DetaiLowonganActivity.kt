@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.text.Html
+import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -26,6 +27,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class DetaiLowonganActivity : BaseActivity() {
     private val viewModel by viewModel<DetailLowonganViewModel>()
     var idLowongan = 0
+    private var isHide = false
     private lateinit var adapter:GalleryAdapter
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +35,14 @@ class DetaiLowonganActivity : BaseActivity() {
     }
     override fun onInit() {
         idLowongan = intent.getIntExtra("id_lowongan",0)
+        isHide = intent.getBooleanExtra("is_hide",false)
+
+        if (isHide){
+            ll_menu_detail_lowongan.visibility = View.GONE
+        }else{
+            ll_menu_detail_lowongan.visibility = View.VISIBLE
+        }
+
         iv_back.setOnClickListener { finish() }
         initViewModel()
         tv_lamar_sekarang.setOnClickListener {

@@ -9,6 +9,8 @@ import com.google.gson.annotations.SerializedName
 data class ListLamaran(
     @SerializedName("id_apply")
     val idApply : String,
+    @SerializedName("id_lowongan")
+    val idLowongan : String,
     @SerializedName("nama_perusahaan")
     val namaPerusahaan : String,
     @SerializedName("logo_perusahaan")
