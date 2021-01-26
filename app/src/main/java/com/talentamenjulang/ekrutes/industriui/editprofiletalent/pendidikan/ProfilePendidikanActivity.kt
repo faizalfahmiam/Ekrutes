@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.editprofiletalent.pendidikan
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -89,8 +90,11 @@ class ProfilePendidikanActivity : BaseActivity(){
     private fun initAdapter(data : List<Pendidikan>){
 
         pendidikanAdapter = PendidikanAdapter(
-            onItemClicked = { _, _ ->
-
+            onItemClicked = { pendidikan, _ ->
+                val intent = Intent(this, KelolaPendidikanActivity::class.java)
+                intent.putExtra("pendidikan", pendidikan)
+                intent.putExtra("is_update", true)
+                startActivity(intent)
             },
             onDeleteClicked = {pendidikan, pos ->
                 deleteItem(pendidikan.idUserPendidikan, pos)

@@ -327,13 +327,13 @@
                 app:layout_constraintTop_toBottomOf="@+id/header6" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_berikutnya"
+                android:id="@+id/btn_simpan"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:layout_marginTop="30dp"
                 android:layout_marginBottom="24dp"
                 style="@style/MaterialRoundedPrimaryStyle"
-                android:text="@string/str_berikutnya"
+                android:text="@string/str_simpan"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="@+id/et_email"
                 app:layout_constraintStart_toStartOf="@+id/et_email"

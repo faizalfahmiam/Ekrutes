@@ -44,7 +44,7 @@ class LamaranTalentFragment : BaseFragment() {
 
     private fun initToolbarClick(){
         toolbar.setNavigationOnClickListener {
-            findNavController().popBackStack()
+            findNavController().navigateUp()
         }
     }
 
@@ -115,7 +115,7 @@ class LamaranTalentFragment : BaseFragment() {
     private fun handleBackPressed() {
         val onBackPressedCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                findNavController().popBackStack()
+                findNavController().navigateUp()
             }
         }
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressedCallback)

@@ -46,7 +46,7 @@ class ProfileTalentFragment : BaseFragment() {
 
     private fun initClick() {
         iv_back.setOnClickListener {
-            findNavController().popBackStack()
+            findNavController().navigateUp()
         }
         iv_edit.setOnClickListener {
             startActivityWithFade(requireActivity(), EditProfileTalentActivity::class.java)
@@ -209,7 +209,7 @@ class ProfileTalentFragment : BaseFragment() {
     private fun handleBackPressed() {
         val onBackPressedCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                findNavController().popBackStack()
+                findNavController().navigateUp()
             }
         }
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressedCallback)

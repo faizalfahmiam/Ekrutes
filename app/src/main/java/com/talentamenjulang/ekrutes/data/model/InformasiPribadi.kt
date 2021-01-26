@@ -13,9 +13,9 @@ data class InformasiPribadi (
     @SerializedName("nama_belakang")
     val namaBelakang : String,
     @SerializedName("tanggal_lahir")
-    val tanggalLahir : String,
+    val tanggalLahir : String? = null,
     @SerializedName("jenis_kelamin")
-    val jenisKelamin : String,
+    val jenisKelamin : String? = null,
     @SerializedName("id_provinsi")
     val idProvinsi : String,
     @SerializedName("id_kota")
@@ -31,7 +31,7 @@ data class InformasiPribadi (
     @SerializedName("alamat_lengkap")
     val alamatLengkap : String,
     @SerializedName("kode_pos")
-    val kodePos : String,
+    val kodePos : String? = null,
     @SerializedName("email")
     val email : String,
     @SerializedName("notelpon")

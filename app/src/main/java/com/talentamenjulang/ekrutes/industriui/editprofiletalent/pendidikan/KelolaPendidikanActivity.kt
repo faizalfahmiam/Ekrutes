@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.editprofiletalent.pendidikan
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
@@ -7,6 +8,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.talentamenjulang.ekrutes.R
+import com.talentamenjulang.ekrutes.data.model.Pendidikan
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
 import com.talentamenjulang.ekrutes.generalui.list.ListActivity
 import com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
@@ -31,14 +33,52 @@ class KelolaPendidikanActivity : BaseActivity() {
 
     private var idProgramStudi = 0
 
+    private var isUpdate = false
+    private var pendidikan: Pendidikan? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.kelola_pendidikan_activity)
     }
 
     override fun onInit() {
+        initIntent()
         iniViewModel()
         initClick()
+        initUpdate()
+    }
+
+    private fun initIntent() {
+        isUpdate = intent.getBooleanExtra("is_update", false)
+    }
+
+    private fun initUpdate() {
+        if (isUpdate) {
+            pendidikan = intent.getParcelableExtra("pendidikan")
+            if (pendidikan != null) {
+                idProgramStudi = pendidikan?.idProgramStudiRef?.toInt() as Int
+                et_nama_instansi.setText(pendidikan?.namaInstitusi)
+                et_program_studi.setText(pendidikan?.namaProgramstudi)
+                et_kelulusan.setText(pendidikan?.tahunKelulusan)
+
+                val jenjang = pendidikan?.jenjangPendidikan
+                et_jenjang_pendidikan.setText(jenjang)
+
+                if (jenjang != "SD" && jenjang != "SMP" && jenjang != "SMA/SMK") {
+                    header3.visibility = View.VISIBLE
+                    et_program_studi.visibility = View.VISIBLE
+                    header5.visibility = View.VISIBLE
+                    et_ipk.visibility = View.VISIBLE
+                    et_ipk.setText(pendidikan?.ipkDiperoleh)
+                } else {
+                    header3.visibility = View.GONE
+                    et_program_studi.visibility = View.GONE
+                    header5.visibility = View.GONE
+                    et_ipk.visibility = View.GONE
+                }
+
+            }
+        }
     }
 
     private fun iniViewModel() {
@@ -72,6 +112,7 @@ class KelolaPendidikanActivity : BaseActivity() {
 
     }
 
+    @SuppressLint("SetTextI18n")
     private fun initClick() {
 
         toolbar.setNavigationOnClickListener {
@@ -100,6 +141,9 @@ class KelolaPendidikanActivity : BaseActivity() {
             addPendidikan()
         }
 
+        if (isUpdate) {
+            btn_tambahkan.text = "Perbaharui"
+        }
     }
 
     private fun initYearPicker() {
@@ -143,26 +187,30 @@ class KelolaPendidikanActivity : BaseActivity() {
             return
         }
 
+        if (!isUpdate){
+            if (jenjang != "SD" && jenjang != "SMP" && jenjang != "SMA/SMK") {
 
-        if (jenjang != "SD" && jenjang != "SMP" && jenjang != "SMA/SMK") {
+                if (programstudi.isEmpty()) {
+                    Toast.makeText(this, "Program studi tidak boleh kosong", Toast.LENGTH_SHORT).show()
+                    return
+                }
 
-            if (programstudi.isEmpty()) {
-                Toast.makeText(this, "Program studi tidak boleh kosong", Toast.LENGTH_SHORT).show()
-                return
+                if (ipk.isEmpty()) {
+                    Toast.makeText(this, "IPK tidak boleh kosong", Toast.LENGTH_SHORT).show()
+                    return
+                }
+
+                viewModel.addPendidikan(idProgramStudi.toString(), instansi, jenjang, tahunlulus, ipk)
+
+            } else {
+                viewModel.addPendidikan("0", instansi, jenjang, tahunlulus, "0")
             }
-
-            if (ipk.isEmpty()) {
-                Toast.makeText(this, "IPK tidak boleh kosong", Toast.LENGTH_SHORT).show()
-                return
-            }
-
-            viewModel.addPendidikan(idProgramStudi.toString(), instansi, jenjang, tahunlulus, ipk)
-
-        } else {
-            viewModel.addPendidikan("0", instansi, jenjang, tahunlulus, "0")
+        }else{
+            Toast.makeText(this, "Update Pendidikan", Toast.LENGTH_SHORT).show()
         }
 
     }
+
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)

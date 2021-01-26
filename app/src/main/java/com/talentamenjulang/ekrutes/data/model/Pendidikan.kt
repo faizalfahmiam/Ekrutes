@@ -1,10 +1,14 @@
 package com.talentamenjulang.ekrutes.data.model
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import kotlinx.android.parcel.Parcelize
 
 /**
  * Created by Yudi Kurniyawan on 19/01/2021
  */
+
+@Parcelize
 data class Pendidikan (
     @SerializedName("id_user_pendidikan")
     val idUserPendidikan : String,
@@ -26,4 +30,4 @@ data class Pendidikan (
     val isDelete : String,
     @SerializedName("nama_program_studi")
     val namaProgramstudi : String
-)
+) : Parcelable
