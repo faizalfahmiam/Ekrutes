@@ -130,4 +130,89 @@ class RemoteSource(private val remote: RemoteInterface) {
         keterangan: String,
         reschedule: String
     ) = remote.postResponseWawancara(token, idUndangan, kodeJawaban, keterangan, reschedule)
+
+    fun updateInfoTalent(
+        token: String,
+        namaDepan: String,
+        namaBelakang: String,
+        tanggalLahir: String,
+        alamatLengkap: String,
+        email: String,
+        noTelepon: String,
+        idProvinsi: String,
+        idKota: String,
+        idKecamatan: String,
+        jenisKelamin: String
+    ) = remote.updateInfoTalent(
+        token,
+        namaDepan,
+        namaBelakang,
+        tanggalLahir,
+        alamatLengkap,
+        email,
+        noTelepon,
+        idProvinsi,
+        idKota,
+        idKecamatan,
+        jenisKelamin
+    )
+
+    fun updatePengalamanTalent(
+        token: String,
+        idUserPengalaman: String,
+        idPerusahaan: String,
+        idPosisi: String,
+        idStruktural: String,
+        nominal: String,
+        deskripsi: String,
+        mulaiBekerja: String,
+        berhentiBekerja: String,
+        statusKerja: String,
+        namaPerusahaan: String
+    ) = remote.updatePengalamanTalent(
+        token,
+        idUserPengalaman,
+        idPerusahaan,
+        idPosisi,
+        idStruktural,
+        nominal,
+        deskripsi,
+        mulaiBekerja,
+        berhentiBekerja,
+        statusKerja,
+        namaPerusahaan
+    )
+
+    fun updatePendidikanTalent(
+        token: String,
+        idUserPendidikan: String,
+        idProgramStudiRef: String,
+        namaInstitusi: String,
+        jenjangPendidikan: String,
+        tahunKelulusan: String,
+        ipkDiperoleh: String
+    ) = remote.updatePendidikanTalent(
+        token,
+        idUserPendidikan,
+        idProgramStudiRef,
+        namaInstitusi,
+        jenjangPendidikan,
+        tahunKelulusan,
+        ipkDiperoleh
+    )
+
+    fun updateKeahlianTalent(
+        token: String,
+        idUserKeahlian: String,
+        idKeahlianRef: String,
+        scoreKeahlian: String
+    ) = remote.updateKeahlianTalent(token, idUserKeahlian, idKeahlianRef, scoreKeahlian)
+
+    fun updateBahasaTalent(
+        token: String,
+        idUserBahasa: String,
+        scoreLisan: String,
+        scoreTulisan: String
+    ) = remote.updateBahasaTalent(token, idUserBahasa, scoreLisan, scoreTulisan)
+
 }

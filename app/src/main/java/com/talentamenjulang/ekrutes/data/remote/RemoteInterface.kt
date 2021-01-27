@@ -219,7 +219,10 @@ interface RemoteInterface {
     ): Observable<ApiDataResponse<ProfileTalent>>
 
     @GET(RemoteEndPoint.ENDPOINT_DETAIL_LOWONGAN)
-    fun getDetailLowongan(@Header("Authorization") token: String,@Query("id_lowongan")  id_lowongan: Int): Observable<ApiDataResponse<Loker>>
+    fun getDetailLowongan(
+        @Header("Authorization") token: String,
+        @Query("id_lowongan") id_lowongan: Int
+    ): Observable<ApiDataResponse<Loker>>
 
     @GET(RemoteEndPoint.ENDPOINT_LEVEL_STRUKTURAL)
     fun getLevelStruktural(
@@ -286,4 +289,67 @@ interface RemoteInterface {
         @Field("keterangan") keterangan: String,
         @Field("reschedule") reschedule: String
     ): Observable<ApiResponseArray>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_UPDATE_INFO_TALENT)
+    fun updateInfoTalent(
+        @Header("Authorization") token: String,
+        @Field("nama_depan") namaDepan: String,
+        @Field("nama_belakang") namaBelakang: String,
+        @Field("tanggal_lahir") tanggalLahir: String,
+        @Field("alamat_lengkap") alamatLengkap: String,
+        @Field("email") email: String,
+        @Field("no_telepon") noTelepon: String,
+        @Field("id_provinsi") idProvinsi: String,
+        @Field("id_kota") idKota: String,
+        @Field("id_kecamatan") idKecamatan: String,
+        @Field("jenis_kelamin") jenisKelamin: String
+    ): Observable<ApiResponseArray>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_UPDATE_PENGALAMAN)
+    fun updatePengalamanTalent(
+        @Header("Authorization") token: String,
+        @Field("id_user_pengalaman") idUserPengalaman: String,
+        @Field("id_perusahaan") idPerusahaan: String,
+        @Field("id_posisi") idPosisi: String,
+        @Field("id_struktural") idStruktural: String,
+        @Field("nominal") nominal: String,
+        @Field("deskripsi") deskripsi: String,
+        @Field("mulai_bekerja") mulaiBekerja: String,
+        @Field("berhenti_bekerja") berhentiBekerja: String,
+        @Field("status_kerja") statusKerja: String,
+        @Field("nama_perusahaan") namaPerusahaan: String
+    ): Observable<ApiResponseArray>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_UPDATE_PENDIDIKAN)
+    fun updatePendidikanTalent(
+        @Header("Authorization") token: String,
+        @Field("id_user_pendidikan") idUserPendidikan: String,
+        @Field("id_program_studi_ref") idProgramStudiRef: String,
+        @Field("nama_institusi") namaInstitusi: String,
+        @Field("jenjang_pendidikan") jenjangPendidikan: String,
+        @Field("tahun_kelulusan") tahunKelulusan: String,
+        @Field("ipk_diperoleh") ipkDiperoleh: String
+    ): Observable<ApiResponseArray>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_UPDATE_KEAHLIAN)
+    fun updateKeahlianTalent(
+        @Header("Authorization") token: String,
+        @Field("id_user_keahlian") idUserKeahlian: String,
+        @Field("id_keahlian_ref") idKeahlianRef: String,
+        @Field("score_keahlian") scoreKeahlian: String
+    ): Observable<ApiResponseArray>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_UPDATE_BAHASA)
+    fun updateBahasaTalent(
+        @Header("Authorization") token: String,
+        @Field("id_user_bahasa") idUserBahasa: String,
+        @Field("score_lisan") scoreLisan: String,
+        @Field("score_tulisan") scoreTulisan: String
+    ): Observable<ApiResponseArray>
+
 }

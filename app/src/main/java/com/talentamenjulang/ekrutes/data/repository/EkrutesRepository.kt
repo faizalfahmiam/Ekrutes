@@ -228,4 +228,57 @@ class EkrutesRepository constructor(
         keterangan: String,
         reschedule: String
     ): Observable<ApiResponseArray> = remote.postResponseWawancara(token, idUndangan, kodeJawaban, keterangan, reschedule)
+
+    override fun updateInfoTalent(
+        token: String,
+        namaDepan: String,
+        namaBelakang: String,
+        tanggalLahir: String,
+        alamatLengkap: String,
+        email: String,
+        noTelepon: String,
+        idProvinsi: String,
+        idKota: String,
+        idKecamatan: String,
+        jenisKelamin: String
+    ): Observable<ApiResponseArray> = remote.updateInfoTalent(token, namaDepan, namaBelakang, tanggalLahir, alamatLengkap, email, noTelepon, idProvinsi, idKota, idKecamatan, jenisKelamin)
+
+    override fun updatePengalamanTalent(
+        token: String,
+        idUserPengalaman: String,
+        idPerusahaan: String,
+        idPosisi: String,
+        idStruktural: String,
+        nominal: String,
+        deskripsi: String,
+        mulaiBekerja: String,
+        berhentiBekerja: String,
+        statusKerja: String,
+        namaPerusahaan: String
+    ): Observable<ApiResponseArray> = remote.updatePengalamanTalent(token, idUserPengalaman, idPerusahaan, idPosisi, idStruktural, nominal, deskripsi, mulaiBekerja, berhentiBekerja, statusKerja, namaPerusahaan)
+
+    override fun updatePendidikanTalent(
+        token: String,
+        idUserPendidikan: String,
+        idProgramStudiRef: String,
+        namaInstitusi: String,
+        jenjangPendidikan: String,
+        tahunKelulusan: String,
+        ipkDiperoleh: String
+    ): Observable<ApiResponseArray> = remote.updatePendidikanTalent(token, idUserPendidikan, idProgramStudiRef, namaInstitusi, jenjangPendidikan, tahunKelulusan, ipkDiperoleh)
+
+    override fun updateKeahlianTalent(
+        token: String,
+        idUserKeahlian: String,
+        idKeahlianRef: String,
+        scoreKeahlian: String
+    ): Observable<ApiResponseArray> = remote.updateKeahlianTalent(token, idUserKeahlian, idKeahlianRef, scoreKeahlian)
+
+    override fun updateBahasaTalent(
+        token: String,
+        idUserBahasa: String,
+        scoreLisan: String,
+        scoreTulisan: String
+    ): Observable<ApiResponseArray> = remote.updateBahasaTalent(token, idUserBahasa, scoreLisan, scoreTulisan)
+
 }

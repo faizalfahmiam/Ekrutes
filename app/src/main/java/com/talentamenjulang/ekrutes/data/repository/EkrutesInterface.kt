@@ -92,4 +92,57 @@ interface EkrutesInterface {
         keterangan: String,
         reschedule: String
     ): Observable<ApiResponseArray>
+
+    fun updateInfoTalent(
+        token: String,
+        namaDepan: String,
+        namaBelakang: String,
+        tanggalLahir: String,
+        alamatLengkap: String,
+        email: String,
+        noTelepon: String,
+        idProvinsi: String,
+        idKota: String,
+        idKecamatan: String,
+        jenisKelamin: String
+    ): Observable<ApiResponseArray>
+
+    fun updatePengalamanTalent(
+        token: String,
+        idUserPengalaman: String,
+        idPerusahaan: String,
+        idPosisi: String,
+        idStruktural: String,
+        nominal: String,
+        deskripsi: String,
+        mulaiBekerja: String,
+        berhentiBekerja: String,
+        statusKerja: String,
+        namaPerusahaan: String
+    ): Observable<ApiResponseArray>
+
+    fun updatePendidikanTalent(
+        token: String,
+        idUserPendidikan: String,
+        idProgramStudiRef: String,
+        namaInstitusi: String,
+        jenjangPendidikan: String,
+        tahunKelulusan: String,
+        ipkDiperoleh: String
+    ): Observable<ApiResponseArray>
+
+    fun updateKeahlianTalent(
+        token: String,
+        idUserKeahlian: String,
+        idKeahlianRef: String,
+        scoreKeahlian: String
+    ): Observable<ApiResponseArray>
+
+    fun updateBahasaTalent(
+        token: String,
+        idUserBahasa: String,
+        scoreLisan: String,
+        scoreTulisan: String
+    ): Observable<ApiResponseArray>
+
 }

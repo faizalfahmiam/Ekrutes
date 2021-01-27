@@ -47,4 +47,9 @@ object RemoteEndPoint {
     const val ENDPOINT_BATALKAN_LAMARAN = "industry/batalkan-lamaran"
     const val ENDPOINT_DETAIL_WAWANCARA = "industry/get-detail-undangan"
     const val ENDPOINT_RESPONSE_WAWANCARA = "industry/kirim-jawaban-undangan"
+    const val ENDPOINT_UPDATE_INFO_TALENT = "industry/update-info-pribadi-talent"
+    const val ENDPOINT_UPDATE_PENGALAMAN = "industry/update-pengalaman"
+    const val ENDPOINT_UPDATE_KEAHLIAN = "industry/update-keahlian"
+    const val ENDPOINT_UPDATE_PENDIDIKAN = "industry/update-pendidikan"
+    const val ENDPOINT_UPDATE_BAHASA = "industry/update-bahasa"
 }
