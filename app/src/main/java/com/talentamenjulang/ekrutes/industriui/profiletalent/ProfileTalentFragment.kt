@@ -92,12 +92,30 @@ class ProfileTalentFragment : BaseFragment() {
     @SuppressLint("SetTextI18n")
     private fun initView(profileTalent: ProfileTalent) {
         tv_nama.text = profileTalent.infoPribadiProfile.namaLengkap
-        tv_umur.text = profileTalent.infoPribadiProfile.umur + " Tahun"
-        tv_salary.text = RupiahFormat(profileTalent.infoPribadiProfile.gajiHarapan)
-        tv_lokasi.text = profileTalent.infoPribadiProfile.lokasiHarapan
+
+        if (profileTalent.infoPribadiProfile.umur != "0"){
+            tv_umur.text = profileTalent.infoPribadiProfile.umur + " Tahun"
+        }
+
+        if (profileTalent.infoPribadiProfile.gajiHarapan != null){
+            tv_salary.text = RupiahFormat(profileTalent.infoPribadiProfile.gajiHarapan)
+        }else{
+            tv_salary.text = RupiahFormat("0")
+        }
+
+        if (profileTalent.infoPribadiProfile.lokasiHarapan.isNotEmpty()){
+            tv_lokasi.text = profileTalent.infoPribadiProfile.lokasiHarapan
+        }else{
+            tv_lokasi.text = "Belum ada"
+        }
+
         tv_nohp.text = profileTalent.infoPribadiProfile.notelpon
-        tv_alamat.text = profileTalent.infoPribadiProfile.alamatLengkap
         tv_email.text = profileTalent.infoPribadiProfile.email
+
+        if (profileTalent.infoPribadiProfile.alamatLengkap != null){
+            tv_alamat.text = profileTalent.infoPribadiProfile.alamatLengkap
+            tv_alamat.visibility = View.VISIBLE
+        }
 
         if (profileTalent.infoPribadiProfile.posisi != null) {
             tv_bidang.text = profileTalent.infoPribadiProfile.posisi

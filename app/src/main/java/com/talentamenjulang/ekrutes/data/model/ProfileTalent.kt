@@ -29,11 +29,11 @@ data class InfoPribadiProfile (
     @SerializedName("umur")
     val umur : String,
     @SerializedName("gaji_harapan")
-    val gajiHarapan : String,
+    val gajiHarapan : String? = null,
     @SerializedName("lokasi_harapan")
     val lokasiHarapan : String,
     @SerializedName("alamat_lengkap")
-    val alamatLengkap : String,
+    val alamatLengkap : String? = null,
     @SerializedName("kode_pos")
     val kodePos : String,
     @SerializedName("email")

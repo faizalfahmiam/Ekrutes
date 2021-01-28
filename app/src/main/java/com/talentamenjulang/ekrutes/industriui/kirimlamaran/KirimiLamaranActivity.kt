@@ -19,6 +19,8 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class KirimiLamaranActivity : BaseActivity() {
     private val viewModel by viewModel<KirimLamaranViewModel>()
     var idLowongan = 0
+    private lateinit var infoLamaranUser : infoLamaranUser
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.kirim_lamaran_activity)
@@ -32,6 +34,11 @@ class KirimiLamaranActivity : BaseActivity() {
         }
     }
     fun postKirim(){
+        if (infoLamaranUser.pendidikan?.isEmpty() as Boolean || infoLamaranUser.pengalaman.isNullOrEmpty() || infoLamaranUser.gaji.isNullOrEmpty()){
+            Toast.makeText(this, "Silahkan lengkapi profile terlebih dahulu", Toast.LENGTH_SHORT).show()
+            return
+        }
+
        val keterangan =  et_deskripsi.text.toString()
         viewModel.postKirimLamaran(idLowongan, keterangan)
     }
@@ -81,6 +88,8 @@ class KirimiLamaranActivity : BaseActivity() {
     }
 
     private fun setData(it: infoLamaranUser) {
+        infoLamaranUser = it
+
         tv_nama.text = it.namaLengkap
         tv_umur.text = it.umur.toString()
         tv_pengalaman.text = it.pengalaman
