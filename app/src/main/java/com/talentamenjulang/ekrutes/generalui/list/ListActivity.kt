@@ -8,10 +8,7 @@ import android.view.View
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.talentamenjulang.ekrutes.R
-import com.talentamenjulang.ekrutes.data.model.LevelStruktural
-import com.talentamenjulang.ekrutes.data.model.ListData
-import com.talentamenjulang.ekrutes.data.model.Posisi
-import com.talentamenjulang.ekrutes.data.model.ProgramStudi
+import com.talentamenjulang.ekrutes.data.model.*
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import kotlinx.android.synthetic.main.kelola_pendidikan_activity.toolbar
 import kotlinx.android.synthetic.main.list_activity.*
@@ -68,6 +65,10 @@ class ListActivity : BaseActivity() {
             "levelstruktural" -> viewModel.getLevelStruktural()
             "posisi" -> viewModel.getPosisi("")
             "jenjangpendidikan" -> initAdapterJenjangPendidikan()
+            "jeniskelamin" -> initAdapterJenisKelamin()
+            "provinsi" -> viewModel.getProvinsi()
+            "kota" -> initIntentGetKota()
+            "kecamatan" -> initIntentGetKecamatan()
         }
     }
 
@@ -89,6 +90,24 @@ class ListActivity : BaseActivity() {
                 initAdapterPosisi(it)
             }
         })
+
+        viewModel.dataProvinsi.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                initAdapterReg(it)
+            }
+        })
+
+        viewModel.dataKota.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                initAdapterReg(it)
+            }
+        })
+
+        viewModel.dataKec.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                initAdapterReg(it)
+            }
+        })
     }
 
     private fun initAdapterProgramStudi(data: List<ProgramStudi>) {
@@ -100,7 +119,7 @@ class ListActivity : BaseActivity() {
             finish()
         })
 
-        for (i in data.indices){
+        for (i in data.indices) {
             val datas = ListData(data[i].idProgramStudi, data[i].namaProgramStudi, false)
             listData.add(datas)
         }
@@ -120,7 +139,9 @@ class ListActivity : BaseActivity() {
                 if (listData.isNotEmpty()) {
 
                     for (i in listData.indices) {
-                        if (listData[i].text?.toLowerCase(Locale.getDefault())?.contains(s.toString()) as Boolean) {
+                        if (listData[i].text?.toLowerCase(Locale.getDefault())
+                                ?.contains(s.toString()) as Boolean
+                        ) {
                             listDataSearch.add(listData[i])
                         }
                     }
@@ -155,7 +176,7 @@ class ListActivity : BaseActivity() {
             finish()
         })
 
-        for (i in data.indices){
+        for (i in data.indices) {
             val datas = ListData(data[i].idLevel, data[i].namaLevel, false)
             listData.add(datas)
         }
@@ -175,7 +196,9 @@ class ListActivity : BaseActivity() {
                 if (listData.isNotEmpty()) {
 
                     for (i in listData.indices) {
-                        if (listData[i].text?.toLowerCase(Locale.getDefault())?.contains(s.toString()) as Boolean) {
+                        if (listData[i].text?.toLowerCase(Locale.getDefault())
+                                ?.contains(s.toString()) as Boolean
+                        ) {
                             listDataSearch.add(listData[i])
                         }
                     }
@@ -210,7 +233,7 @@ class ListActivity : BaseActivity() {
             finish()
         })
 
-        for (i in data.indices){
+        for (i in data.indices) {
             val datas = ListData(data[i].idPosisi, data[i].posisi, false)
             listData.add(datas)
         }
@@ -230,7 +253,9 @@ class ListActivity : BaseActivity() {
                 if (listData.isNotEmpty()) {
 
                     for (i in listData.indices) {
-                        if (listData[i].text?.toLowerCase(Locale.getDefault())?.contains(s.toString()) as Boolean) {
+                        if (listData[i].text?.toLowerCase(Locale.getDefault())
+                                ?.contains(s.toString()) as Boolean
+                        ) {
                             listDataSearch.add(listData[i])
                         }
                     }
@@ -256,7 +281,7 @@ class ListActivity : BaseActivity() {
 
     }
 
-    private fun initAdapterJenjangPendidikan(){
+    private fun initAdapterJenjangPendidikan() {
         listAdapter = ListAdapter(onItemClicked = { text, id ->
             val intent = Intent()
             intent.putExtra("text", text)
@@ -265,21 +290,21 @@ class ListActivity : BaseActivity() {
             finish()
         })
 
-            val data1 = ListData("1", "SD", false)
-            val data2 = ListData("2", "SMP", false)
-            val data3 = ListData("3", "SMA/SMK", false)
-            val data4 = ListData("4", "D3", false)
-            val data5 = ListData("5", "S1", false)
-            val data6 = ListData("6", "S2", false)
-            val data7 = ListData("7", "S3", false)
+        val data1 = ListData("1", "SD", false)
+        val data2 = ListData("2", "SMP", false)
+        val data3 = ListData("3", "SMA/SMK", false)
+        val data4 = ListData("4", "D3", false)
+        val data5 = ListData("5", "S1", false)
+        val data6 = ListData("6", "S2", false)
+        val data7 = ListData("7", "S3", false)
 
-            listData.add(data1)
-            listData.add(data2)
-            listData.add(data3)
-            listData.add(data4)
-            listData.add(data5)
-            listData.add(data6)
-            listData.add(data7)
+        listData.add(data1)
+        listData.add(data2)
+        listData.add(data3)
+        listData.add(data4)
+        listData.add(data5)
+        listData.add(data6)
+        listData.add(data7)
 
         listAdapter.setData(listData)
 
@@ -290,6 +315,96 @@ class ListActivity : BaseActivity() {
         }
     }
 
+    private fun initAdapterJenisKelamin() {
+        listAdapter = ListAdapter(onItemClicked = { text, id ->
+            val intent = Intent()
+            intent.putExtra("text", text)
+            intent.putExtra("id", id.toInt())
+            setResult(RESULT_OK, intent)
+            finish()
+        })
+
+        val data1 = ListData("1", "Pria", false)
+        val data2 = ListData("2", "Wanita", false)
+
+        listData.add(data1)
+        listData.add(data2)
+
+        listAdapter.setData(listData)
+
+        rv_search.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = listAdapter
+        }
+    }
+
+    private fun initAdapterReg(data: List<ProvKot>) {
+        listAdapter = ListAdapter(onItemClicked = { text, id ->
+            val intent = Intent()
+            intent.putExtra("text", text)
+            intent.putExtra("id", id.toInt())
+            setResult(RESULT_OK, intent)
+            finish()
+        })
+
+        for (i in data.indices) {
+            val datas = ListData(data[i].id.toString(), data[i].value, false)
+            listData.add(datas)
+        }
+
+        listAdapter.setData(listData)
+
+        rv_search.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = listAdapter
+        }
+
+        et_search.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                val listDataSearch: ArrayList<ListData> = ArrayList()
+
+                if (listData.isNotEmpty()) {
+
+                    for (i in listData.indices) {
+                        if (listData[i].text?.toLowerCase(Locale.getDefault())
+                                ?.contains(s.toString()) as Boolean
+                        ) {
+                            listDataSearch.add(listData[i])
+                        }
+                    }
+
+                    listAdapter.setData(listDataSearch)
+
+                    rv_search.apply {
+                        layoutManager = LinearLayoutManager(context)
+                        setHasFixedSize(true)
+                        adapter = listAdapter
+                    }
+                }
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+
+            }
+        })
+
+    }
+
+    private fun initIntentGetKota(){
+        val idProvinsi = intent.getIntExtra("id_provinsi", 0)
+        viewModel.getKota(idProvinsi)
+    }
+
+    private fun initIntentGetKecamatan(){
+        val idKota = intent.getIntExtra("id_kota", 0)
+        viewModel.getKecamatan(idKota)
+    }
 
 
 }

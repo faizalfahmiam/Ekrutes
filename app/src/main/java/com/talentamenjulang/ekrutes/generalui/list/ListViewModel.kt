@@ -1,9 +1,6 @@
 package com.talentamenjulang.ekrutes.generalui.list
 
-import com.talentamenjulang.ekrutes.data.model.LevelStruktural
-import com.talentamenjulang.ekrutes.data.model.Perusahaan
-import com.talentamenjulang.ekrutes.data.model.Posisi
-import com.talentamenjulang.ekrutes.data.model.ProgramStudi
+import com.talentamenjulang.ekrutes.data.model.*
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
 import com.talentamenjulang.ekrutes.data.repository.EkrutesRepository
 import com.talentamenjulang.ekrutes.utils.SingleLiveEvent
@@ -27,6 +24,15 @@ class ListViewModel (private val repository: EkrutesRepository) : BaseViewModel(
 
     private var _dataPosisi = SingleLiveEvent<List<Posisi>>()
     val dataPosisi: SingleLiveEvent<List<Posisi>> get() = _dataPosisi
+
+    private var _dataProvinsi = SingleLiveEvent<List<ProvKot>>()
+    val dataProvinsi: SingleLiveEvent<List<ProvKot>> get() = _dataProvinsi
+
+    private var _dataKota = SingleLiveEvent<List<ProvKot>>()
+    val dataKota: SingleLiveEvent<List<ProvKot>> get() = _dataKota
+
+    private var _dataKec = SingleLiveEvent<List<ProvKot>>()
+    val dataKec: SingleLiveEvent<List<ProvKot>> get() = _dataKec
 
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
@@ -88,6 +94,75 @@ class ListViewModel (private val repository: EkrutesRepository) : BaseViewModel(
                 if (it.status) {
                     _dataPosisi.postValue(it.data)
                     _message.postValue(it.message)
+                    _networkState.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkState.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkState.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun getProvinsi() {
+        _networkState.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getProvinsi(token),
+            io = {
+                if (it.status) {
+                    _dataProvinsi.postValue(it.data)
+                    _networkState.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkState.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkState.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun getKota(idprovinsi:Int){
+        _networkState.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getKota(token,idprovinsi),
+            io = {
+                if (it.status) {
+                    _dataKota.postValue(it.data)
+                    _networkState.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkState.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkState.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun getKecamatan(idKota:Int){
+        _networkState.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getKecamatan(token,idKota),
+            io = {
+                if (it.status) {
+                    _dataKec.postValue(it.data)
                     _networkState.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
