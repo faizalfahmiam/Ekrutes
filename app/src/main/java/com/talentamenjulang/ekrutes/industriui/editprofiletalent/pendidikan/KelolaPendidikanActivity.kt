@@ -203,10 +203,33 @@ class KelolaPendidikanActivity : BaseActivity() {
                 viewModel.addPendidikan(idProgramStudi.toString(), instansi, jenjang, tahunlulus, ipk)
 
             } else {
+
                 viewModel.addPendidikan("0", instansi, jenjang, tahunlulus, "0")
+
             }
+
         }else{
-            Toast.makeText(this, "Update Pendidikan", Toast.LENGTH_SHORT).show()
+
+            if (jenjang != "SD" && jenjang != "SMP" && jenjang != "SMA/SMK") {
+
+                if (programstudi.isEmpty()) {
+                    Toast.makeText(this, "Program studi tidak boleh kosong", Toast.LENGTH_SHORT).show()
+                    return
+                }
+
+                if (ipk.isEmpty()) {
+                    Toast.makeText(this, "IPK tidak boleh kosong", Toast.LENGTH_SHORT).show()
+                    return
+                }
+
+                viewModel.updatePendidikanTalent(pendidikan?.idUserPendidikan as String, idProgramStudi.toString(), instansi, jenjang, tahunlulus, ipk)
+
+            } else {
+
+                viewModel.updatePendidikanTalent(pendidikan?.idUserPendidikan as String,"0", instansi, jenjang, tahunlulus, "0")
+
+            }
+
         }
 
     }
