@@ -72,18 +72,20 @@ class DetailWawancaraActivity : BaseActivity() {
         }
 
         btn_hadiri.setOnClickListener {
+            ll_transparant.visibility = View.GONE
             postKirimTanggapan("hadiri")
             bottomSheetTanggapiBehavior.hide()
-            ll_transparant.visibility = View.GONE
         }
 
         btn_tolak.setOnClickListener {
             bottomSheetTolakBehavior.expand(compositeDisposable)
+            ll_transparant.visibility = View.VISIBLE
             bottomSheetTanggapiBehavior.hide()
         }
 
         btn_gantijadwal.setOnClickListener {
             bottomSheetRescheduleBehavior.expand(compositeDisposable)
+            ll_transparant.visibility = View.VISIBLE
             bottomSheetTanggapiBehavior.hide()
         }
 
@@ -218,6 +220,7 @@ class DetailWawancaraActivity : BaseActivity() {
                 when (p1) {
                     BottomSheetBehavior.STATE_COLLAPSED -> {
                         bottomSheetTanggapiBehavior.hide()
+                        ll_transparant.visibility = View.GONE
                     }
                 }
             }
@@ -236,6 +239,7 @@ class DetailWawancaraActivity : BaseActivity() {
                 when (p1) {
                     BottomSheetBehavior.STATE_COLLAPSED -> {
                         bottomSheetTolakBehavior.hide()
+                        ll_transparant.visibility = View.GONE
                     }
                 }
             }
@@ -254,6 +258,7 @@ class DetailWawancaraActivity : BaseActivity() {
                 when (p1) {
                     BottomSheetBehavior.STATE_COLLAPSED -> {
                         bottomSheetRescheduleBehavior.hide()
+                        ll_transparant.visibility = View.GONE
                     }
                 }
             }
@@ -267,7 +272,7 @@ class DetailWawancaraActivity : BaseActivity() {
 
         if (statusUndangan != null) {
             cl_status.visibility = View.VISIBLE
-            btn_tanggapi.visibility = View.VISIBLE
+            btn_tanggapi.visibility = View.GONE
             tv_status.text = generateStatusWawancara(statusUndangan as String)
 
             when (statusUndangan) {

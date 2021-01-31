@@ -39,7 +39,7 @@ data class Loker(
 
     @SerializedName("kapasitas_perusahaan")
 
-    var kapasitasPerusahaan: Int? = null,
+    var kapasitasPerusahaan: String? = null,
 
     @SerializedName("deskripsi_perusahaan")
 

@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.text.Html
 import android.view.View
 import android.widget.Toast
+import androidx.core.text.HtmlCompat
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.talentamenjulang.ekrutes.App.Companion.context
@@ -108,7 +109,7 @@ class DetaiLowonganActivity : BaseActivity() {
         tv_kota.text = it.alamat?.size.toString() +" Lokasi Penempatan"
         tv_salary.text = "Rp "+CurrencyHelper.RupiahFormat( it.gajiDari.toString()) +" - "+ CurrencyHelper.RupiahFormat( it.gajiSampai.toString())
         tv_waktu_publikasi.text = "Dupublikasi "+it.tanggal
-        tv_deskripsi.text = it.deskripsi
+        tv_deskripsi.text = HtmlCompat.fromHtml(it.deskripsi as String, HtmlCompat.FROM_HTML_MODE_LEGACY)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             tv_deskripsi.text = Html.fromHtml(it.deskripsi, Html.FROM_HTML_MODE_LEGACY)
         } else
@@ -149,7 +150,7 @@ class DetaiLowonganActivity : BaseActivity() {
         } else
             tv_company_deskripsi.text = Html.fromHtml(it.deskripsiPerusahaan)
         tv_industri.text = it.bidang
-        tv_ukuran.text = it.kapasitasPerusahaan.toString()
+        tv_ukuran.text = it.kapasitasPerusahaan
         tv_bahasa_digunakan.text=  arrayListBahasa.joinToString(",")
         tv_situs.text = it.situsPerusahaan
         tv_telepon.text = it.kontakPerusahaan
