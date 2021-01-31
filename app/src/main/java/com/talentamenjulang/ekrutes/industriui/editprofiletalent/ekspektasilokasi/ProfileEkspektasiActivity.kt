@@ -74,6 +74,12 @@ class ProfileEkspektasiActivity : BaseActivity(){
             }
         })
 
+        viewModel.isDeleteLokasi.observe(this, Observer {
+            if (it) {
+                finish()
+            }
+        })
+
         viewModel.networkStateIndustri.observe(this, Observer {
             when (it) {
                 NetworkState.LOADING -> {
@@ -96,8 +102,6 @@ class ProfileEkspektasiActivity : BaseActivity(){
                 }
             }
         })
-
-        viewModel.getEkspektasiTalent()
     }
 
     private fun initClick(){
@@ -109,4 +113,8 @@ class ProfileEkspektasiActivity : BaseActivity(){
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.getEkspektasiTalent()
+    }
 }

@@ -69,6 +69,8 @@ class ListActivity : BaseActivity() {
             "provinsi" -> viewModel.getProvinsi()
             "kota" -> initIntentGetKota()
             "kecamatan" -> initIntentGetKecamatan()
+            "keahlian" -> viewModel.getKeahlian()
+            "bahasa" -> viewModel.getBahasa()
         }
     }
 
@@ -106,6 +108,18 @@ class ListActivity : BaseActivity() {
         viewModel.dataKec.observe(this, Observer {
             if (it.isNotEmpty()) {
                 initAdapterReg(it)
+            }
+        })
+
+        viewModel.dataKeahlian.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                initAdapterKeahlian(it)
+            }
+        })
+
+        viewModel.dataBahasa.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                initAdapterBahasa(it)
             }
         })
     }
@@ -350,6 +364,120 @@ class ListActivity : BaseActivity() {
 
         for (i in data.indices) {
             val datas = ListData(data[i].id.toString(), data[i].value, false)
+            listData.add(datas)
+        }
+
+        listAdapter.setData(listData)
+
+        rv_search.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = listAdapter
+        }
+
+        et_search.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                val listDataSearch: ArrayList<ListData> = ArrayList()
+
+                if (listData.isNotEmpty()) {
+
+                    for (i in listData.indices) {
+                        if (listData[i].text?.toLowerCase(Locale.getDefault())
+                                ?.contains(s.toString()) as Boolean
+                        ) {
+                            listDataSearch.add(listData[i])
+                        }
+                    }
+
+                    listAdapter.setData(listDataSearch)
+
+                    rv_search.apply {
+                        layoutManager = LinearLayoutManager(context)
+                        setHasFixedSize(true)
+                        adapter = listAdapter
+                    }
+                }
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+
+            }
+        })
+
+    }
+
+    private fun initAdapterKeahlian(data: List<Keahlian>) {
+        listAdapter = ListAdapter(onItemClicked = { text, id ->
+            val intent = Intent()
+            intent.putExtra("text", text)
+            intent.putExtra("id", id.toInt())
+            setResult(RESULT_OK, intent)
+            finish()
+        })
+
+        for (i in data.indices) {
+            val datas = ListData(data[i].idKeahlianRef.toString(), data[i].namaKeahlian, false)
+            listData.add(datas)
+        }
+
+        listAdapter.setData(listData)
+
+        rv_search.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = listAdapter
+        }
+
+        et_search.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                val listDataSearch: ArrayList<ListData> = ArrayList()
+
+                if (listData.isNotEmpty()) {
+
+                    for (i in listData.indices) {
+                        if (listData[i].text?.toLowerCase(Locale.getDefault())
+                                ?.contains(s.toString()) as Boolean
+                        ) {
+                            listDataSearch.add(listData[i])
+                        }
+                    }
+
+                    listAdapter.setData(listDataSearch)
+
+                    rv_search.apply {
+                        layoutManager = LinearLayoutManager(context)
+                        setHasFixedSize(true)
+                        adapter = listAdapter
+                    }
+                }
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+
+            }
+        })
+
+    }
+
+    private fun initAdapterBahasa(data: List<Bahasa>) {
+        listAdapter = ListAdapter(onItemClicked = { text, id ->
+            val intent = Intent()
+            intent.putExtra("text", text)
+            intent.putExtra("id", id.toInt())
+            setResult(RESULT_OK, intent)
+            finish()
+        })
+
+        for (i in data.indices) {
+            val datas = ListData(data[i].idBahasaRef.toString(), data[i].namaBahasa, false)
             listData.add(datas)
         }
 

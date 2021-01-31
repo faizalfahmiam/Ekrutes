@@ -6,53 +6,74 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.talentamenjulang.ekrutes.R
-import com.talentamenjulang.ekrutes.data.model.BahasaUser
 import com.talentamenjulang.ekrutes.data.model.Pengalaman
-import com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
 import com.talentamenjulang.ekrutes.utils.CurrencyHelper
-import com.talentamenjulang.ekrutes.utils.CurrencyHelper.RupiahFormat
-import kotlinx.android.synthetic.main.item_bahasa.view.*
 import kotlinx.android.synthetic.main.item_pengalaman.view.*
 
+/**
+ * Created by Yudi Kurniyawan on 31/01/2021
+ */
 class PengalamanAdapter(
-    private val bahasanya: ArrayList<Pengalaman>,
-    private val viewModel: EditProfileTalentViewModel,
-    private val isDelete: Boolean
-) : RecyclerView.Adapter<PengalamanAdapter.DataViewHolder>() {
+    private val onItemClicked: (pengalaman: Pengalaman, position: Int) -> Unit,
+    private val onDeleteClicked: (pengalaman: Pengalaman, position: Int) -> Unit
+) :
+    RecyclerView.Adapter<PengalamanAdapter.PengalamanViewHolder>() {
 
-    class DataViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        @SuppressLint("SetTextI18n")
-        fun bind(pengalaman: Pengalaman, viewModel: EditProfileTalentViewModel, isDelete: Boolean) {
-            itemView.tv_nama_perusahaan.text = pengalaman.namaPerusahaan
-            itemView.tv_posisi.text = pengalaman.posisiKerja
-            itemView.tv_gaji.text = RupiahFormat(pengalaman.nominal as String)
-            itemView.tv_deskripsi.text = pengalaman.deskripsi
+    private var listPengalaman = ArrayList<Pengalaman>()
 
-            itemView.tv_lamabekerja.text = pengalaman.mulaiBekerja+"-"+pengalaman.akhirBekerja
-
-            if (!isDelete){
-                itemView.btn_hapus.visibility = View.GONE
-            }
-
-        }
+    fun setData(pengalaman: List<Pengalaman>?) {
+        if (pengalaman == null) return
+        listPengalaman.clear()
+        listPengalaman.addAll(pengalaman)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        DataViewHolder(
-            LayoutInflater.from(parent.context).inflate(
-                R.layout.item_pengalaman, parent,
-                false
-            )
-        )
+    fun deleteItem(position: Int){
+        listPengalaman.removeAt(position)
+        notifyItemRemoved(position)
+        notifyItemRangeChanged(position, listPengalaman.size)
+    }
 
-    override fun getItemCount(): Int = bahasanya.size
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): PengalamanViewHolder {
+        val view =
+            LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_pengalaman, parent, false)
+        return PengalamanViewHolder(view)
+    }
 
-    override fun onBindViewHolder(holder: DataViewHolder, position: Int) =
-        holder.bind(bahasanya[position],viewModel, isDelete)
+    override fun getItemCount(): Int = listPengalaman.size
 
-    fun addData(list: List<Pengalaman>) {
-        bahasanya.clear()
-        bahasanya.addAll(list)
+    override fun onBindViewHolder(
+        holder: PengalamanViewHolder,
+        position: Int
+    ) {
+        val data = listPengalaman[position]
+        holder.bind(data, position, onItemClicked, onDeleteClicked)
+    }
+
+    class PengalamanViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        @SuppressLint("SetTextI18n")
+        fun bind(
+            pengalaman: Pengalaman,
+            position: Int,
+            onItemClicked: (pengalaman: Pengalaman, pos: Int) -> Unit, onDeleteClicked: (pengalaman: Pengalaman, pos: Int) -> Unit) {
+            with(itemView) {
+
+                tv_nama_perusahaan.text = pengalaman.namaPerusahaan
+                tv_posisi.text = pengalaman.posisiKerja
+                tv_gaji.text = CurrencyHelper.RupiahFormat(pengalaman.nominal as String)
+                tv_deskripsi.text = pengalaman.deskripsi
+                cl_pengalaman.setOnClickListener {
+                    onItemClicked(pengalaman, position)
+                }
+                btn_hapus.setOnClickListener {
+                    onDeleteClicked(pengalaman, position)
+                }
+
+            }
+        }
     }
 
 }

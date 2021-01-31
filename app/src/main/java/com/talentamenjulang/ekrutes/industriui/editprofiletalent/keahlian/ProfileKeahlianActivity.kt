@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.editprofiletalent.keahlian
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -10,24 +11,20 @@ import com.talentamenjulang.ekrutes.data.model.BahasaUser
 import com.talentamenjulang.ekrutes.data.model.KeahlianUser
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
 import com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
-import com.talentamenjulang.ekrutes.industriui.editprofiletalent.bahasa.BahasaAdapter
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
 import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
 import com.talentamenjulang.ekrutes.utils.ext.startActivityWithFade
-import kotlinx.android.synthetic.main.profile_bahasa_activity.*
 import kotlinx.android.synthetic.main.profile_keahlian_activity.*
-import kotlinx.android.synthetic.main.profile_keahlian_activity.inc_nodata
-import kotlinx.android.synthetic.main.profile_keahlian_activity.toolbar
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
  * Created by Yudi Kurniyawan on 17/01/2021
  */
-class ProfileKeahlianActivity : BaseActivity(){
+class ProfileKeahlianActivity : BaseActivity() {
     private val viewModel by viewModel<EditProfileTalentViewModel>()
     private lateinit var adapter: KeahlianAdapter
-    private  var bahasanya: List<BahasaUser> = ArrayList()
+    private var bahasanya: List<BahasaUser> = ArrayList()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.profile_keahlian_activity)
@@ -37,33 +34,43 @@ class ProfileKeahlianActivity : BaseActivity(){
         initClick()
     }
 
-    private fun initClick(){
+    private fun initClick() {
         toolbar.setNavigationOnClickListener {
             finish()
         }
         efab_tambah_keahlian.setOnClickListener {
             startActivityWithFade(this, KelolaKeahlianActivity::class.java)
         }
-        bahasanya= ArrayList()
-        setupUI()
+        bahasanya = ArrayList()
         initViewModel()
     }
-    private fun setupUI() {
-        rv_keahlian.layoutManager = LinearLayoutManager(this)
-        adapter = KeahlianAdapter(arrayListOf(), viewModel)
-        rv_keahlian.adapter = adapter
-    }
+
     private fun renderList(keahlian: List<KeahlianUser>) {
-        adapter.addData(keahlian)
-        adapter.notifyDataSetChanged()
+        adapter = KeahlianAdapter(onItemClicked = { data, _ ->
+            val intent = Intent(this, KelolaKeahlianActivity::class.java)
+            intent.putExtra("keahlian", data)
+            intent.putExtra("is_update", true)
+            startActivity(intent)
+        },
+            onDeleteClicked = { data, pos ->
+                viewModel.deleteKeahlianTalent(data.idUserKeahlian)
+                adapter.deleteItem(pos)
+            }
+        )
+
+        rv_keahlian.layoutManager = LinearLayoutManager(this)
+        adapter.setData(keahlian)
+        rv_keahlian.adapter = adapter
+
     }
+
     private fun initViewModel() {
         viewModel.datakeahlianUser.observe(this, Observer {
-            if (it != null) {
-                if(it.size>0){
-                    inc_nodata.visibility  = View.INVISIBLE
-                }
+            if (it.isNotEmpty()) {
                 renderList(it)
+                inc_nodata.visibility = View.GONE
+            } else {
+                inc_nodata.visibility = View.VISIBLE
             }
         })
         viewModel.message.observe(this, Observer {
@@ -95,7 +102,10 @@ class ProfileKeahlianActivity : BaseActivity(){
             }
         })
 
-        viewModel.getKeahlianUser()
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.getKeahlianUser()
+    }
 }

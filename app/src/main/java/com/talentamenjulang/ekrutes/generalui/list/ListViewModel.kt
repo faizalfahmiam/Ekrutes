@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.generalui.list
 
+import androidx.lifecycle.MutableLiveData
 import com.talentamenjulang.ekrutes.data.model.*
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
 import com.talentamenjulang.ekrutes.data.repository.EkrutesRepository
@@ -33,6 +34,12 @@ class ListViewModel (private val repository: EkrutesRepository) : BaseViewModel(
 
     private var _dataKec = SingleLiveEvent<List<ProvKot>>()
     val dataKec: SingleLiveEvent<List<ProvKot>> get() = _dataKec
+
+    private var _dataKeahlian = MutableLiveData<List<Keahlian>>()
+    val dataKeahlian: MutableLiveData<List<Keahlian>> get() = _dataKeahlian
+
+    private var _dataBahasa = MutableLiveData<List<Bahasa>>()
+    val dataBahasa: MutableLiveData<List<Bahasa>> get() = _dataBahasa
 
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
@@ -163,6 +170,52 @@ class ListViewModel (private val repository: EkrutesRepository) : BaseViewModel(
             io = {
                 if (it.status) {
                     _dataKec.postValue(it.data)
+                    _networkState.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkState.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkState.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun getKeahlian() {
+        _networkState.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getAllKeahlian(token),
+            io = {
+                if (it.status) {
+                    _dataKeahlian.postValue(it.data)
+                    _networkState.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkState.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkState.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun getBahasa() {
+        _networkState.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getAllBahasa(token),
+            io = {
+                if (it.status) {
+                    _dataBahasa.postValue(it.data)
                     _networkState.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)

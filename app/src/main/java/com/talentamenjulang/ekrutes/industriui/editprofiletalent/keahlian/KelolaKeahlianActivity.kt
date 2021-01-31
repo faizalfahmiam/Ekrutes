@@ -1,44 +1,76 @@
 package com.talentamenjulang.ekrutes.industriui.editprofiletalent.keahlian
 
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import android.widget.ArrayAdapter
-import android.widget.AutoCompleteTextView
 import android.widget.SeekBar
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.talentamenjulang.ekrutes.R
+import com.talentamenjulang.ekrutes.data.model.KeahlianUser
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
+import com.talentamenjulang.ekrutes.generalui.list.ListActivity
 import com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
 import com.talentamenjulang.ekrutes.utils.base.BaseActivity
 import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
 import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
-import kotlinx.android.synthetic.main.kelola_bahasa_activity.*
 import kotlinx.android.synthetic.main.kelola_keahlian_activity.*
-import kotlinx.android.synthetic.main.kelola_keahlian_activity.btn_berikutnya
-import kotlinx.android.synthetic.main.kelola_keahlian_activity.toolbar
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
  * Created by Yudi Kurniyawan on 17/01/2021
  * ffam
  */
-class KelolaKeahlianActivity : BaseActivity(){
+class KelolaKeahlianActivity : BaseActivity() {
     private val viewModel by viewModel<EditProfileTalentViewModel>()
-    var idKeahlianRef = 0
-    var Skor = 0
+
+    private var codeKeahlian = 301
+
+    private var idKeahlianRef = 0
+    private var idUserKeahlian = 0
+    private var score = 0
+
+    private var isUpdate = false
+    private var keahlian: KeahlianUser? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.kelola_keahlian_activity)
     }
 
     override fun onInit() {
-        initClick()
+        initIntent()
+        initUpdate()
         initViewModel()
+        initSeekbar()
+        initClick()
+    }
+
+    private fun initIntent() {
+        isUpdate = intent.getBooleanExtra("is_update", false)
+    }
+
+    private fun initUpdate() {
+        if (isUpdate) {
+            keahlian = intent.getParcelableExtra("keahlian")
+            if (keahlian != null){
+                idUserKeahlian = keahlian?.idUserKeahlian as Int
+                idKeahlianRef = keahlian?.idKeahlianRef as Int
+                et_keahlian.setText(keahlian?.namaKeahlian)
+                tv_level.text = keahlian?.scoreKeahlian.toString()
+
+                score = keahlian?.scoreKeahlian as Int
+                sb_level.progress = keahlian?.scoreKeahlian as Int
+            }
+        }
+    }
+
+    private fun initSeekbar() {
         sb_level.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
 
             override fun onProgressChanged(seekBar: SeekBar, i: Int, b: Boolean) {
-                Skor = i
+                score = i
                 tv_level.text = i.toString()
             }
 
@@ -48,10 +80,6 @@ class KelolaKeahlianActivity : BaseActivity(){
             override fun onStopTrackingTouch(seekBar: SeekBar) {
             }
         })
-        btn_berikutnya.setOnClickListener {
-            viewModel.addKeahlianTalent(idKeahlianRef,Skor)
-            finish()
-        }
     }
 
     private fun initViewModel() {
@@ -61,24 +89,6 @@ class KelolaKeahlianActivity : BaseActivity(){
             }
         })
 
-        viewModel.datakeahlian.observe(this, Observer {
-            val strbahasa: MutableList<String> = ArrayList()
-            val strIdRef: MutableList<Int> = ArrayList()
-            var dat = it
-            for (i  in it.indices){
-                strbahasa.add(it[i].namaKeahlian!!)
-                strIdRef.add(it[i].idKeahlianRef!!)
-            }
-            val adapter: ArrayAdapter<String> =
-                ArrayAdapter<String>(this, android.R.layout.select_dialog_item, strbahasa)
-            val et_bahasa = findViewById<View>(R.id.et_keahlian) as AutoCompleteTextView
-            et_bahasa.threshold = 1
-            et_bahasa.setAdapter(adapter)
-            et_bahasa.setOnItemClickListener { adapterView, view, position, l ->
-                val lang = dat.find { it -> it.namaKeahlian!! == adapterView.getItemAtPosition(position) }
-                idKeahlianRef =lang?.idKeahlianRef!!
-            }
-        })
         viewModel.networkStateIndustri.observe(this, Observer {
             when (it) {
                 NetworkState.LOADING -> {
@@ -89,6 +99,7 @@ class KelolaKeahlianActivity : BaseActivity(){
                 }
                 NetworkState.SUCCESS -> {
                     dismissProgressDialog()
+                    finish()
                 }
                 NetworkState.FAILED -> {
                     dismissProgressDialog()
@@ -101,11 +112,51 @@ class KelolaKeahlianActivity : BaseActivity(){
                 }
             }
         })
-        viewModel.getKeahlian()
     }
-    private fun initClick(){
+
+    @SuppressLint("SetTextI18n")
+    private fun initClick() {
         toolbar.setNavigationOnClickListener {
             finish()
+        }
+
+        btn_berikutnya.setOnClickListener {
+            addScore()
+        }
+
+        et_keahlian.setOnClickListener {
+            val intent = Intent(this, ListActivity::class.java)
+            intent.putExtra("type", "keahlian")
+            intent.putExtra("search", 0)
+            startActivityForResult(intent, codeKeahlian)
+        }
+
+        if (isUpdate){
+            btn_berikutnya.text = "Perbaharui"
+        }
+    }
+
+    private fun addScore() {
+        if (!isUpdate){
+            if (idKeahlianRef == 0) {
+                Toast.makeText(this, "Keahlian tidak boleh kosong", Toast.LENGTH_SHORT).show()
+                return
+            }
+
+            viewModel.addKeahlianTalent(idKeahlianRef, score)
+        }else{
+            viewModel.updateKeahlianTalent(idUserKeahlian.toString(), idKeahlianRef.toString(), score.toString())
+        }
+
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode == Activity.RESULT_OK) {
+            if (requestCode == codeKeahlian) {
+                idKeahlianRef = data?.getIntExtra("id", 0) as Int
+                et_keahlian.setText(data.getStringExtra("text"))
+            }
         }
     }
 

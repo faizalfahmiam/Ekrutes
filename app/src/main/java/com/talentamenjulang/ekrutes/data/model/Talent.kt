@@ -1,7 +1,10 @@
 package com.talentamenjulang.ekrutes.data.model
 
+import android.os.Parcelable
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
+import kotlinx.android.parcel.Parcelize
+
 data class Bahasa(
     @SerializedName("id_bahasa_ref")
     var idBahasaRef: Int? = null,
@@ -10,6 +13,8 @@ data class Bahasa(
     @SerializedName("kode")
     var kode: String? = null
 )
+
+@Parcelize
 data class BahasaUser(
     @SerializedName("id_user_bahasa")
     var idUserBahasa: Int? = null,
@@ -23,13 +28,16 @@ data class BahasaUser(
     var scoreLisan: Int? = null,
     @SerializedName("score_tulisan")
     var scoreTulisan: Int? = null
-)
+) : Parcelable
+
 data class Keahlian(
     @SerializedName("id_keahlian_ref")
     var idKeahlianRef: Int? = null,
     @SerializedName("nama_keahlian")
     var namaKeahlian: String? = null
 )
+
+@Parcelize
 data class KeahlianUser(
     @SerializedName("id_user_keahlian")
     var idUserKeahlian: Int? = null,
@@ -39,7 +47,7 @@ data class KeahlianUser(
     var namaKeahlian: String? = null,
     @SerializedName("score_keahlian")
     var scoreKeahlian: Int? = null
-)
+) : Parcelable
 
 data class Ekspektasi(
     @SerializedName("gaji")
@@ -63,7 +71,7 @@ data class lokasiHarapan(
     var namaKota: String? = null
 )
 
-
+@Parcelize
 data class Pengalaman (
     @SerializedName("id_user_pengalaman")
     var idUserPengalaman: Int? = null,
@@ -105,10 +113,10 @@ data class Pengalaman (
     var mulaiBekerja: String? = null,
 
     @SerializedName("akhir_bekerja")
-    var akhirBekerja: Any? = null,
+    var akhirBekerja: String? = null,
 
     @SerializedName("total_tahun_bekerja")
-    var totalTahunBekerja: Any? = null,
+    var totalTahunBekerja: String? = null,
 
     @SerializedName("status_kerja")
     var statusKerja: Int? = null,
@@ -118,4 +126,4 @@ data class Pengalaman (
 
     @SerializedName("is_deleted")
     var isDeleted: Int? = null
-    )
+    ) : Parcelable

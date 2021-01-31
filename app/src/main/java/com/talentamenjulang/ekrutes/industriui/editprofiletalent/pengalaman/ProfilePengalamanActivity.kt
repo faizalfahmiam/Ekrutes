@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.editprofiletalent.pengalaman
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -19,11 +20,10 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 /**
  * Created by Yudi Kurniyawan on 17/01/2021
  */
-class ProfilePengalamanActivity : BaseActivity(){
+class ProfilePengalamanActivity : BaseActivity() {
 
     private val viewModel by viewModel<EditProfileTalentViewModel>()
     private lateinit var adapter: PengalamanAdapter
-    private  var bahasanya: List<Pengalaman> = ArrayList()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.profile_pengalaman_activity)
@@ -31,26 +31,35 @@ class ProfilePengalamanActivity : BaseActivity(){
 
     override fun onInit() {
         initClick()
-        bahasanya= ArrayList()
-        setupUI()
         initViewModel()
     }
-    private fun setupUI() {
+
+    private fun renderList(pengalaman: List<Pengalaman>) {
+
+        adapter = PengalamanAdapter(onItemClicked = { data, _ ->
+            val intent = Intent(this, KelolaPengalamanActivity::class.java)
+            intent.putExtra("pengalaman", data)
+            intent.putExtra("is_update", true)
+            startActivity(intent)
+        },
+
+            onDeleteClicked = { data, position ->
+                viewModel.deletePengalaman(data.idUserPengalaman.toString())
+                adapter.deleteItem(position)
+            })
+
+        adapter.setData(pengalaman)
         rv_pengalaman.layoutManager = LinearLayoutManager(this)
-        adapter = PengalamanAdapter(arrayListOf(), viewModel, true)
         rv_pengalaman.adapter = adapter
     }
-    private fun renderList(bahasaUser: List<Pengalaman>) {
-        adapter.addData(bahasaUser)
-        adapter.notifyDataSetChanged()
-    }
+
     private fun initViewModel() {
         viewModel.pengalaman.observe(this, Observer {
-            if (it != null) {
-                if(it.size>0){
-                    inc_nodata.visibility  = View.INVISIBLE
-                }
+            if (it.isNotEmpty()) {
+                inc_nodata.visibility = View.GONE
                 renderList(it)
+            } else {
+                inc_nodata.visibility = View.VISIBLE
             }
         })
         viewModel.message.observe(this, Observer {
@@ -83,7 +92,7 @@ class ProfilePengalamanActivity : BaseActivity(){
         })
     }
 
-    private fun initClick(){
+    private fun initClick() {
         toolbar.setNavigationOnClickListener {
             finish()
         }

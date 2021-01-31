@@ -8,6 +8,7 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.talentamenjulang.ekrutes.R
+import com.talentamenjulang.ekrutes.data.model.Pengalaman
 import com.talentamenjulang.ekrutes.data.model.Perusahaan
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
 import com.talentamenjulang.ekrutes.generalui.list.ListActivity
@@ -34,15 +35,42 @@ class KelolaPengalamanActivity : BaseActivity() {
     private var namaPerusahaan = ""
     private var listPerusahaan: ArrayList<Perusahaan> = ArrayList()
 
+    private var isUpdate = false
+    private var pengalaman : Pengalaman? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.kelola_pengalaman_activity)
     }
 
     override fun onInit() {
+        initIntent()
         initViewModel()
         initData()
         initClick()
+        initUpdate()
+    }
+
+    private fun initIntent() {
+        isUpdate = intent.getBooleanExtra("is_update", false)
+    }
+
+    private fun initUpdate() {
+        if (isUpdate) {
+            pengalaman = intent.getParcelableExtra("pengalaman")
+            if (pengalaman != null){
+                et_nama_perusahaan.setText(pengalaman?.namaPerusahaan)
+                et_posisi.setText(pengalaman?.posisiKerja)
+                et_struktural.setText(pengalaman?.jabatanStruktural)
+                et_gaji.setText(pengalaman?.nominal)
+                et_deskripsi.setText(pengalaman?.deskripsi)
+                et_tanggalmulai.setText(pengalaman?.mulaiBekerja)
+
+                if (pengalaman?.akhirBekerja != null) {
+                    et_tanggalberhenti.setText(pengalaman?.akhirBekerja)
+                }
+            }
+        }
     }
 
     private fun initClick() {
@@ -139,7 +167,7 @@ class KelolaPengalamanActivity : BaseActivity() {
     }
 
     private fun addPenglaman(){
-        var perusahaans = et_nama_perusahaan.text.toString().trim()
+        val perusahaans = et_nama_perusahaan.text.toString().trim()
         val posisi = et_posisi.text.toString().trim()
         val struktural = et_struktural.text.toString().trim()
         var gaji = et_gaji.text.toString().trim()

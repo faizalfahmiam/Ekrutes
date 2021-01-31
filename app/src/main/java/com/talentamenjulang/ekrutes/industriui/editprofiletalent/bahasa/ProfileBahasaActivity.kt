@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.editprofiletalent.bahasa
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -20,9 +21,10 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
  * Created by Yudi Kurniyawan on 17/01/2021
  */
 class ProfileBahasaActivity : BaseActivity(){
+
     private val viewModel by viewModel<EditProfileTalentViewModel>()
     private lateinit var adapter: BahasaAdapter
-    private  var bahasanya: List<BahasaUser> = ArrayList()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.profile_bahasa_activity)
@@ -33,26 +35,32 @@ class ProfileBahasaActivity : BaseActivity(){
         efab_tambah_bahasa.setOnClickListener {
             startActivityWithFade(this, KelolaBahasaActivity::class.java)
         }
-        bahasanya= ArrayList()
-        setupUI()
         initViewModel()
     }
-    private fun setupUI() {
+
+    private fun renderList(bahasaUser: List<BahasaUser>) {
+        adapter = BahasaAdapter(onItemClicked = { data, _ ->
+            val intent = Intent(this, KelolaBahasaActivity::class.java)
+            intent.putExtra("bahasa", data)
+            intent.putExtra("is_update", true)
+            startActivity(intent)
+        }, onDeleteClicked = { data, pos ->
+            viewModel.deleteBahasaTalent(data.idUserBahasa)
+            adapter.deleteItem(pos)
+        })
+
         rv_bahasa.layoutManager = LinearLayoutManager(this)
-        adapter = BahasaAdapter(arrayListOf(), viewModel)
+        adapter.setData(bahasaUser)
         rv_bahasa.adapter = adapter
     }
-    private fun renderList(bahasaUser: List<BahasaUser>) {
-        adapter.addData(bahasaUser)
-        adapter.notifyDataSetChanged()
-    }
+
     private fun initViewModel() {
         viewModel.dataBahasaUser.observe(this, Observer {
-            if (it != null) {
-                if(it.size>0){
-                    inc_nodata.visibility  = View.INVISIBLE
-                }
+            if (it.isNotEmpty()) {
+                inc_nodata.visibility  = View.GONE
                 renderList(it)
+            }else{
+                inc_nodata.visibility  = View.VISIBLE
             }
         })
         viewModel.message.observe(this, Observer {
@@ -84,7 +92,6 @@ class ProfileBahasaActivity : BaseActivity(){
             }
         })
 
-        viewModel.getBahasaUser()
     }
     private fun initClick(){
         toolbar.setNavigationOnClickListener {
@@ -93,6 +100,11 @@ class ProfileBahasaActivity : BaseActivity(){
         efab_tambah_bahasa.setOnClickListener {
             startActivityWithFade(this, KelolaBahasaActivity::class.java)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.getBahasaUser()
     }
 
 }

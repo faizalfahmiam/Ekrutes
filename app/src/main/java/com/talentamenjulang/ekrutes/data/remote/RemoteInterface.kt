@@ -208,6 +208,12 @@ interface RemoteInterface {
         @Field("status_kerja") statusKerja: String
     ): Observable<ApiResponseArray>
 
+    @GET(RemoteEndPoint.ENDPOINT_DEL_PENGALAMAN)
+    fun deletePengalaman(
+        @Header("Authorization") token: String,
+        @Header("id_user_pengalaman") idUserPengalaman: String
+    ): Observable<ApiResponseArray>
+
     @GET(RemoteEndPoint.ENDPOINT_INFO_TALENT)
     fun getInfoPribadi(
         @Header("Authorization") token: String
