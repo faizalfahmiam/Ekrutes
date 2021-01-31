@@ -123,29 +123,37 @@ class ProfileTalentFragment : BaseFragment() {
 
         if (profileTalent.pengalamanProfile.isNotEmpty()) {
             inc_no_data_pengalaman.visibility = View.GONE
+            rv_pengalaman.visibility = View.VISIBLE
             initAdapterPengalaman(profileTalent.pengalamanProfile)
         } else {
+            rv_pengalaman.visibility = View.GONE
             inc_no_data_pengalaman.visibility = View.VISIBLE
         }
 
         if (profileTalent.pendidikanProfile.isNotEmpty()) {
             inc_no_data_pendidikan.visibility = View.GONE
+            rv_pendidikan.visibility = View.VISIBLE
             initAdapterPendidikan(profileTalent.pendidikanProfile)
         } else {
+            rv_pendidikan.visibility = View.GONE
             inc_no_data_pendidikan.visibility = View.VISIBLE
         }
 
         if (profileTalent.keahlianProfile.isNotEmpty()) {
             inc_no_data_keahlian.visibility = View.GONE
+            rv_keahlian.visibility = View.VISIBLE
             initAdapterKeahlian(profileTalent.keahlianProfile)
         } else {
+            rv_keahlian.visibility = View.GONE
             inc_no_data_keahlian.visibility = View.VISIBLE
         }
 
         if (profileTalent.bahasaProfile.isNotEmpty()) {
             inc_no_data_bahasa.visibility = View.GONE
+            rv_bahasa.visibility = View.VISIBLE
             initAdapterBahasa(profileTalent.bahasaProfile)
         } else {
+            rv_bahasa.visibility = View.GONE
             inc_no_data_bahasa.visibility = View.VISIBLE
         }
 
