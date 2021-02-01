@@ -882,6 +882,7 @@
                                 android:background="@drawable/bg_rounded"
                                 android:gravity="center"
                                 style="@style/textblack"
+                                android:visibility="invisible"
                                 android:text="@string/str_lihat_perbandingan" />
 
                         </LinearLayout>
@@ -909,6 +910,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:gravity="end"
+                                    android:visibility="gone"
                                     android:textColor="@color/colorPrimary"
                                     android:text="lihat semua"/>
                             </LinearLayout>
@@ -930,25 +932,29 @@
         android:gravity="center"
         android:orientation="horizontal">
         <TextView
-            android:visibility="gone"
-            android:layout_weight="60"
+            android:id="@+id/tv_simpan"
+            android:layout_weight="65"
             android:layout_width="match_parent"
             android:layout_height="40dp"
             android:layout_margin="10dp"
             style="@style/textblack"
             android:background="@drawable/bg_rounded_line_blue"
             android:gravity="center"
+            android:textStyle="bold"
+            android:paddingLeft="10dp"
+            android:textColor="@color/colorPrimary"
             android:text="Simpan"/>
         <TextView
             android:id="@+id/tv_lamar_sekarang"
-            android:layout_weight="40"
+            android:layout_weight="35"
             android:layout_width="match_parent"
             android:layout_height="40dp"
             android:layout_margin="10dp"
+            android:textSize="14sp"
             style="@style/textwhite"
             android:background="@drawable/bg_rounded_bt"
             android:gravity="center"
-            android:text="Lamar Sekarang"/>
+            android:text="LAMAR SEKARANG"/>
 
     </LinearLayout>
 </RelativeLayout>

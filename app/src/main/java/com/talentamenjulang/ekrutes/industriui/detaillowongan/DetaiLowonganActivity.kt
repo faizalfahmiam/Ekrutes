@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.text.Html
+import android.view.Gravity
 import android.view.View
 import android.widget.Toast
 import androidx.core.text.HtmlCompat
@@ -157,5 +158,27 @@ class DetaiLowonganActivity : BaseActivity() {
         tv_email.text = it.emailPerusahaan
         tv_jm_pelamar.text = it.applied.toString()+" Orang"
         it.gallery?.let { it1 -> renderList(it1) }
+        val isbook = it.isBookmark
+        val idApply = it.id_apply
+        tv_simpan.setOnClickListener {
+            if(isbook==1){
+            viewModel.bookJobTalent(idLowongan.toString())
+            tv_simpan.text =  "DISIMPAN"
+            tv_simpan.setCompoundDrawablesWithIntrinsicBounds(R.drawable.icon_bookmark_green, 0, 0, 0);}
+            else{
+                Toast.makeText(this,"Sudah Ditambahkan",Toast.LENGTH_LONG).show()
+            }
+        }
+        if(it.isBookmark==1){
+            tv_simpan.text =  "DISIMPAN"
+            tv_simpan.setCompoundDrawablesWithIntrinsicBounds(R.drawable.icon_bookmark_green, 0, 0, 0);
+            tv_simpan.gravity =  Gravity.CENTER_VERTICAL
+        }
+        if(it.isApply==1){
+            tv_lamar_sekarang.text = "BATALKAN LAMARAN"
+            tv_lamar_sekarang.setOnClickListener {
+                viewModel.postBatalkanLamaran(idApply.toString())
+            }
+        }
     }
 }

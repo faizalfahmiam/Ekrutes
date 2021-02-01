@@ -77,6 +77,10 @@ data class Loker(
 
     var isApply: Int? = null,
 
+    @SerializedName("id_apply")
+
+    var id_apply: Int? = null,
+
     @SerializedName("workhour")
 
     var workhour: String? = null,
