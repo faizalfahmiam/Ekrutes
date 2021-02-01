@@ -733,4 +733,8 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
         )
     }
 
+    fun setName(name : String){
+        repository.setName(name)
+    }
+
 }
