@@ -162,9 +162,9 @@ class DetaiLowonganActivity : BaseActivity() {
         val idApply = it.id_apply
         tv_simpan.setOnClickListener {
             if(isbook==1){
-            viewModel.bookJobTalent(idLowongan.toString())
-            tv_simpan.text =  "DISIMPAN"
-            tv_simpan.setCompoundDrawablesWithIntrinsicBounds(R.drawable.icon_bookmark_green, 0, 0, 0);}
+                viewModel.bookJobTalent(idLowongan.toString())
+                tv_simpan.text =  "DISIMPAN"
+                tv_simpan.setCompoundDrawablesWithIntrinsicBounds(R.drawable.icon_bookmark_green, 0, 0, 0);}
             else{
                 Toast.makeText(this,"Sudah Ditambahkan",Toast.LENGTH_LONG).show()
             }
@@ -177,8 +177,14 @@ class DetaiLowonganActivity : BaseActivity() {
         if(it.isApply==1){
             tv_lamar_sekarang.text = "BATALKAN LAMARAN"
             tv_lamar_sekarang.setOnClickListener {
-                viewModel.postBatalkanLamaran(idApply.toString())
+                viewModel.postBatalkanLamaran(idLowongan.toString())
+                tv_lamar_sekarang.text = "DIBATALKAN"
+                tv_lamar_sekarang.isEnabled = false
             }
+        }
+        if(it.isApply==2){
+            tv_lamar_sekarang.text = "DIBATALKAN"
+            tv_lamar_sekarang.isEnabled = false
         }
     }
 }

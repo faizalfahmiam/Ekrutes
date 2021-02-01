@@ -278,7 +278,7 @@ interface RemoteInterface {
     @POST(RemoteEndPoint.ENDPOINT_BATALKAN_LAMARAN)
     fun postBatalkanLamaran(
         @Header("Authorization") token: String,
-        @Field("id_apply") idApply: String
+        @Field("id_lowongan") idApply: String
     ): Observable<ApiResponseArray>
 
     @GET(RemoteEndPoint.ENDPOINT_DETAIL_WAWANCARA)
