@@ -4,6 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:id="@+id/cl_bottomsheet"
+    android:clickable="true"
+    android:focusable="true"
     app:behavior_hideable="true"
     app:behavior_peekHeight="56dp"
     android:background="@drawable/bg_rounded_top"
