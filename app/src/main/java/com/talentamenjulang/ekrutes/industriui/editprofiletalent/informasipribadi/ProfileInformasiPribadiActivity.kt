@@ -173,6 +173,8 @@ class ProfileInformasiPribadiActivity : BaseActivity() {
             jenisKelamin.toString()
         )
 
+        viewModel.setName("$namadepan $namabelakang")
+
     }
 
     private fun initClick() {
