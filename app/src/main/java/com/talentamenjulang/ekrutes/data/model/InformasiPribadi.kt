@@ -17,11 +17,11 @@ data class InformasiPribadi (
     @SerializedName("jenis_kelamin")
     val jenisKelamin : String? = null,
     @SerializedName("id_provinsi")
-    val idProvinsi : String,
+    val idProvinsi : Int,
     @SerializedName("id_kota")
-    val idKota : String,
+    val idKota :  Int,
     @SerializedName("id_kecamatan")
-    val idKecamatan : String,
+    val idKecamatan :  Int,
     @SerializedName("nama_provinsi")
     val namaProvinsi : String,
     @SerializedName("nama_kota")

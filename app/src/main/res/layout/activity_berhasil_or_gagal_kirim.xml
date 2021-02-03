@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".industriui.kirimlamaran.BerhasilOrGagalKirimActivity">
+
+    <ImageView
+        android:id="@+id/iv_berhasil"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:src="@drawable/img_lamaran_berhasil"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.376" />
+
+    <ImageView
+        android:id="@+id/iv_done"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:src="@drawable/icon_done_circle"
+        android:layout_marginTop="40dp"
+        app:layout_constraintEnd_toEndOf="@+id/iv_berhasil"
+        app:layout_constraintStart_toStartOf="@+id/iv_berhasil"
+        app:layout_constraintTop_toBottomOf="@+id/iv_berhasil" />
+
+    <TextView
+        android:id="@+id/tv_txterkirim"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Lamaran berhasil dikirim"
+        android:gravity="center"
+        android:layout_marginTop="10dp"
+        android:textSize="16sp"
+        style="@style/textblack"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@+id/iv_done" />
+
+    <TextView
+        android:id="@+id/tv_txdes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:text="Perusahaan akan segera menghubungi Anda. \n Semoga sukses"
+        android:textColor="@color/colorTextDisabled"
+        app:layout_constraintEnd_toEndOf="@+id/tv_txterkirim"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="@+id/tv_txterkirim"
+        app:layout_constraintTop_toBottomOf="@+id/tv_txterkirim" />
+    <TextView
+        android:id="@+id/btn_selesai"
+        style="@style/textwhite"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_margin="20dp"
+        android:background="@drawable/bg_rounded_bt"
+        android:text="SELESAI"
+        android:textSize="@dimen/_13sdp"
+        android:textAllCaps="true"
+        android:gravity="center"
+        android:textColor="@android:color/white"
+        android:textStyle="bold" />
+</LinearLayout>

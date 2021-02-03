@@ -1,6 +1,5 @@
 package com.talentamenjulang.ekrutes.industriui.kirimlamaran
 
-import com.talentamenjulang.ekrutes.data.model.Loker
 import com.talentamenjulang.ekrutes.data.model.infoLamaranUser
 import com.talentamenjulang.ekrutes.data.remote.NetworkState
 import com.talentamenjulang.ekrutes.data.repository.EkrutesRepository
@@ -10,6 +9,8 @@ import com.talentamenjulang.ekrutes.utils.ext.route
 import org.json.JSONObject
 
 class KirimLamaranViewModel(private val repository: EkrutesRepository) : BaseViewModel() {
+    private var _isstatus = SingleLiveEvent<Boolean>()
+    val isstatus: SingleLiveEvent<Boolean> get() = _isstatus
 
     private var _homeData = SingleLiveEvent<infoLamaranUser>()
     val dataDetail: SingleLiveEvent<infoLamaranUser> get() = _homeData
@@ -49,14 +50,17 @@ class KirimLamaranViewModel(private val repository: EkrutesRepository) : BaseVie
         compositeDisposable.route(repository.postKirimLamaran(bearer,idLowongan,keterangan),
             io = {
                 if (it.status) {
+                    _isstatus.postValue(it.status)
                     _message.postValue(it?.message!!)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
+                    _isstatus.postValue(false)
                     _message.postValue(it.message)
                     _networkStateIndustri.postValue(NetworkState.FAILED)
                 }
             },
             error = { _, code, http ->
+                _isstatus.postValue(false)
                 _networkStateIndustri.postValue(NetworkState.ERROR)
                 if (code == 400) {
                     val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)

@@ -88,9 +88,9 @@ class ProfileInformasiPribadiActivity : BaseActivity() {
         et_email.setText(informasiPribadi.email)
         et_nohp.setText(informasiPribadi.notelpon)
 
-        idProvinsi = informasiPribadi.idProvinsi.toInt()
-        idKota = informasiPribadi.idKota.toInt()
-        idKecamatan = informasiPribadi.idKecamatan.toInt()
+        idProvinsi = informasiPribadi.idProvinsi
+        idKota = informasiPribadi.idKota
+        idKecamatan = informasiPribadi.idKecamatan
 
         Glide.with(this)
             .load(informasiPribadi.urlFotoProfile)

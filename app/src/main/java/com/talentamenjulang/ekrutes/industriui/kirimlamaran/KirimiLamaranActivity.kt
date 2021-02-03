@@ -1,5 +1,6 @@
 package com.talentamenjulang.ekrutes.industriui.kirimlamaran
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -49,6 +50,13 @@ class KirimiLamaranActivity : BaseActivity() {
         supportActionBar?.setDisplayShowHomeEnabled(true)
     }
     private fun initViewModel() {
+        viewModel.isstatus.observe(this, Observer {
+            if (it ==  true) {
+                val myIntent = Intent(this, BerhasilOrGagalKirimActivity::class.java)
+                myIntent.putExtra("status", it)
+                startActivity(myIntent)
+            }
+        })
         viewModel.dataDetail.observe(this, Observer {
             if (it != null) {
                 setData(it)
