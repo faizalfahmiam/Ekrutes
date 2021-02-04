@@ -1,0 +1,107 @@
+package com.csdev.ekrutes.industriui.editprofiletalent.cv
+
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.widget.Toast
+import androidx.lifecycle.Observer
+import com.csdev.ekrutes.R
+import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
+import com.csdev.ekrutes.utils.base.BaseActivity
+import com.csdev.ekrutes.utils.ext.dismissProgressDialog
+import com.csdev.ekrutes.utils.ext.showProgressDialog
+import kotlinx.android.synthetic.main.profile_cv_activity.*
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import org.koin.androidx.viewmodel.ext.android.viewModel
+import java.io.File
+
+
+/**
+ * Created by Yudi Kurniyawan on 17/01/2021
+ */
+class ProfileCvActivity : BaseActivity(){
+    private val viewModel by viewModel<EditProfileTalentViewModel>()
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.profile_cv_activity)
+    }
+
+    override fun onInit() {
+        initClick()
+        initViewModel()
+        btn_pilih_file.setOnClickListener {
+
+            val mimeTypes = arrayOf(
+                "application/msword",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "application/pdf"
+            )
+            val intent = Intent(Intent.ACTION_GET_CONTENT)
+            intent.addCategory(Intent.CATEGORY_OPENABLE)
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                intent.type = if (mimeTypes.size === 1) mimeTypes[0] else "*/*"
+                if (mimeTypes.isNotEmpty()) {
+                    intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes)
+                }
+            } else {
+                var mimeTypesStr = ""
+                for (mimeType in mimeTypes) {
+                    mimeTypesStr += "$mimeType|"
+                }
+                intent.type = mimeTypesStr.substring(0, mimeTypesStr.length - 1)
+            }
+            startActivityForResult(Intent.createChooser(intent, "Select a file"), 111)
+        }
+    }
+    private fun initViewModel() {
+        viewModel.message.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
+            }
+        })
+
+        viewModel.networkStateIndustri.observe(this, Observer {
+            when (it) {
+                NetworkState.LOADING -> {
+                    showProgressDialog(
+                        this,
+                        getString(R.string.str_menuunggu)
+                    )
+                }
+                NetworkState.SUCCESS -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.FAILED -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.ERROR -> {
+                    dismissProgressDialog()
+                }
+                else -> {
+
+                }
+            }
+        })
+    }
+    private fun initClick(){
+        toolbar.setNavigationOnClickListener {
+            finish()
+        }
+    }
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == 111 && resultCode == RESULT_OK) {
+            val selectedFile = data?.data
+            val file = File(selectedFile?.path as String)
+            val requestBody: RequestBody = file.asRequestBody("application/pdf".toMediaTypeOrNull())
+            val fileToUpload: MultipartBody.Part = MultipartBody.Part.createFormData("file_cv", file.name, requestBody)
+            viewModel.uploadCv(fileToUpload)
+        }
+    }
+}

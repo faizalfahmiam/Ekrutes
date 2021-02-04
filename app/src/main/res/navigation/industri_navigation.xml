@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/menuIndustriFragment"
-        android:name="com.talentamenjulang.ekrutes.industriui.menuindustri.MenuIndustriFragment"
+        android:name="com.csdev.ekrutes.industriui.menuindustri.MenuIndustriFragment"
         android:label="MenuIndustriFragment"
         tools:layout="@layout/menu_industri_fragment">
         <action
@@ -42,7 +42,7 @@
 
     <fragment
         android:id="@+id/profileTalentFragment"
-        android:name="com.talentamenjulang.ekrutes.industriui.profiletalent.ProfileTalentFragment"
+        android:name="com.csdev.ekrutes.industriui.profiletalent.ProfileTalentFragment"
         android:label="ProfileTalentFragment"
         tools:layout="@layout/profile_talent_fragment">
         <action
@@ -55,23 +55,23 @@
     </fragment>
     <fragment
         android:id="@+id/bookmarkTalentFragment"
-        android:name="com.talentamenjulang.ekrutes.industriui.bookmarktalent.BookmarkTalentFragment"
+        android:name="com.csdev.ekrutes.industriui.bookmarktalent.BookmarkTalentFragment"
         android:label="BookmarkTalentFragment"
         tools:layout="@layout/bookmark_talent_fragment">
     </fragment>
     <fragment
         android:id="@+id/wawancaraTalentFragment"
-        android:name="com.talentamenjulang.ekrutes.industriui.wawancaratalent.WawancaraTalentFragment"
+        android:name="com.csdev.ekrutes.industriui.wawancaratalent.WawancaraTalentFragment"
         android:label="WawancaraTalentFragment"
         tools:layout="@layout/wawancara_talent_fragment"/>
     <fragment
         android:id="@+id/lamaranTalentFragment"
-        android:name="com.talentamenjulang.ekrutes.industriui.lamarantalent.LamaranTalentFragment"
+        android:name="com.csdev.ekrutes.industriui.lamarantalent.LamaranTalentFragment"
         android:label="LamaranTalentFragment"
         tools:layout="@layout/lamaran_talent_fragment"/>
     <activity
         android:id="@+id/profiletalentact"
-        android:name="com.talentamenjulang.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity"
+        android:name="com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity"
         android:label="edittalentact"
         tools:layout="@layout/edit_profile_talent_activity">
     </activity>

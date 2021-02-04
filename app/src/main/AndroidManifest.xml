@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.talentamenjulang.ekrutes">
+    package="com.csdev.ekrutes">
 
     <uses-sdk tools:overrideLibrary="com.google.zxing.client.android" />
 
@@ -11,7 +11,7 @@
     <uses-permission android:name="android.permission.CAMERA" />
 
     <application
-        android:name=".App"
+        android:name="com.csdev.ekrutes.App"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -20,71 +20,71 @@
         android:theme="@style/Theme.Ekrutes"
         android:usesCleartextTraffic="true"
         tools:ignore="AllowBackup,UnusedAttribute">
-        <activity android:name=".industriui.jobtalent.QrScanActivity"></activity>
-        <activity android:name=".industriui.kirimlamaran.BerhasilOrGagalKirimActivity" />
+        <activity android:name="com.csdev.ekrutes.industriui.jobtalent.QrScanActivity"></activity>
+        <activity android:name="com.csdev.ekrutes.industriui.kirimlamaran.BerhasilOrGagalKirimActivity" />
         <activity
-            android:name=".industriui.detailwawancara.DetailWawancaraActivity"
+            android:name="com.csdev.ekrutes.industriui.detailwawancara.DetailWawancaraActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.kirimlamaran.KirimiLamaranActivity"
+            android:name="com.csdev.ekrutes.industriui.kirimlamaran.KirimiLamaranActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.detaillowongan.DetaiLowonganActivity"
+            android:name="com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".generalui.list.ListActivity"
+            android:name="com.csdev.ekrutes.generalui.list.ListActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.pengalaman.KelolaPengalamanActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.pengalaman.KelolaPengalamanActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.pengalaman.ProfilePengalamanActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.pengalaman.ProfilePengalamanActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.pendidikan.KelolaPendidikanActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.pendidikan.KelolaPendidikanActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.pendidikan.ProfilePendidikanActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.pendidikan.ProfilePendidikanActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.keahlian.KelolaKeahlianActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.keahlian.KelolaKeahlianActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.keahlian.ProfileKeahlianActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.keahlian.ProfileKeahlianActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.informasipribadi.ProfileInformasiPribadiActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.informasipribadi.ProfileInformasiPribadiActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.cv.ProfileCvActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.cv.ProfileCvActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.ekspektasilokasi.ProfileEkspektasiActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.ekspektasilokasi.ProfileEkspektasiActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.ekspektasilokasi.KelolaLokasiActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.ekspektasilokasi.KelolaLokasiActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.bahasa.KelolaBahasaActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.bahasa.KelolaBahasaActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.bahasa.ProfileBahasaActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.bahasa.ProfileBahasaActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.editprofiletalent.EditProfileTalentActivity"
+            android:name="com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.registertalent.RegisterTalentActivity"
+            android:name="com.csdev.ekrutes.industriui.registertalent.RegisterTalentActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".industriui.mainindustri.MainIndustriActivity"
+            android:name="com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".generalui.onboarding.OnBoardingActivity"
+            android:name="com.csdev.ekrutes.generalui.onboarding.OnBoardingActivity"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".generalui.splash.SplashActivity"
+            android:name="com.csdev.ekrutes.generalui.splash.SplashActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Launcher">
             <intent-filter>
