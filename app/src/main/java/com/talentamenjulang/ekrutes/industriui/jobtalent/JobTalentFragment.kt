@@ -20,6 +20,7 @@ import com.talentamenjulang.ekrutes.data.remote.NetworkState
 import com.talentamenjulang.ekrutes.utils.base.BaseFragment
 import com.talentamenjulang.ekrutes.utils.ext.dismissProgressDialog
 import com.talentamenjulang.ekrutes.utils.ext.showProgressDialog
+import com.talentamenjulang.ekrutes.utils.ext.startActivityWithFade
 import kotlinx.android.synthetic.main.job_talent_fragment.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -42,6 +43,9 @@ class JobTalentFragment : BaseFragment() {
         setupUI()
         initViewModel()
         initData()
+        iv_qrscan.setOnClickListener {
+            activity?.let { it1 -> startActivityWithFade(it1,QrScanActivity::class.java) }
+        }
     }
 
     private fun setupUI() {
@@ -95,7 +99,7 @@ class JobTalentFragment : BaseFragment() {
         et_cari_lowongan.setOnEditorActionListener(OnEditorActionListener { v, actionId, event ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 var judul = et_cari_lowongan.text.toString()
-                if (judul.length > 3) {
+                if (judul.length >= 3) {
                     viewModel.searchJobTalent(judul)
                 } else {
                     Toast.makeText(context, "Harus lebih dari 3 karakter", Toast.LENGTH_SHORT)

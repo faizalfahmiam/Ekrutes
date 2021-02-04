@@ -20,7 +20,8 @@
         android:theme="@style/Theme.Ekrutes"
         android:usesCleartextTraffic="true"
         tools:ignore="AllowBackup,UnusedAttribute">
-        <activity android:name=".industriui.kirimlamaran.BerhasilOrGagalKirimActivity"></activity>
+        <activity android:name=".industriui.jobtalent.QrScanActivity"></activity>
+        <activity android:name=".industriui.kirimlamaran.BerhasilOrGagalKirimActivity" />
         <activity
             android:name=".industriui.detailwawancara.DetailWawancaraActivity"
             android:screenOrientation="portrait" />
