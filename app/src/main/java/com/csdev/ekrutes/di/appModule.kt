@@ -12,6 +12,7 @@ import com.csdev.ekrutes.generalui.list.ListViewModel
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.csdev.ekrutes.generalui.splash.SplashViewModel
 import com.csdev.ekrutes.industriui.bookmarktalent.BookmarkViewModel
+import com.csdev.ekrutes.industriui.daftartes.DaftarTesViewModel
 import com.csdev.ekrutes.industriui.detaillowongan.DetailLowonganViewModel
 import com.csdev.ekrutes.industriui.detailwawancara.DetailWawancaraViewModel
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
@@ -112,6 +113,7 @@ val viewModelModule = module {
     viewModel { DetailLowonganViewModel(get()) }
     viewModel { KirimLamaranViewModel(get()) }
     viewModel { DetailWawancaraViewModel(get()) }
+    viewModel { DaftarTesViewModel(get()) }
 }
 
 val appModule =
