@@ -22,6 +22,7 @@ import com.csdev.ekrutes.industriui.kirimlamaran.KirimLamaranViewModel
 import com.csdev.ekrutes.industriui.lamarantalent.LamaranViewModel
 import com.csdev.ekrutes.industriui.profiletalent.ProfileTalentViewModel
 import com.csdev.ekrutes.industriui.registertalent.RegisterTalentViewModel
+import com.csdev.ekrutes.industriui.testtalent.TestTalentViewModel
 import com.csdev.ekrutes.industriui.wawancaratalent.WawancaraViewModel
 import com.csdev.ekrutes.utils.AppConstants
 import com.csdev.ekrutes.utils.ext.baseUrl
@@ -114,6 +115,7 @@ val viewModelModule = module {
     viewModel { KirimLamaranViewModel(get()) }
     viewModel { DetailWawancaraViewModel(get()) }
     viewModel { DaftarTesViewModel(get()) }
+    viewModel { TestTalentViewModel(get()) }
 }
 
 val appModule =

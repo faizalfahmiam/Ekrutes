@@ -137,4 +137,8 @@
     <string name="str_telah_melamar_posisi_ini">Telah melamar posisi ini</string>
     <string name="str_lihat_perbandingan">Lihat Perbandingan</string>
     <string name="str_simpan">Simpan</string>
+    <string name="str_tes_terbuka">Tes Terbuka</string>
+    <string name="str_masukkan_kode_tes_yang_anda_terima">Masukkan kode tes yang anda terima</string>
+    <string name="str_kerjakan_tes">Kerjakan Tes</string>
+    <string name="str_belum_ada_tes_dikerjakan">Belum ada tes dikerjakan</string>
 </resources>

@@ -286,4 +286,9 @@ class EkrutesRepository constructor(
         scoreTulisan: String
     ): Observable<ApiResponseArray> = remote.updateBahasaTalent(token, idUserBahasa, scoreLisan, scoreTulisan)
 
+    override fun postSesiTerbuka(
+        token: String,
+        kodeSesi: String
+    ): Observable<ApiDataResponse<TesTerbuka>> = remote.postSesiTerbuka(token, kodeSesi)
+
 }
