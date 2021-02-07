@@ -6,9 +6,15 @@
     <uses-sdk tools:overrideLibrary="com.google.zxing.client.android" />
 
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature android:name="android.hardware.camera" />
+    <uses-feature android:name="android.hardware.camera.autofocus" />
 
     <application
         android:name="com.csdev.ekrutes.App"
@@ -20,7 +26,12 @@
         android:theme="@style/Theme.Ekrutes"
         android:usesCleartextTraffic="true"
         tools:ignore="AllowBackup,UnusedAttribute">
-        <activity android:name="com.csdev.ekrutes.industriui.jobtalent.QrScanActivity"></activity>
+        <activity android:name="com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.csdev.ekrutes.industriui.daftartes.DaftarTesActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.csdev.ekrutes.industriui.jobtalent.QrScanActivity"
+            android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.kirimlamaran.BerhasilOrGagalKirimActivity" />
         <activity
             android:name="com.csdev.ekrutes.industriui.detailwawancara.DetailWawancaraActivity"

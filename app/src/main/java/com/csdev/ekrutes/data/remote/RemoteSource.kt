@@ -63,7 +63,9 @@ class RemoteSource(private val remote: RemoteInterface) {
 
     fun getPengalaman(token: String) = remote.getPengalaman(token)
     fun getPendidikanTalent(token: String) = remote.getPendidikanTalent(token)
-    fun deletePengalaman(token: String, idUserPengalaman: String) = remote.deletePengalaman(token, idUserPengalaman)
+    fun deletePengalaman(token: String, idUserPengalaman: String) =
+        remote.deletePengalaman(token, idUserPengalaman)
+
     fun deletePendidikan(token: String, idUserPendidikan: String) =
         remote.deletePendidikan(token, idUserPendidikan)
 
@@ -215,5 +217,14 @@ class RemoteSource(private val remote: RemoteInterface) {
         scoreLisan: String,
         scoreTulisan: String
     ) = remote.updateBahasaTalent(token, idUserBahasa, scoreLisan, scoreTulisan)
+
+    fun postSesiTerbuka(
+        token: String,
+        kodeSesi: String
+    ) = remote.postSesiTerbuka(token, kodeSesi)
+
+    fun getListBasicTest(
+        token: String
+    ) = remote.getListBasicTest(token)
 
 }

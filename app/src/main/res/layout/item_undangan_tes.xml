@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/cl_undangan_tes"
+    style="@style/clickableBorderless"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/civ_undangan_tes"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="16dp"
+        android:src="@drawable/ic_img_undangan_tes"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tv_judul_undangan_tes" />
+
+    <TextView
+        android:id="@+id/tv_tanggal_undangan_tes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/baijamJureeExtraSmall"
+        android:textColor="@color/colorTextDisabled"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tv_judul_undangan_tes"
+        tools:text="06 Feb" />
+
+    <TextView
+        android:id="@+id/tv_judul_undangan_tes"
+        style="@style/baijamJureeSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:maxLines="3"
+        android:ellipsize="end"
+        app:layout_constraintEnd_toStartOf="@+id/tv_tanggal_undangan_tes"
+        app:layout_constraintStart_toEndOf="@+id/civ_undangan_tes"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Test Kegantengan Siapa Ganteng" />
+
+    <TextView
+        android:id="@+id/tv_instans_undang_tes"
+        style="@style/baijamJureeMedExtraSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:textColor="@color/colorPrimary"
+        android:maxLines="2"
+        android:ellipsize="end"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/tv_judul_undangan_tes"
+        app:layout_constraintStart_toStartOf="@+id/tv_judul_undangan_tes"
+        app:layout_constraintTop_toBottomOf="@+id/tv_judul_undangan_tes"
+        tools:text="PT Magnum Filter indonesia" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

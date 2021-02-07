@@ -359,4 +359,16 @@ interface RemoteInterface {
         @Field("score_tulisan") scoreTulisan: String
     ): Observable<ApiResponseArray>
 
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_SESI_TERBUKA)
+    fun postSesiTerbuka(
+        @Header("Authorization") token: String,
+        @Field("kode_sesi") kodeSesi: String
+    ): Observable<ApiDataResponse<TesTerbuka>>
+
+    @GET(RemoteEndPoint.ENDPOINT_BASIC_TEST)
+    fun getListBasicTest(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<BasicTes>>
+
 }

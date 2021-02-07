@@ -146,4 +146,13 @@ interface EkrutesInterface {
         scoreTulisan: String
     ): Observable<ApiResponseArray>
 
+    fun postSesiTerbuka(
+        token: String,
+        kodeSesi: String
+    ): Observable<ApiDataResponse<TesTerbuka>>
+
+    fun getListBasicTest(
+        token: String
+    ): Observable<ApiListResponse<BasicTes>>
+
 }
