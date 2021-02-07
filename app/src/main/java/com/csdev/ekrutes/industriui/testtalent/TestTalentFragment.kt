@@ -1,6 +1,7 @@
 package com.csdev.ekrutes.industriui.testtalent
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,6 +11,7 @@ import androidx.lifecycle.Observer
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
+import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.expand
@@ -50,7 +52,9 @@ class TestTalentFragment : BaseFragment() {
 
         viewModel.tesTerbuka.observe(this, Observer {
             if (it != null) {
-                Toast.makeText(context, it.url, Toast.LENGTH_SHORT).show()
+                val intent = Intent(activity, WebviewTesActivity::class.java)
+                intent.putExtra("url", it.url)
+                startActivity(intent)
             }
         })
 

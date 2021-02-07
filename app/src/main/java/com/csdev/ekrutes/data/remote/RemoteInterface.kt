@@ -366,4 +366,9 @@ interface RemoteInterface {
         @Field("kode_sesi") kodeSesi: String
     ): Observable<ApiDataResponse<TesTerbuka>>
 
+    @GET(RemoteEndPoint.ENDPOINT_BASIC_TEST)
+    fun getListBasicTest(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<BasicTes>>
+
 }

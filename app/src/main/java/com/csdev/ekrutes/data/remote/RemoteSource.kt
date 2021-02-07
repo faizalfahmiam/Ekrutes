@@ -223,4 +223,8 @@ class RemoteSource(private val remote: RemoteInterface) {
         kodeSesi: String
     ) = remote.postSesiTerbuka(token, kodeSesi)
 
+    fun getListBasicTest(
+        token: String
+    ) = remote.getListBasicTest(token)
+
 }

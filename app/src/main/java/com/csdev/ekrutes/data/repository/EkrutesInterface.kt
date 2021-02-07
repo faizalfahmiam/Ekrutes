@@ -151,4 +151,8 @@ interface EkrutesInterface {
         kodeSesi: String
     ): Observable<ApiDataResponse<TesTerbuka>>
 
+    fun getListBasicTest(
+        token: String
+    ): Observable<ApiListResponse<BasicTes>>
+
 }

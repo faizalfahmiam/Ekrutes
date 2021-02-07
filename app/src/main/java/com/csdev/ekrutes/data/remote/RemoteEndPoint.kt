@@ -54,4 +54,5 @@ object RemoteEndPoint {
     const val ENDPOINT_UPDATE_PENDIDIKAN = "industry/update-pendidikan"
     const val ENDPOINT_UPDATE_BAHASA = "industry/update-bahasa"
     const val ENDPOINT_SESI_TERBUKA = "industry/talent/sesi-terbuka"
+    const val ENDPOINT_BASIC_TEST = "industry/talent/list-basic-test"
 }

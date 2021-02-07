@@ -10,3 +10,10 @@ data class TesTerbuka(
     @SerializedName("url")
     val url : String
 )
+
+data class BasicTes(
+    @SerializedName("id_sesi")
+    val idSesi : String,
+    @SerializedName("nama")
+    val nama : String
+)

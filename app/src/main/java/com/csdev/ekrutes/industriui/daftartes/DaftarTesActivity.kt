@@ -1,8 +1,17 @@
 package com.csdev.ekrutes.industriui.daftartes
 
 import android.os.Bundle
+import android.view.View
+import android.widget.Toast
+import androidx.lifecycle.Observer
 import com.csdev.ekrutes.R
+import com.csdev.ekrutes.data.model.BasicTes
+import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.utils.base.BaseActivity
+import com.csdev.ekrutes.utils.ext.dismissProgressDialog
+import com.csdev.ekrutes.utils.ext.showProgressDialog
+import kotlinx.android.synthetic.main.daftar_tes_activity.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 /**
@@ -10,14 +19,72 @@ import com.csdev.ekrutes.utils.base.BaseActivity
  */
 class DaftarTesActivity : BaseActivity(){
 
+    private val viewModel by viewModel<DaftarTesViewModel>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.daftar_tes_activity)
     }
 
     override fun onInit() {
+        initViewModel()
+        initClick()
+    }
+
+    private fun initClick(){
+        toolbar.setNavigationOnClickListener {
+            finish()
+        }
+    }
+
+    private fun initViewModel() {
+
+        viewModel.listBasicTes.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                rv_daftartes.visibility = View.VISIBLE
+                initAdapterDaftarTes(it)
+            }else{
+                rv_daftartes.visibility = View.GONE
+            }
+        })
+
+        viewModel.message.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
+            }
+        })
+
+        viewModel.networkStateIndustri.observe(this, Observer {
+            when (it) {
+                NetworkState.LOADING -> {
+                    showProgressDialog(
+                        this,
+                        getString(R.string.str_menuunggu)
+                    )
+                }
+                NetworkState.SUCCESS -> {
+                    dismissProgressDialog()
+                    finish()
+                }
+                NetworkState.FAILED -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.ERROR -> {
+                    dismissProgressDialog()
+                }
+                else -> {
+
+                }
+            }
+        })
+    }
+
+    private fun initAdapterDaftarTes(data : List<BasicTes>){
 
     }
 
-
+    override fun onResume() {
+        super.onResume()
+        viewModel.getListBasicTes()
+    }
 }
