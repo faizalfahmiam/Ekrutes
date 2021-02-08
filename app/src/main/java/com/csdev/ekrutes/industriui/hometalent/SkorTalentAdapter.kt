@@ -56,7 +56,6 @@ class SkorTalentAdapter(
             val nama_facet: ArrayList<String> = ArrayList()
             val skor_: ArrayList<Float> = ArrayList()
             for (i in facet!!.indices){
-
                 skor_.add( facet[i].skor!!.toFloat())
                 if(!facet[i].namaFacet2.isNullOrEmpty()){
                     nama_facet.add( facet[i].namaFacet2.toString())
@@ -102,7 +101,11 @@ class SkorTalentAdapter(
                 entries.add(RadarEntry(scores[i]))
             }
             val dataSet = RadarDataSet(entries, "")
-            dataSet.color = R.color.colorTextDisabled
+            dataSet.setColor(R.color.colorPrimary,80)
+            dataSet.fillAlpha = 80
+            dataSet.lineWidth = 1f
+            dataSet.setDrawHighlightIndicators(false)
+            dataSet.isDrawHighlightCircleEnabled = false
             dataSet.setDrawFilled(true)
             dataSets.add(dataSet)
             val data = RadarData(dataSets)
