@@ -53,7 +53,10 @@ class SkorTalentAdapter(
         }
         fun initRadar(mChart: RadarChart, facet: List<Facet>?){
             val nama_facet: ArrayList<String> = ArrayList()
+            val skor_: ArrayList<Float> = ArrayList()
             for (i in facet!!.indices){
+
+                skor_.add( facet[i].skor!!.toFloat())
                 if(!facet[i].namaFacet2.isNullOrEmpty()){
                     nama_facet.add( facet[i].namaFacet2.toString())
                 }
@@ -61,6 +64,7 @@ class SkorTalentAdapter(
                     nama_facet.add( facet[i].namaFacet1.toString())
                 }
             }
+            val maxskor = skor_.max()
             val xAxis: XAxis = mChart.xAxis
             xAxis.xOffset = 0f
             xAxis.yOffset = 0f
@@ -77,7 +81,7 @@ class SkorTalentAdapter(
 
             val yAxis: YAxis = mChart.yAxis
             yAxis.axisMinimum = 0f
-            yAxis.axisMaximum = 100f
+            yAxis.axisMaximum = maxskor!!
             yAxis.textSize = 9f
             yAxis.setLabelCount(facet!!.size, false)
             yAxis.setDrawLabels(false)
