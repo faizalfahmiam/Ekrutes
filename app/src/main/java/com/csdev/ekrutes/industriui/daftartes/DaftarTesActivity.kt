@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.BasicTes
 import com.csdev.ekrutes.data.remote.NetworkState
@@ -64,7 +65,6 @@ class DaftarTesActivity : BaseActivity(){
                 }
                 NetworkState.SUCCESS -> {
                     dismissProgressDialog()
-                    finish()
                 }
                 NetworkState.FAILED -> {
                     dismissProgressDialog()
@@ -80,7 +80,17 @@ class DaftarTesActivity : BaseActivity(){
     }
 
     private fun initAdapterDaftarTes(data : List<BasicTes>){
+        val daftarTesAdapter = DaftarTesAdapter(
+            onItemClicked = { tes, pos ->
 
+        })
+
+        daftarTesAdapter.setData(data)
+        rv_daftartes.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = daftarTesAdapter
+        }
     }
 
     override fun onResume() {

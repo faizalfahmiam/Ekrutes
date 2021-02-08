@@ -15,5 +15,52 @@ data class BasicTes(
     @SerializedName("id_sesi")
     val idSesi : String,
     @SerializedName("nama")
-    val nama : String
+    val nama : String,
+    @SerializedName("url_icon")
+    val urlIcon : String,
+    @SerializedName("status_test")
+    val statusTest : String
+)
+
+data class DetailTes(
+    @SerializedName("id_sesi")
+    val idSesi : String,
+    @SerializedName("judul")
+    val judul : String,
+    @SerializedName("deskripsi")
+    val deskripsi : String,
+    @SerializedName("kategori")
+    val kategori : List<KategoriTes>,
+    @SerializedName("url")
+    val url : String
+)
+
+data class KategoriTes(
+    @SerializedName("id_kategori")
+    val idKategori : String,
+    @SerializedName("nama")
+    val nama : String,
+    @SerializedName("jumlah_soal")
+    val jumlahSoal : String
+)
+
+data class UndanganTes(
+    @SerializedName("id_sesi")
+    val idSesi : String,
+    @SerializedName("id_perusahaan")
+    val idPerusahaan : String,
+    @SerializedName("nama_perusahaan")
+    val namaPerusahaan : String,
+    @SerializedName("judul")
+    val judul : String,
+    @SerializedName("waktu_mulai")
+    val waktuMulai : String,
+    @SerializedName("waktu_selesai")
+    val waktuSelesai : String,
+    @SerializedName("waktu_diundang")
+    val waktuDiundang : String,
+    @SerializedName("status_tes")
+    val statusTes : String,
+    @SerializedName("url")
+    val url : String
 )

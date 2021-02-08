@@ -26,6 +26,10 @@
         android:theme="@style/Theme.Ekrutes"
         android:usesCleartextTraffic="true"
         tools:ignore="AllowBackup,UnusedAttribute">
+        <activity android:name="com.csdev.ekrutes.industriui.undangantes.UndanganTesActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.csdev.ekrutes.industriui.detailtes.DetailTesActivity"
+            android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity"
             android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.daftartes.DaftarTesActivity"

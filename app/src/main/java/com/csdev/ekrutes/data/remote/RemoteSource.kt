@@ -227,4 +227,11 @@ class RemoteSource(private val remote: RemoteInterface) {
         token: String
     ) = remote.getListBasicTest(token)
 
+    fun postDetailTest(
+        token: String,
+        idSesi: String
+    ) = remote.postDetailTest(token, idSesi)
+
+    fun getUndanganTest(token: String) = remote.getUndanganTest(token)
+
 }

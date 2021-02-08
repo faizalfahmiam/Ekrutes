@@ -6,6 +6,7 @@ import com.csdev.ekrutes.data.pref.PrefSource
 import com.csdev.ekrutes.data.remote.RemoteSource
 import com.csdev.ekrutes.utils.base.ApiDataResponse
 import com.csdev.ekrutes.utils.base.ApiListResponse
+import com.csdev.ekrutes.utils.base.ApiPaginationResponse
 import com.csdev.ekrutes.utils.base.ApiResponseArray
 import io.reactivex.Observable
 import okhttp3.MultipartBody
@@ -330,5 +331,12 @@ class EkrutesRepository constructor(
 
     override fun getListBasicTest(token: String): Observable<ApiListResponse<BasicTes>> =
         remote.getListBasicTest(token)
+
+    override fun postDetailTest(
+        token: String,
+        idSesi: String
+    ): Observable<ApiDataResponse<DetailTes>> = remote.postDetailTest(token, idSesi)
+
+    override fun getUndanganTest(token: String): Observable<ApiPaginationResponse<UndanganTes>> = remote.getUndanganTest(token)
 
 }

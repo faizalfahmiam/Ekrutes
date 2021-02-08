@@ -14,6 +14,7 @@ import com.csdev.ekrutes.generalui.splash.SplashViewModel
 import com.csdev.ekrutes.industriui.bookmarktalent.BookmarkViewModel
 import com.csdev.ekrutes.industriui.daftartes.DaftarTesViewModel
 import com.csdev.ekrutes.industriui.detaillowongan.DetailLowonganViewModel
+import com.csdev.ekrutes.industriui.detailtes.DetailTesViewModel
 import com.csdev.ekrutes.industriui.detailwawancara.DetailWawancaraViewModel
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
 import com.csdev.ekrutes.industriui.hometalent.HomeTalentViewModel
@@ -23,6 +24,7 @@ import com.csdev.ekrutes.industriui.lamarantalent.LamaranViewModel
 import com.csdev.ekrutes.industriui.profiletalent.ProfileTalentViewModel
 import com.csdev.ekrutes.industriui.registertalent.RegisterTalentViewModel
 import com.csdev.ekrutes.industriui.testtalent.TestTalentViewModel
+import com.csdev.ekrutes.industriui.undangantes.UndanganTesViewModel
 import com.csdev.ekrutes.industriui.wawancaratalent.WawancaraViewModel
 import com.csdev.ekrutes.utils.AppConstants
 import com.csdev.ekrutes.utils.ext.baseUrl
@@ -116,6 +118,8 @@ val viewModelModule = module {
     viewModel { DetailWawancaraViewModel(get()) }
     viewModel { DaftarTesViewModel(get()) }
     viewModel { TestTalentViewModel(get()) }
+    viewModel { DetailTesViewModel(get()) }
+    viewModel { UndanganTesViewModel(get()) }
 }
 
 val appModule =

@@ -10,7 +10,9 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.industriui.daftartes.DaftarTesActivity
 import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
+import com.csdev.ekrutes.industriui.undangantes.UndanganTesActivity
 import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
@@ -100,6 +102,16 @@ class TestTalentFragment : BaseFragment() {
 
         btn_kerjakan.setOnClickListener {
             postTesTerbuka()
+        }
+
+        cv_daftar_test.setOnClickListener {
+            val intent = Intent(activity, DaftarTesActivity::class.java)
+            startActivity(intent)
+        }
+
+        cv_undangan_test.setOnClickListener {
+            val intent = Intent(activity, UndanganTesActivity::class.java)
+            startActivity(intent)
         }
     }
 

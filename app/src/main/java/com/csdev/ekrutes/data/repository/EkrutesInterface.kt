@@ -3,6 +3,7 @@ package com.csdev.ekrutes.data.repository
 import com.csdev.ekrutes.data.model.*
 import com.csdev.ekrutes.utils.base.ApiDataResponse
 import com.csdev.ekrutes.utils.base.ApiListResponse
+import com.csdev.ekrutes.utils.base.ApiPaginationResponse
 import com.csdev.ekrutes.utils.base.ApiResponseArray
 import io.reactivex.Observable
 import okhttp3.MultipartBody
@@ -155,4 +156,10 @@ interface EkrutesInterface {
         token: String
     ): Observable<ApiListResponse<BasicTes>>
 
+    fun postDetailTest(
+        token: String,
+        idSesi: String
+    ): Observable<ApiDataResponse<DetailTes>>
+
+    fun getUndanganTest(token: String): Observable<ApiPaginationResponse<UndanganTes>>
 }

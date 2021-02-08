@@ -3,6 +3,7 @@ package com.csdev.ekrutes.data.remote
 import com.csdev.ekrutes.data.model.*
 import com.csdev.ekrutes.utils.base.ApiDataResponse
 import com.csdev.ekrutes.utils.base.ApiListResponse
+import com.csdev.ekrutes.utils.base.ApiPaginationResponse
 import com.csdev.ekrutes.utils.base.ApiResponseArray
 import io.reactivex.Observable
 import okhttp3.MultipartBody
@@ -370,5 +371,17 @@ interface RemoteInterface {
     fun getListBasicTest(
         @Header("Authorization") token: String
     ): Observable<ApiListResponse<BasicTes>>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_DETAIL_TEST)
+    fun postDetailTest(
+        @Header("Authorization") token: String,
+        @Field("id_sesi") idSesi: String
+    ): Observable<ApiDataResponse<DetailTes>>
+
+    @GET(RemoteEndPoint.ENDPOINT_UNDANGAN_TEST)
+    fun getUndanganTest(
+        @Header("Authorization") token: String
+    ): Observable<ApiPaginationResponse<UndanganTes>>
 
 }
