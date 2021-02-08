@@ -1,4 +1,5 @@
 package com.csdev.ekrutes.data.model
+import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 
 data class Home(
@@ -24,5 +25,59 @@ data class Home(
     var jadwalUndanganTerdekat: String? = null,
 
     @SerializedName("skor")
-    var skor: List<Any>? = null
+    var skor: List<Skor>? = null
 )
+
+
+data class Skor (
+    @SerializedName("id_kategori")
+    var idKategori: Int? = null,
+
+    @SerializedName("nama_kategori")
+    var namaKategori: String? = null,
+
+    @SerializedName("facet")
+    var facet: List<Facet>? = null
+)
+
+
+data class Facet (
+    @SerializedName("id_facet")
+    var idFacet: Int? = null,
+
+    @SerializedName("nama_facet_1")
+    var namaFacet1: String? = null,
+
+    @SerializedName("nama_facet_2")
+
+    var namaFacet2: String? = null,
+
+    @SerializedName("skor")
+
+    var skor: String? = null,
+
+    @SerializedName("bobot_maksimum")
+
+    var bobotMaksimum: Int? = null,
+
+    @SerializedName("sub_facet")
+
+    var subFacet: List<SubFacet>? = null
+)
+
+
+data class SubFacet (
+    @SerializedName("id_sub_facet")
+
+    var idSubFacet: Int? = null,
+    @SerializedName("nama_sub_facet_1")
+
+    var namaSubFacet1: String? = null,
+
+    @SerializedName("nama_sub_facet_2")
+
+    var namaSubFacet2: String? = null,
+
+    @SerializedName("skor")
+
+    var skor: Int? = null )

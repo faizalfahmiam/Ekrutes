@@ -212,7 +212,7 @@
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_80sdp"
                 android:layout_marginTop="@dimen/_16sdp"
-                app:cardCornerRadius="@dimen/_5sdp"
+                app:cardCornerRadius="10dp"
                 app:cardElevation="2dp"
                 app:cardMaxElevation="2dp"
                 app:layout_constraintEnd_toEndOf="@+id/cv_profil"
@@ -329,6 +329,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
+                        android:visibility="invisible"
                         android:background="@drawable/bg_rounded_softgrey"
                         app:layout_constraintBottom_toBottomOf="@+id/cl_basictest"
                         app:layout_constraintStart_toEndOf="@+id/cl_basictest"
@@ -357,6 +358,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
+                        android:visibility="invisible"
                         android:background="@drawable/bg_rounded_softgrey"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toEndOf="@+id/cl_careertest"
@@ -384,12 +386,12 @@
 
             </HorizontalScrollView>
 
-            <androidx.viewpager2.widget.ViewPager2
-                android:id="@+id/vp_scoretest"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_skor"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_24sdp"
-                android:layout_marginBottom="@dimen/_24sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_10sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="@+id/cv_profil"
                 app:layout_constraintStart_toStartOf="@+id/cv_lamaran"
@@ -417,20 +419,6 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                tools:ignore="MissingConstraints">
-
-                <com.github.mikephil.charting.charts.RadarChart
-                    android:id="@+id/mChart"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_200sdp"
-                    android:layout_marginTop="10dp"
-                    tools:ignore="MissingConstraints"
-                    app:layout_constraintTop_toBottomOf="@+id/horizontal_sv" />
-            </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.core.widget.NestedScrollView>

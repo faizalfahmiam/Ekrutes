@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ll_test1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="2dp"
+    app:cardMaxElevation="2dp"
+    android:layout_marginLeft="2dp"
+    android:layout_marginRight="2dp"
+    android:layout_marginTop="10dp"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_rounded_grey"
+    tools:ignore="MissingConstraints">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_rounded_top_home"
+            android:orientation="horizontal">
+            <ImageView
+                android:layout_weight="80"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <TextView
+                android:id="@+id/tv_judul_tes"
+                android:layout_weight="20"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="13sp"
+                android:layout_gravity="center"
+                android:textStyle="bold"
+                style="@style/textblack"
+                android:text="nama text"/>
+        </LinearLayout>
+
+        <com.github.mikephil.charting.charts.RadarChart
+            android:id="@+id/mChart"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_200sdp"
+            android:paddingTop="10dp"
+            android:background="@color/md_white_1000"
+            tools:ignore="MissingConstraints" />
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
