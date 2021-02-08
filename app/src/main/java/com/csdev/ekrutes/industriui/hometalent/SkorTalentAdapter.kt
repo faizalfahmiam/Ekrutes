@@ -32,9 +32,10 @@ class SkorTalentAdapter(
         private var con:Context ?=null
         fun bind(skor: Skor, context: Context) {
             con = context
-
-            initRadar(itemView.mChart,skor.facet)
-            initdataR(itemView.mChart,skor.facet)
+            if(skor.facet!!.size>0){
+                initRadar(itemView.mChart,skor.facet)
+                initdataR(itemView.mChart,skor.facet)
+            }
             itemView.tv_judul_tes.text = skor.namaKategori
             Glide.with(context)
                 .load(skor.urlIcon)
