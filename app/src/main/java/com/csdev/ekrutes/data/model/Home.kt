@@ -23,7 +23,6 @@ data class Home(
 
     @SerializedName("jadwal_undangan_terdekat")
     var jadwalUndanganTerdekat: String? = null,
-
     @SerializedName("skor")
     var skor: List<Skor>? = null
 )
@@ -35,6 +34,9 @@ data class Skor (
 
     @SerializedName("nama_kategori")
     var namaKategori: String? = null,
+
+    @SerializedName("url_icon")
+    var urlIcon: String? = null,
 
     @SerializedName("facet")
     var facet: List<Facet>? = null

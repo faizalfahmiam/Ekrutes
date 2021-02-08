@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Facet
 import com.csdev.ekrutes.data.model.Skor
@@ -35,6 +36,11 @@ class SkorTalentAdapter(
             initRadar(itemView.mChart,skor.facet)
             initdataR(itemView.mChart,skor.facet)
             itemView.tv_judul_tes.text = skor.namaKategori
+            Glide.with(context)
+                .load(skor.urlIcon)
+                .error(R.drawable.work_aptitude_rev)
+                .placeholder(R.drawable.work_aptitude_rev)
+                .into(itemView.iv_icon)
             itemView.setOnClickListener {
             }
         }
@@ -95,9 +101,10 @@ class SkorTalentAdapter(
             dataSet.setDrawFilled(true)
             dataSets.add(dataSet)
             val data = RadarData(dataSets)
+            data.setDrawValues(false)
             data.setValueTextSize(8f)
             data.setValueFormatter { value, entry, dataSetIndex, viewPortHandler ->
-                value.toString().toString()
+                value.toString()
             }
             mChart!!.data = data
             mChart!!.invalidate()
