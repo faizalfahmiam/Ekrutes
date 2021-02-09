@@ -1,7 +1,10 @@
 package com.csdev.ekrutes.industriui.registertalent
 
+import android.annotation.SuppressLint
 import android.os.Bundle
+import android.text.method.PasswordTransformationMethod
 import android.util.Patterns
+import android.view.MotionEvent
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.csdev.ekrutes.R
@@ -11,7 +14,10 @@ import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
 import com.csdev.ekrutes.utils.ext.startActivityWithFade
+import kotlinx.android.synthetic.main.bottom_sheet_login_talent.*
 import kotlinx.android.synthetic.main.register_talent_activity.*
+import kotlinx.android.synthetic.main.register_talent_activity.et_email
+import kotlinx.android.synthetic.main.register_talent_activity.et_password
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
@@ -20,6 +26,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class RegisterTalentActivity : BaseActivity() {
 
     private val viewModel by viewModel<RegisterTalentViewModel>()
+    private var showpass : Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,10 +69,29 @@ class RegisterTalentActivity : BaseActivity() {
         })
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private fun initClick() {
         btn_buatakun.setOnClickListener {
             registerTalent()
         }
+
+        et_password.setOnTouchListener { _, motionEvent ->
+            val drawableRight = 2
+            if(motionEvent.action == MotionEvent.ACTION_UP) {
+                if((motionEvent.rawX +et_password.paddingRight) >= (et_password.right - et_password.compoundDrawables[drawableRight].bounds.width())) {
+                    if (showpass){
+                        showpass = false
+                        et_password.transformationMethod = PasswordTransformationMethod()
+                    }else{
+                        showpass = true
+                        et_password.transformationMethod = null
+                    }
+                    return@setOnTouchListener true
+                }
+            }
+            return@setOnTouchListener false
+        }
+
     }
 
     private fun registerTalent() {

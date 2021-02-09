@@ -3,6 +3,8 @@ package com.csdev.ekrutes.generalui.onboarding
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import android.text.method.PasswordTransformationMethod
+import android.view.MotionEvent
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
@@ -28,6 +30,8 @@ class OnBoardingActivity : BaseActivity() {
     private val viewModel by viewModel<OnBoardingViewModel>()
     lateinit var bottomSheetBehavior: BottomSheetBehavior<*>
     private val compositeDisposable by lazy { CompositeDisposable() }
+
+    private var showpass : Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -75,6 +79,7 @@ class OnBoardingActivity : BaseActivity() {
 
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private fun initClick() {
         btn_login_talent.setOnClickListener {
             bottomSheetBehavior.expand(compositeDisposable)
@@ -97,7 +102,26 @@ class OnBoardingActivity : BaseActivity() {
         ll_transparant.setOnClickListener {
             cekState()
         }
-    }
+
+        et_password.setOnTouchListener { _, motionEvent ->
+            val drawableRight = 2
+            if(motionEvent.action == MotionEvent.ACTION_UP) {
+                if((motionEvent.rawX +et_password.paddingRight) >= (et_password.right - et_password.compoundDrawables[drawableRight].bounds.width())) {
+                    if (showpass){
+                        showpass = false
+                        et_password.transformationMethod = PasswordTransformationMethod()
+                    }else{
+                        showpass = true
+                        et_password.transformationMethod = null
+                    }
+                    return@setOnTouchListener true
+                }
+            }
+
+            return@setOnTouchListener false
+        }
+
+}
 
     private fun getDataList(): ArrayList<OnboardingModel> {
         val dataList = ArrayList<OnboardingModel>()
