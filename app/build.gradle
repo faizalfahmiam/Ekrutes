@@ -4,6 +4,8 @@ plugins {
     id 'kotlin-android-extensions'
     id 'kotlin-kapt'
     id 'androidx.navigation.safeargs.kotlin'
+    id 'com.google.gms.google-services'
+    id 'com.google.firebase.crashlytics'
 }
 repositories {
     maven { url "https://jitpack.io" }
@@ -33,9 +35,6 @@ android {
     productFlavors {
         development {
             dimension "api"
-            applicationIdSuffix '.staging'
-            versionNameSuffix "-development"
-
             buildConfigField 'String', 'M_API_URL', endpointProperties['DEVELOPMENT_URL_API']
             buildConfigField 'String', 'M_API_KEY', endpointProperties['DEVELOPMENT_API_KEY']
         }
