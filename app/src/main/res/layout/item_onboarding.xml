@@ -20,7 +20,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_10sdp"
-        android:src="@drawable/logo_ekrutes_warna"
+        android:src="@drawable/logo_berwarna"
         app:layout_constraintEnd_toEndOf="@+id/iv_imgonboarding"
         app:layout_constraintStart_toStartOf="@+id/iv_imgonboarding"
         app:layout_constraintTop_toBottomOf="@+id/iv_imgonboarding"/>
