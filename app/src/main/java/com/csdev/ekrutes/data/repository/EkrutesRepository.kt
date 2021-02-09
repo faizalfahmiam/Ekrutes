@@ -338,5 +338,6 @@ class EkrutesRepository constructor(
     ): Observable<ApiDataResponse<DetailTes>> = remote.postDetailTest(token, idSesi)
 
     override fun getUndanganTest(token: String): Observable<ApiPaginationResponse<UndanganTes>> = remote.getUndanganTest(token)
+    override fun getHistoryTest(token: String): Observable<ApiPaginationResponse<HistoryTes>> = remote.getHistoryTest(token)
 
 }

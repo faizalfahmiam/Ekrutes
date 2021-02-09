@@ -66,3 +66,16 @@ data class UndanganTes(
     @SerializedName("url")
     val url : String
 )
+
+data class HistoryTes(
+    @SerializedName("id_sesi")
+    val idSesi : String,
+    @SerializedName("id_sesi_user")
+    val idSesiUser : String,
+    @SerializedName("judul")
+    val judul : String,
+    @SerializedName("waktu_mulai_dikerjakan")
+    val waktuMulaiDikerjakan : String,
+    @SerializedName("waktu_selesai_dikerjakan")
+    val waktuSelesaiDikerjakan : String
+)

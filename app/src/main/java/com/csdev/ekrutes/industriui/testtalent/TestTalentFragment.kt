@@ -1,17 +1,22 @@
 package com.csdev.ekrutes.industriui.testtalent
 
 import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.lifecycle.Observer
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.csdev.ekrutes.R
+import com.csdev.ekrutes.data.model.HistoryTes
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.daftartes.DaftarTesActivity
-import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
 import com.csdev.ekrutes.industriui.undangantes.UndanganTesActivity
 import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.base.BaseFragment
@@ -41,10 +46,13 @@ class TestTalentFragment : BaseFragment() {
 
     override fun onInit() {
         initViewModel()
+        initLocalBroadcast()
         initBottomSheet()
         initClick()
+        initData()
     }
 
+    @SuppressLint("SetTextI18n")
     private fun initViewModel(){
         viewModel.message.observe(this, Observer {
             if (it.isNotEmpty()) {
@@ -57,6 +65,18 @@ class TestTalentFragment : BaseFragment() {
                 val intent = Intent(activity, WebviewTesActivity::class.java)
                 intent.putExtra("url", it.url)
                 startActivity(intent)
+            }
+        })
+
+        viewModel.listHistory.observe(this, Observer {
+            if (it != null){
+                rv_test.visibility = View.VISIBLE
+                inc_no_tes.visibility = View.GONE
+                tv_test_diselesaikan.text = "${it.size} Tes diselesaikan"
+                initAdapterHistory(it)
+            }else{
+                rv_test.visibility = View.GONE
+                inc_no_tes.visibility = View.VISIBLE
             }
         })
 
@@ -87,6 +107,37 @@ class TestTalentFragment : BaseFragment() {
                 }
             }
         })
+
+        viewModel.networkStateHistory.observe(this, Observer {
+            when (it) {
+                NetworkState.LOADING -> {
+                    context?.let { it1 ->
+                        showProgressDialog(
+                            it1,
+                            getString(R.string.str_menuunggu)
+                        )
+                    }
+                }
+                NetworkState.SUCCESS -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.FAILED -> {
+                    rv_test.visibility = View.GONE
+                    inc_no_tes.visibility = View.VISIBLE
+                    dismissProgressDialog()
+                }
+                NetworkState.ERROR -> {
+                    dismissProgressDialog()
+                }
+                else -> {
+
+                }
+            }
+        })
+    }
+
+    private fun initData(){
+        viewModel.getHistoryTes()
     }
 
     private fun initClick() {
@@ -145,6 +196,34 @@ class TestTalentFragment : BaseFragment() {
         }
 
         viewModel.postTesTerbuka(kodeSesi)
+    }
+
+    private fun initAdapterHistory(data : List<HistoryTes>){
+        val historyTestAdapter = HistoryTestAdapter()
+        historyTestAdapter.setData(data)
+        rv_test.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = historyTestAdapter
+        }
+    }
+
+    private fun initLocalBroadcast() {
+        context?.let {
+            LocalBroadcastManager.getInstance(it).registerReceiver(
+                mMessageReceiver,
+                IntentFilter("testtalent")
+            )
+        }
+    }
+
+    private val mMessageReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent) {
+            if (context != null && isAdded) {
+                initData()
+            }
+        }
+
     }
 
 }

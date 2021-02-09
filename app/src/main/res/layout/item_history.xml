@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/cl_history"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <TextView
+        android:id="@+id/tv_judul_tes"
+        style="@style/baijamJureeSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Judul Tes" />
+
+    <TextView
+        android:id="@+id/tv_tanggal_dikerjakan"
+        style="@style/baijamJureeExtraSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:textColor="@color/colorTextDisabled"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/tv_judul_tes"
+        app:layout_constraintStart_toStartOf="@+id/tv_judul_tes"
+        app:layout_constraintTop_toBottomOf="@+id/tv_judul_tes"
+        tools:text="20 February 2020" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

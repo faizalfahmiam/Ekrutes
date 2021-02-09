@@ -57,4 +57,5 @@ object RemoteEndPoint {
     const val ENDPOINT_BASIC_TEST = "industry/talent/list-basic-test"
     const val ENDPOINT_DETAIL_TEST = "industry/talent/detail_sesi"
     const val ENDPOINT_UNDANGAN_TEST = "industry/talent/list-undangan"
+    const val ENDPOINT_HISTORY_TEST = "industry/talent/history-sesi-user"
 }

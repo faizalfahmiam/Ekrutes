@@ -162,4 +162,6 @@ interface EkrutesInterface {
     ): Observable<ApiDataResponse<DetailTes>>
 
     fun getUndanganTest(token: String): Observable<ApiPaginationResponse<UndanganTes>>
+
+    fun getHistoryTest(token: String): Observable<ApiPaginationResponse<HistoryTes>>
 }

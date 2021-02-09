@@ -384,4 +384,9 @@ interface RemoteInterface {
         @Header("Authorization") token: String
     ): Observable<ApiPaginationResponse<UndanganTes>>
 
+    @GET(RemoteEndPoint.ENDPOINT_HISTORY_TEST)
+    fun getHistoryTest(
+        @Header("Authorization") token: String
+    ): Observable<ApiPaginationResponse<HistoryTes>>
+
 }

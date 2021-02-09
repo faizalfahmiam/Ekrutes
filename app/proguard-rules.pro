@@ -20,4 +20,4 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
--keep class com.csdev.ekrutes.data.model.** { *; }
+-keep public class com.csdev.ekrutes.data.model.* { *; }
