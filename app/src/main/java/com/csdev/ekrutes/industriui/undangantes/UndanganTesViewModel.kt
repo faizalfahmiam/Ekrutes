@@ -31,7 +31,11 @@ class UndanganTesViewModel (private val repository: EkrutesRepository) : BaseVie
             io = {
                 if (it.status) {
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
-                    _listUndanganTes.postValue(it.data.result)
+                    if(it.data.result?.isNotEmpty() as Boolean) {
+                        _listUndanganTes.postValue(it.data.result)
+                    }else{
+                        _networkStateIndustri.postValue(NetworkState.FAILED)
+                    }
                 } else {
                     _networkStateIndustri.postValue(NetworkState.FAILED)
                 }

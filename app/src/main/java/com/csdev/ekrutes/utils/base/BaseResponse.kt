@@ -67,7 +67,7 @@ data class PaginationData<T>(
     @Expose @SerializedName("result")
     val result: List<T>? = null,
     @Expose @SerializedName("pagination")
-    val pagination: Pagination
+    val pagination: Pagination? = null
 )
 
 data class Pagination(
