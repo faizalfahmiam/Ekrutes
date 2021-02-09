@@ -51,9 +51,11 @@ class DetailLowonganViewModel(private val repository: EkrutesRepository) : BaseV
         compositeDisposable.route(repository.bookJobTalent(bearer,id_lowongan),
             io = {
                 if (it.status) {
+                    _isUpdate.postValue(true)
                     _message.postValue(it?.message)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
+                    _isUpdate.postValue(false)
                     _message.postValue(it.message)
                     _networkStateIndustri.postValue(NetworkState.FAILED)
                 }

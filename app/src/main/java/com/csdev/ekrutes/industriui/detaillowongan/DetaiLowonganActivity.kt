@@ -61,6 +61,12 @@ class DetaiLowonganActivity : BaseActivity() {
         adapter.notifyDataSetChanged()
     }
     private fun initViewModel() {
+        viewModel.isUpdate.observe(this, Observer {
+            if (it ==true) {
+                tv_simpan.text =  "DISIMPAN"
+                tv_simpan.setCompoundDrawablesWithIntrinsicBounds(R.drawable.icon_bookmark_green, 0, 0, 0);
+            }
+        })
         viewModel.dataDetail.observe(this, Observer {
             if (it != null) {
                 setData(it)
@@ -158,10 +164,8 @@ class DetaiLowonganActivity : BaseActivity() {
         val isbook = it.isBookmark
         val idApply = it.id_apply
         tv_simpan.setOnClickListener {
-            if(isbook==1){
-                viewModel.bookJobTalent(idLowongan.toString())
-                tv_simpan.text =  "DISIMPAN"
-                tv_simpan.setCompoundDrawablesWithIntrinsicBounds(R.drawable.icon_bookmark_green, 0, 0, 0);}
+            if(isbook==0){
+                viewModel.bookJobTalent(idLowongan.toString())}
             else{
                 Toast.makeText(this,"Sudah Ditambahkan",Toast.LENGTH_LONG).show()
             }

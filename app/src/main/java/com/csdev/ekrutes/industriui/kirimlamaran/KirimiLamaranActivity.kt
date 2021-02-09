@@ -10,9 +10,11 @@ import com.csdev.ekrutes.App.Companion.context
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.infoLamaranUser
 import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
+import com.csdev.ekrutes.utils.ext.startActivityWithFade
 import kotlinx.android.synthetic.main.kirim_lamaran_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -32,6 +34,9 @@ class KirimiLamaranActivity : BaseActivity() {
         initViewModel()
         btn_kirimlamaran.setOnClickListener {
             postKirim()
+        }
+        btn_edit_profile.setOnClickListener {
+            startActivityWithFade(this, EditProfileTalentActivity::class.java)
         }
     }
     fun postKirim(){
