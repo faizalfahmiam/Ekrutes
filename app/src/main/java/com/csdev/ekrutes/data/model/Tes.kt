@@ -18,6 +18,8 @@ data class BasicTes(
     val nama : String,
     @SerializedName("url_icon")
     val urlIcon : String,
+    @SerializedName("url_tes")
+    val urlTes : String,
     @SerializedName("status_test")
     val statusTest : String
 )

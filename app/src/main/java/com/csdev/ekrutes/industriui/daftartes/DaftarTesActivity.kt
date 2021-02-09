@@ -1,5 +1,6 @@
 package com.csdev.ekrutes.industriui.daftartes
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -8,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.BasicTes
 import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -82,7 +84,9 @@ class DaftarTesActivity : BaseActivity(){
     private fun initAdapterDaftarTes(data : List<BasicTes>){
         val daftarTesAdapter = DaftarTesAdapter(
             onItemClicked = { tes, pos ->
-
+                val intent = Intent(this, WebviewTesActivity::class.java)
+                intent.putExtra("url", tes.urlTes)
+                startActivity(intent)
         })
 
         daftarTesAdapter.setData(data)

@@ -30,10 +30,9 @@ class UndanganTesViewModel (private val repository: EkrutesRepository) : BaseVie
         compositeDisposable.route(repository.getUndanganTest(token),
             io = {
                 if (it.status) {
-                    _listUndanganTes.postValue(it.data.result)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                    _listUndanganTes.postValue(it.data.result)
                 } else {
-                    _message.postValue(it.message)
                     _networkStateIndustri.postValue(NetworkState.FAILED)
                 }
             },
