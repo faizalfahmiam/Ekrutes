@@ -1,15 +1,21 @@
 package com.csdev.ekrutes.industriui.registertalent
 
 import android.annotation.SuppressLint
+import android.app.Dialog
 import android.os.Bundle
 import android.text.method.PasswordTransformationMethod
 import android.util.Patterns
 import android.view.MotionEvent
+import android.view.View
+import android.view.Window
+import android.webkit.WebView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingActivity
+import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -18,6 +24,7 @@ import kotlinx.android.synthetic.main.bottom_sheet_login_talent.*
 import kotlinx.android.synthetic.main.register_talent_activity.*
 import kotlinx.android.synthetic.main.register_talent_activity.et_email
 import kotlinx.android.synthetic.main.register_talent_activity.et_password
+import kotlinx.android.synthetic.main.webview_tes_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
@@ -91,7 +98,12 @@ class RegisterTalentActivity : BaseActivity() {
             }
             return@setOnTouchListener false
         }
-
+        cb_privasi.setOnClickListener(View.OnClickListener {
+            btn_buatakun.isEnabled = cb_privasi.isChecked
+        })
+        tv_tx_privacy.setOnClickListener {
+            showDialog()
+        }
     }
 
     private fun registerTalent() {
@@ -140,5 +152,40 @@ class RegisterTalentActivity : BaseActivity() {
         viewModel.postRegisterTalent(namadepan, namabelakang, telepon, email, password)
 
     }
+    private fun showDialog() {
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        dialog.setContentView(R.layout.custom_layout_privacy)
+        val yesBtn = dialog.findViewById(R.id.tv_ok) as TextView
+        val wv_privacy = dialog.findViewById(R.id.wv_privacy) as WebView
+        val url = "https://ekrutes.id/user/index-desktop.html#"
+        initWebview(wv_privacy,url)
+        yesBtn.setOnClickListener {
+            dialog.dismiss()
+        }
 
+        dialog.show()
+
+    }
+    private fun initWebview(wv_privacy: WebView, url: String){
+        wv_privacy.settings.loadsImagesAutomatically = true
+        wv_privacy.settings.domStorageEnabled = true
+        wv_privacy.settings.setSupportZoom(true)
+        wv_privacy.setInitialScale(1)
+        wv_privacy.settings.loadWithOverviewMode = true
+        wv_privacy.settings.useWideViewPort = true
+        wv_privacy.settings.builtInZoomControls = true
+        wv_privacy.settings.displayZoomControls = false
+        wv_privacy.scrollBarStyle = View.SCROLLBARS_INSIDE_OVERLAY
+        wv_privacy.settings.javaScriptEnabled = true
+        wv_privacy.settings.javaScriptCanOpenWindowsAutomatically = true
+        wv_privacy.loadUrl("$url&mobile=true")
+        wv_privacy.addJavascriptInterface(
+            WebviewTesActivity.JavaScriptInterface(this),
+            "WebviewInterface"
+        )
+
+
+    }
 }

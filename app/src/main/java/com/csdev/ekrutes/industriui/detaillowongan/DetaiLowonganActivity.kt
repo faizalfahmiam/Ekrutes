@@ -10,6 +10,7 @@ import android.widget.Toast
 import androidx.core.text.HtmlCompat
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
 import com.csdev.ekrutes.App.Companion.context
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Loker
@@ -21,6 +22,7 @@ import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
 import kotlinx.android.synthetic.main.detail_lowongan_activity.*
+import kotlinx.android.synthetic.main.item_lowongan.view.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class DetaiLowonganActivity : BaseActivity() {
@@ -107,6 +109,14 @@ class DetaiLowonganActivity : BaseActivity() {
     }
 
     private fun setData(it: Loker) {
+        Glide.with(this)
+            .load(it.headerPerusahaan)
+            .error(R.drawable.img_banner_company)
+            .into(iv_banner)
+        Glide.with(this)
+            .load(it.logoPerusahaan)
+            .error(R.drawable.ic_img_profil_lowongan)
+            .into(civ_perusahaan)
         tv_namaperusahaan.text = it.namaPerusahaan
         tv_bidangperusahaan.text = it.bidang
         tv_posisi.text = it.judul
