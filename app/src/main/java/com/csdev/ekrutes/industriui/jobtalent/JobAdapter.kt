@@ -30,9 +30,11 @@ class JobAdapter(
             var alamat_harapan ="-"
             if(list.size>0) alamat_harapan = list!!.joinToString(",")
             itemView.tv_penempatan.text = alamat_harapan
-            itemView.tv_salary.text = CurrencyHelper.RupiahFormat(low.gajiDari.toString())+" - "+ CurrencyHelper.RupiahFormat(
-                low.gajiSampai.toString()
-            )
+            if(low.visibilityGaji==1){
+                itemView.tv_salary.text = CurrencyHelper.RupiahFormat(low.gajiDari.toString())+" - "+ CurrencyHelper.RupiahFormat(
+                    low.gajiSampai.toString()
+                )
+            }
             Glide.with(itemView.civ_perusahaan.context)
                 .load(low.logoPerusahaan)
                 .error(R.drawable.ic_img_profil_lowongan)

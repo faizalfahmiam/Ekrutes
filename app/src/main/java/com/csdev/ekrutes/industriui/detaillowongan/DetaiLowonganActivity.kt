@@ -111,6 +111,7 @@ class DetaiLowonganActivity : BaseActivity() {
     private fun setData(it: Loker) {
         Glide.with(this)
             .load(it.headerPerusahaan)
+            .placeholder(R.drawable.img_banner_company)
             .error(R.drawable.img_banner_company)
             .into(iv_banner)
         Glide.with(this)
@@ -121,7 +122,10 @@ class DetaiLowonganActivity : BaseActivity() {
         tv_bidangperusahaan.text = it.bidang
         tv_posisi.text = it.judul
         tv_kota.text = it.alamat?.size.toString() +" Lokasi Penempatan"
-        tv_salary.text = "Rp "+CurrencyHelper.RupiahFormat( it.gajiDari.toString()) +" - "+ CurrencyHelper.RupiahFormat( it.gajiSampai.toString())
+        if(it.visibiltyGaji==1){
+            tv_salary.text = "Rp "+CurrencyHelper.RupiahFormat( it.gajiDari.toString()) +" - "+ CurrencyHelper.RupiahFormat( it.gajiSampai.toString())
+        }
+
         tv_waktu_publikasi.text = "Dupublikasi "+it.tanggal
         tv_deskripsi.text = HtmlCompat.fromHtml(it.deskripsi as String, HtmlCompat.FROM_HTML_MODE_LEGACY)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
@@ -159,10 +163,12 @@ class DetaiLowonganActivity : BaseActivity() {
             arrayListLokasi.add(it.alamat!![i].namaKota!!)
         }
         tv_lokasi_penempatan.text=  arrayListLokasi.joinToString(",")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            tv_company_deskripsi.text = Html.fromHtml(it.deskripsiPerusahaan, Html.FROM_HTML_MODE_LEGACY)
-        } else
-            tv_company_deskripsi.text = Html.fromHtml(it.deskripsiPerusahaan)
+        if(it.deskripsiPerusahaan !=null){
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                tv_company_deskripsi.text = Html.fromHtml(it.deskripsiPerusahaan!!, Html.FROM_HTML_MODE_LEGACY)
+            } else
+                tv_company_deskripsi.text = Html.fromHtml(it.deskripsiPerusahaan!!)
+        }
         tv_industri.text = it.bidang
         tv_ukuran.text = it.kapasitasPerusahaan
         tv_bahasa_digunakan.text=  arrayListBahasa.joinToString(",")

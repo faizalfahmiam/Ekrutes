@@ -14,6 +14,7 @@ import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Skor
 import com.csdev.ekrutes.data.remote.NetworkState
@@ -51,6 +52,10 @@ class HomeTalentFragment : BaseFragment() {
 
         viewModel.homeData.observe(this, Observer {
             if (it != null) {
+                Glide.with(this)
+                    .load(it.urlFoto)
+                    .error(R.drawable.img_profil_default)
+                    .into(iv_user)
                 tv_nama.text = it.nama
                 tv_bidang.text = it.pengalaman
                 tv_jumlah_lamaran.text = it.jumlahLamaran.toString()
@@ -118,7 +123,9 @@ class HomeTalentFragment : BaseFragment() {
         cv_profil.setOnClickListener {
             findNavController().navigate(R.id.action_menuIndustriFragment_to_profileTalentFragment)
         }
-
+        iv_user.setOnClickListener {
+            findNavController().navigate(R.id.action_menuIndustriFragment_to_profileTalentFragment)
+        }
         cv_wawancara.setOnClickListener {
             findNavController().navigate(R.id.action_menuIndustriFragment_to_wawancaraTalentFragment)
         }

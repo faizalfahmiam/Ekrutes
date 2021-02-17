@@ -9,7 +9,7 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import androidx.navigation.fragment.findNavController
+import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity
@@ -17,8 +17,10 @@ import com.csdev.ekrutes.utils.Helper.logout
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.doExitApp
 import com.csdev.ekrutes.utils.ext.startActivityWithFade
+import kotlinx.android.synthetic.main.home_talent_fragment.*
 import kotlinx.android.synthetic.main.main_industri_activity.*
 import kotlinx.android.synthetic.main.side_menu_talent.*
+import kotlinx.android.synthetic.main.side_menu_talent.tv_nama
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**

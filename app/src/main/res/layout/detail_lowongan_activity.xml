@@ -38,6 +38,7 @@
                     <ImageView
                         android:id="@+id/iv_banner"
                         android:layout_width="0dp"
+                        android:minHeight="@dimen/_100sdp"
                         android:layout_height="wrap_content"
                         android:scaleType="fitXY"
                         android:src="@drawable/img_banner_company"

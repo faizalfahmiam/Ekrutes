@@ -6,6 +6,9 @@ data class Home(
     @SerializedName("nama")
     var nama: String? = null,
 
+    @SerializedName("url_foto")
+    var urlFoto: String? = null,
+
     @SerializedName("pengalaman")
     var pengalaman: String? = null,
 

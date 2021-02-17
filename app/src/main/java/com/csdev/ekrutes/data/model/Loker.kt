@@ -60,6 +60,11 @@ data class Loker(
 
     var gajiSampai: Int? = null,
 
+
+    @SerializedName("is_show_gaji")
+
+    var visibiltyGaji: Int? = null,
+
     @SerializedName("tanggal")
 
     var tanggal: String? = null,
