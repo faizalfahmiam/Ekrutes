@@ -17,6 +17,8 @@ interface EkrutesInterface {
     fun setToken(token: String)
     fun getName(): String?
     fun setName(name: String)
+    fun getFoto(): String?
+    fun setFoto(foto: String)
     fun postLoginTalent(email: String, password: String): Observable<ApiDataResponse<Token>>
     fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>>
     fun getJobTalent(token: String): Observable<ApiDataResponse<Job>>

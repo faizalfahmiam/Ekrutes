@@ -22,6 +22,9 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
     private var _name = SingleLiveEvent<String>()
     val name: SingleLiveEvent<String> get() = _name
 
+    private var _foto = SingleLiveEvent<String>()
+    val foto: SingleLiveEvent<String> get() = _foto
+
     fun postLoginTalent(email: String, password: String) {
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.postLoginTalent(email, password),
@@ -53,6 +56,7 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
                 if (it.status) {
                     val name = it.data?.namaDepan+" "+it.data?.namaBelakang
                     repository.setName(name)
+                    repository.setFoto(it.data?.urlFotoProfile.toString())
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
@@ -72,6 +76,10 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
 
     fun getName() {
         _name.postValue(repository.getName())
+    }
+
+    fun getFoto() {
+        _foto.postValue(repository.getName())
     }
 
 }

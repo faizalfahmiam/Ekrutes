@@ -43,12 +43,19 @@ class MainIndustriActivity : BaseActivity() {
 
     private fun initData(){
         viewModel.getName()
+        viewModel.getFoto()
     }
 
     private fun initViewModel(){
         viewModel.name.observe(this, Observer {
             if (it.isNotEmpty()){
                 tv_nama.text = it
+            }
+        })
+
+        viewModel.foto.observe(this, Observer {
+            if (it.isNotEmpty()){
+                Glide.with(this).load(it).into(cv_user)
             }
         })
     }
@@ -94,6 +101,11 @@ class MainIndustriActivity : BaseActivity() {
         cv_user.setOnClickListener {
             startActivityWithFade(this,EditProfileTalentActivity::class.java)
         }
+
+        tv_nama.setOnClickListener {
+            startActivityWithFade(this,EditProfileTalentActivity::class.java)
+        }
+
         cl_pointsaya.setOnClickListener {
             Toast.makeText(this, "Coming Soon", Toast.LENGTH_SHORT).show()
         }

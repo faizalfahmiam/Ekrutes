@@ -24,6 +24,9 @@ class EkrutesRepository constructor(
     override fun getName(): String? = pref.getName()
 
     override fun setName(name: String) = pref.setName(name)
+    override fun getFoto(): String? = pref.getImgProfile()
+
+    override fun setFoto(foto: String) = pref.setImgProfile(foto)
 
     override fun postLoginTalent(
         email: String,

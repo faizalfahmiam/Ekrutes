@@ -1,6 +1,7 @@
 package com.csdev.ekrutes.industriui.profiletalent
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,6 +11,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.*
 import com.csdev.ekrutes.data.remote.NetworkState
@@ -93,26 +95,26 @@ class ProfileTalentFragment : BaseFragment() {
     private fun initView(profileTalent: ProfileTalent) {
         tv_nama.text = profileTalent.infoPribadiProfile.namaLengkap
 
-        if (profileTalent.infoPribadiProfile.umur != "0"){
+        if (profileTalent.infoPribadiProfile.umur != "0") {
             tv_umur.text = profileTalent.infoPribadiProfile.umur + " Tahun"
         }
 
-        if (profileTalent.infoPribadiProfile.gajiHarapan != null){
+        if (profileTalent.infoPribadiProfile.gajiHarapan != null) {
             tv_salary.text = RupiahFormat(profileTalent.infoPribadiProfile.gajiHarapan)
-        }else{
+        } else {
             tv_salary.text = RupiahFormat("0")
         }
 
-        if (profileTalent.infoPribadiProfile.lokasiHarapan.isNotEmpty()){
+        if (profileTalent.infoPribadiProfile.lokasiHarapan.isNotEmpty()) {
             tv_lokasi.text = profileTalent.infoPribadiProfile.lokasiHarapan
-        }else{
+        } else {
             tv_lokasi.text = "Belum ada"
         }
 
         tv_nohp.text = profileTalent.infoPribadiProfile.notelpon
         tv_email.text = profileTalent.infoPribadiProfile.email
 
-        if (profileTalent.infoPribadiProfile.alamatLengkap != null){
+        if (profileTalent.infoPribadiProfile.alamatLengkap != null) {
             tv_alamat.text = profileTalent.infoPribadiProfile.alamatLengkap
             tv_alamat.visibility = View.VISIBLE
         }
@@ -157,6 +159,8 @@ class ProfileTalentFragment : BaseFragment() {
             inc_no_data_bahasa.visibility = View.VISIBLE
         }
 
+        Glide.with(context as Context).load(profileTalent.infoPribadiProfile.urlFotoProfile)
+            .into(iv_profile)
 
     }
 
