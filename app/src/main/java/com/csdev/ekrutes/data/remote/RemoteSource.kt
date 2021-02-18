@@ -6,7 +6,7 @@ import okhttp3.MultipartBody
  * Created by Yudi Kurniyawan on 11/01/2021
  */
 class RemoteSource(private val remote: RemoteInterface) {
-    fun postLoginTalent(email: String, password: String) = remote.postLoginTalent(email, password)
+    fun postLoginTalent(email: String, password: String, tokenFcm: String) = remote.postLoginTalent(email, password, tokenFcm)
     fun getHomeTalent(token: String) = remote.getHomeTalent(token)
     fun getJobTalent(token: String) = remote.getJobTalent(token)
     fun bookJobTalent(token: String, id_lowongan: String) = remote.bookJobTalent(token, id_lowongan)

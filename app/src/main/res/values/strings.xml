@@ -2,7 +2,8 @@
     //system
     <string name="str_menuunggu">Menunggu..</string>
     <string name="str_request_gagal">Request gagal, silahkan cek kembali koneksi anda</string>
-
+    <string name="default_notification_channel_id">1000</string>
+    <string name="default_notification_channel_name">ekrutesfcm</string>
     <string name="app_name">Ekrutes</string>
     <string name="str_lorem">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Malesuada sem nullam dapibus enim, odio at velit a non. Tristique aliquet faucibus ridiculus fermentum arcu nullam magna.</string>
     <string name="str_score">Score</string>

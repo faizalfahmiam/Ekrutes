@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.text.method.PasswordTransformationMethod
+import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import android.widget.Toast
@@ -16,6 +17,7 @@ import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
 import com.csdev.ekrutes.industriui.registertalent.RegisterTalentActivity
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.*
+import com.google.firebase.iid.FirebaseInstanceId
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.bottom_sheet_login_talent.*
 import kotlinx.android.synthetic.main.onboarding_activity.*
@@ -30,6 +32,7 @@ class OnBoardingActivity : BaseActivity() {
     private val viewModel by viewModel<OnBoardingViewModel>()
     lateinit var bottomSheetBehavior: BottomSheetBehavior<*>
     private val compositeDisposable by lazy { CompositeDisposable() }
+    private var deviceToken: String? = null
 
     private var showpass : Boolean = false
 
@@ -39,6 +42,11 @@ class OnBoardingActivity : BaseActivity() {
     }
 
     override fun onInit() {
+
+        FirebaseInstanceId.getInstance().instanceId.addOnSuccessListener { instanceIdResult ->
+            deviceToken = instanceIdResult.token
+        }
+
         initViewModel()
         onBoardingSetup()
         initBottomSheet()
@@ -220,7 +228,11 @@ class OnBoardingActivity : BaseActivity() {
             return
         }
 
-        viewModel.postLoginTalent(email, password)
+        if (deviceToken != null) {
+            viewModel.postLoginTalent(email, password, deviceToken as String)
+        }else{
+            Toast.makeText(this, "Login gagal silahkan keluar dan masuk lagi kedalam aplikasi", Toast.LENGTH_SHORT).show()
+        }
 
     }
 

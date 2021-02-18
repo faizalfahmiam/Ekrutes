@@ -18,7 +18,8 @@ interface RemoteInterface {
     @POST(RemoteEndPoint.ENDPOINT_LOGIN)
     fun postLoginTalent(
         @Field("email") email: String,
-        @Field("password") password: String
+        @Field("password") password: String,
+        @Field("token_fcm") tokenFcm: String
     ): Observable<ApiDataResponse<Token>>
 
     @FormUrlEncoded

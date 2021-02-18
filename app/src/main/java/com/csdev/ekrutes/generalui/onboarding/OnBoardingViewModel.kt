@@ -25,9 +25,9 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
     private var _foto = SingleLiveEvent<String>()
     val foto: SingleLiveEvent<String> get() = _foto
 
-    fun postLoginTalent(email: String, password: String) {
+    fun postLoginTalent(email: String, password: String, tokenFcm: String) {
         _networkStateIndustri.postValue(NetworkState.LOADING)
-        compositeDisposable.route(repository.postLoginTalent(email, password),
+        compositeDisposable.route(repository.postLoginTalent(email, password, tokenFcm),
             io = {
                 if (it.status) {
                     repository.setToken(it.data?.token as String)
