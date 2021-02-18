@@ -1,23 +1,38 @@
 package com.csdev.ekrutes.industriui.webviewtes
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
-import androidx.constraintlayout.widget.ConstraintLayout
+import android.widget.Toast
+import androidx.core.app.ActivityCompat
+import com.androidhiddencamera.CameraConfig
+import com.androidhiddencamera.CameraError
+import com.androidhiddencamera.HiddenCameraActivity
+import com.androidhiddencamera.HiddenCameraUtils
+import com.androidhiddencamera.config.CameraFacing
+import com.androidhiddencamera.config.CameraImageFormat
+import com.androidhiddencamera.config.CameraResolution
+import com.androidhiddencamera.config.CameraRotation
 import com.csdev.ekrutes.R
-import com.csdev.ekrutes.utils.base.BaseActivity
+import com.csdev.ekrutes.utils.AppConstants
+import com.csdev.ekrutes.utils.Compressor
 import kotlinx.android.synthetic.main.webview_tes_activity.*
+import java.io.File
 
 /**
  * Created by Yudi Kurniyawan on 07/02/2021
  */
-class WebviewTesActivity : BaseActivity(){
+class WebviewTesActivity : HiddenCameraActivity(){
 
     private var url = ""
+    private lateinit var cameraConfig: CameraConfig
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,12 +41,73 @@ class WebviewTesActivity : BaseActivity(){
             WindowManager.LayoutParams.FLAG_SECURE,
             WindowManager.LayoutParams.FLAG_SECURE
         )
-
+        initCamera()
     }
 
-    override fun onInit() {
+    override fun onImageCapture(imageFile: File) {
+        val compressFile = Compressor.compressImageFile(this, imageFile)
+    }
+
+    override fun onCameraError(errorCode: Int) {
+        when (errorCode) {
+            CameraError.ERROR_CAMERA_OPEN_FAILED -> {
+                Log.d("MainActivity", "onCameraError: Butuh izin camera")
+            }
+            CameraError.ERROR_IMAGE_WRITE_FAILED -> {
+                Toast.makeText(
+                    this,
+                    "File tidak tersimpan, silahkan cek izin penyimpanan file dalam pengaturan aplikasi.",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+            CameraError.ERROR_CAMERA_PERMISSION_NOT_AVAILABLE -> {
+                Toast.makeText(
+                    this,
+                    "Camera tidak dapat dibuka, silahkan cek izin penggunaan camera dalam pengaturan aplikasi",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+            CameraError.ERROR_DOES_NOT_HAVE_OVERDRAW_PERMISSION -> {
+                HiddenCameraUtils.openDrawOverPermissionSetting(this)
+            }
+            CameraError.ERROR_DOES_NOT_HAVE_FRONT_CAMERA -> {
+                Toast.makeText(
+                    this,
+                    "Your device does not have front camera.",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
+
+    private fun onInit() {
         initIntent()
         initWebview()
+    }
+
+    private fun initCamera(){
+        cameraConfig = CameraConfig()
+            .getBuilder(this)
+            .setCameraFacing(CameraFacing.FRONT_FACING_CAMERA)
+            .setCameraResolution(CameraResolution.HIGH_RESOLUTION)
+            .setImageFormat(CameraImageFormat.FORMAT_JPEG)
+            .setImageRotation(CameraRotation.ROTATION_270)
+            .build()
+
+        if (ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.CAMERA
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            ActivityCompat.requestPermissions(
+                this, arrayOf(Manifest.permission.CAMERA),
+                AppConstants.REQUESTCODEPERMISSION
+            )
+            return
+        } else {
+            startCamera(cameraConfig)
+            onInit()
+        }
     }
 
     private fun initIntent(){
@@ -66,6 +142,10 @@ class WebviewTesActivity : BaseActivity(){
         @JavascriptInterface
         fun exitWebview() {
             (con as Activity).finish()
+        }
+        @JavascriptInterface
+        fun screenCapture() {
+            (con as WebviewTesActivity).takePicture()
         }
     }
 

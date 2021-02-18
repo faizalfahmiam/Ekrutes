@@ -5,5 +5,6 @@ package com.csdev.ekrutes.utils
  */
 object AppConstants {
     const val NETWORK_TIMEOUT = 60L
+    const val REQUESTCODEPERMISSION = 1000
     const val SPLASH_TIME_MILLISECOND: Long = 1500
 }
