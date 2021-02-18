@@ -7,6 +7,7 @@ import com.csdev.ekrutes.utils.base.ApiPaginationResponse
 import com.csdev.ekrutes.utils.base.ApiResponseArray
 import io.reactivex.Observable
 import okhttp3.MultipartBody
+import okhttp3.RequestBody
 
 /**
  * Created by Yudi Kurniyawan on 11/01/2021
@@ -166,4 +167,6 @@ interface EkrutesInterface {
     fun getUndanganTest(token: String): Observable<ApiPaginationResponse<UndanganTes>>
 
     fun getHistoryTest(token: String): Observable<ApiPaginationResponse<HistoryTes>>
+
+    fun postCaptureTest(token: String, idSesi: RequestBody, file_capture: MultipartBody.Part): Observable<ApiResponseArray>
 }

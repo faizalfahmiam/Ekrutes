@@ -26,6 +26,7 @@ import com.csdev.ekrutes.industriui.registertalent.RegisterTalentViewModel
 import com.csdev.ekrutes.industriui.testtalent.TestTalentViewModel
 import com.csdev.ekrutes.industriui.undangantes.UndanganTesViewModel
 import com.csdev.ekrutes.industriui.wawancaratalent.WawancaraViewModel
+import com.csdev.ekrutes.industriui.webviewtes.WebviewViewModel
 import com.csdev.ekrutes.utils.AppConstants
 import com.csdev.ekrutes.utils.ext.baseUrl
 import io.reactivex.schedulers.Schedulers
@@ -120,6 +121,7 @@ val viewModelModule = module {
     viewModel { TestTalentViewModel(get()) }
     viewModel { DetailTesViewModel(get()) }
     viewModel { UndanganTesViewModel(get()) }
+    viewModel { WebviewViewModel(get()) }
 }
 
 val appModule =

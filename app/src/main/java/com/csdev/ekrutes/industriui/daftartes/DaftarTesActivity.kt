@@ -86,6 +86,7 @@ class DaftarTesActivity : BaseActivity(){
             onItemClicked = { tes, pos ->
                 val intent = Intent(this, WebviewTesActivity::class.java)
                 intent.putExtra("url", tes.urlTes)
+                intent.putExtra("idSesi", tes.idSesi)
                 startActivity(intent)
         })
 

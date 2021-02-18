@@ -10,6 +10,7 @@ import com.csdev.ekrutes.utils.base.ApiPaginationResponse
 import com.csdev.ekrutes.utils.base.ApiResponseArray
 import io.reactivex.Observable
 import okhttp3.MultipartBody
+import okhttp3.RequestBody
 
 /**
  * Created by Yudi Kurniyawan on 11/01/2021
@@ -341,7 +342,16 @@ class EkrutesRepository constructor(
         idSesi: String
     ): Observable<ApiDataResponse<DetailTes>> = remote.postDetailTest(token, idSesi)
 
-    override fun getUndanganTest(token: String): Observable<ApiPaginationResponse<UndanganTes>> = remote.getUndanganTest(token)
-    override fun getHistoryTest(token: String): Observable<ApiPaginationResponse<HistoryTes>> = remote.getHistoryTest(token)
+    override fun getUndanganTest(token: String): Observable<ApiPaginationResponse<UndanganTes>> =
+        remote.getUndanganTest(token)
+
+    override fun getHistoryTest(token: String): Observable<ApiPaginationResponse<HistoryTes>> =
+        remote.getHistoryTest(token)
+
+    override fun postCaptureTest(
+        token: String,
+        idSesi: RequestBody,
+        file_capture: MultipartBody.Part
+    ): Observable<ApiResponseArray> = remote.postCaptureTest(token, idSesi, file_capture)
 
 }

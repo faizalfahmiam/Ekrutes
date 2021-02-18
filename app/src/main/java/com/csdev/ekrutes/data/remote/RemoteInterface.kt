@@ -7,6 +7,7 @@ import com.csdev.ekrutes.utils.base.ApiPaginationResponse
 import com.csdev.ekrutes.utils.base.ApiResponseArray
 import io.reactivex.Observable
 import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import retrofit2.http.*
 
 
@@ -389,5 +390,14 @@ interface RemoteInterface {
     fun getHistoryTest(
         @Header("Authorization") token: String
     ): Observable<ApiPaginationResponse<HistoryTes>>
+
+    @Multipart
+    @POST(RemoteEndPoint.ENDPOINT_CAPTURE_TEST)
+    fun postCaptureTest(
+        @Header("Authorization") token: String,
+        @Part("id_sesi") idSesi: RequestBody,
+        @Part file_capture: MultipartBody.Part
+    ): Observable<ApiResponseArray>
+
 
 }

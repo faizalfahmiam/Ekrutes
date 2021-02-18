@@ -1,6 +1,9 @@
 package com.csdev.ekrutes.data.remote
 
 import okhttp3.MultipartBody
+import okhttp3.RequestBody
+import retrofit2.http.Header
+import retrofit2.http.Part
 
 /**
  * Created by Yudi Kurniyawan on 11/01/2021
@@ -234,4 +237,5 @@ class RemoteSource(private val remote: RemoteInterface) {
 
     fun getUndanganTest(token: String) = remote.getUndanganTest(token)
     fun getHistoryTest(token: String) = remote.getHistoryTest(token)
+    fun postCaptureTest(token: String, idSesi: RequestBody, file_capture: MultipartBody.Part) = remote.postCaptureTest(token, idSesi, file_capture)
 }
