@@ -7,6 +7,8 @@ import com.google.gson.annotations.SerializedName
  */
 
 data class TesTerbuka(
+    @SerializedName("id_sesi")
+    val idSesi : String,
     @SerializedName("url")
     val url : String
 )

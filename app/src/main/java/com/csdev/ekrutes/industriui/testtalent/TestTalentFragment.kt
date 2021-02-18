@@ -64,6 +64,7 @@ class TestTalentFragment : BaseFragment() {
             if (it != null) {
                 val intent = Intent(activity, WebviewTesActivity::class.java)
                 intent.putExtra("url", it.url)
+                intent.putExtra("idSesi", it.idSesi)
                 startActivity(intent)
             }
         })
