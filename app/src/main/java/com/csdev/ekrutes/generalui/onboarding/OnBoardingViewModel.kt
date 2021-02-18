@@ -79,7 +79,7 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
     }
 
     fun getFoto() {
-        _foto.postValue(repository.getName())
+        _foto.postValue(repository.getFoto())
     }
 
 }
