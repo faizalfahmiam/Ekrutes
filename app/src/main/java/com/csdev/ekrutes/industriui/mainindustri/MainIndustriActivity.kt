@@ -1,11 +1,15 @@
 package com.csdev.ekrutes.industriui.mainindustri
 
+import android.app.Dialog
 import android.content.Intent
 import android.os.Bundle
 import android.transition.AutoTransition
 import android.transition.TransitionManager
 import android.util.Log
 import android.view.View
+import android.view.Window
+import android.webkit.WebView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Observer
@@ -14,6 +18,7 @@ import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity
+import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.Helper.logout
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.doExitApp
@@ -120,7 +125,7 @@ class MainIndustriActivity : BaseActivity() {
         }
 
         cl_bantuan.setOnClickListener {
-            Toast.makeText(this, "Coming Soon", Toast.LENGTH_SHORT).show()
+            showDialog()
         }
 
         cl_infoapp.setOnClickListener {
@@ -144,5 +149,42 @@ class MainIndustriActivity : BaseActivity() {
     override fun onResume() {
         super.onResume()
         initData()
+    }
+
+    private fun showDialog() {
+        val dialog = Dialog(this,android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        dialog.setContentView(R.layout.custom_layout_privacy)
+        val yesBtn = dialog.findViewById(R.id.tv_ok) as TextView
+        val wv_privacy = dialog.findViewById(R.id.wv_privacy) as WebView
+        val url = "ekrutes.id/user/terms.html"
+        initWebview(wv_privacy,url)
+        yesBtn.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
+
+    }
+    private fun initWebview(wv_privacy: WebView, url: String){
+        wv_privacy.settings.loadsImagesAutomatically = true
+        wv_privacy.settings.domStorageEnabled = true
+        wv_privacy.settings.setSupportZoom(true)
+        wv_privacy.setInitialScale(1)
+        wv_privacy.settings.loadWithOverviewMode = true
+        wv_privacy.settings.useWideViewPort = true
+        wv_privacy.settings.builtInZoomControls = true
+        wv_privacy.settings.displayZoomControls = false
+        wv_privacy.scrollBarStyle = View.SCROLLBARS_INSIDE_OVERLAY
+        wv_privacy.settings.javaScriptEnabled = true
+        wv_privacy.settings.javaScriptCanOpenWindowsAutomatically = true
+        wv_privacy.loadUrl("https://ekrutes.id/user/terms.html?device=mobile")
+        wv_privacy.addJavascriptInterface(
+            WebviewTesActivity.JavaScriptInterface(this),
+            "WebviewInterface"
+        )
+
+
     }
 }
