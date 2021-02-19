@@ -91,7 +91,6 @@
     <string name="str_cari_lowongan">Cari Lowongan</string>
     <string name="str_filter">Filter</string>
     <string name="str_0_lowongan_disimpan">0 Lowongan Disimpan</string>
-    <string name="str_edit_profile">Edit Profile</string>
     <string name="str_cv_terbaru">CV Terbaru</string>
     <string name="str_promosikan_diri_anda">Promosikan Diri Anda</string>
     <string name="str_berikan_penjelasan_kepada_perusahaan_mengapa_anda_layak_mengisi_posisi_ini">Berikan penjelasan kepada perusahaan, mengapa Anda layak mengisi posisi ini.</string>
@@ -147,4 +146,6 @@
     <string name="str_masukkan_kode_tes_yang_anda_terima">Masukkan kode tes yang anda terima</string>
     <string name="str_kerjakan_tes">Kerjakan Tes</string>
     <string name="str_belum_ada_tes_dikerjakan">Belum ada tes dikerjakan</string>
+    <string name="str_edit_profile">Edit Profile</string>
+    <string name="str_saya_masih_bekerja_disini">Saya masih bekerja disini</string>
 </resources>

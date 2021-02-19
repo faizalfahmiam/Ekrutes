@@ -1,7 +1,8 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/layout_toolbar"
@@ -231,6 +232,26 @@
                 app:layout_constraintStart_toEndOf="@+id/header7"
                 app:layout_constraintTop_toTopOf="@+id/et_tanggalmulai" />
 
+            <CheckBox
+                android:id="@+id/cb_pengalaman"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:layout_constraintStart_toStartOf="@+id/et_tanggalmulai"
+                app:layout_constraintTop_toBottomOf="@+id/et_tanggalmulai"
+                tools:ignore="UnusedAttribute" />
+
+            <TextView
+                android:id="@+id/tv_bekerja"
+                style="@style/baijamJureeBoldExtraSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/str_saya_masih_bekerja_disini"
+                android:textColor="@color/colorPrimary"
+                app:layout_constraintBottom_toBottomOf="@+id/cb_pengalaman"
+                app:layout_constraintStart_toEndOf="@+id/cb_pengalaman"
+                app:layout_constraintTop_toTopOf="@+id/cb_pengalaman" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_berikutnya"
                 style="@style/MaterialRoundedPrimaryStyle"
@@ -242,7 +263,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="@+id/et_nama_perusahaan"
                 app:layout_constraintStart_toStartOf="@+id/et_nama_perusahaan"
-                app:layout_constraintTop_toBottomOf="@+id/et_tanggalmulai" />
+                app:layout_constraintTop_toBottomOf="@+id/cb_pengalaman" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

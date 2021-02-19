@@ -98,9 +98,9 @@ class RegisterTalentActivity : BaseActivity() {
             }
             return@setOnTouchListener false
         }
-        cb_privasi.setOnClickListener(View.OnClickListener {
+        cb_privasi.setOnClickListener {
             btn_buatakun.isEnabled = cb_privasi.isChecked
-        })
+        }
         tv_tx_privacy.setOnClickListener {
             showDialog()
         }

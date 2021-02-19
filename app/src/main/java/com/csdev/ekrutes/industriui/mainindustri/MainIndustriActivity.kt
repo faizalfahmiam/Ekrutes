@@ -104,11 +104,8 @@ class MainIndustriActivity : BaseActivity() {
                 cl_menu_talent.visibility = View.GONE
             }
         }
-        cv_user.setOnClickListener {
-            startActivityWithFade(this,EditProfileTalentActivity::class.java)
-        }
 
-        tv_nama.setOnClickListener {
+        tv_editprofile.setOnClickListener {
             startActivityWithFade(this,EditProfileTalentActivity::class.java)
         }
 

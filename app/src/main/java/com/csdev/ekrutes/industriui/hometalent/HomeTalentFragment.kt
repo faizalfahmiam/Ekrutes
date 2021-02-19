@@ -64,7 +64,7 @@ class HomeTalentFragment : BaseFragment() {
                 if (it.jadwalUndanganTerdekat?.isNotEmpty() as Boolean) {
                     tv_belum_ada_wawancara.text = it.jadwalUndanganTerdekat
                 } else {
-                    tv_belum_ada_wawancara.text = "Belum ada wanwancara"
+                    tv_belum_ada_wawancara.text = "Belum ada wawancara"
                 }
                 if(it.skor!!.isNotEmpty()){
                     it.skor?.let { it1 -> renderList(it1) }

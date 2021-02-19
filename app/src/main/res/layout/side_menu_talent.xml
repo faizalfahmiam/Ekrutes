@@ -24,16 +24,29 @@
         android:id="@+id/tv_nama"
         style="@style/baijamJureeSmall"
         android:layout_width="0dp"
-        android:maxLines="1"
-        android:ellipsize="end"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        app:layout_constraintBottom_toBottomOf="@+id/cv_user"
+        android:ellipsize="end"
+        android:maxLines="1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/cv_user"
         app:layout_constraintTop_toTopOf="@+id/cv_user"
         tools:text="Yudi Kurniyawan" />
+
+    <TextView
+        android:id="@+id/tv_editprofile"
+        style="@style/baijamJureeBoldExtraSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="@string/str_edit_profile"
+        android:textColor="@color/colorPrimary"
+        app:layout_constraintBottom_toBottomOf="@+id/cv_user"
+        app:layout_constraintEnd_toEndOf="@+id/tv_nama"
+        app:layout_constraintStart_toStartOf="@+id/tv_nama"
+        app:layout_constraintTop_toBottomOf="@+id/tv_nama" />
 
     <View
         android:id="@+id/view1"
@@ -43,7 +56,7 @@
         android:background="@color/colorSoftGrey"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/cv_user" />
+        app:layout_constraintTop_toBottomOf="@+id/tv_editprofile" />
 
     <TextView
         android:id="@+id/header1"

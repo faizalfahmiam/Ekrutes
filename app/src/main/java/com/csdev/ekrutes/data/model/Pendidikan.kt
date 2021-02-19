@@ -24,10 +24,6 @@ data class Pendidikan (
     val tahunKelulusan : String,
     @SerializedName("ipk_diperoleh")
     val ipkDiperoleh : String,
-    @SerializedName("created_at")
-    val createdAt : String,
-    @SerializedName("is_delete")
-    val isDelete : String,
     @SerializedName("nama_program_studi")
     val namaProgramstudi : String
 ) : Parcelable

@@ -66,6 +66,8 @@ class KelolaPengalamanActivity : BaseActivity() {
                 et_deskripsi.setText(pengalaman?.deskripsi)
                 et_tanggalmulai.setText(pengalaman?.mulaiBekerja)
 
+                cb_pengalaman.isChecked = pengalaman?.statusKerja == 0
+
                 if (pengalaman?.akhirBekerja != null) {
                     et_tanggalberhenti.setText(pengalaman?.akhirBekerja)
                 }
@@ -174,6 +176,7 @@ class KelolaPengalamanActivity : BaseActivity() {
         val deskripsi = et_deskripsi.text.toString().trim()
         val tanggalmulai = et_tanggalmulai.text.toString().trim()
         var tanggalberhenti = et_tanggalberhenti.text.toString().trim()
+        var statusKerja = "0"
 
         if (perusahaans.isEmpty()){
             Toast.makeText(this, "Perusahaan tidak boleh kosong", Toast.LENGTH_SHORT).show()
@@ -208,12 +211,18 @@ class KelolaPengalamanActivity : BaseActivity() {
             gaji = "0"
         }
 
+        statusKerja = if (cb_pengalaman.isChecked){
+            "0"
+        }else{
+            "1"
+        }
+
         if (positionPerusahaan == 0){
-            viewModel.addPengalaman("0", perusahaans, idPosisi.toString(), idLevel.toString(), gaji, deskripsi, tanggalmulai, tanggalberhenti, "0")
+            viewModel.addPengalaman("0", perusahaans, idPosisi.toString(), idLevel.toString(), gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja)
         }else{
             val id = listPerusahaan[positionPerusahaan].idPerusahaan
             val nama = listPerusahaan[positionPerusahaan].namaPerusahaan
-            viewModel.addPengalaman(id, nama, idPosisi.toString(), idLevel.toString(), gaji, deskripsi, tanggalmulai, tanggalberhenti, "0")
+            viewModel.addPengalaman(id, nama, idPosisi.toString(), idLevel.toString(), gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja)
         }
 
     }
