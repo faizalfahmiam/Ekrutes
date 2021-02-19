@@ -7,4 +7,7 @@ object AppConstants {
     const val NETWORK_TIMEOUT = 60L
     const val REQUESTCODEPERMISSION = 1000
     const val SPLASH_TIME_MILLISECOND: Long = 1500
+    const val REQUEST_CODE_IMAGE_CAPTURE = 1
+    const val REQUEST_CODE_IMAGE_GALLERY = 10
+
 }

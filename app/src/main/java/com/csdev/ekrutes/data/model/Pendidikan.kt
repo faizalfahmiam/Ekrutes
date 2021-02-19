@@ -19,7 +19,7 @@ data class Pendidikan (
     @SerializedName("nama_institusi")
     val namaInstitusi : String,
     @SerializedName("jenjang_pendidikan")
-    val jenjangPendidikan : String,
+    val jenjangPendidikan : JenjangPendidikanProfile,
     @SerializedName("tahun_kelulusan")
     val tahunKelulusan : String,
     @SerializedName("ipk_diperoleh")
@@ -31,3 +31,11 @@ data class Pendidikan (
     @SerializedName("nama_program_studi")
     val namaProgramstudi : String
 ) : Parcelable
+
+@Parcelize
+data class JenjangPendidikanProfile (
+    @SerializedName("value")
+    val value : String,
+    @SerializedName("label")
+    val label : String
+): Parcelable

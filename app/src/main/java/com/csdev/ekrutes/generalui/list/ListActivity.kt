@@ -305,12 +305,12 @@ class ListActivity : BaseActivity() {
         })
 
         val data1 = ListData("1", "SD", false)
-        val data2 = ListData("2", "SMP", false)
-        val data3 = ListData("3", "SMA/SMK", false)
-        val data4 = ListData("4", "D3", false)
-        val data5 = ListData("5", "S1", false)
-        val data6 = ListData("6", "S2", false)
-        val data7 = ListData("7", "S3", false)
+        val data2 = ListData("2", "SMP / SLTP", false)
+        val data3 = ListData("3", "SMA / SMK / SLTA / SMEA / MA", false)
+        val data4 = ListData("4", "Diploma (1 / 2 / 3)", false)
+        val data5 = ListData("5", "Sarjana (S1 / D4)", false)
+        val data6 = ListData("6", "Master (S2)", false)
+        val data7 = ListData("7", "Doktoral (S3)", false)
 
         listData.add(data1)
         listData.add(data2)

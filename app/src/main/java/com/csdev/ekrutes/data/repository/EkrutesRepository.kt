@@ -354,4 +354,9 @@ class EkrutesRepository constructor(
         file_capture: MultipartBody.Part
     ): Observable<ApiResponseArray> = remote.postCaptureTest(token, idSesi, file_capture)
 
+    override fun postUpdateFoto(
+        token: String,
+        url_foto: MultipartBody.Part
+    ): Observable<ApiResponseArray> = remote.postUpdateFoto(token, url_foto)
+
 }

@@ -169,4 +169,9 @@ interface EkrutesInterface {
     fun getHistoryTest(token: String): Observable<ApiPaginationResponse<HistoryTes>>
 
     fun postCaptureTest(token: String, idSesi: RequestBody, file_capture: MultipartBody.Part): Observable<ApiResponseArray>
+
+    fun postUpdateFoto(
+        token: String,
+        url_foto: MultipartBody.Part
+    ): Observable<ApiResponseArray>
 }

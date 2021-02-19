@@ -399,5 +399,12 @@ interface RemoteInterface {
         @Part file_capture: MultipartBody.Part
     ): Observable<ApiResponseArray>
 
+    @Multipart
+    @POST(RemoteEndPoint.ENDPOINT_UPDATE_FOTO)
+    fun postUpdateFoto(
+        @Header("Authorization") token: String,
+        @Part url_foto: MultipartBody.Part
+    ): Observable<ApiResponseArray>
+
 
 }

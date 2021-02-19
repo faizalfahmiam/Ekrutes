@@ -238,4 +238,8 @@ class RemoteSource(private val remote: RemoteInterface) {
     fun getUndanganTest(token: String) = remote.getUndanganTest(token)
     fun getHistoryTest(token: String) = remote.getHistoryTest(token)
     fun postCaptureTest(token: String, idSesi: RequestBody, file_capture: MultipartBody.Part) = remote.postCaptureTest(token, idSesi, file_capture)
+    fun postUpdateFoto(
+        token: String,
+        url_foto: MultipartBody.Part
+    ) = remote.postUpdateFoto(token, url_foto)
 }

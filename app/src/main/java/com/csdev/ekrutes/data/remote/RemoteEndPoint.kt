@@ -59,4 +59,5 @@ object RemoteEndPoint {
     const val ENDPOINT_UNDANGAN_TEST = "industry/talent/list-undangan"
     const val ENDPOINT_HISTORY_TEST = "industry/talent/history-sesi-user"
     const val ENDPOINT_CAPTURE_TEST = "industry/talent/capture-user"
+    const val ENDPOINT_UPDATE_FOTO = "industry/upload-img-profile"
 }

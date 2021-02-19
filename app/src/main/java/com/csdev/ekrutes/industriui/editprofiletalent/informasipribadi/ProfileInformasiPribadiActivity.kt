@@ -2,19 +2,32 @@ package com.csdev.ekrutes.industriui.editprofiletalent.informasipribadi
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.AlertDialog
+import android.content.ContentValues
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.MediaStore
+import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.InformasiPribadi
+import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.generalui.list.ListActivity
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
+import com.csdev.ekrutes.utils.AppConstants.REQUEST_CODE_IMAGE_CAPTURE
+import com.csdev.ekrutes.utils.AppConstants.REQUEST_CODE_IMAGE_GALLERY
+import com.csdev.ekrutes.utils.Compressor
 import com.csdev.ekrutes.utils.Helper.showDatePicker
 import com.csdev.ekrutes.utils.base.BaseActivity
+import com.csdev.ekrutes.utils.ext.dismissProgressDialog
+import com.csdev.ekrutes.utils.ext.showProgressDialog
 import kotlinx.android.synthetic.main.profile_informasi_pribadi_activity.*
+import kotlinx.android.synthetic.main.profile_informasi_pribadi_activity.et_email
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import java.io.File
 
 /**
  * Created by Yudi Kurniyawan on 17/01/2021
@@ -32,6 +45,9 @@ class ProfileInformasiPribadiActivity : BaseActivity() {
     private val codeKota = 202
     private val codeKecamatan = 203
     private val codeJenisKelamin = 204
+
+    private lateinit var foto: File
+    private var stringUri: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,6 +71,27 @@ class ProfileInformasiPribadiActivity : BaseActivity() {
         viewModel.message.observe(this, Observer {
             if (it.isNotEmpty()) {
                 Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
+            }
+        })
+
+        viewModel.networkStateFoto.observe(this, Observer {
+            when (it) {
+                NetworkState.LOADING -> {
+                    showProgressDialog(this, getString(R.string.str_menuunggu))
+                }
+                NetworkState.SUCCESS -> {
+                    viewModel.getInfoPribadi()
+                    dismissProgressDialog()
+                }
+                NetworkState.FAILED -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.ERROR -> {
+                    dismissProgressDialog()
+                }
+                else -> {
+
+                }
             }
         })
     }
@@ -95,6 +132,8 @@ class ProfileInformasiPribadiActivity : BaseActivity() {
         Glide.with(this)
             .load(informasiPribadi.urlFotoProfile)
             .into(civ_foto)
+
+        viewModel.setFoto(informasiPribadi.urlFotoProfile)
 
     }
 
@@ -216,10 +255,59 @@ class ProfileInformasiPribadiActivity : BaseActivity() {
             startActivityForResult(intent, codeKecamatan)
         }
 
+        civ_upload_foto.setOnClickListener {
+            showImagePickerDialog()
+        }
+
         btn_simpan.setOnClickListener {
             updateInformasiPribadi()
         }
 
+    }
+
+    private fun showImagePickerDialog() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("Choose photo")
+            .setItems(resources.getTextArray(R.array.label_image_picker_items)) { dialog, which ->
+                if (which == 0) {
+                    fotoDariGaleri()
+                } else {
+                    fotoDariCamera()
+                }
+            }
+        builder.show()
+    }
+
+
+    private fun fotoDariGaleri() {
+        val i = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+        startActivityForResult(i, REQUEST_CODE_IMAGE_GALLERY)
+    }
+
+    private fun fotoDariCamera() {
+        try {
+            val uri: Uri
+            val contentValues = ContentValues()
+            contentValues.put(MediaStore.Images.Media.TITLE, "")
+            contentValues.put(MediaStore.Images.Media.DESCRIPTION, "")
+            uri = contentResolver.insert(
+                MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                contentValues
+            )!!
+            stringUri = uri.toString()
+            val i = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+            if (i.resolveActivity(packageManager) != null) {
+                i.putExtra(MediaStore.EXTRA_OUTPUT, uri)
+                startActivityForResult(i, REQUEST_CODE_IMAGE_CAPTURE)
+            }
+        } catch (e: Exception) {
+            Log.d("uploadCamera", e.localizedMessage as String)
+        }
+    }
+
+
+    private fun updateFoto(foto: File) {
+        viewModel.postUpdateFoto(foto)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -258,6 +346,37 @@ class ProfileInformasiPribadiActivity : BaseActivity() {
                 idKecamatan = data?.getIntExtra("id", 0) as Int
                 et_kecamatan.setText(data.getStringExtra("text"))
             }
+            if (requestCode == REQUEST_CODE_IMAGE_GALLERY) {
+                if (data!!.data != null) {
+                    val uri = data.data
+                    val imgString = Compressor.getPathFromURI(uri, this)
+                    foto = File(imgString)
+                    val compressFile = Compressor.compressImageFile(this, foto)
+                    Glide.with(this)
+                        .load(foto)
+                        .into(civ_foto)
+
+                    updateFoto(compressFile)
+                } else {
+                    Log.d("UpdateFoto", "Data foto dari galeri kosong !")
+                }
+            }
+            if (requestCode == REQUEST_CODE_IMAGE_CAPTURE) {
+                if (stringUri != null) {
+                    val uri = Uri.parse(stringUri)
+                    val img = Compressor.getPathFromURI(uri, this)
+                    foto = File(img)
+                    val compressFile = Compressor.compressImageFile(this, foto)
+                    Glide.with(this)
+                        .load(foto)
+                        .into(civ_foto)
+
+                    updateFoto(compressFile)
+                } else {
+                    Log.d("UpdateFoto", "Data foto dari kamera kosong !")
+                }
+            }
+
         }
     }
 }

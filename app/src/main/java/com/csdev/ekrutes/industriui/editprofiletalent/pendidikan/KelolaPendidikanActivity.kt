@@ -32,6 +32,7 @@ class KelolaPendidikanActivity : BaseActivity() {
     private val codeProgramStudi = 101
 
     private var idProgramStudi = 0
+    private var idJenjang = 0
 
     private var isUpdate = false
     private var pendidikan: Pendidikan? = null
@@ -61,10 +62,11 @@ class KelolaPendidikanActivity : BaseActivity() {
                 et_program_studi.setText(pendidikan?.namaProgramstudi)
                 et_kelulusan.setText(pendidikan?.tahunKelulusan)
 
-                val jenjang = pendidikan?.jenjangPendidikan
+                val jenjang = pendidikan?.jenjangPendidikan?.label
+                val id = pendidikan?.jenjangPendidikan?.value
                 et_jenjang_pendidikan.setText(jenjang)
 
-                if (jenjang != "SD" && jenjang != "SMP" && jenjang != "SMA/SMK") {
+                if (id != "1" && id != "2" && jenjang != "3") {
                     header3.visibility = View.VISIBLE
                     et_program_studi.visibility = View.VISIBLE
                     header5.visibility = View.VISIBLE
@@ -167,7 +169,7 @@ class KelolaPendidikanActivity : BaseActivity() {
 
     private fun addPendidikan() {
         val instansi = et_nama_instansi.text.toString().trim()
-        val jenjang = et_jenjang_pendidikan.text.toString().trim()
+        val jenjang = idJenjang.toString()
         val programstudi = et_program_studi.text.toString().trim()
         val tahunlulus = et_kelulusan.text.toString().trim()
         val ipk = et_ipk.text.toString().trim()
@@ -188,7 +190,7 @@ class KelolaPendidikanActivity : BaseActivity() {
         }
 
         if (!isUpdate){
-            if (jenjang != "SD" && jenjang != "SMP" && jenjang != "SMA/SMK") {
+            if (jenjang != "1" && jenjang != "2" && jenjang != "3") {
 
                 if (programstudi.isEmpty()) {
                     Toast.makeText(this, "Program studi tidak boleh kosong", Toast.LENGTH_SHORT).show()
@@ -200,11 +202,12 @@ class KelolaPendidikanActivity : BaseActivity() {
                     return
                 }
 
-                viewModel.addPendidikan(idProgramStudi.toString(), instansi, jenjang, tahunlulus, ipk)
+                viewModel.addPendidikan(idProgramStudi.toString(), instansi, jenjang,
+                    "$tahunlulus-01", ipk)
 
             } else {
 
-                viewModel.addPendidikan("0", instansi, jenjang, tahunlulus, "0")
+                viewModel.addPendidikan("0", instansi, jenjang, "$tahunlulus-01", "0")
 
             }
 
@@ -222,11 +225,11 @@ class KelolaPendidikanActivity : BaseActivity() {
                     return
                 }
 
-                viewModel.updatePendidikanTalent(pendidikan?.idUserPendidikan as String, idProgramStudi.toString(), instansi, jenjang, tahunlulus, ipk)
+                viewModel.updatePendidikanTalent(pendidikan?.idUserPendidikan as String, idProgramStudi.toString(), instansi, jenjang, "$tahunlulus-01", ipk)
 
             } else {
 
-                viewModel.updatePendidikanTalent(pendidikan?.idUserPendidikan as String,"0", instansi, jenjang, tahunlulus, "0")
+                viewModel.updatePendidikanTalent(pendidikan?.idUserPendidikan as String,"0", instansi, jenjang, "$tahunlulus-01", "0")
 
             }
 
@@ -245,10 +248,11 @@ class KelolaPendidikanActivity : BaseActivity() {
             if (requestCode == codeJenjang) {
 
                 val jenjang = data?.getStringExtra("text")
+                idJenjang = data?.getStringExtra("id")!!.toInt()
 
                 et_jenjang_pendidikan.setText(jenjang)
 
-                if (jenjang != "SD" && jenjang != "SMP" && jenjang != "SMA/SMK") {
+                if (idJenjang != 1 && idJenjang != 2 && idJenjang != 3) {
                     header3.visibility = View.VISIBLE
                     et_program_studi.visibility = View.VISIBLE
                     header5.visibility = View.VISIBLE

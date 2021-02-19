@@ -7,8 +7,12 @@ import com.csdev.ekrutes.data.repository.EkrutesRepository
 import com.csdev.ekrutes.utils.SingleLiveEvent
 import com.csdev.ekrutes.utils.base.BaseViewModel
 import com.csdev.ekrutes.utils.ext.route
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
+import java.io.File
 
 /**
  * Created by Yudi Kurniyawan on 17/01/2021
@@ -50,6 +54,9 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
 
     private var _networkStateIndustri = SingleLiveEvent<NetworkState>()
     val networkStateIndustri: SingleLiveEvent<NetworkState> get() = _networkStateIndustri
+
+    private var _networkStateFoto = SingleLiveEvent<NetworkState>()
+    val networkStateFoto: SingleLiveEvent<NetworkState> get() = _networkStateFoto
 
     private var _networkStatePengalaman = SingleLiveEvent<NetworkState>()
     val networkStatePengalaman: SingleLiveEvent<NetworkState> get() = _networkStatePengalaman
@@ -733,8 +740,39 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
         )
     }
 
+    fun postUpdateFoto(
+        foto: File
+    ){
+        val reqFile = foto.asRequestBody("image/*".toMediaTypeOrNull())
+        val file = MultipartBody.Part.createFormData("url_foto", foto.name, reqFile)
+        _networkStateFoto.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.postUpdateFoto(bearer, file),
+            io = {
+                if (it.status) {
+                    _message.postValue(it.message)
+                    _networkStateFoto.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateFoto.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateFoto.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
     fun setName(name : String){
         repository.setName(name)
+    }
+
+    fun setFoto(foto: String){
+        repository.setFoto(foto)
     }
 
 }
