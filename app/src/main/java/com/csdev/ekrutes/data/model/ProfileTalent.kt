@@ -42,7 +42,7 @@ data class InfoPribadiProfile (
     val notelpon : String,
     @SerializedName("url_foto_thumbnail")
     val urlFotoThumbnail : String,
-    @SerializedName("url_foto_profile")
+    @SerializedName("url_foto")
     val urlFotoProfile : String
 )
 

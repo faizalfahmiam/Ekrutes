@@ -153,13 +153,13 @@ class RegisterTalentActivity : BaseActivity() {
 
     }
     private fun showDialog() {
-        val dialog = Dialog(this)
+        val dialog = Dialog(this,android.R.style.Theme_Black_NoTitleBar_Fullscreen)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(false)
         dialog.setContentView(R.layout.custom_layout_privacy)
         val yesBtn = dialog.findViewById(R.id.tv_ok) as TextView
         val wv_privacy = dialog.findViewById(R.id.wv_privacy) as WebView
-        val url = "https://ekrutes.id/user/index-desktop.html#"
+        val url = "https://ekrutes.id/user/privacy.html"
         initWebview(wv_privacy,url)
         yesBtn.setOnClickListener {
             dialog.dismiss()
@@ -180,7 +180,7 @@ class RegisterTalentActivity : BaseActivity() {
         wv_privacy.scrollBarStyle = View.SCROLLBARS_INSIDE_OVERLAY
         wv_privacy.settings.javaScriptEnabled = true
         wv_privacy.settings.javaScriptCanOpenWindowsAutomatically = true
-        wv_privacy.loadUrl("$url&mobile=true")
+        wv_privacy.loadUrl("https://ekrutes.id/user/privacy.html?device=mobile")
         wv_privacy.addJavascriptInterface(
             WebviewTesActivity.JavaScriptInterface(this),
             "WebviewInterface"
