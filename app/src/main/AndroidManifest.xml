@@ -95,6 +95,9 @@
             android:name="com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity"
             android:screenOrientation="portrait" />
         <activity
+            android:name="com.csdev.ekrutes.industriui.lupapassword.LupaPasswordActivity"
+            android:screenOrientation="portrait" />
+        <activity
             android:name="com.csdev.ekrutes.generalui.onboarding.OnBoardingActivity"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />

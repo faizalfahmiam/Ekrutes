@@ -13,6 +13,7 @@ import androidx.viewpager.widget.ViewPager
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.industriui.lupapassword.LupaPasswordActivity
 import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
 import com.csdev.ekrutes.industriui.registertalent.RegisterTalentActivity
 import com.csdev.ekrutes.utils.base.BaseActivity
@@ -109,6 +110,13 @@ class OnBoardingActivity : BaseActivity() {
 
         ll_transparant.setOnClickListener {
             cekState()
+        }
+
+        tv_lupapass.setOnClickListener {
+            bottomSheetBehavior.hide()
+            ll_transparant.visibility = View.GONE
+            val intent = Intent(this, LupaPasswordActivity::class.java)
+            startActivity(intent)
         }
 
         et_password.setOnTouchListener { _, motionEvent ->

@@ -49,6 +49,29 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
         )
     }
 
+    fun postLupaPassword(email: String) {
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.postLupaPassword(email),
+            io = {
+                if (it.status) {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
     fun getInfoPribadi(token : String) {
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.getInfoPribadi(token),

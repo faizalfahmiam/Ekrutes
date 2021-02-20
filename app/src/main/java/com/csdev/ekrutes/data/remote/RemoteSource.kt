@@ -10,6 +10,7 @@ import retrofit2.http.Part
  */
 class RemoteSource(private val remote: RemoteInterface) {
     fun postLoginTalent(email: String, password: String, tokenFcm: String) = remote.postLoginTalent(email, password, tokenFcm)
+    fun postLupaPassword(email: String) = remote.postLupaPassword(email)
     fun getHomeTalent(token: String) = remote.getHomeTalent(token)
     fun getJobTalent(token: String) = remote.getJobTalent(token)
     fun bookJobTalent(token: String, id_lowongan: String) = remote.bookJobTalent(token, id_lowongan)

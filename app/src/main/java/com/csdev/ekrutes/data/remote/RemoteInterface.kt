@@ -33,6 +33,12 @@ interface RemoteInterface {
         @Field("password") password: String
     ): Observable<ApiResponseArray>
 
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_LUPA_PASSWORD)
+    fun postLupaPassword(
+        @Field("email") email: String
+    ): Observable<ApiResponseArray>
+
     @GET(RemoteEndPoint.ENDPOINT_HOME_TALENT)
     fun getHomeTalent(@Header("Authorization") token: String): Observable<ApiDataResponse<Home>>
 
