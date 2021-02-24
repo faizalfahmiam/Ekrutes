@@ -59,7 +59,13 @@ class KelolaPendidikanActivity : BaseActivity() {
             if (pendidikan != null) {
                 idProgramStudi = pendidikan?.idProgramStudiRef?.toInt() as Int
                 et_nama_instansi.setText(pendidikan?.namaInstitusi)
-                et_program_studi.setText(pendidikan?.namaProgramstudi)
+
+                if (pendidikan?.namaProgramstudi == null){
+                    et_program_studi.setText(" ")
+                }else{
+                    et_program_studi.setText(pendidikan?.namaProgramstudi)
+                }
+
                 et_kelulusan.setText(pendidikan?.tahunKelulusan)
 
                 val jenjang = pendidikan?.jenjangPendidikan?.label

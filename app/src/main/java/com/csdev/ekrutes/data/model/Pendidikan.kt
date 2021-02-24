@@ -25,7 +25,7 @@ data class Pendidikan (
     @SerializedName("ipk_diperoleh")
     val ipkDiperoleh : String,
     @SerializedName("nama_program_studi")
-    val namaProgramstudi : String
+    val namaProgramstudi : String? = null
 ) : Parcelable
 
 @Parcelize
