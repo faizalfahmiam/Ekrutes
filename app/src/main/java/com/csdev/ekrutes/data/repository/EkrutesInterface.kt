@@ -175,4 +175,8 @@ interface EkrutesInterface {
         token: String,
         url_foto: MultipartBody.Part
     ): Observable<ApiResponseArray>
+
+    fun getAuth(token: String) : Observable<ApiDataResponse<Auth>>
+
+    fun deleteCv(token: String): Observable<ApiResponseArray>
 }

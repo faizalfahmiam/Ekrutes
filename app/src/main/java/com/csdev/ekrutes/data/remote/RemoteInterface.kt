@@ -23,6 +23,11 @@ interface RemoteInterface {
         @Field("token_fcm") tokenFcm: String
     ): Observable<ApiDataResponse<Token>>
 
+    @GET(RemoteEndPoint.ENDPOINT_AUTH)
+    fun getAuth(
+        @Header("Authorization") token: String
+    ): Observable<ApiDataResponse<Auth>>
+
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_REGISTER_TALENT)
     fun postRegisterTalent(
@@ -196,6 +201,11 @@ interface RemoteInterface {
         @Header("Authorization") token: String,
         @Part file_cv: MultipartBody.Part
     ): Observable<ApiResponseArray>?
+
+    @GET(RemoteEndPoint.ENDPOINT_DELETE_CV)
+    fun deleteCv(
+        @Header("Authorization") token: String
+    ): Observable<ApiResponseArray>
 
     @GET(RemoteEndPoint.ENDPOINT_PENGALAMAN)
     fun getPengalaman(

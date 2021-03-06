@@ -149,4 +149,7 @@
     <string name="str_edit_profile">Edit Profile</string>
     <string name="str_saya_masih_bekerja_disini">Saya masih bekerja disini</string>
     <string name="str_kirim_permintaan">Kirim Permintaan</string>
+    <string name="str_lihat_cv">Lihat CV</string>
+    <string name="str_perbaharui_cv">Perbaharui CV</string>
+    <string name="str_hapus_cv">Hapus CV</string>
 </resources>

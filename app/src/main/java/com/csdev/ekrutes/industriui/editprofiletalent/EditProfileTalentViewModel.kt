@@ -67,6 +67,9 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
 
+    private var _urlcv = SingleLiveEvent<String>()
+    val urlcv: SingleLiveEvent<String> get() = _urlcv
+
     private val bearer = "Bearer "+repository.getToken()
 
     fun addBahasaTalent(idRef:Int,tulisan:Int,lisan:Int) {
@@ -446,6 +449,52 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     fun uploadCv(file_cv: MultipartBody.Part) {
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.uploadCv(bearer,file_cv!!),
+            io = {
+                if (it.status) {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun getAuth() {
+        _networkStateFoto.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getAuth(bearer),
+            io = {
+                if (it.status) {
+                    _urlcv.postValue(it.data?.urlCv)
+                    _networkStateFoto.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateFoto.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateFoto.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun deleteCv() {
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.deleteCv(bearer),
             io = {
                 if (it.status) {
                     _message.postValue(it.message)

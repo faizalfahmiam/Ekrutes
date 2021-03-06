@@ -361,4 +361,7 @@ class EkrutesRepository constructor(
         url_foto: MultipartBody.Part
     ): Observable<ApiResponseArray> = remote.postUpdateFoto(token, url_foto)
 
+    override fun getAuth(token: String): Observable<ApiDataResponse<Auth>> = remote.getAuth(token)
+    override fun deleteCv(token: String): Observable<ApiResponseArray> = remote.deleteCv(token)
+
 }

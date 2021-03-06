@@ -10,6 +10,7 @@ import retrofit2.http.Part
  */
 class RemoteSource(private val remote: RemoteInterface) {
     fun postLoginTalent(email: String, password: String, tokenFcm: String) = remote.postLoginTalent(email, password, tokenFcm)
+    fun getAuth(token: String) = remote.getAuth(token)
     fun postLupaPassword(email: String) = remote.postLupaPassword(email)
     fun getHomeTalent(token: String) = remote.getHomeTalent(token)
     fun getJobTalent(token: String) = remote.getJobTalent(token)
@@ -49,6 +50,7 @@ class RemoteSource(private val remote: RemoteInterface) {
         remote.delLokasiHarapan(token, id_user_lokasi_harapan)
 
     fun uploadCv(token: String, file_cv: MultipartBody.Part) = remote.uploadCv(token, file_cv)
+    fun deleteCv(token: String) = remote.deleteCv(token)
     fun addPendidikan(
         token: String,
         idProgramStudiRef: String,

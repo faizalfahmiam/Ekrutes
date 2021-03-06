@@ -1,13 +1,17 @@
 package com.csdev.ekrutes.industriui.editprofiletalent.cv
 
+import android.app.AlertDialog
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
+import com.csdev.ekrutes.utils.FileUtils
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -23,8 +27,9 @@ import java.io.File
 /**
  * Created by Yudi Kurniyawan on 17/01/2021
  */
-class ProfileCvActivity : BaseActivity(){
+class ProfileCvActivity : BaseActivity() {
     private val viewModel by viewModel<EditProfileTalentViewModel>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.profile_cv_activity)
@@ -34,7 +39,6 @@ class ProfileCvActivity : BaseActivity(){
         initClick()
         initViewModel()
         btn_pilih_file.setOnClickListener {
-
             val mimeTypes = arrayOf(
                 "application/msword",
                 "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -58,6 +62,7 @@ class ProfileCvActivity : BaseActivity(){
             startActivityForResult(Intent.createChooser(intent, "Select a file"), 111)
         }
     }
+
     private fun initViewModel() {
         viewModel.message.observe(this, Observer {
             if (it.isNotEmpty()) {
@@ -65,7 +70,42 @@ class ProfileCvActivity : BaseActivity(){
             }
         })
 
+        viewModel.urlcv.observe(this, Observer {
+            if (it != null) {
+                cv_adacv.visibility = View.VISIBLE
+                cv_upload.visibility = View.GONE
+                tv_urlcv.text = it
+            } else {
+                cv_adacv.visibility = View.GONE
+                cv_upload.visibility = View.VISIBLE
+            }
+        })
+
         viewModel.networkStateIndustri.observe(this, Observer {
+            when (it) {
+                NetworkState.LOADING -> {
+                    showProgressDialog(
+                        this,
+                        getString(R.string.str_menuunggu)
+                    )
+                }
+                NetworkState.SUCCESS -> {
+                    viewModel.getAuth()
+                    dismissProgressDialog()
+                }
+                NetworkState.FAILED -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.ERROR -> {
+                    dismissProgressDialog()
+                }
+                else -> {
+
+                }
+            }
+        })
+
+        viewModel.networkStateFoto.observe(this, Observer {
             when (it) {
                 NetworkState.LOADING -> {
                     showProgressDialog(
@@ -87,21 +127,59 @@ class ProfileCvActivity : BaseActivity(){
                 }
             }
         })
+
     }
-    private fun initClick(){
+
+    private fun initClick() {
         toolbar.setNavigationOnClickListener {
             finish()
         }
+
+        tv_urlcv.setOnClickListener {
+            val intent = Intent(Intent.ACTION_VIEW)
+            intent.data = Uri.parse(tv_urlcv.text.toString())
+            startActivity(intent)
+        }
+
+        tv_hapus_cv.setOnClickListener {
+            val builder = AlertDialog.Builder(this)
+            builder.setTitle("Pemberitahuan")
+            builder.setMessage("Apakah anda yakin akan menghapus/memperbaharui CV?")
+
+            builder.setPositiveButton("Iya") { _, _ ->
+                viewModel.deleteCv()
+            }
+
+            builder.setNegativeButton("Tidak") { _, _ ->
+
+            }
+            builder.show()
+        }
     }
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
         if (requestCode == 111 && resultCode == RESULT_OK) {
             val selectedFile = data?.data
-            val file = File(selectedFile?.path as String)
+
+            val uri = FileUtils.getPath(this, selectedFile)
+
+            val file = File(uri as String)
+
             val requestBody: RequestBody = file.asRequestBody("application/pdf".toMediaTypeOrNull())
-            val fileToUpload: MultipartBody.Part = MultipartBody.Part.createFormData("file_cv", file.name, requestBody)
+            val fileToUpload: MultipartBody.Part = MultipartBody.Part.createFormData(
+                "file_cv",
+                file.name,
+                requestBody
+            )
             viewModel.uploadCv(fileToUpload)
+
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.getAuth()
     }
 }
