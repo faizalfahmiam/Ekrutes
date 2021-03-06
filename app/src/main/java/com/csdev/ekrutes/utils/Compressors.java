@@ -16,7 +16,7 @@ import io.reactivex.Flowable;
 /**
  * Created by Yudi Kurniyawan on 07/01/2020
  */
-public class Compressor {
+public class Compressors {
     //max width and height values of the compressed image is taken as 612x816
     private int maxWidth = 612;
     private int maxHeight = 816;
@@ -24,31 +24,31 @@ public class Compressor {
     private int quality = 80;
     private String destinationDirectoryPath;
 
-    public Compressor(Context context) {
+    public Compressors(Context context) {
         destinationDirectoryPath = context.getCacheDir().getPath() + File.separator + "images";
     }
 
-    public Compressor setMaxWidth(int maxWidth) {
+    public Compressors setMaxWidth(int maxWidth) {
         this.maxWidth = maxWidth;
         return this;
     }
 
-    public Compressor setMaxHeight(int maxHeight) {
+    public Compressors setMaxHeight(int maxHeight) {
         this.maxHeight = maxHeight;
         return this;
     }
 
-    public Compressor setCompressFormat(Bitmap.CompressFormat compressFormat) {
+    public Compressors setCompressFormat(Bitmap.CompressFormat compressFormat) {
         this.compressFormat = compressFormat;
         return this;
     }
 
-    public Compressor setQuality(int quality) {
+    public Compressors setQuality(int quality) {
         this.quality = quality;
         return this;
     }
 
-    public Compressor setDestinationDirectoryPath(String destinationDirectoryPath) {
+    public Compressors setDestinationDirectoryPath(String destinationDirectoryPath) {
         this.destinationDirectoryPath = destinationDirectoryPath;
         return this;
     }
@@ -112,7 +112,7 @@ public class Compressor {
         File compressedImage = null;
         if (imagefile != null) {
             try {
-                compressedImage = new Compressor(context)
+                compressedImage = new Compressors(context)
                         .setQuality(80)
                         .setMaxHeight(600)
                         .setMaxWidth(400)

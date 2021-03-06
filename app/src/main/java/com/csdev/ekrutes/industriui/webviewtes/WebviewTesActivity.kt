@@ -23,7 +23,7 @@ import com.androidhiddencamera.config.CameraRotation
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.utils.AppConstants
-import com.csdev.ekrutes.utils.Compressor
+import com.csdev.ekrutes.utils.Compressors
 import com.csdev.ekrutes.utils.ext.logi
 import kotlinx.android.synthetic.main.webview_tes_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -138,7 +138,7 @@ class WebviewTesActivity : HiddenCameraActivity() {
     }
 
     override fun onImageCapture(imageFile: File) {
-        val compressFile = Compressor.compressImageFile(this, imageFile)
+        val compressFile = Compressors.compressImageFile(this, imageFile)
         if (idSesi != null) {
             viewModel.postCaptureTest(idSesi as String, compressFile)
         }

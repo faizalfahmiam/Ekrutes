@@ -5,10 +5,13 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.ContentValues
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
+import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import com.bumptech.glide.Glide
@@ -19,11 +22,12 @@ import com.csdev.ekrutes.generalui.list.ListActivity
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
 import com.csdev.ekrutes.utils.AppConstants.REQUEST_CODE_IMAGE_CAPTURE
 import com.csdev.ekrutes.utils.AppConstants.REQUEST_CODE_IMAGE_GALLERY
-import com.csdev.ekrutes.utils.Compressor
+import com.csdev.ekrutes.utils.Compressors
 import com.csdev.ekrutes.utils.Helper.showDatePicker
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
+import com.github.dhaval2404.imagepicker.ImagePicker
 import kotlinx.android.synthetic.main.profile_informasi_pribadi_activity.*
 import kotlinx.android.synthetic.main.profile_informasi_pribadi_activity.et_email
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -45,6 +49,9 @@ class ProfileInformasiPribadiActivity : BaseActivity() {
     private val codeKota = 202
     private val codeKecamatan = 203
     private val codeJenisKelamin = 204
+
+    private var mCameraFile: File? = null
+    private var mGalleryFile: File? = null
 
     private lateinit var foto: File
     private var stringUri: String? = null
@@ -265,14 +272,45 @@ class ProfileInformasiPribadiActivity : BaseActivity() {
 
     }
 
+    fun pickCameraImage() {
+        ImagePicker.with(this)
+            // User can only capture image from Camera
+            .cameraOnly()
+            // Image size will be less than 1024 KB
+            .compress(1024)
+            //.saveDir(File(Environment.getExternalStorageDirectory(), "ImagePicker"))
+            //.saveDir(File(cacheDir, "ImagePicker"))
+            .saveDir(getExternalFilesDir("ImagePicker")!!)
+            .start(REQUEST_CODE_IMAGE_CAPTURE)
+    }
+
+    fun pickGalleryImage() {
+        ImagePicker.with(this)
+            // Crop Image(User can choose Aspect Ratio)
+            .crop()
+            // User can only select image from Gallery
+            .galleryOnly()
+
+            .galleryMimeTypes(  //no gif images at all
+                mimeTypes = arrayOf(
+                    "image/png",
+                    "image/jpg",
+                    "image/jpeg"
+                )
+            )
+            // Image resolution will be less than 1080 x 1920
+            .maxResultSize(1080, 1920)
+            .start(REQUEST_CODE_IMAGE_GALLERY)
+    }
+
     private fun showImagePickerDialog() {
         val builder = AlertDialog.Builder(this)
         builder.setTitle("Choose photo")
             .setItems(resources.getTextArray(R.array.label_image_picker_items)) { dialog, which ->
                 if (which == 0) {
-                    fotoDariGaleri()
+                    pickGalleryImage()
                 } else {
-                    fotoDariCamera()
+                    pickCameraImage()
                 }
             }
         builder.show()
@@ -347,34 +385,21 @@ class ProfileInformasiPribadiActivity : BaseActivity() {
                 et_kecamatan.setText(data.getStringExtra("text"))
             }
             if (requestCode == REQUEST_CODE_IMAGE_GALLERY) {
-                if (data!!.data != null) {
-                    val uri = data.data
-                    val imgString = Compressor.getPathFromURI(uri, this)
-                    foto = File(imgString)
-                    val compressFile = Compressor.compressImageFile(this, foto)
+                    mGalleryFile = ImagePicker.getFile(data)!!
                     Glide.with(this)
-                        .load(foto)
+                        .load(mGalleryFile)
                         .into(civ_foto)
 
-                    updateFoto(compressFile)
-                } else {
-                    Log.d("UpdateFoto", "Data foto dari galeri kosong !")
-                }
+                    updateFoto(mGalleryFile as File)
             }
             if (requestCode == REQUEST_CODE_IMAGE_CAPTURE) {
-                if (stringUri != null) {
-                    val uri = Uri.parse(stringUri)
-                    val img = Compressor.getPathFromURI(uri, this)
-                    foto = File(img)
-                    val compressFile = Compressor.compressImageFile(this, foto)
+                    mCameraFile = ImagePicker.getFile(data)!!
+
                     Glide.with(this)
-                        .load(foto)
+                        .load(mCameraFile)
                         .into(civ_foto)
 
-                    updateFoto(compressFile)
-                } else {
-                    Log.d("UpdateFoto", "Data foto dari kamera kosong !")
-                }
+                    updateFoto(mCameraFile as File)
             }
 
         }
