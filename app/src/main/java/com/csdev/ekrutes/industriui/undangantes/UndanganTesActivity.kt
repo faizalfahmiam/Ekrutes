@@ -44,9 +44,11 @@ class UndanganTesActivity : BaseActivity() {
 
         viewModel.listUndanganTes.observe(this, Observer {
             if (it.isNotEmpty()) {
+                cl_nodata.visibility = View.GONE
                 rv_undangantes.visibility = View.VISIBLE
                 initAdapterUndanganTes(it)
             } else {
+                cl_nodata.visibility = View.VISIBLE
                 rv_undangantes.visibility = View.GONE
             }
         })

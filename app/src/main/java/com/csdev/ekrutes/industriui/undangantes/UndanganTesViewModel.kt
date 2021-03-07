@@ -12,7 +12,7 @@ import org.json.JSONObject
 /**
  * Created By Yudi kurniyawan on 08/02/21.
  */
-class UndanganTesViewModel (private val repository: EkrutesRepository) : BaseViewModel(){
+class UndanganTesViewModel(private val repository: EkrutesRepository) : BaseViewModel() {
 
     private var _listUndanganTes = SingleLiveEvent<List<UndanganTes>>()
     val listUndanganTes: SingleLiveEvent<List<UndanganTes>> get() = _listUndanganTes
@@ -23,19 +23,15 @@ class UndanganTesViewModel (private val repository: EkrutesRepository) : BaseVie
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
 
-    private var token = "Bearer "+repository.getToken()
+    private var token = "Bearer " + repository.getToken()
 
-    fun getUndanganTest(){
+    fun getUndanganTest() {
         _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.getUndanganTest(token),
             io = {
                 if (it.status) {
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
-                    if(it.data.result?.isNotEmpty() as Boolean) {
-                        _listUndanganTes.postValue(it.data.result)
-                    }else{
-                        _networkStateIndustri.postValue(NetworkState.FAILED)
-                    }
+                    _listUndanganTes.postValue(it.data.result)
                 } else {
                     _networkStateIndustri.postValue(NetworkState.FAILED)
                 }

@@ -15,6 +15,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.bumptech.glide.Glide
+import com.csdev.ekrutes.BuildConfig
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity
@@ -96,6 +97,8 @@ class MainIndustriActivity : BaseActivity() {
     }
 
     private fun initClick() {
+        tv_versi.text = BuildConfig.VERSION_NAME
+
         ll_transparant.setOnClickListener {
             if (cl_menu_talent.visibility == View.VISIBLE) {
                 TransitionManager.beginDelayedTransition(cl_menu_talent, AutoTransition())
@@ -126,7 +129,7 @@ class MainIndustriActivity : BaseActivity() {
         }
 
         cl_infoapp.setOnClickListener {
-            Toast.makeText(this, "Coming Soon", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Versi "+BuildConfig.VERSION_NAME, Toast.LENGTH_SHORT).show()
         }
 
         cl_keluar.setOnClickListener {

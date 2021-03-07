@@ -18,6 +18,7 @@ import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Skor
 import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.industriui.hometalent.adapter.SkorAdapter
 import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
@@ -32,8 +33,6 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
  */
 class HomeTalentFragment : BaseFragment() {
     private val viewModel by viewModel<HomeTalentViewModel>()
-    private lateinit var adapter: SkorTalentAdapter
-    private var skors: List<Skor> = ArrayList()
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -44,8 +43,6 @@ class HomeTalentFragment : BaseFragment() {
         initLocalBroadcast()
         initClick()
         initData()
-        skors = ArrayList()
-        setupUI()
     }
     @SuppressLint("SetTextI18n")
     private fun initViewModel() {
@@ -154,15 +151,19 @@ class HomeTalentFragment : BaseFragment() {
 
     }
 
-    private fun setupUI() {
-        rv_skor.layoutManager = LinearLayoutManager(context)
-        adapter = SkorTalentAdapter(arrayListOf(), context!!)
-        rv_skor.adapter = adapter
-    }
-
     private fun renderList(data: List<Skor>) {
-        adapter.addData(data)
-        adapter.notifyDataSetChanged()
+
+        val skorAdapter = SkorAdapter()
+
+        skorAdapter.setData(data)
+
+        rv_skor.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = skorAdapter
+        }
+
+        skorAdapter.notifyDataSetChanged()
     }
 
 }
