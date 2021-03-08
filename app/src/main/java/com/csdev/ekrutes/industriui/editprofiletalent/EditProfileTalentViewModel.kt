@@ -67,8 +67,8 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
 
-    private var _urlcv = SingleLiveEvent<String>()
-    val urlcv: SingleLiveEvent<String> get() = _urlcv
+    private var _urlcv = SingleLiveEvent<Auth>()
+    val urlcv: SingleLiveEvent<Auth> get() = _urlcv
 
     private val bearer = "Bearer "+repository.getToken()
 
@@ -474,7 +474,7 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
         compositeDisposable.route(repository.getAuth(bearer),
             io = {
                 if (it.status) {
-                    _urlcv.postValue(it.data?.urlCv)
+                    _urlcv.postValue(it.data)
                     _networkStateFoto.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
@@ -609,6 +609,7 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
         namaPerusahaan: String,
         idPosisi: String,
         idStruktural: String,
+        customJabatan: String,
         nominal: String,
         deskripsi: String,
         mulaiKekerja: String,
@@ -616,7 +617,7 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
         statusKerja: String
     ){
         _networkStatePengalaman.postValue(NetworkState.LOADING)
-        compositeDisposable.route(repository.addPengalaman(bearer, idPerusahaan, namaPerusahaan, idPosisi, idStruktural, nominal, deskripsi, mulaiKekerja, berhentiBekerja, statusKerja),
+        compositeDisposable.route(repository.addPengalaman(bearer, idPerusahaan, namaPerusahaan, idPosisi, idStruktural, customJabatan, nominal, deskripsi, mulaiKekerja, berhentiBekerja, statusKerja),
             io = {
                 if (it.status) {
                     _message.postValue(it.message)
@@ -676,6 +677,7 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
         idPerusahaan: String,
         idPosisi: String,
         idStruktural: String,
+        customJabatan: String,
         nominal: String,
         deskripsi: String,
         mulaiBekerja: String,
@@ -684,7 +686,7 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
         namaPerusahaan: String
     ){
         _networkStateIndustri.postValue(NetworkState.LOADING)
-        compositeDisposable.route(repository.updatePengalamanTalent(bearer,idUserPengalaman, idPerusahaan, idPosisi, idStruktural, nominal, deskripsi, mulaiBekerja, berhentiBekerja, statusKerja, namaPerusahaan ),
+        compositeDisposable.route(repository.updatePengalamanTalent(bearer,idUserPengalaman, idPerusahaan, idPosisi, idStruktural, customJabatan, nominal, deskripsi, mulaiBekerja, berhentiBekerja, statusKerja, namaPerusahaan ),
             io = {
                 if (it.status) {
                     _message.postValue(it.message)

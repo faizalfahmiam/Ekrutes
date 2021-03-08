@@ -89,6 +89,33 @@
                 app:layout_constraintTop_toBottomOf="@+id/header2" />
 
             <TextView
+                android:visibility="gone"
+                android:id="@+id/header10"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/str_posisi_lainnya"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="@+id/header1"
+                app:layout_constraintTop_toBottomOf="@+id/et_posisi" />
+
+            <EditText
+                android:visibility="gone"
+                android:id="@+id/et_posisi_lainnya"
+                style="@style/editTextInput"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/baijamjuree_regular"
+                android:hint="@string/str_lainnya"
+                android:importantForAutofill="no"
+                android:textColor="@color/md_black_1000"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="@+id/et_nama_perusahaan"
+                app:layout_constraintStart_toStartOf="@+id/header1"
+                app:layout_constraintTop_toBottomOf="@+id/header10" />
+
+            <TextView
                 android:id="@+id/header3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -96,7 +123,7 @@
                 android:text="@string/str_level_struktural"
                 android:textColor="@color/colorHeaderHome"
                 app:layout_constraintStart_toStartOf="@+id/header1"
-                app:layout_constraintTop_toBottomOf="@+id/et_posisi" />
+                app:layout_constraintTop_toBottomOf="@+id/et_posisi_lainnya" />
 
             <EditText
                 android:id="@+id/et_struktural"

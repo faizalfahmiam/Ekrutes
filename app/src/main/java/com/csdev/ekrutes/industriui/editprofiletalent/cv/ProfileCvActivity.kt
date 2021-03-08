@@ -29,6 +29,7 @@ import java.io.File
  */
 class ProfileCvActivity : BaseActivity() {
     private val viewModel by viewModel<EditProfileTalentViewModel>()
+    private var urlCv = "ekrutes.id"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,7 +75,8 @@ class ProfileCvActivity : BaseActivity() {
             if (it != null) {
                 cv_adacv.visibility = View.VISIBLE
                 cv_upload.visibility = View.GONE
-                tv_urlcv.text = it
+                tv_urlcv.text = it.namaCv
+                urlCv = it.urlCv
             } else {
                 cv_adacv.visibility = View.GONE
                 cv_upload.visibility = View.VISIBLE
@@ -137,7 +139,7 @@ class ProfileCvActivity : BaseActivity() {
 
         tv_urlcv.setOnClickListener {
             val intent = Intent(Intent.ACTION_VIEW)
-            intent.data = Uri.parse(tv_urlcv.text.toString())
+            intent.data = Uri.parse(urlCv)
             startActivity(intent)
         }
 

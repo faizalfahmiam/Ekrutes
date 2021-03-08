@@ -3,6 +3,8 @@ package com.csdev.ekrutes.industriui.editprofiletalent.pengalaman
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
+import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Toast
@@ -31,6 +33,7 @@ class KelolaPengalamanActivity : BaseActivity() {
     private val codeStruktural = 103
     private var idPosisi = 0
     private var idLevel = 0
+    private var idUserPengalaman = 0
     private var positionPerusahaan = 0
     private var namaPerusahaan = ""
     private var listPerusahaan: ArrayList<Perusahaan> = ArrayList()
@@ -65,6 +68,19 @@ class KelolaPengalamanActivity : BaseActivity() {
                 et_gaji.setText(pengalaman?.nominal)
                 et_deskripsi.setText(pengalaman?.deskripsi)
                 et_tanggalmulai.setText(pengalaman?.mulaiBekerja)
+                idPosisi = pengalaman?.idPosisi as Int
+                positionPerusahaan = pengalaman?.idPerusahaan as Int
+                namaPerusahaan = pengalaman?.namaPerusahaan as String
+                idUserPengalaman = pengalaman?.idUserPengalaman as Int
+
+                if (idPosisi != 0){
+                    header10.visibility = View.GONE
+                    et_posisi_lainnya.visibility = View.GONE
+                }else{
+                    header10.visibility = View.VISIBLE
+                    et_posisi_lainnya.visibility = View.VISIBLE
+                    et_posisi_lainnya.setText(pengalaman?.customJabatan)
+                }
 
                 cb_pengalaman.isChecked = pengalaman?.statusKerja == 0
 
@@ -76,6 +92,14 @@ class KelolaPengalamanActivity : BaseActivity() {
     }
 
     private fun initClick() {
+
+        cb_pengalaman.setOnCheckedChangeListener { _, isChecked ->
+            et_tanggalberhenti.isEnabled = !isChecked
+            if (isChecked){
+                et_tanggalberhenti.setText("")
+            }
+        }
+
         toolbar.setNavigationOnClickListener {
             finish()
         }
@@ -176,7 +200,7 @@ class KelolaPengalamanActivity : BaseActivity() {
         val deskripsi = et_deskripsi.text.toString().trim()
         val tanggalmulai = et_tanggalmulai.text.toString().trim()
         var tanggalberhenti = et_tanggalberhenti.text.toString().trim()
-        var statusKerja = "0"
+        val posisiLainnya = et_posisi_lainnya.text.toString().trim()
 
         if (perusahaans.isEmpty()){
             Toast.makeText(this, "Perusahaan tidak boleh kosong", Toast.LENGTH_SHORT).show()
@@ -211,20 +235,61 @@ class KelolaPengalamanActivity : BaseActivity() {
             gaji = "0"
         }
 
-        statusKerja = if (cb_pengalaman.isChecked){
+        val statusKerja: String = if (cb_pengalaman.isChecked){
             "0"
         }else{
             "1"
         }
 
-        if (positionPerusahaan == 0){
-            viewModel.addPengalaman("0", perusahaans, idPosisi.toString(), idLevel.toString(), gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja)
-        }else{
-            val id = listPerusahaan[positionPerusahaan].idPerusahaan
-            val nama = listPerusahaan[positionPerusahaan].namaPerusahaan
-            viewModel.addPengalaman(id, nama, idPosisi.toString(), idLevel.toString(), gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja)
-        }
+        if (isUpdate){
+            if (positionPerusahaan == 0){
+                if (idPosisi == 0){
+                    //custom
+                    viewModel.updatePengalamanTalent(idUserPengalaman.toString(), positionPerusahaan.toString(), idPosisi.toString(), idLevel.toString(), posisiLainnya, gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja, namaPerusahaan)
+                }else{
+                    viewModel.updatePengalamanTalent(idUserPengalaman.toString(), positionPerusahaan.toString(), idPosisi.toString(), idLevel.toString(), "", gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja, namaPerusahaan)
+                }
 
+            }else{
+                for (i in listPerusahaan.indices){
+                    if(listPerusahaan[i].namaPerusahaan == namaPerusahaan){
+                        val id = listPerusahaan[i].idPerusahaan
+                        val nama = listPerusahaan[i].namaPerusahaan
+                        if (idPosisi == 0){
+                            //custom
+                            viewModel.updatePengalamanTalent(idUserPengalaman.toString(), id, idPosisi.toString(), idLevel.toString(), posisiLainnya, gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja, nama)
+                        }else{
+                            viewModel.updatePengalamanTalent(idUserPengalaman.toString(), id, idPosisi.toString(), idLevel.toString(), "", gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja, nama)
+                        }
+                        return
+                    }
+                }
+            }
+        }else{
+            if (positionPerusahaan == 0){
+                if (idPosisi == 0){
+                    //custom
+                    viewModel.addPengalaman(idUserPengalaman.toString(), perusahaans, idPosisi.toString(), idLevel.toString(), posisiLainnya, gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja)
+                }else{
+                    viewModel.addPengalaman(idUserPengalaman.toString(), perusahaans, idPosisi.toString(), idLevel.toString(), "", gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja)
+                }
+
+            }else{
+                for (i in listPerusahaan.indices){
+                    if(listPerusahaan[i].namaPerusahaan == namaPerusahaan){
+                        val id = listPerusahaan[i].idPerusahaan
+                        val nama = listPerusahaan[i].namaPerusahaan
+                        if (idPosisi == 0){
+                            //custom
+                            viewModel.addPengalaman(id, nama, idPosisi.toString(), idLevel.toString(), posisiLainnya, gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja)
+                        }else{
+                            viewModel.addPengalaman(id, nama, idPosisi.toString(), idLevel.toString(), "", gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja)
+                        }
+                        return
+                    }
+                }
+            }
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -233,6 +298,16 @@ class KelolaPengalamanActivity : BaseActivity() {
             if (requestCode == codePosisi) {
                 idPosisi = data?.getIntExtra("id", 0) as Int
                 et_posisi.setText(data.getStringExtra("text"))
+
+                if (idPosisi != 0){
+                    header10.visibility = View.GONE
+                    et_posisi_lainnya.visibility = View.GONE
+                }else{
+                    header10.visibility = View.VISIBLE
+                    et_posisi_lainnya.setText("")
+                    et_posisi_lainnya.visibility = View.VISIBLE
+                }
+
             }
             if (requestCode == codeStruktural) {
                 idLevel = data?.getIntExtra("id", 0) as Int

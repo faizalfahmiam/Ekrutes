@@ -102,6 +102,12 @@ data class Pengalaman (
     @SerializedName("posisi_kerja")
     var posisiKerja: String? = null,
 
+    @SerializedName("id_posisi")
+    var idPosisi: Int? = null,
+
+    @SerializedName("custom_jabatan")
+    var customJabatan: String? = null,
+
     @SerializedName("nominal")
     var nominal: String? = null,
 

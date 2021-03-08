@@ -62,7 +62,13 @@ class PengalamanAdapter(
             with(itemView) {
 
                 tv_nama_perusahaan.text = pengalaman.namaPerusahaan
-                tv_posisi.text = pengalaman.posisiKerja
+
+                if (pengalaman.idPosisi == 0){
+                    tv_posisi.text = pengalaman.customJabatan
+                }else{
+                    tv_posisi.text = pengalaman.posisiKerja
+                }
+
                 tv_gaji.text = CurrencyHelper.RupiahFormat(pengalaman.nominal as String)
                 tv_deskripsi.text = pengalaman.deskripsi
                 cl_pengalaman.setOnClickListener {
