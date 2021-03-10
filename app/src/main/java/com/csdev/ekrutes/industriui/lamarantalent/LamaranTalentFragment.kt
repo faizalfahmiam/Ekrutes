@@ -96,7 +96,7 @@ class LamaranTalentFragment : BaseFragment() {
     private fun initAdapterLamaran(data: List<ListLamaran>) {
         val lamaranAdapter = LamaranAdapter(
             onItemClicked = { lamaran, _ ->
-                viewModel.postBatalkanLamaran(lamaran.idApply)
+                viewModel.postBatalkanLamaran(lamaran.idLowongan)
             }
         )
 

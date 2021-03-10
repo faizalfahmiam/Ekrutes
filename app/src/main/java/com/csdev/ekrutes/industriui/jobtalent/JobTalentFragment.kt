@@ -139,6 +139,10 @@ class JobTalentFragment : BaseFragment() {
         viewModel.getJobTalent()
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
     private fun initLocalBroadcast() {
         context?.let {
             LocalBroadcastManager.getInstance(it).registerReceiver(
