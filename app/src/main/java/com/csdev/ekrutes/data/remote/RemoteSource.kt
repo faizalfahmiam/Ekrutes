@@ -2,6 +2,7 @@ package com.csdev.ekrutes.data.remote
 
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import retrofit2.http.Field
 import retrofit2.http.Header
 import retrofit2.http.Part
 
@@ -20,6 +21,14 @@ class RemoteSource(private val remote: RemoteInterface) {
 
     fun searchJobTalent(token: String, nama_judul: String) =
         remote.searchJobTalent(token, nama_judul)
+
+    fun searchJobFilter(
+        token: String,
+        namaJudul: String,
+        gajiDari: String,
+        gajiSampai: String,
+        idKota: String
+    ) = remote.searchJobFilter(token, namaJudul, gajiDari, gajiSampai, idKota)
 
     fun getAllBahasa(token: String) = remote.getAllBahasa(token)
     fun addBahasa(token: String, idref: Int, lisan: Int, tulisan: Int) =
