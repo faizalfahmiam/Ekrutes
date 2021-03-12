@@ -1,5 +1,6 @@
 package com.csdev.ekrutes.industriui.jobtalent
 
+import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -22,6 +23,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Lowongan
 import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.industriui.filterlowongan.FilterActivity
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -34,6 +36,12 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
  * Created by Yudi Kurniyawan on 12/01/2021
  */
 class JobTalentFragment : BaseFragment() {
+    private var idKota = 0
+    private var gajiDari = 0
+    private var gajiSampai = 0
+    private val codeFilter = 221
+    private var judul = ""
+
     private val viewModel by viewModel<JobTalentViewModel>()
     private lateinit var adapter: JobAdapter
     private var lowongan_: List<Lowongan> = ArrayList()
@@ -52,6 +60,12 @@ class JobTalentFragment : BaseFragment() {
         iv_qrscan.setOnClickListener {
             activity?.let { it1 -> startActivityWithFade(it1,QrScanActivity::class.java) }
         }
+
+        efab_filter.setOnClickListener {
+            val intent = Intent(activity, FilterActivity::class.java)
+            startActivityForResult(intent, codeFilter)
+        }
+
     }
 
     private fun setupUI() {
@@ -91,9 +105,15 @@ class JobTalentFragment : BaseFragment() {
                     dismissProgressDialog()
                 }
                 NetworkState.FAILED -> {
+                    idKota = 0
+                    gajiSampai = 0
+                    gajiDari = 0
                     dismissProgressDialog()
                 }
                 NetworkState.ERROR -> {
+                    idKota = 0
+                    gajiSampai = 0
+                    gajiDari = 0
                     dismissProgressDialog()
                 }
                 else -> {
@@ -104,9 +124,13 @@ class JobTalentFragment : BaseFragment() {
 
         et_cari_lowongan.setOnEditorActionListener(OnEditorActionListener { v, actionId, event ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                var judul = et_cari_lowongan.text.toString()
+                judul = et_cari_lowongan.text.toString()
                 if (judul.length >= 3) {
-                    viewModel.searchJobTalent(judul)
+                    if (idKota == 0){
+                        viewModel.searchJobFilter(judul, gajiDari.toString(), gajiSampai.toString(), "")
+                    }else{
+                        viewModel.searchJobFilter(judul, gajiDari.toString(), gajiSampai.toString(), idKota.toString())
+                    }
                 } else {
                     Toast.makeText(context, "Harus lebih dari 3 karakter", Toast.LENGTH_SHORT)
                         .show()
@@ -122,13 +146,13 @@ class JobTalentFragment : BaseFragment() {
             }
 
             override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-                if (p1 == 0){
+                if (p3 == 0) {
                     viewModel.getJobTalent()
                 }
             }
 
             override fun afterTextChanged(p0: Editable?) {
-
+                judul = p0.toString()
             }
 
         })
@@ -141,6 +165,24 @@ class JobTalentFragment : BaseFragment() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode == Activity.RESULT_OK) {
+            if (requestCode == codeFilter) {
+                gajiDari = data?.getIntExtra("gajiDari", 0) as Int
+                gajiSampai = data.getIntExtra("gajiSampai", 0)
+                idKota = data.getIntExtra("idKota", 0)
+
+                if (judul.isEmpty() && gajiDari == 0 && gajiSampai == 0 && idKota == 0){
+                    viewModel.getJobTalent()
+                    return
+                }
+
+                if (idKota == 0){
+                    viewModel.searchJobFilter(judul, gajiDari.toString(), gajiSampai.toString(), "")
+                }else{
+                    viewModel.searchJobFilter(judul, gajiDari.toString(), gajiSampai.toString(), idKota.toString())
+                }
+            }
+        }
     }
 
     private fun initLocalBroadcast() {

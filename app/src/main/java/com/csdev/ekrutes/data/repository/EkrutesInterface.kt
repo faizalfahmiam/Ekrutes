@@ -27,6 +27,13 @@ interface EkrutesInterface {
     fun bookJobTalent(token: String,id_lwowongan:String): Observable<ApiResponseArray>
     fun deleteBookJobTalent(token: String,id_lowongan:String): Observable<ApiResponseArray>
     fun searchJobTalent(token: String,nama_judul:String): Observable<ApiDataResponse<Job>>
+    fun searchJobFilter(
+        token: String,
+        namaJudul: String,
+        gajiDari: String,
+        gajiSampai: String,
+        idKota: String
+    ): Observable<ApiDataResponse<Job>>
     fun getAllBahasa(token: String): Observable<ApiListResponse<Bahasa>>
     fun addBahasa(token: String,idref:Int,lisan:Int,tulisan:Int): Observable<ApiResponseArray>
     fun getBahasaUser(token: String): Observable<ApiListResponse<BahasaUser>>

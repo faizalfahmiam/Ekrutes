@@ -71,6 +71,16 @@ interface RemoteInterface {
         @Field("nama_judul") nama_judul: String
     ): Observable<ApiDataResponse<Job>>
 
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_SEARCH_JOB_TALENT)
+    fun searchJobFilter(
+        @Header("Authorization") token: String,
+        @Field("nama_judul") namaJudul: String,
+        @Field("gaji_dari") gajiDari: String,
+        @Field("gaji_sampai") gajiSampai: String,
+        @Field("id_kota") idKota: String
+    ): Observable<ApiDataResponse<Job>>
+
     @GET(RemoteEndPoint.ENDPOINT_ALL_BAHASA_TALENT)
     fun getAllBahasa(
         @Header("Authorization") token: String
