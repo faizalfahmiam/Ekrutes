@@ -25,9 +25,12 @@ import com.csdev.ekrutes.data.model.Lowongan
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.filterlowongan.FilterActivity
 import com.csdev.ekrutes.utils.base.BaseFragment
+import com.csdev.ekrutes.utils.ext.delay
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
 import com.csdev.ekrutes.utils.ext.startActivityWithFade
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.job_talent_fragment.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -43,6 +46,7 @@ class JobTalentFragment : BaseFragment() {
     private var judul = ""
 
     private val viewModel by viewModel<JobTalentViewModel>()
+    private val compositeDisposable by lazy { CompositeDisposable() }
     private lateinit var adapter: JobAdapter
     private var lowongan_: List<Lowongan> = ArrayList()
     override fun onCreateView(
@@ -146,13 +150,17 @@ class JobTalentFragment : BaseFragment() {
             }
 
             override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-                if (p3 == 0) {
-                    viewModel.getJobTalent()
-                }
+
             }
 
             override fun afterTextChanged(p0: Editable?) {
                 judul = p0.toString()
+
+                compositeDisposable.delay(200) {
+                    if (judul.isEmpty()){
+                        viewModel.getJobTalent()
+                    }
+                }
             }
 
         })
