@@ -58,7 +58,13 @@ class ProfilePengalamanAdapter(
 
                 tv_nama_perusahaan.text = pengalaman.namaPerusahaan
                 tv_posisi.text = pengalaman.posisiKerja
-                tv_gaji.text = RupiahFormat(pengalaman.nominal)
+
+                if (pengalaman.nominal != null){
+                    tv_gaji.text = RupiahFormat(pengalaman.nominal)
+                }else{
+                    tv_gaji.text = RupiahFormat("0")
+                }
+
                 tv_deskripsi.text = pengalaman.deskripsi
 
             }

@@ -87,7 +87,7 @@ data class PengalamanProfile (
     @SerializedName("deskripsi")
     val deskripsi : String,
     @SerializedName("nominal")
-    val nominal : String,
+    val nominal : String? = null,
     @SerializedName("mulai_bekerja")
     val mulaiBekerja : String,
     @SerializedName("akhir_bekerja")
