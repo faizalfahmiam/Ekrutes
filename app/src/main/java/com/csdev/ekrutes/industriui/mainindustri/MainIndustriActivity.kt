@@ -1,7 +1,10 @@
 package com.csdev.ekrutes.industriui.mainindustri
 
+import android.app.AlertDialog
 import android.app.Dialog
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.transition.AutoTransition
 import android.transition.TransitionManager
@@ -15,14 +18,18 @@ import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.bumptech.glide.Glide
+import com.csdev.ekrutes.App.Companion.context
 import com.csdev.ekrutes.BuildConfig
 import com.csdev.ekrutes.R
+import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity
 import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.Helper.logout
 import com.csdev.ekrutes.utils.base.BaseActivity
+import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.doExitApp
+import com.csdev.ekrutes.utils.ext.showProgressDialog
 import com.csdev.ekrutes.utils.ext.startActivityWithFade
 import kotlinx.android.synthetic.main.home_talent_fragment.*
 import kotlinx.android.synthetic.main.main_industri_activity.*
@@ -36,6 +43,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class MainIndustriActivity : BaseActivity() {
 
     private val viewModel by viewModel<OnBoardingViewModel>()
+    private var messageVersion = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,6 +57,8 @@ class MainIndustriActivity : BaseActivity() {
     }
 
     private fun initData(){
+        val version = BuildConfig.VERSION_NAME
+        viewModel.postCekVersion(version)
         viewModel.getName()
         viewModel.getFoto()
     }
@@ -65,6 +75,52 @@ class MainIndustriActivity : BaseActivity() {
                 Glide.with(this).load(it).into(cv_user)
             }
         })
+
+        viewModel.messageVersion.observe(this, Observer {
+            if (it.isNotEmpty()){
+                messageVersion = it
+            }
+        })
+
+        viewModel.networkStateVersion.observe(this, Observer {
+            when (it) {
+                NetworkState.LOADING -> {
+                    context?.let { it1 ->
+                        showProgressDialog(
+                            it1,
+                            getString(R.string.str_menuunggu)
+                        )
+                    }
+                }
+                NetworkState.SUCCESS -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.FAILED -> {
+                    dismissProgressDialog()
+                    intentPlaystore()
+                }
+                NetworkState.ERROR -> {
+                    dismissProgressDialog()
+                }
+                else -> {
+
+                }
+            }
+        })
+    }
+
+    private fun intentPlaystore(){
+        val builder = AlertDialog.Builder(this)
+        builder.setMessage(messageVersion)
+        builder.setPositiveButton("Perbaharui") { dialog, which ->
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")))
+            } catch (e: ActivityNotFoundException) {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$packageName")))
+            }
+        }
+        builder.setCancelable(false)
+        builder.show()
     }
 
     fun refreshHomeTalent() {
@@ -184,7 +240,6 @@ class MainIndustriActivity : BaseActivity() {
             WebviewTesActivity.JavaScriptInterface(this),
             "WebviewInterface"
         )
-
-
     }
+
 }

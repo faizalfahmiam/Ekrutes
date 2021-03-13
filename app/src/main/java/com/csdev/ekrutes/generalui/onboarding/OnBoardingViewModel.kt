@@ -16,8 +16,14 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
     private var _networkStateIndustri = SingleLiveEvent<NetworkState>()
     val networkStateIndustri: SingleLiveEvent<NetworkState> get() = _networkStateIndustri
 
+    private var _networkStateVersion = SingleLiveEvent<NetworkState>()
+    val networkStateVersion: SingleLiveEvent<NetworkState> get() = _networkStateVersion
+
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
+
+    private var _messageVersion = SingleLiveEvent<String>()
+    val messageVersion: SingleLiveEvent<String> get() = _messageVersion
 
     private var _name = SingleLiveEvent<String>()
     val name: SingleLiveEvent<String> get() = _name
@@ -67,6 +73,30 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
                     val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
                     val userMessage: String = jsonObject.getString("error")
                     _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun postCekVersion(versionApp: String) {
+        val token = "Bearer "+repository.getToken()
+        _networkStateVersion.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.postCekVersion(token, versionApp),
+            io = {
+                if (it.status) {
+                    _messageVersion.postValue(it.message)
+                    _networkStateVersion.postValue(NetworkState.SUCCESS)
+                } else {
+                    _messageVersion.postValue(it.message)
+                    _networkStateVersion.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateVersion.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _messageVersion.postValue(userMessage)
                 }
             }
         )

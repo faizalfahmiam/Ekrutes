@@ -1,10 +1,7 @@
 package com.csdev.ekrutes.data.remote
 
 import com.csdev.ekrutes.data.model.*
-import com.csdev.ekrutes.utils.base.ApiDataResponse
-import com.csdev.ekrutes.utils.base.ApiListResponse
-import com.csdev.ekrutes.utils.base.ApiPaginationResponse
-import com.csdev.ekrutes.utils.base.ApiResponseArray
+import com.csdev.ekrutes.utils.base.*
 import io.reactivex.Observable
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -27,6 +24,13 @@ interface RemoteInterface {
     fun getAuth(
         @Header("Authorization") token: String
     ): Observable<ApiDataResponse<Auth>>
+
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_CEKVERSION)
+    fun postCekVersion(
+        @Header("Authorization") token: String,
+        @Field("versi_app") versiApp: String
+    ): Observable<ApiResponse>
 
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_REGISTER_TALENT)

@@ -1,10 +1,7 @@
 package com.csdev.ekrutes.data.repository
 
 import com.csdev.ekrutes.data.model.*
-import com.csdev.ekrutes.utils.base.ApiDataResponse
-import com.csdev.ekrutes.utils.base.ApiListResponse
-import com.csdev.ekrutes.utils.base.ApiPaginationResponse
-import com.csdev.ekrutes.utils.base.ApiResponseArray
+import com.csdev.ekrutes.utils.base.*
 import io.reactivex.Observable
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -22,6 +19,10 @@ interface EkrutesInterface {
     fun setFoto(foto: String)
     fun postLoginTalent(email: String, password: String, tokenFcm: String): Observable<ApiDataResponse<Token>>
     fun postLupaPassword(email: String): Observable<ApiResponseArray>
+    fun postCekVersion(
+        token: String,
+        versiApp: String
+    ): Observable<ApiResponse>
     fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>>
     fun getJobTalent(token: String): Observable<ApiDataResponse<Job>>
     fun bookJobTalent(token: String,id_lwowongan:String): Observable<ApiResponseArray>

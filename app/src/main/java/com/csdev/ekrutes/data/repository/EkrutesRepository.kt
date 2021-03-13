@@ -4,10 +4,7 @@ import com.csdev.ekrutes.data.local.LocalSource
 import com.csdev.ekrutes.data.model.*
 import com.csdev.ekrutes.data.pref.PrefSource
 import com.csdev.ekrutes.data.remote.RemoteSource
-import com.csdev.ekrutes.utils.base.ApiDataResponse
-import com.csdev.ekrutes.utils.base.ApiListResponse
-import com.csdev.ekrutes.utils.base.ApiPaginationResponse
-import com.csdev.ekrutes.utils.base.ApiResponseArray
+import com.csdev.ekrutes.utils.base.*
 import io.reactivex.Observable
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -36,6 +33,7 @@ class EkrutesRepository constructor(
     ): Observable<ApiDataResponse<Token>> = remote.postLoginTalent(email, password, tokenFcm)
 
     override fun postLupaPassword(email: String): Observable<ApiResponseArray> = remote.postLupaPassword(email)
+    override fun postCekVersion(token: String, versiApp: String): Observable<ApiResponse> = remote.postCekVersion(token, versiApp)
 
     override fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>> =
         remote.getHomeTalent(token)

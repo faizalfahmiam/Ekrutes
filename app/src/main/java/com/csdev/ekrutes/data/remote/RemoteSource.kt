@@ -258,4 +258,9 @@ class RemoteSource(private val remote: RemoteInterface) {
         token: String,
         url_foto: MultipartBody.Part
     ) = remote.postUpdateFoto(token, url_foto)
+
+    fun postCekVersion(
+        token: String,
+        versiApp: String
+    ) = remote.postCekVersion(token, versiApp)
 }
