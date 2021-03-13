@@ -69,7 +69,12 @@ class PengalamanAdapter(
                     tv_posisi.text = pengalaman.posisiKerja
                 }
 
-                tv_gaji.text = CurrencyHelper.RupiahFormat(pengalaman.nominal as String)
+                if (pengalaman.nominal != null){
+                    tv_gaji.text = CurrencyHelper.RupiahFormat(pengalaman.nominal as String)
+                }else{
+                    tv_gaji.text = CurrencyHelper.RupiahFormat("0")
+                }
+
                 tv_deskripsi.text = pengalaman.deskripsi
                 cl_pengalaman.setOnClickListener {
                     onItemClicked(pengalaman, position)
