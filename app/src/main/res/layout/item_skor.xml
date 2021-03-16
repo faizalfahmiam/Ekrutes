@@ -29,7 +29,7 @@
                 android:id="@+id/cl_soft_skor"
                 android:layout_width="0dp"
                 android:layout_height="50dp"
-                android:background="@color/colorSoftPrimarySecond"
+                android:background="@color/colorPrimary"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -52,6 +52,7 @@
                     android:layout_marginEnd="16dp"
                     android:drawablePadding="10dp"
                     android:ellipsize="end"
+                    android:textColor="@color/md_white_1000"
                     android:textAllCaps="true"
                     app:layout_constraintBottom_toBottomOf="@+id/civ_skor"
                     app:layout_constraintEnd_toEndOf="parent"
