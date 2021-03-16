@@ -7,7 +7,7 @@ import com.google.gson.annotations.SerializedName
  */
 data class Auth(
     @SerializedName("url_cv")
-    val urlCv: String,
+    val urlCv: String? = null,
     @SerializedName("nama_cv")
     val namaCv: String
 )

@@ -72,11 +72,11 @@ class ProfileCvActivity : BaseActivity() {
         })
 
         viewModel.urlcv.observe(this, Observer {
-            if (it != null) {
+            if (it.urlCv != null) {
                 cv_adacv.visibility = View.VISIBLE
                 cv_upload.visibility = View.GONE
                 tv_urlcv.text = it.namaCv
-                urlCv = it.urlCv
+                urlCv = it.urlCv.toString()
             } else {
                 cv_adacv.visibility = View.GONE
                 cv_upload.visibility = View.VISIBLE
