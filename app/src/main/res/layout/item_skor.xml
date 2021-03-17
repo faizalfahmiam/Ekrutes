@@ -52,8 +52,8 @@
                     android:layout_marginEnd="16dp"
                     android:drawablePadding="10dp"
                     android:ellipsize="end"
-                    android:textColor="@color/md_white_1000"
                     android:textAllCaps="true"
+                    android:textColor="@color/md_white_1000"
                     app:layout_constraintBottom_toBottomOf="@+id/civ_skor"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/civ_skor"
@@ -62,7 +62,61 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_kategori"
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="16dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cl_soft_skor">
+
+                <TextView
+                    android:id="@+id/tv_kategori"
+                    style="@style/baijamJureeSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="@string/str_keahlian" />
+
+                <TextView
+                    android:id="@+id/tv_score_kategori"
+                    style="@style/baijamJureeBoldSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/colorPrimary"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_kategori"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/tv_kategori" />
+
+                <ProgressBar
+                    android:id="@+id/pb_kategori"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_3sdp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:max="100"
+                    android:progressTint="@color/colorPrimary"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="@+id/tv_score_kategori"
+                    app:layout_constraintStart_toStartOf="@+id/tv_kategori"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_kategori" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
             <androidx.recyclerview.widget.RecyclerView
+                android:visibility="visible"
                 android:id="@+id/rv_skor"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

@@ -1,5 +1,6 @@
 package com.csdev.ekrutes.industriui.hometalent.adapter
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -44,6 +45,7 @@ class SkorAdapter() : RecyclerView.Adapter<SkorAdapter.SkorViewHolder>() {
     }
 
     class SkorViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        @SuppressLint("SetTextI18n")
         fun bind(data: Skor, facetAdapter: FacetAdapter) {
             with(itemView) {
 
@@ -63,11 +65,33 @@ class SkorAdapter() : RecyclerView.Adapter<SkorAdapter.SkorViewHolder>() {
                     }
                     rv_skor.visibility = View.VISIBLE
                     cl_nodata.visibility = View.GONE
+                    cl_kategori.visibility = View.GONE
                 }else{
-                    rv_skor.visibility = View.GONE
-                    cl_nodata.visibility = View.VISIBLE
-                }
 
+                    val skor = data.skor?.toInt()
+
+                    if (skor == 0){
+                        rv_skor.visibility = View.GONE
+                        cl_kategori.visibility = View.GONE
+                        cl_nodata.visibility = View.VISIBLE
+                    }else{
+
+                        if (data.hasil != null){
+                            tv_kategori.text = "Hasil : ${data.hasil}"
+                        }else{
+                            tv_kategori.text = "Hasil"
+                        }
+
+                        tv_score_kategori.text = skor.toString() + " / 100"
+
+                        pb_kategori.max = 100
+                        pb_kategori.progress = skor ?: 0
+
+                        cl_kategori.visibility = View.VISIBLE
+                        rv_skor.visibility = View.GONE
+                        cl_nodata.visibility = View.GONE
+                    }
+                }
             }
         }
     }

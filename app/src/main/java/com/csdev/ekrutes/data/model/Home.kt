@@ -42,7 +42,16 @@ data class Skor (
     var urlIcon: String? = null,
 
     @SerializedName("facet")
-    var facet: List<Facet>? = null
+    var facet: List<Facet>? = null,
+
+    @SerializedName("dominan")
+    var dominan: Int? = null,
+
+    @SerializedName("skor")
+    var skor: Double? = null,
+
+    @SerializedName("hasil")
+    var hasil: String? = null
 )
 
 

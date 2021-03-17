@@ -50,7 +50,7 @@ class MenuIndustriFragment : BaseFragment() {
 
         adapterTalent = MenuIndustriPagerAdapter(
             fragmentListTalent,
-            requireActivity().supportFragmentManager,
+            childFragmentManager,
             lifecycle
         )
 
