@@ -23,7 +23,7 @@ data class Pendidikan (
     @SerializedName("tahun_kelulusan")
     val tahunKelulusan : String,
     @SerializedName("ipk_diperoleh")
-    val ipkDiperoleh : String,
+    val ipkDiperoleh : String? = null,
     @SerializedName("nama_program_studi")
     val namaProgramstudi : String? = null
 ) : Parcelable

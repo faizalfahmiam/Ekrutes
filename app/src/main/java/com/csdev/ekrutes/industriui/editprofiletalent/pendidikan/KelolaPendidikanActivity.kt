@@ -77,7 +77,11 @@ class KelolaPendidikanActivity : BaseActivity() {
                     et_program_studi.visibility = View.VISIBLE
                     header5.visibility = View.VISIBLE
                     et_ipk.visibility = View.VISIBLE
-                    et_ipk.setText(pendidikan?.ipkDiperoleh)
+
+                    if (pendidikan?.ipkDiperoleh != null) {
+                        et_ipk.setText(pendidikan?.ipkDiperoleh)
+                    }
+
                 } else {
                     header3.visibility = View.GONE
                     et_program_studi.visibility = View.GONE

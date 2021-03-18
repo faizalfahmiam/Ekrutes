@@ -19,6 +19,9 @@ class JobTalentViewModel(private val repository: EkrutesRepository) : BaseViewMo
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
 
+    private var _isExpired = SingleLiveEvent<Boolean>()
+    val isExpired: SingleLiveEvent<Boolean> get() = _isExpired
+
     fun getJobTalent() {
         val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
@@ -38,6 +41,12 @@ class JobTalentViewModel(private val repository: EkrutesRepository) : BaseViewMo
                     val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
                     val userMessage: String = jsonObject.getString("error")
                     _message.postValue(userMessage)
+                }
+                if (code == 401) {
+                    /*val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)*/
+                    _isExpired.postValue(true)
                 }
             }
         )

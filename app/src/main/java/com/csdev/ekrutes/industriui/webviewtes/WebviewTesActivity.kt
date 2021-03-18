@@ -5,7 +5,9 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
@@ -22,8 +24,7 @@ import com.androidhiddencamera.config.CameraResolution
 import com.androidhiddencamera.config.CameraRotation
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.remote.NetworkState
-import com.csdev.ekrutes.utils.AppConstants
-import com.csdev.ekrutes.utils.Compressors
+import com.csdev.ekrutes.utils.*
 import com.csdev.ekrutes.utils.ext.logi
 import kotlinx.android.synthetic.main.webview_tes_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -138,9 +139,18 @@ class WebviewTesActivity : HiddenCameraActivity() {
     }
 
     override fun onImageCapture(imageFile: File) {
-        val compressFile = Compressors.compressImageFile(this, imageFile)
         if (idSesi != null) {
-            viewModel.postCaptureTest(idSesi as String, compressFile)
+
+            val compressFile: File? = Compressors.compressImageFile(this, imageFile)
+
+
+            if (compressFile != null) {
+
+                viewModel.postCaptureTest(idSesi as String, compressFile)
+            }else{
+                Log.d("CaptureTes", "onImageCapture: Gagal Sending")
+            }
+
         }
     }
 

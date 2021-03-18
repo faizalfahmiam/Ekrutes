@@ -24,6 +24,7 @@ import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Lowongan
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.filterlowongan.FilterActivity
+import com.csdev.ekrutes.utils.Helper.logout
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.delay
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
@@ -84,6 +85,12 @@ class JobTalentFragment : BaseFragment() {
     }
 
     private fun initViewModel() {
+        viewModel.isExpired.observe(this, Observer {
+            if (it){
+                logout(activity as Activity)
+            }
+        })
+
         viewModel.homeData.observe(this, Observer {
             if (it != null) {
                 it.result?.let { it1 -> renderList(it1) }

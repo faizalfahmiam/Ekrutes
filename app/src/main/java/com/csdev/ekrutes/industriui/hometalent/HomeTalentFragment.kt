@@ -1,6 +1,7 @@
 package com.csdev.ekrutes.industriui.hometalent
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -20,6 +21,7 @@ import com.csdev.ekrutes.data.model.Skor
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.hometalent.adapter.SkorAdapter
 import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
+import com.csdev.ekrutes.utils.Helper.logout
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -46,6 +48,12 @@ class HomeTalentFragment : BaseFragment() {
     }
     @SuppressLint("SetTextI18n")
     private fun initViewModel() {
+
+        viewModel.isExpired.observe(this, Observer {
+            if (it){
+                logout(activity as Activity)
+            }
+        })
 
         viewModel.homeData.observe(this, Observer {
             if (it != null) {

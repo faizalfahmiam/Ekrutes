@@ -193,7 +193,7 @@
             android:layout_height="40dp"
             android:background="@drawable/bg_rounded_grey"
             android:drawablePadding="5dp"
-            android:imeOptions="actionNext"
+            android:imeOptions="actionDone"
             android:importantForAutofill="no"
             android:inputType="number"
             android:maxLength="10"
