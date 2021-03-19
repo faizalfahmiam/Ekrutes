@@ -224,7 +224,11 @@ class TestTalentFragment : BaseFragment() {
                 initData()
             }
         }
+    }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        dismissProgressDialog()
     }
 
 }

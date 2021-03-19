@@ -174,4 +174,8 @@ class HomeTalentFragment : BaseFragment() {
         skorAdapter.notifyDataSetChanged()
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        dismissProgressDialog()
+    }
 }

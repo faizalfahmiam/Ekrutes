@@ -287,4 +287,9 @@ class JobTalentFragment : BaseFragment() {
         }
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        dismissProgressDialog()
+    }
+
 }
