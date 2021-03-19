@@ -198,7 +198,7 @@ class JobTalentFragment : BaseFragment() {
                 }
             })
 
-        jobsAdapter.insertNewData(data)
+        jobsAdapter.setData(data)
 
         linearLayoutManager = LinearLayoutManager(context)
 
