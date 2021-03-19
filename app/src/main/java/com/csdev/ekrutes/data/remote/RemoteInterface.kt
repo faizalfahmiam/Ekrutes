@@ -52,7 +52,9 @@ interface RemoteInterface {
     fun getHomeTalent(@Header("Authorization") token: String): Observable<ApiDataResponse<Home>>
 
     @GET(RemoteEndPoint.ENDPOINT_JOB_TALENT)
-    fun getJobTalent(@Header("Authorization") token: String): Observable<ApiDataResponse<Job>>
+    fun getJobTalent(@Header("Authorization") token: String,
+                     @Query("page") page: Int,
+                     @Query("per_page") perPage: Int): Observable<ApiDataResponse<Job>>
 
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_BOOKMARK_JOB_TALENT)

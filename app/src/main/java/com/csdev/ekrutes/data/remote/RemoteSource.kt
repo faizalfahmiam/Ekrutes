@@ -14,7 +14,7 @@ class RemoteSource(private val remote: RemoteInterface) {
     fun getAuth(token: String) = remote.getAuth(token)
     fun postLupaPassword(email: String) = remote.postLupaPassword(email)
     fun getHomeTalent(token: String) = remote.getHomeTalent(token)
-    fun getJobTalent(token: String) = remote.getJobTalent(token)
+    fun getJobTalent(token: String, page: Int, perPage: Int) = remote.getJobTalent(token, page, perPage)
     fun bookJobTalent(token: String, id_lowongan: String) = remote.bookJobTalent(token, id_lowongan)
     fun deleteBookJobTalent(token: String, id_lowongan: String) =
         remote.deleteBookJobTalent(token, id_lowongan)

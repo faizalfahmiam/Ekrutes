@@ -24,7 +24,7 @@ interface EkrutesInterface {
         versiApp: String
     ): Observable<ApiResponse>
     fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>>
-    fun getJobTalent(token: String): Observable<ApiDataResponse<Job>>
+    fun getJobTalent(token: String, page: Int, perPage: Int): Observable<ApiDataResponse<Job>>
     fun bookJobTalent(token: String,id_lwowongan:String): Observable<ApiResponseArray>
     fun deleteBookJobTalent(token: String,id_lowongan:String): Observable<ApiResponseArray>
     fun searchJobTalent(token: String,nama_judul:String): Observable<ApiDataResponse<Job>>

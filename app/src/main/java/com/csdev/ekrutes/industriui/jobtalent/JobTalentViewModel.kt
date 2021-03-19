@@ -22,13 +22,13 @@ class JobTalentViewModel(private val repository: EkrutesRepository) : BaseViewMo
     private var _isExpired = SingleLiveEvent<Boolean>()
     val isExpired: SingleLiveEvent<Boolean> get() = _isExpired
 
-    fun getJobTalent() {
+    fun getJobTalent(page: Int, perPage: Int) {
         val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
-        compositeDisposable.route(repository.getJobTalent(bearer),
+        compositeDisposable.route(repository.getJobTalent(bearer, page, perPage),
             io = {
                 if (it.status) {
-                    _homeData.postValue(it?.data)
+                    _homeData.postValue(it.data)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
@@ -57,7 +57,7 @@ class JobTalentViewModel(private val repository: EkrutesRepository) : BaseViewMo
         compositeDisposable.route(repository.bookJobTalent(bearer,id_lowongan),
             io = {
                 if (it.status) {
-                    _message.postValue(it?.message)
+                    _message.postValue(it.message)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
@@ -80,7 +80,7 @@ class JobTalentViewModel(private val repository: EkrutesRepository) : BaseViewMo
         compositeDisposable.route(repository.deleteBookJobTalent(bearer,id_bookmark),
             io = {
                 if (it.status) {
-                    _message.postValue(it?.message)
+                    _message.postValue(it.message)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)

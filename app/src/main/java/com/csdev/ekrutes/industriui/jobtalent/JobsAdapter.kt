@@ -29,6 +29,11 @@ class JobsAdapter(
         listLowongan.addAll(lowongan)
     }
 
+    fun insertNewData(lowongan: List<Lowongan>?) {
+        if (lowongan == null) return
+        listLowongan.addAll(lowongan)
+    }
+
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int

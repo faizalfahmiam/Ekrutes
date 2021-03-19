@@ -17,6 +17,7 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Lowongan
 import com.csdev.ekrutes.data.remote.NetworkState
@@ -42,6 +43,14 @@ class JobTalentFragment : BaseFragment() {
     private var gajiSampai = 0
     private val codeFilter = 221
     private var judul = ""
+
+    private lateinit var linearLayoutManager: LinearLayoutManager
+    private var isLastPage = false
+    private var isLoading = false
+    private var isFilter = false
+    private var isPagination = false
+    private val pageSize = 0
+    private var currentPage = 1
 
     private val viewModel by viewModel<JobTalentViewModel>()
     private val compositeDisposable by lazy { CompositeDisposable() }
@@ -78,8 +87,13 @@ class JobTalentFragment : BaseFragment() {
         })
 
         viewModel.homeData.observe(this, Observer {
-            if (it != null) {
-                it.result?.let { data -> initAdapter(data) }
+            isLoading = false
+            if (it.result != null) {
+                if (it.result!!.isNotEmpty()){
+                    it.result?.let { data -> initAdapter(data) }
+                }else{
+                    isLastPage = true
+                }
             }
         })
         viewModel.message.observe(this, Observer {
@@ -114,7 +128,6 @@ class JobTalentFragment : BaseFragment() {
                     dismissProgressDialog()
                 }
                 else -> {
-
                 }
             }
         })
@@ -161,7 +174,7 @@ class JobTalentFragment : BaseFragment() {
 
                 compositeDisposable.delay(200) {
                     if (judul.isEmpty()) {
-                        viewModel.getJobTalent()
+                        viewModel.getJobTalent(currentPage, pageSize)
                     }
                 }
             }
@@ -185,19 +198,45 @@ class JobTalentFragment : BaseFragment() {
                 }
             })
 
-        jobsAdapter.setData(data)
+        jobsAdapter.insertNewData(data)
+
+        linearLayoutManager = LinearLayoutManager(context)
 
         rv_lowongan.apply {
-            layoutManager = LinearLayoutManager(context)
+            layoutManager = linearLayoutManager
             setHasFixedSize(true)
             adapter = jobsAdapter
+            addOnScrollListener(object : RecyclerView.OnScrollListener() {
+                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                    super.onScrolled(recyclerView, dx, dy)
+                    val visibleItemCount = linearLayoutManager.childCount
+                    val totalItemCount = linearLayoutManager.itemCount
+                    val firstVisibleItemPosition =
+                        linearLayoutManager.findFirstVisibleItemPosition()
+                    if (isPagination) {
+                        if (!isFilter) {
+                            if (!isLoading && !isLastPage) {
+                                if (visibleItemCount + firstVisibleItemPosition >= totalItemCount
+                                    && firstVisibleItemPosition >= 0
+                                    && totalItemCount >= pageSize
+                                ) {
+                                    isLoading = true
+                                    currentPage++
+                                    viewModel.getJobTalent(currentPage, pageSize)
+                                }
+                            }
+                        }
+                    }
+                }
+            })
         }
 
         jobsAdapter.notifyDataSetChanged()
     }
 
     private fun initData() {
-        viewModel.getJobTalent()
+        currentPage = 1
+        viewModel.getJobTalent(currentPage, pageSize)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -209,13 +248,16 @@ class JobTalentFragment : BaseFragment() {
                 idKota = data.getIntExtra("idKota", 0)
 
                 if (judul.isEmpty() && gajiDari == 0 && gajiSampai == 0 && idKota == 0) {
-                    viewModel.getJobTalent()
+                    currentPage = 1
+                    viewModel.getJobTalent(currentPage, pageSize)
                     return
                 }
 
                 if (idKota == 0) {
+                    isFilter = true
                     viewModel.searchJobFilter(judul, gajiDari.toString(), gajiSampai.toString(), "")
                 } else {
+                    isFilter = true
                     viewModel.searchJobFilter(
                         judul,
                         gajiDari.toString(),
@@ -239,7 +281,8 @@ class JobTalentFragment : BaseFragment() {
     private val mMessageReceiver: BroadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent) {
             if (context != null && isAdded) {
-                viewModel.getJobTalent()
+                currentPage = 1
+                viewModel.getJobTalent(currentPage, pageSize)
             }
         }
     }

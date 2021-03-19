@@ -38,8 +38,8 @@ class EkrutesRepository constructor(
     override fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>> =
         remote.getHomeTalent(token)
 
-    override fun getJobTalent(token: String): Observable<ApiDataResponse<Job>> =
-        remote.getJobTalent(token)
+    override fun getJobTalent(token: String, page: Int, perPage: Int): Observable<ApiDataResponse<Job>> =
+        remote.getJobTalent(token, page, perPage)
 
     override fun bookJobTalent(token: String, id_lwowongan: String): Observable<ApiResponseArray> =
         remote.bookJobTalent(token, id_lwowongan)

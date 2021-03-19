@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#39beaa</color>
-    <color name="colorVariant">#33ab99</color>
+    <color name="colorPrimary">#3198aa</color>
+    <color name="colorVariant">#2c8999</color>
     <color name="colorSecondVariant">#3198aa</color>
     <color name="colorOnPrimary">#ffffff</color>
     <color name="colorOnNight">#000000</color>
 
-    <color name="colorMenuPressed">#288577</color>
+    <color name="colorMenuPressed">#2c8999</color>
     <color name="colorSoftPrimary">#f4fafb</color>
     <color name="colorSoftPrimarySecond">#f5fcfb</color>
     <color name="colorSoftGrey">#e4e4e4</color>
@@ -24,7 +24,7 @@
     <color name="colorSuccess">#27AE60</color>
 
 
-    <color name="colorLineSukses">#39beaa</color>
+    <color name="colorLineSukses">#3198aa</color>
     <color name="colorBackgroundSukses">#ebf9f6</color>
     <color name="colorLineWarning">#fcb900</color>
     <color name="colorBackgroundWarning">#fef7e4</color>

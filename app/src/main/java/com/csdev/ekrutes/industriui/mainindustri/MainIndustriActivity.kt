@@ -168,6 +168,10 @@ class MainIndustriActivity : BaseActivity() {
             startActivityWithFade(this,EditProfileTalentActivity::class.java)
         }
 
+        cl_notifikasi.setOnClickListener {
+            Toast.makeText(this, "Coming Soon", Toast.LENGTH_SHORT).show()
+        }
+
         cl_pointsaya.setOnClickListener {
             Toast.makeText(this, "Coming Soon", Toast.LENGTH_SHORT).show()
         }
@@ -185,7 +189,7 @@ class MainIndustriActivity : BaseActivity() {
         }
 
         cl_infoapp.setOnClickListener {
-            Toast.makeText(this, "Versi "+BuildConfig.VERSION_NAME, Toast.LENGTH_SHORT).show()
+            //Toast.makeText(this, "Versi "+BuildConfig.VERSION_NAME, Toast.LENGTH_SHORT).show()
         }
 
         cl_keluar.setOnClickListener {
