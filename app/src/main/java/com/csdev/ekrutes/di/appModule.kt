@@ -13,6 +13,7 @@ import com.csdev.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.csdev.ekrutes.generalui.splash.SplashViewModel
 import com.csdev.ekrutes.industriui.bookmarktalent.BookmarkViewModel
 import com.csdev.ekrutes.industriui.daftartes.DaftarTesViewModel
+import com.csdev.ekrutes.industriui.detailevent.DetailEventViewModel
 import com.csdev.ekrutes.industriui.detaillowongan.DetailLowonganViewModel
 import com.csdev.ekrutes.industriui.detailtes.DetailTesViewModel
 import com.csdev.ekrutes.industriui.detailwawancara.DetailWawancaraViewModel
@@ -122,6 +123,7 @@ val viewModelModule = module {
     viewModel { DetailTesViewModel(get()) }
     viewModel { UndanganTesViewModel(get()) }
     viewModel { WebviewViewModel(get()) }
+    viewModel { DetailEventViewModel(get()) }
 }
 
 val appModule =

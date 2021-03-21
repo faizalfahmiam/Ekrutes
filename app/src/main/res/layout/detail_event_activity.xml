@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="contentDescription"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?android:attr/actionBarSize"
+            app:navigationIcon="@drawable/ic_icon_back_white"
+            app:title="Detail Event"
+            app:titleTextAppearance="@style/Toolbar.TitleText"
+            app:titleTextColor="@color/md_white_1000" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layout_toolbar">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/iv_header_banner"
+                android:layout_width="match_parent"
+                android:layout_height="112dp"
+                android:scaleType="fitXY"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_judul_event"
+                style="@style/baijamJureeBoldNormal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:ellipsize="end"
+                android:maxLines="3"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/iv_header_banner"
+                tools:text="Job Search and Career Consulting" />
+
+            <TextView
+                android:id="@+id/tv_header_mulai"
+                style="@style/baijamJureeExtraSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="@string/str_mulai"
+                android:textColor="@color/colorTextDisabled"
+                app:layout_constraintStart_toStartOf="@+id/tv_judul_event"
+                app:layout_constraintTop_toBottomOf="@+id/tv_judul_event" />
+
+            <TextView
+                android:id="@+id/tv_waktu_mulai"
+                style="@style/baijamJureeExtraSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/colorPrimary"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="@+id/tv_header_mulai"
+                app:layout_constraintTop_toBottomOf="@+id/tv_header_mulai"
+                tools:text="Jumat, 26 Maret 2021, 09:00" />
+
+            <TextView
+                android:id="@+id/tv_header_selesai"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/str_selesai"
+                android:textColor="@color/colorTextDisabled"
+                app:layout_constraintStart_toStartOf="@+id/tv_header_mulai"
+                app:layout_constraintTop_toBottomOf="@+id/tv_waktu_mulai" />
+
+            <TextView
+                android:id="@+id/tv_waktu_selesai"
+                style="@style/baijamJureeExtraSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/colorPrimary"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="@+id/tv_header_mulai"
+                app:layout_constraintTop_toBottomOf="@+id/tv_header_selesai"
+                tools:text="Jumat, 26 Maret 2021, 15:00" />
+
+            <TextView
+                android:visibility="gone"
+                android:id="@+id/tv_header_lokasi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/str_lokasi"
+                android:textColor="@color/colorTextDisabled"
+                app:layout_constraintStart_toStartOf="@+id/tv_header_mulai"
+                app:layout_constraintTop_toBottomOf="@+id/tv_waktu_selesai" />
+
+            <TextView
+                android:visibility="gone"
+                android:id="@+id/tv_lokasi_event"
+                style="@style/baijamJureeExtraSmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/colorPrimary"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="@+id/tv_judul_event"
+                app:layout_constraintStart_toStartOf="@+id/tv_header_mulai"
+                app:layout_constraintTop_toBottomOf="@+id/tv_header_lokasi"
+                tools:text="Sasana Budaya Ganesha (SABUGA) Jl. Taman Sari no. 73 Kota Bandung, Jawa Barat." />
+
+            <TextView
+                android:id="@+id/tv_header_deskripsi"
+                style="@style/baijamJureeBoldNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="@string/str_deskripsi"
+                app:layout_constraintStart_toStartOf="@+id/tv_judul_event"
+                app:layout_constraintTop_toBottomOf="@+id/tv_lokasi_event" />
+
+            <TextView
+                android:id="@+id/tv_deskripsi_event"
+                style="@style/baijamJureeExtraSmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textColor="@color/colorTextDisabled"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="@+id/tv_judul_event"
+                app:layout_constraintStart_toStartOf="@+id/tv_header_deskripsi"
+                app:layout_constraintTop_toBottomOf="@+id/tv_header_deskripsi"
+                tools:text="Ikuti Job Fair Online yang dihadiri oleh puluhan perusahaan dari berbagai bidang. Ada sekitar 3.000 lowongan pekerjaan dari 40 perusahaan, tersedia juga lowongan pekerjaan untuk penyandang disabilitas." />
+
+            <TextView
+                android:id="@+id/tv_header_perusahan"
+                style="@style/baijamJureeBoldNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="@string/str_perusahaan"
+                app:layout_constraintStart_toStartOf="@+id/tv_judul_event"
+                app:layout_constraintTop_toBottomOf="@+id/tv_deskripsi_event" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_perusahaan_event"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="64dp"
+                tools:listitem="@layout/item_perusahaan_event"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/tv_judul_event"
+                app:layout_constraintStart_toStartOf="@+id/tv_judul_event"
+                app:layout_constraintTop_toBottomOf="@+id/tv_header_perusahan" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <Button
+        android:id="@+id/btn_berikutnya"
+        style="@style/MaterialRoundedPrimaryStyle"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/str_lihat_lowongan"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

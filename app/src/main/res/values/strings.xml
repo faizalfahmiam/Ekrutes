@@ -158,4 +158,8 @@
     <string name="str_event">Event</string>
     <string name="str_lihat_semua">Lihat Semua</string>
     <string name="str_lowongan_terbaru">Lowongan Terbaru</string>
+    <string name="str_lihat_lowongan">Lihat Lowongan</string>
+    <string name="str_mulai">Mulai</string>
+    <string name="str_selesai">Selesai</string>
+    <string name="str_perusahaan">Perusahaan</string>
 </resources>

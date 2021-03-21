@@ -84,7 +84,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/str_lihat_semua"
                 android:textColor="@color/colorLihatSemua"
-                android:visibility="visible"
+                android:visibility="invisible"
                 app:layout_constraintEnd_toEndOf="@+id/iv_qrscan"
                 app:layout_constraintTop_toTopOf="@+id/tv_header_event" />
 
@@ -109,7 +109,7 @@
                 style="@style/baijamJureeBoldExtraSmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="24dp"
                 android:text="@string/str_lowongan_terbaru"
                 android:textAllCaps="true"
                 android:textColor="@color/colorHeaderHome"

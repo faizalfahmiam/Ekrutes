@@ -60,7 +60,7 @@ data class DetailEvent(
     @SerializedName("created_at")
     var createdAt: String? = null,
     @SerializedName("perusahaan")
-    var perusahaan: List<KotaEvent>? = null
+    var perusahaan: List<PerusahaanEvent>? = null
 )
 
 data class PerusahaanEvent(

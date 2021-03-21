@@ -23,6 +23,7 @@ import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.ListEvent
 import com.csdev.ekrutes.data.model.Lowongan
 import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.industriui.detailevent.DetailEventActivity
 import com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
 import com.csdev.ekrutes.industriui.filterlowongan.FilterActivity
 import com.csdev.ekrutes.utils.Helper.logout
@@ -89,10 +90,10 @@ class JobTalentFragment : BaseFragment() {
         })
 
         viewModel.eventData.observe(this, Observer {
-            if (it != null){
-                if (it.isNotEmpty()){
+            if (it != null) {
+                if (it.isNotEmpty()) {
                     tv_header_event.visibility = View.VISIBLE
-                    tv_lihat_semua_event.visibility = View.VISIBLE
+                    //tv_lihat_semua_event.visibility = View.VISIBLE
                     rv_event_banner.visibility = View.VISIBLE
 
                     /*val dummyItem : ArrayList<ListEvent> = ArrayList()
@@ -102,7 +103,7 @@ class JobTalentFragment : BaseFragment() {
                     }
 */
                     initAdapterEvent(it)
-                }else{
+                } else {
                     tv_header_event.visibility = View.GONE
                     tv_lihat_semua_event.visibility = View.GONE
                     rv_event_banner.visibility = View.GONE
@@ -113,9 +114,9 @@ class JobTalentFragment : BaseFragment() {
         viewModel.homeData.observe(this, Observer {
             isLoading = false
             if (it.result != null) {
-                if (it.result!!.isNotEmpty()){
+                if (it.result!!.isNotEmpty()) {
                     it.result?.let { data -> initAdapter(data) }
-                }else{
+                } else {
                     isLastPage = true
                 }
             }
@@ -231,9 +232,11 @@ class JobTalentFragment : BaseFragment() {
 
     }
 
-    private fun initAdapterEvent(data : List<ListEvent>){
+    private fun initAdapterEvent(data: List<ListEvent>) {
         val eventBannerAdapter = EventBannerAdapter(onItemClicked = { event, _ ->
-
+            val intent = Intent(activity, DetailEventActivity::class.java)
+            intent.putExtra("idEvent", event.idEvent)
+            startActivity(intent)
             }
         )
 
@@ -241,11 +244,12 @@ class JobTalentFragment : BaseFragment() {
 
         val snapHelper = LinearSnapHelper()
         rv_event_banner.onFlingListener = null
-        if (rv_event_banner.onFlingListener == null){
+        if (rv_event_banner.onFlingListener == null) {
             snapHelper.attachToRecyclerView(rv_event_banner)
         }
 
-        rv_event_banner.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+        rv_event_banner.layoutManager =
+            LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
         rv_event_banner.adapter = eventBannerAdapter
 
     }

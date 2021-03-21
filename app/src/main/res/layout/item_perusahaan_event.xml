@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cl_perusahaan_event"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/civ_perusahaan"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_img_profil_lowongan"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_namaperusahaan"
+        style="@style/baijamJureeMedSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        tools:text="PT Ekrutes Indonesia"
+        android:ellipsize="end"
+        android:textColor="@color/md_black_1000"
+        android:layout_marginBottom="5dp"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintBottom_toTopOf="@id/tv_bidangperusahaan"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/civ_perusahaan"
+        app:layout_constraintTop_toTopOf="@+id/civ_perusahaan" />
+
+    <TextView
+        android:id="@+id/tv_bidangperusahaan"
+        style="@style/baijamJureeExtraSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/colorTextDisabled"
+        app:layout_constraintBottom_toBottomOf="@+id/civ_perusahaan"
+        app:layout_constraintEnd_toEndOf="@+id/tv_namaperusahaan"
+        app:layout_constraintStart_toStartOf="@+id/tv_namaperusahaan"
+        app:layout_constraintTop_toBottomOf="@+id/tv_namaperusahaan"
+        tools:text="Bisnis Guys" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
