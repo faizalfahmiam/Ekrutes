@@ -5,7 +5,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.PerusahaanEvent
 import kotlinx.android.synthetic.main.item_perusahaan_event.view.*
@@ -18,12 +17,12 @@ class PerusahaanEventAdapter(
 ) :
     RecyclerView.Adapter<PerusahaanEventAdapter.PerusahaanEventViewHolder>() {
 
-    private var listPerusahaan = ArrayList<PerusahaanEvent>()
+    private var listData = ArrayList<PerusahaanEvent>()
 
     fun setData(data: List<PerusahaanEvent>?) {
         if (data == null) return
-        listPerusahaan.clear()
-        listPerusahaan.addAll(data)
+        listData.clear()
+        listData.addAll(data)
     }
 
     override fun onCreateViewHolder(
@@ -36,13 +35,13 @@ class PerusahaanEventAdapter(
         return PerusahaanEventViewHolder(view)
     }
 
-    override fun getItemCount(): Int = listPerusahaan.size
+    override fun getItemCount(): Int = listData.size
 
     override fun onBindViewHolder(
         holder: PerusahaanEventViewHolder,
         position: Int
     ) {
-        val data = listPerusahaan[position]
+        val data = listData[position]
         holder.bind(data, position, onItemClicked)
     }
 

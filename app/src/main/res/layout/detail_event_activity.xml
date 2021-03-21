@@ -181,7 +181,7 @@
     </androidx.core.widget.NestedScrollView>
 
     <Button
-        android:id="@+id/btn_berikutnya"
+        android:id="@+id/btn_lihat_lowongan"
         style="@style/MaterialRoundedPrimaryStyle"
         android:layout_width="0dp"
         android:layout_height="48dp"

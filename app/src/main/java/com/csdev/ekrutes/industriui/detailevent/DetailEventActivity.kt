@@ -1,6 +1,7 @@
 package com.csdev.ekrutes.industriui.detailevent
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.lifecycle.Observer
@@ -10,6 +11,7 @@ import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.DetailEvent
 import com.csdev.ekrutes.data.model.PerusahaanEvent
 import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.industriui.lowonganevent.LowonganEventActivity
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -79,6 +81,11 @@ class DetailEventActivity : BaseActivity() {
     private fun initClick() {
         toolbar.setNavigationOnClickListener {
             finish()
+        }
+        btn_lihat_lowongan.setOnClickListener {
+            val intent = Intent(this, LowonganEventActivity::class.java)
+            intent.putExtra("idEvent", idEvent)
+            startActivity(intent)
         }
     }
 
