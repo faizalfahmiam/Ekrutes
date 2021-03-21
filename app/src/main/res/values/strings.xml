@@ -155,4 +155,7 @@
     <string name="str_posisi_lainnya">Posisi Lainnya</string>
     <string name="str_terapkan">Terapkan</string>
     <string name="str_notifikasi">Notifikasi</string>
+    <string name="str_event">Event</string>
+    <string name="str_lihat_semua">Lihat Semua</string>
+    <string name="str_lowongan_terbaru">Lowongan Terbaru</string>
 </resources>

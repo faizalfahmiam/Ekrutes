@@ -17,8 +17,10 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.csdev.ekrutes.R
+import com.csdev.ekrutes.data.model.ListEvent
 import com.csdev.ekrutes.data.model.Lowongan
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
@@ -86,6 +88,28 @@ class JobTalentFragment : BaseFragment() {
             }
         })
 
+        viewModel.eventData.observe(this, Observer {
+            if (it != null){
+                if (it.isNotEmpty()){
+                    tv_header_event.visibility = View.VISIBLE
+                    tv_lihat_semua_event.visibility = View.VISIBLE
+                    rv_event_banner.visibility = View.VISIBLE
+
+                    /*val dummyItem : ArrayList<ListEvent> = ArrayList()
+
+                    for (i in 1..3){
+                        dummyItem.add(it[0])
+                    }
+*/
+                    initAdapterEvent(it)
+                }else{
+                    tv_header_event.visibility = View.GONE
+                    tv_lihat_semua_event.visibility = View.GONE
+                    rv_event_banner.visibility = View.GONE
+                }
+            }
+        })
+
         viewModel.homeData.observe(this, Observer {
             isLoading = false
             if (it.result != null) {
@@ -125,6 +149,30 @@ class JobTalentFragment : BaseFragment() {
                     idKota = 0
                     gajiSampai = 0
                     gajiDari = 0
+                    dismissProgressDialog()
+                }
+                else -> {
+                }
+            }
+        })
+
+        viewModel.networkStateEvent.observe(this, Observer {
+            when (it) {
+                NetworkState.LOADING -> {
+                    context?.let { it1 ->
+                        showProgressDialog(
+                            it1,
+                            getString(R.string.str_menuunggu)
+                        )
+                    }
+                }
+                NetworkState.SUCCESS -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.FAILED -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.ERROR -> {
                     dismissProgressDialog()
                 }
                 else -> {
@@ -183,6 +231,25 @@ class JobTalentFragment : BaseFragment() {
 
     }
 
+    private fun initAdapterEvent(data : List<ListEvent>){
+        val eventBannerAdapter = EventBannerAdapter(onItemClicked = { event, _ ->
+
+            }
+        )
+
+        eventBannerAdapter.setData(data)
+
+        val snapHelper = LinearSnapHelper()
+        rv_event_banner.onFlingListener = null
+        if (rv_event_banner.onFlingListener == null){
+            snapHelper.attachToRecyclerView(rv_event_banner)
+        }
+
+        rv_event_banner.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+        rv_event_banner.adapter = eventBannerAdapter
+
+    }
+
     private fun initAdapter(data: List<Lowongan>) {
         val jobsAdapter = JobsAdapter(onItemClicked = { lowongan, _ ->
             val myIntent = Intent(activity, DetaiLowonganActivity::class.java)
@@ -237,6 +304,7 @@ class JobTalentFragment : BaseFragment() {
     private fun initData() {
         currentPage = 1
         viewModel.getJobTalent(currentPage, pageSize)
+        viewModel.getListEvent()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -283,6 +351,7 @@ class JobTalentFragment : BaseFragment() {
             if (context != null && isAdded) {
                 currentPage = 1
                 viewModel.getJobTalent(currentPage, pageSize)
+                viewModel.getListEvent()
             }
         }
     }

@@ -189,4 +189,18 @@ interface EkrutesInterface {
     fun getAuth(token: String) : Observable<ApiDataResponse<Auth>>
 
     fun deleteCv(token: String): Observable<ApiResponseArray>
+
+    fun getListEvent(
+        token: String
+    ): Observable<ApiListResponse<ListEvent>>
+
+    fun getDetailEvent(
+        token: String,
+        idEvent: String
+    ): Observable<ApiDataResponse<DetailEvent>>
+
+    fun getLowonganEvent(
+        token: String,
+        idEvent: String
+    ): Observable<ApiListResponse<LowonganEvent>>
 }

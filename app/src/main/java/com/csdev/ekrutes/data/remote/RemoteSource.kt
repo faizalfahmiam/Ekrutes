@@ -2,19 +2,20 @@ package com.csdev.ekrutes.data.remote
 
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
-import retrofit2.http.Field
-import retrofit2.http.Header
-import retrofit2.http.Part
 
 /**
  * Created by Yudi Kurniyawan on 11/01/2021
  */
 class RemoteSource(private val remote: RemoteInterface) {
-    fun postLoginTalent(email: String, password: String, tokenFcm: String) = remote.postLoginTalent(email, password, tokenFcm)
+    fun postLoginTalent(email: String, password: String, tokenFcm: String) =
+        remote.postLoginTalent(email, password, tokenFcm)
+
     fun getAuth(token: String) = remote.getAuth(token)
     fun postLupaPassword(email: String) = remote.postLupaPassword(email)
     fun getHomeTalent(token: String) = remote.getHomeTalent(token)
-    fun getJobTalent(token: String, page: Int, perPage: Int) = remote.getJobTalent(token, page, perPage)
+    fun getJobTalent(token: String, page: Int, perPage: Int) =
+        remote.getJobTalent(token, page, perPage)
+
     fun bookJobTalent(token: String, id_lowongan: String) = remote.bookJobTalent(token, id_lowongan)
     fun deleteBookJobTalent(token: String, id_lowongan: String) =
         remote.deleteBookJobTalent(token, id_lowongan)
@@ -253,7 +254,9 @@ class RemoteSource(private val remote: RemoteInterface) {
 
     fun getUndanganTest(token: String) = remote.getUndanganTest(token)
     fun getHistoryTest(token: String) = remote.getHistoryTest(token)
-    fun postCaptureTest(token: String, idSesi: RequestBody, file_capture: MultipartBody.Part) = remote.postCaptureTest(token, idSesi, file_capture)
+    fun postCaptureTest(token: String, idSesi: RequestBody, file_capture: MultipartBody.Part) =
+        remote.postCaptureTest(token, idSesi, file_capture)
+
     fun postUpdateFoto(
         token: String,
         url_foto: MultipartBody.Part
@@ -263,4 +266,18 @@ class RemoteSource(private val remote: RemoteInterface) {
         token: String,
         versiApp: String
     ) = remote.postCekVersion(token, versiApp)
+
+    fun getListEvent(
+        token: String
+    ) = remote.getListEvent(token)
+
+    fun getDetailEvent(
+        token: String,
+        idEvent: String
+    ) = remote.getDetailEvent(token, idEvent)
+
+    fun getLowonganEvent(
+        token: String,
+        idEvent: String
+    ) = remote.getLowonganEvent(token, idEvent)
 }

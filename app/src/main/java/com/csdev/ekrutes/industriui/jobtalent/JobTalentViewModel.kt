@@ -1,6 +1,7 @@
 package com.csdev.ekrutes.industriui.jobtalent
 
 import com.csdev.ekrutes.data.model.Job
+import com.csdev.ekrutes.data.model.ListEvent
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.data.repository.EkrutesRepository
 import com.csdev.ekrutes.utils.SingleLiveEvent
@@ -13,8 +14,14 @@ class JobTalentViewModel(private val repository: EkrutesRepository) : BaseViewMo
     private var _homeData = SingleLiveEvent<Job>()
     val homeData: SingleLiveEvent<Job> get() = _homeData
 
+    private var _eventData = SingleLiveEvent<List<ListEvent>>()
+    val eventData: SingleLiveEvent<List<ListEvent>> get() = _eventData
+
     private var _networkStateIndustri = SingleLiveEvent<NetworkState>()
     val networkStateIndustri: SingleLiveEvent<NetworkState> get() = _networkStateIndustri
+
+    private var _networkStateEvent = SingleLiveEvent<NetworkState>()
+    val networkStateEvent: SingleLiveEvent<NetworkState> get() = _networkStateEvent
 
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
@@ -136,6 +143,30 @@ class JobTalentViewModel(private val repository: EkrutesRepository) : BaseViewMo
             },
             error = { _, code, http ->
                 _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun getListEvent() {
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateEvent.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getListEvent(bearer),
+            io = {
+                if (it.status) {
+                    _eventData.postValue(it.data)
+                    _networkStateEvent.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateEvent.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateEvent.postValue(NetworkState.ERROR)
                 if (code == 400) {
                     val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
                     val userMessage: String = jsonObject.getString("error")

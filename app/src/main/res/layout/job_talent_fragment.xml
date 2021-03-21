@@ -5,69 +5,135 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <EditText
-        android:id="@+id/et_cari_lowongan"
-        style="@style/baijamJureeExtraSmall"
-        android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
-        android:layout_weight="20"
-        android:background="@drawable/bg_rounded"
-        android:drawableStart="@drawable/ic_icon_search_grey"
-        android:drawablePadding="5dp"
-        android:hint="@string/str_cari_lowongan"
-        android:imeOptions="actionSearch"
-        android:importantForAutofill="no"
-        android:inputType="text"
-        android:maxLength="100"
-        android:maxLines="1"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:textColor="@color/md_black_1000"
-        android:textColorHint="@color/colorTextDisabled"
-        app:layout_constraintEnd_toStartOf="@+id/iv_qrscan"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <de.hdodenhof.circleimageview.CircleImageView
-        android:layout_width="8dp"
-        android:layout_height="8dp"
-        android:translationX="1dp"
-        android:translationY="-5dp"
-        android:background="@drawable/bg_circle_red"
-        app:layout_constraintTop_toTopOf="@id/iv_qrscan"
-        app:layout_constraintStart_toEndOf="@id/iv_qrscan"/>
-
-    <ImageView
-        android:id="@+id/iv_qrscan"
-        android:layout_width="0dp"
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginEnd="24dp"
-        android:layout_weight="80"
-        android:src="@drawable/icon_scanner"
-        app:layout_constraintBottom_toBottomOf="@+id/et_cari_lowongan"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/et_cari_lowongan"
-        tools:ignore="ContentDescription,MissingConstraints" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_lowongan"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/et_cari_lowongan" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <EditText
+                android:id="@+id/et_cari_lowongan"
+                style="@style/baijamJureeExtraSmall"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_weight="20"
+                android:background="@drawable/bg_rounded"
+                android:drawableStart="@drawable/ic_icon_search_grey"
+                android:drawablePadding="5dp"
+                android:hint="@string/str_cari_lowongan"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLength="100"
+                android:maxLines="1"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/md_black_1000"
+                android:textColorHint="@color/colorTextDisabled"
+                app:layout_constraintEnd_toStartOf="@+id/iv_qrscan"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_circle_red"
+                android:translationX="1dp"
+                android:translationY="-5dp"
+                app:layout_constraintStart_toEndOf="@id/iv_qrscan"
+                app:layout_constraintTop_toTopOf="@id/iv_qrscan" />
+
+            <ImageView
+                android:id="@+id/iv_qrscan"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginEnd="24dp"
+                android:layout_weight="80"
+                android:src="@drawable/icon_scanner"
+                app:layout_constraintBottom_toBottomOf="@+id/et_cari_lowongan"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/et_cari_lowongan"
+                tools:ignore="ContentDescription,MissingConstraints" />
+
+            <TextView
+                android:id="@+id/tv_header_event"
+                style="@style/baijamJureeBoldExtraSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/str_event"
+                android:textAllCaps="true"
+                android:textColor="@color/colorHeaderHome"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="@+id/et_cari_lowongan"
+                app:layout_constraintTop_toBottomOf="@+id/et_cari_lowongan" />
+
+            <TextView
+                android:id="@+id/tv_lihat_semua_event"
+                style="@style/baijamJureeBoldExtraSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/str_lihat_semua"
+                android:textColor="@color/colorLihatSemua"
+                android:visibility="visible"
+                app:layout_constraintEnd_toEndOf="@+id/iv_qrscan"
+                app:layout_constraintTop_toTopOf="@+id/tv_header_event" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_event_banner"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:clipToPadding="false"
+                android:orientation="horizontal"
+                android:visibility="visible"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_header_event"
+                tools:listitem="@layout/item_banner_home" />
+
+            <TextView
+                android:id="@+id/tv_header_lowongan"
+                style="@style/baijamJureeBoldExtraSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/str_lowongan_terbaru"
+                android:textAllCaps="true"
+                android:textColor="@color/colorHeaderHome"
+                app:layout_constraintStart_toStartOf="@+id/et_cari_lowongan"
+                app:layout_constraintTop_toBottomOf="@+id/rv_event_banner" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_lowongan"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_header_lowongan"
+                tools:listitem="@layout/item_lowongan" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
 
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/efab_filter"
-        android:visibility="visible"
         style="@style/baijamJureeBoldExtraSmall"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -76,6 +142,7 @@
         android:elevation="1dp"
         android:text="@string/str_filter"
         android:textColor="@color/md_white_1000"
+        android:visibility="visible"
         app:icon="@drawable/ic_icon_filter"
         app:iconTint="@color/md_white_1000"
         app:layout_constraintBottom_toBottomOf="parent"

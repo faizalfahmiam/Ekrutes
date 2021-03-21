@@ -373,5 +373,16 @@ class EkrutesRepository constructor(
 
     override fun getAuth(token: String): Observable<ApiDataResponse<Auth>> = remote.getAuth(token)
     override fun deleteCv(token: String): Observable<ApiResponseArray> = remote.deleteCv(token)
+    override fun getListEvent(token: String): Observable<ApiListResponse<ListEvent>> = remote.getListEvent(token)
+
+    override fun getDetailEvent(
+        token: String,
+        idEvent: String
+    ): Observable<ApiDataResponse<DetailEvent>> = remote.getDetailEvent(token, idEvent)
+
+    override fun getLowonganEvent(
+        token: String,
+        idEvent: String
+    ): Observable<ApiListResponse<LowonganEvent>> = remote.getLowonganEvent(token, idEvent)
 
 }

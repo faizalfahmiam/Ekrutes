@@ -58,7 +58,7 @@ class MainIndustriActivity : BaseActivity() {
 
     private fun initData(){
         val version = BuildConfig.VERSION_NAME
-        viewModel.postCekVersion(version)
+        viewModel.postCekVersion("1.0.3")
         viewModel.getName()
         viewModel.getFoto()
     }
@@ -112,7 +112,7 @@ class MainIndustriActivity : BaseActivity() {
     private fun intentPlaystore(){
         val builder = AlertDialog.Builder(this)
         builder.setMessage(messageVersion)
-        builder.setPositiveButton("Perbaharui") { dialog, which ->
+        builder.setPositiveButton("Perbaharui") { _, _ ->
             try {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")))
             } catch (e: ActivityNotFoundException) {

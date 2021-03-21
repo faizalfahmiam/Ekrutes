@@ -440,5 +440,21 @@ interface RemoteInterface {
         @Part url_foto: MultipartBody.Part
     ): Observable<ApiResponseArray>
 
+    @GET(RemoteEndPoint.ENDPOINT_EVENT_LIST)
+    fun getListEvent(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<ListEvent>>
+
+    @GET(RemoteEndPoint.ENDPOINT_EVENT_DETAIL)
+    fun getDetailEvent(
+        @Header("Authorization") token: String,
+        @Query("id_event") idEvent: String
+    ): Observable<ApiDataResponse<DetailEvent>>
+
+    @GET(RemoteEndPoint.ENDPOINT_EVENT_LOWONGAN)
+    fun getLowonganEvent(
+        @Header("Authorization") token: String,
+        @Query("id_event") idEvent: String
+    ): Observable<ApiListResponse<LowonganEvent>>
 
 }
