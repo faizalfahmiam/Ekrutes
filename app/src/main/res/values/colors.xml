@@ -11,6 +11,7 @@
     <color name="colorSoftPrimarySecond">#f5fcfb</color>
     <color name="colorSoftGrey">#e4e4e4</color>
     <color name="colorSoftlessGrey">#f4f4f4</color>
+    <color name="colorSoftlessEvent">#fcfcfc</color>
 
     <color name="colorDarkGrayDisable">#cecece</color>
     <color name="colorTextDisabled">#aeaeae</color>

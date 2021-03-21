@@ -84,7 +84,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/str_lihat_semua"
                 android:textColor="@color/colorLihatSemua"
-                android:visibility="invisible"
+                android:visibility="visible"
                 app:layout_constraintEnd_toEndOf="@+id/iv_qrscan"
                 app:layout_constraintTop_toTopOf="@+id/tv_header_event" />
 

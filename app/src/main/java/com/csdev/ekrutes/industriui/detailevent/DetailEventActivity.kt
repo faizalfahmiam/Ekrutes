@@ -92,7 +92,10 @@ class DetailEventActivity : BaseActivity() {
     @SuppressLint("SetTextI18n")
     private fun initView(detailEvent: DetailEvent) {
         if (detailEvent.gambarHeader != null) {
-            Glide.with(this).load(detailEvent.gambarHeader).into(iv_header_banner)
+            Glide.with(this)
+                .load(detailEvent.gambarHeader)
+                .placeholder(R.color.colorPrimary)
+                .into(iv_header_banner)
         }
 
         if (detailEvent.judul != null) {

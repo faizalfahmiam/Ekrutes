@@ -27,6 +27,8 @@
         android:theme="@style/Theme.Ekrutes"
         android:usesCleartextTraffic="true"
         tools:ignore="AllowBackup,UnusedAttribute">
+        <activity android:name="com.csdev.ekrutes.industriui.listevent.ListEventActivity"
+            android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.lowonganevent.LowonganEventActivity"
             android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.detailevent.DetailEventActivity"

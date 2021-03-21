@@ -55,7 +55,10 @@ class EventBannerAdapter(
         ) {
             with(itemView) {
 
-                //Glide.with(this).load(event.gambarHeader).into(iv_banner)
+                Glide.with(this)
+                    .load(event.gambarHeader)
+                    .placeholder(R.color.colorPrimary)
+                    .into(iv_banner)
 
                 cv_banner.setOnClickListener {
                     onItemClicked(event, position)

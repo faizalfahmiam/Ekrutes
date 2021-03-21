@@ -26,6 +26,7 @@ import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.detailevent.DetailEventActivity
 import com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
 import com.csdev.ekrutes.industriui.filterlowongan.FilterActivity
+import com.csdev.ekrutes.industriui.listevent.ListEventActivity
 import com.csdev.ekrutes.utils.Helper.logout
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.delay
@@ -80,6 +81,11 @@ class JobTalentFragment : BaseFragment() {
             val intent = Intent(activity, FilterActivity::class.java)
             startActivityForResult(intent, codeFilter)
         }
+
+        tv_lihat_semua_event.setOnClickListener {
+            val intent = Intent(activity, ListEventActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     private fun initViewModel() {
@@ -93,15 +99,8 @@ class JobTalentFragment : BaseFragment() {
             if (it != null) {
                 if (it.isNotEmpty()) {
                     tv_header_event.visibility = View.VISIBLE
-                    //tv_lihat_semua_event.visibility = View.VISIBLE
+                    tv_lihat_semua_event.visibility = View.VISIBLE
                     rv_event_banner.visibility = View.VISIBLE
-
-                    /*val dummyItem : ArrayList<ListEvent> = ArrayList()
-
-                    for (i in 1..3){
-                        dummyItem.add(it[0])
-                    }
-*/
                     initAdapterEvent(it)
                 } else {
                     tv_header_event.visibility = View.GONE
