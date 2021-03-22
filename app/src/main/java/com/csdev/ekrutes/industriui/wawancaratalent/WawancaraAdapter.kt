@@ -65,6 +65,9 @@ class WawancaraAdapter(
                     tv_status.text = generateStatusWawancara(statusUndangan)
 
                     when(statusUndangan){
+                        "0" -> {
+                            cl_status.visibility = View.GONE
+                        }
                         "-1" -> {
                             cl_status.setBackgroundResource(R.drawable.bg_rounded_tolak)
                             tv_status.setTextColor(ContextCompat.getColor(context, R.color.colorLineDanger))

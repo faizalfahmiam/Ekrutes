@@ -275,6 +275,10 @@ class DetailWawancaraActivity : BaseActivity() {
             tv_status.text = generateStatusWawancara(statusUndangan as String)
 
             when (statusUndangan) {
+                "0" -> {
+                    cl_status.visibility = View.GONE
+                    btn_tanggapi.visibility = View.VISIBLE
+                }
                 "-1" -> {
                     val img = AppCompatResources.getDrawable(this, R.drawable.icon_lamaran_ditolak)
                     tv_status.setCompoundDrawablesWithIntrinsicBounds(
