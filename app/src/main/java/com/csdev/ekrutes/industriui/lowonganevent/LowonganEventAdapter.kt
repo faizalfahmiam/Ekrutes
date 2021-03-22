@@ -56,6 +56,17 @@ class LowonganEventAdapter(
             with(itemView) {
                 Glide.with(context).load(data.logoPerusahaan).into(civ_perusahaan)
                 tv_namalowongan.text = data.judul
+
+                if (data.lokasiLowongan != null){
+                    if (data.lokasiLowongan?.isNotEmpty() as Boolean){
+                        tv_lokasilowongan.text = data.lokasiLowongan
+                    }else{
+                        tv_lokasilowongan.text = "-"
+                    }
+                }else{
+                    tv_lokasilowongan.text = "-"
+                }
+
                 cl_lowongan_event.setOnClickListener {
                     onItemClicked(data, position)
                 }

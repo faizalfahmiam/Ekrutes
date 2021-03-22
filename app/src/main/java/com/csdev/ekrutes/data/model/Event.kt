@@ -59,8 +59,15 @@ data class DetailEvent(
     var waktuTutup: String? = null,
     @SerializedName("created_at")
     var createdAt: String? = null,
+    @SerializedName("alamat_event")
+    var alamatEvent: List<AlamatEvent>? = null,
     @SerializedName("perusahaan")
     var perusahaan: List<PerusahaanEvent>? = null
+)
+
+data class AlamatEvent(
+    @SerializedName("alamat")
+    var alamat: String? = null
 )
 
 data class PerusahaanEvent(
@@ -69,7 +76,9 @@ data class PerusahaanEvent(
     @SerializedName("nama_perusahaan")
     var namaPerusahaan: String? = null,
     @SerializedName("bidang_industri")
-    var bidangIndustri: String? = null
+    var bidangIndustri: String? = null,
+    @SerializedName("url_logo")
+    var urlLogo: String? = null
 )
 
 data class LowonganEvent(
@@ -78,5 +87,7 @@ data class LowonganEvent(
     @SerializedName("judul")
     var judul: String? = null,
     @SerializedName("logo_perusahaan")
-    var logoPerusahaan: String? = null
+    var logoPerusahaan: String? = null,
+    @SerializedName("lokasi_lowongan")
+    var lokasiLowongan: String? = null
 )

@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.PerusahaanEvent
 import kotlinx.android.synthetic.main.item_perusahaan_event.view.*
@@ -53,7 +54,10 @@ class PerusahaanEventAdapter(
             onItemClicked: (data: PerusahaanEvent, pos: Int) -> Unit
         ) {
             with(itemView) {
-                //Glide.with(context).load(data).into(civ_perusahaan)
+                Glide.with(context)
+                    .load(data.urlLogo)
+                    .placeholder(R.drawable.ic_img_profil_lowongan)
+                    .into(civ_perusahaan)
                 tv_namaperusahaan.text = data.namaPerusahaan
                 tv_bidangperusahaan.text = data.bidangIndustri
                 cl_perusahaan_event.setOnClickListener {

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
+import androidx.core.text.HtmlCompat
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
@@ -16,6 +17,7 @@ import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
 import kotlinx.android.synthetic.main.detail_event_activity.*
+import kotlinx.android.synthetic.main.item_lowongan.view.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
@@ -111,11 +113,32 @@ class DetailEventActivity : BaseActivity() {
         }
 
         if (detailEvent.deskripsi1 != null && detailEvent.deskripsi2 != null) {
-            tv_deskripsi_event.text = "${detailEvent.deskripsi1}. ${detailEvent.deskripsi2}"
+            val deskripsi1 = HtmlCompat.fromHtml(detailEvent.deskripsi1 as String, HtmlCompat.FROM_HTML_MODE_LEGACY)
+            val deskripsi2 = HtmlCompat.fromHtml(detailEvent.deskripsi2 as String, HtmlCompat.FROM_HTML_MODE_LEGACY)
+            tv_deskripsi_event.text = "$deskripsi1$deskripsi2"
         } else if (detailEvent.deskripsi1 != null) {
-            tv_deskripsi_event.text = detailEvent.deskripsi1
+            tv_deskripsi_event.text = HtmlCompat.fromHtml(detailEvent.deskripsi1 as String, HtmlCompat.FROM_HTML_MODE_LEGACY)
         } else if (detailEvent.deskripsi2 != null) {
-            tv_deskripsi_event.text = detailEvent.deskripsi2
+            tv_deskripsi_event.text = HtmlCompat.fromHtml(detailEvent.deskripsi2 as String, HtmlCompat.FROM_HTML_MODE_LEGACY)
+        }
+
+        val listAlamat: ArrayList<String> = ArrayList()
+        if (detailEvent.alamatEvent != null){
+            for (i in detailEvent.alamatEvent!!.indices){
+                detailEvent.alamatEvent!![i].alamat.let {
+                    if (it != null) {
+                        listAlamat.add(it)
+                    }
+                }
+            }
+            var alamat = "-"
+
+            if(listAlamat.size > 0 ){
+                alamat = listAlamat.joinToString("\n\n")
+            }
+
+            tv_lokasi_event.text = alamat
+
         }
 
         if (detailEvent.perusahaan != null) {

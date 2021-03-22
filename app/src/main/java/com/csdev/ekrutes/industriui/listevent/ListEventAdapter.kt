@@ -54,12 +54,33 @@ class ListEventAdapter(
             onItemClicked: (data: ListEvent, pos: Int) -> Unit
         ) {
             with(itemView) {
+
                 Glide.with(context)
-                    .load(data)
+                    .load(data.gambarHeader)
                     .placeholder(R.color.colorPrimary)
                     .into(iv_event)
+
                 tv_nama_event.text = data.judul
                 tv_waktu_event.text = "${data.waktuBuka} - ${data.waktuTutup}"
+
+                val listKota: ArrayList<String> = ArrayList()
+                if (data.kotaEvent != null){
+                    for (i in data.kotaEvent!!.indices){
+                        data.kotaEvent!![i].namaKota.let {
+                            if (it != null) {
+                                listKota.add(it)
+                            }
+                        }
+                    }
+                    var alamat = "-"
+
+                    if(listKota.size > 0 ){
+                        alamat = listKota.joinToString("\n")
+                    }
+
+                    tv_lokasi_event.text = alamat
+
+                }
 
                 cl_event.setOnClickListener {
                     onItemClicked(data, position)
