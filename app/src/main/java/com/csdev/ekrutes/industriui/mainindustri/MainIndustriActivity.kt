@@ -24,6 +24,7 @@ import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity
+import com.csdev.ekrutes.industriui.listnotifikasi.ListNotifikasiActivity
 import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.Helper.logout
 import com.csdev.ekrutes.utils.base.BaseActivity
@@ -58,7 +59,7 @@ class MainIndustriActivity : BaseActivity() {
 
     private fun initData(){
         val version = BuildConfig.VERSION_NAME
-        viewModel.postCekVersion("1.1.0")
+        viewModel.postCekVersion(version)
         viewModel.getTotalNotif()
         viewModel.getName()
         viewModel.getFoto()
@@ -183,7 +184,8 @@ class MainIndustriActivity : BaseActivity() {
         }
 
         cl_notifikasi.setOnClickListener {
-            Toast.makeText(this, "Coming Soon", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, ListNotifikasiActivity::class.java)
+            startActivity(intent)
         }
 
         cl_pointsaya.setOnClickListener {

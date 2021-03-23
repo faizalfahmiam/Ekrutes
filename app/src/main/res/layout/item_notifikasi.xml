@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cl_notifikasi"
+    android:background="?android:attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ImageView
+        android:id="@+id/iv_notifikasi"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="20dp"
+        android:src="@drawable/img_notifikasi"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="ContentDescription" />
+
+    <TextView
+        android:id="@+id/tv_judul"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="24dp"
+        style="@style/baijamJureeBoldSmall"
+        app:layout_constraintBottom_toTopOf="@id/tv_pesan"
+        app:layout_constraintEnd_toStartOf="@+id/tv_tanggal"
+        app:layout_constraintStart_toEndOf="@+id/iv_notifikasi"
+        app:layout_constraintTop_toTopOf="@+id/iv_notifikasi"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="Poin Gratis Dengan Survey" />
+
+    <TextView
+        android:id="@+id/tv_pesan"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:maxLines="1"
+        style="@style/baijamJureeBoldExtraSmall"
+        android:ellipsize="end"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_notifikasi"
+        app:layout_constraintEnd_toEndOf="@+id/tv_judul"
+        app:layout_constraintStart_toStartOf="@+id/tv_judul"
+        app:layout_constraintTop_toBottomOf="@+id/tv_judul"
+        tools:text="Bantu kami mengisi survey berikut..." />
+
+    <TextView
+        android:id="@+id/tv_tanggal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:text="@string/str_24_mar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/iv_notifikasi" />
+
+    <ImageView
+        android:id="@+id/civ_badge_notif"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_circle_red"
+        app:layout_constraintEnd_toEndOf="@+id/tv_tanggal"
+        app:layout_constraintStart_toStartOf="@+id/tv_tanggal"
+        app:layout_constraintTop_toBottomOf="@id/tv_tanggal"
+        tools:ignore="ContentDescription" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@color/colorBackgroundDisable"
+        app:layout_constraintEnd_toEndOf="@id/tv_tanggal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/tv_judul" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

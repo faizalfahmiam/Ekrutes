@@ -84,7 +84,6 @@
             android:id="@+id/civ_badge2"
             android:layout_width="10dp"
             android:layout_height="10dp"
-            android:layout_marginEnd="16dp"
             android:background="@drawable/bg_circle_red"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="@+id/tv_notif"

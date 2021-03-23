@@ -19,17 +19,21 @@ data class ListNotif(
     @SerializedName("jenis")
     val jenis : String? = null,
     @SerializedName("judul")
-    val judul : String? = null,
+    var judul : String? = null,
     @SerializedName("deskripsi")
     val deskripsi : String? = null,
     @SerializedName("is_read")
-    val isRead : String? = null,
+    var isRead : String? = null,
     @SerializedName("expired")
     val expired : String? = null,
+    @SerializedName("created_at")
+    val createdAt : String? = null,
     @SerializedName("gambar")
     val gambar : String? = null,
     @SerializedName("status")
     val status : String? = null,
+    @SerializedName("status_undangan")
+    val statusUndangan : String? = null,
     @SerializedName("url_detail")
     val urlDetail : String? = null
 )

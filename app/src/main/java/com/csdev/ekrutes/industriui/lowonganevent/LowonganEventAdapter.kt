@@ -54,7 +54,10 @@ class LowonganEventAdapter(
             onItemClicked: (data: LowonganEvent, pos: Int) -> Unit
         ) {
             with(itemView) {
-                Glide.with(context).load(data.logoPerusahaan).into(civ_perusahaan)
+                Glide.with(context)
+                    .load(data.logoPerusahaan)
+                    .placeholder(R.drawable.ic_img_profil_lowongan)
+                    .into(civ_perusahaan)
                 tv_namalowongan.text = data.judul
 
                 if (data.lokasiLowongan != null){
