@@ -464,6 +464,8 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
                     val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
                     val userMessage: String = jsonObject.getString("error")
                     _message.postValue(userMessage)
+                }else if(code == 500){
+                    _message.postValue("Upload file gagal, untuk alternatif silahkan pilih file melalui google drive anda atau upload melalui website kami.")
                 }
             }
         )

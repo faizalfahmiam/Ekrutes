@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
@@ -43,14 +44,7 @@ class ProfileCvActivity : BaseActivity() {
         btn_pilih_file.setOnClickListener {
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R){
-                Toast.makeText(this, "Saat ini android dengan versi R belum dapat menggunakan fitur upload file cv, untuk alternatif silahkan upload pada halaman website kami", Toast.LENGTH_LONG).show()
-                //val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                    //type = "*/*"
-                    //addCategory(Intent.CATEGORY_OPENABLE)
-                  //  putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
-                //}
-                //startActivityForResult(intent, 991)
-
+                Toast.makeText(this, "Saat ini Versi Android R tidak dapat menggunakan fitur upload cv, untuk alternatif silahkan upload melalu website kami", Toast.LENGTH_LONG).show()
             } else{
 
             val mimeTypes = arrayOf(
@@ -179,23 +173,8 @@ class ProfileCvActivity : BaseActivity() {
         if (requestCode == 111 && resultCode == RESULT_OK) {
             val selectedFile = data?.data
             val uri = FileUtils.getPath(this, selectedFile)
+
             val file = File(uri)
-            val requestBody: RequestBody = file.asRequestBody("application/pdf".toMediaTypeOrNull())
-            val fileToUpload: MultipartBody.Part = MultipartBody.Part.createFormData(
-                "file_cv",
-                file.name,
-                requestBody
-            )
-            viewModel.uploadCv(fileToUpload)
-
-        }
-        if (requestCode == 991 && resultCode == RESULT_OK) {
-            val fileUris = data?.clipData ?: data?.data
-
-            val file = FileUtilss.getFile(this, fileUris as Uri)
-
-//            Toast.makeText(this, "${file.path}", Toast.LENGTH_SHORT).show()
-
             val requestBody: RequestBody = file.asRequestBody("application/pdf".toMediaTypeOrNull())
             val fileToUpload: MultipartBody.Part = MultipartBody.Part.createFormData(
                 "file_cv",
