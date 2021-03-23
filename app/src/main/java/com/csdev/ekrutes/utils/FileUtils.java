@@ -326,9 +326,12 @@ public class FileUtils {
                 }
 
                 if (id != null && id.startsWith("msf:")) {
-                    final File file = new File(context.getCacheDir(), "temp" + Objects.requireNonNull(context.getContentResolver().getType(uri)).split("/")[1]);
-                    try (final InputStream inputStream = context.getContentResolver().openInputStream(uri); OutputStream output = new FileOutputStream(file)) {
-                        final byte[] buffer = new byte[4 * 1024]; // or other buffer size
+                    final File file = new File(context.getCacheDir(), uri.getLastPathSegment());
+                    try (final InputStream inputStream = context.getContentResolver().openInputStream(uri);
+                         OutputStream output = new FileOutputStream(file)) {
+                        // You may need to change buffer size. I use large buffer size to help loading large file , but be ware of
+                        //  OutOfMemory Exception
+                        final byte[] buffer = new byte[2 * 1024];
                         int read;
 
                         while ((read = inputStream.read(buffer)) != -1) {
