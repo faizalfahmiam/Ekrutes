@@ -178,11 +178,8 @@ class ProfileCvActivity : BaseActivity() {
 
         if (requestCode == 111 && resultCode == RESULT_OK) {
             val selectedFile = data?.data
-
             val uri = FileUtils.getPath(this, selectedFile)
-
-            val file = File(uri as String)
-
+            val file = File(uri)
             val requestBody: RequestBody = file.asRequestBody("application/pdf".toMediaTypeOrNull())
             val fileToUpload: MultipartBody.Part = MultipartBody.Part.createFormData(
                 "file_cv",

@@ -29,7 +29,9 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.text.DecimalFormat;
 import java.util.Comparator;
+import java.util.Objects;
 
+import kotlin.reflect.jvm.internal.impl.load.java.Constant;
 import okhttp3.ResponseBody;
 import timber.log.Timber;
 
@@ -321,6 +323,24 @@ public class FileUtils {
 
                 if (id != null && id.startsWith("raw:")) {
                     return id.substring(4);
+                }
+
+                if (id != null && id.startsWith("msf:")) {
+                    final File file = new File(context.getCacheDir(), "temp" + Objects.requireNonNull(context.getContentResolver().getType(uri)).split("/")[1]);
+                    try (final InputStream inputStream = context.getContentResolver().openInputStream(uri); OutputStream output = new FileOutputStream(file)) {
+                        final byte[] buffer = new byte[4 * 1024]; // or other buffer size
+                        int read;
+
+                        while ((read = inputStream.read(buffer)) != -1) {
+                            output.write(buffer, 0, read);
+                        }
+
+                        output.flush();
+                        return file.getPath();
+                    } catch (IOException ex) {
+                        ex.printStackTrace();
+                    }
+                    return null;
                 }
 
                 String[] contentUriPrefixesToTry = new String[]{
