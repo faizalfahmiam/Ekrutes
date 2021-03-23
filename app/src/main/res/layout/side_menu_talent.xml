@@ -80,7 +80,19 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/header1">
 
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/civ_badge2"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_circle_red"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_notif"
+            app:layout_constraintEnd_toEndOf="@+id/tv_notif"
+            app:layout_constraintTop_toTopOf="@id/tv_notif" />
+
         <TextView
+            android:id="@+id/tv_notif"
             style="@style/fontSmall"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

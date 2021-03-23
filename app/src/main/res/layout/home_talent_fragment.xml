@@ -19,6 +19,17 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:visibility="gone"
+                android:id="@+id/civ_badge1"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/bg_circle_red"
+                android:translationX="-10dp"
+                android:translationY="-1dp"
+                app:layout_constraintStart_toEndOf="@id/iv_more_menu"
+                app:layout_constraintTop_toTopOf="@id/iv_more_menu" />
+
             <ImageView
                 android:clickable="true"
                 android:focusable="true"

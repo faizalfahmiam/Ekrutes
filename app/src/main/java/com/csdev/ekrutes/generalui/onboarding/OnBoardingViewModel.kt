@@ -1,5 +1,6 @@
 package com.csdev.ekrutes.generalui.onboarding
 
+import com.csdev.ekrutes.data.model.TotalNotif
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.data.repository.EkrutesRepository
 import com.csdev.ekrutes.utils.SingleLiveEvent
@@ -30,6 +31,9 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
 
     private var _foto = SingleLiveEvent<String>()
     val foto: SingleLiveEvent<String> get() = _foto
+
+    private var _totalNotif = SingleLiveEvent<TotalNotif>()
+    val totalNotif: SingleLiveEvent<TotalNotif> get() = _totalNotif
 
     fun postLoginTalent(email: String, password: String, tokenFcm: String) {
         _networkStateIndustri.postValue(NetworkState.LOADING)
@@ -109,6 +113,7 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
                 if (it.status) {
                     val name = it.data?.namaDepan+" "+it.data?.namaBelakang
                     repository.setName(name)
+
                     repository.setFoto(it.data?.urlFotoProfile.toString())
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
@@ -118,6 +123,26 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
             },
             error = { _, code, http ->
                 _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun getTotalNotif() {
+        val bearer = "Bearer "+repository.getToken()
+        compositeDisposable.route(repository.getTotalNotif(bearer),
+            io = {
+                if (it.status) {
+                    _totalNotif.postValue(it.data)
+                } else {
+                    _message.postValue(it.message)
+                }
+            },
+            error = { _, code, http ->
                 if (code == 400) {
                     val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
                     val userMessage: String = jsonObject.getString("error")

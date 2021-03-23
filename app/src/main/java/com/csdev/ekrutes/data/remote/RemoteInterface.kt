@@ -457,4 +457,20 @@ interface RemoteInterface {
         @Query("id_event") idEvent: String
     ): Observable<ApiListResponse<LowonganEvent>>
 
+    @GET(RemoteEndPoint.ENDPOINT_LIST_NOTIF)
+    fun getListNotif(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<ListNotif>>
+
+    @GET(RemoteEndPoint.ENDPOINT_TOTAL_NOTIF)
+    fun getTotalNotif(
+        @Header("Authorization") token: String
+    ): Observable<ApiDataResponse<TotalNotif>>
+
+    @GET(RemoteEndPoint.ENDPOINT_OPEN_NOTIF)
+    fun getOpenNotif(
+        @Header("Authorization") token: String,
+        @Query("id_notifikasi") idNotifikasi: String
+    ): Observable<ApiResponseArray>
+
 }

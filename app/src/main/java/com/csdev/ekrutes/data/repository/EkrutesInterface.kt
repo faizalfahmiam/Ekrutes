@@ -203,4 +203,17 @@ interface EkrutesInterface {
         token: String,
         idEvent: String
     ): Observable<ApiListResponse<LowonganEvent>>
+
+    fun getTotalNotif(
+        token: String
+    ): Observable<ApiDataResponse<TotalNotif>>
+
+    fun getListNotif(
+        token: String
+    ): Observable<ApiListResponse<ListNotif>>
+
+    fun getOpenNotif(
+        token: String,
+        idNotifikasi: String
+    ): Observable<ApiResponseArray>
 }

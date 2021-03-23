@@ -280,4 +280,17 @@ class RemoteSource(private val remote: RemoteInterface) {
         token: String,
         idEvent: String
     ) = remote.getLowonganEvent(token, idEvent)
+
+    fun getTotalNotif(
+        token: String
+    ) = remote.getTotalNotif(token)
+
+    fun getListNotif(
+        token: String
+    ) = remote.getListNotif(token)
+
+    fun getOpenNotif(
+        token: String,
+        idNotifikasi: String
+    ) = remote.getOpenNotif(token, idNotifikasi)
 }

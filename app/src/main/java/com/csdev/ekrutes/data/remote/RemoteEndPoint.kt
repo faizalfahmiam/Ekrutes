@@ -67,4 +67,7 @@ object RemoteEndPoint {
     const val ENDPOINT_EVENT_LIST = "event/list"
     const val ENDPOINT_EVENT_DETAIL = "event/detail"
     const val ENDPOINT_EVENT_LOWONGAN = "event/list-lowongan"
+    const val ENDPOINT_TOTAL_NOTIF = "total-notif-talent"
+    const val ENDPOINT_LIST_NOTIF = "list-notif-talent"
+    const val ENDPOINT_OPEN_NOTIF = "open-notif-talent"
 }

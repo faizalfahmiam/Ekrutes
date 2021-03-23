@@ -1,6 +1,7 @@
 package com.csdev.ekrutes.industriui.hometalent
 
 import com.csdev.ekrutes.data.model.Home
+import com.csdev.ekrutes.data.model.TotalNotif
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.data.repository.EkrutesRepository
 import com.csdev.ekrutes.utils.SingleLiveEvent
@@ -21,6 +22,9 @@ class HomeTalentViewModel(private val repository: EkrutesRepository) : BaseViewM
 
     private var _isExpired = SingleLiveEvent<Boolean>()
     val isExpired: SingleLiveEvent<Boolean> get() = _isExpired
+
+    private var _totalNotif = SingleLiveEvent<TotalNotif>()
+    val totalNotif: SingleLiveEvent<TotalNotif> get() = _totalNotif
 
     fun getHomeTalent() {
         val bearer = "Bearer "+repository.getToken()
@@ -47,6 +51,30 @@ class HomeTalentViewModel(private val repository: EkrutesRepository) : BaseViewM
                     val userMessage: String = jsonObject.getString("error")
                     _message.postValue(userMessage)*/
                     _isExpired.postValue(true)
+                }
+            }
+        )
+    }
+
+    fun getTotalNotif() {
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getTotalNotif(bearer),
+            io = {
+                if (it.status) {
+                    _totalNotif.postValue(it.data)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
                 }
             }
         )

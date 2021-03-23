@@ -59,8 +59,13 @@ class MainIndustriActivity : BaseActivity() {
     private fun initData(){
         val version = BuildConfig.VERSION_NAME
         viewModel.postCekVersion("1.1.0")
+        viewModel.getTotalNotif()
         viewModel.getName()
         viewModel.getFoto()
+    }
+
+    fun getTotalNotif(){
+        viewModel.getTotalNotif()
     }
 
     private fun initViewModel(){
@@ -75,6 +80,15 @@ class MainIndustriActivity : BaseActivity() {
                 Glide.with(this).load(it).into(cv_user)
             }
         })
+
+        viewModel.totalNotif.observe(this, Observer {
+            if (it.jumlahNotif > 0){
+                civ_badge2.visibility = View.VISIBLE
+            }else{
+                civ_badge2.visibility = View.GONE
+            }
+        })
+
 
         viewModel.messageVersion.observe(this, Observer {
             if (it.isNotEmpty()){

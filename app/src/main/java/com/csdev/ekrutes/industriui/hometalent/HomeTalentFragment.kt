@@ -55,6 +55,14 @@ class HomeTalentFragment : BaseFragment() {
             }
         })
 
+        viewModel.totalNotif.observe(this, Observer {
+            if (it.jumlahNotif > 0){
+                civ_badge1.visibility = View.VISIBLE
+            }else{
+                civ_badge1.visibility = View.GONE
+            }
+        })
+
         viewModel.homeData.observe(this, Observer {
             if (it != null) {
                 Glide.with(this)
@@ -114,6 +122,7 @@ class HomeTalentFragment : BaseFragment() {
 
     private fun initData() {
         viewModel.getHomeTalent()
+        viewModel.getTotalNotif()
     }
 
     private fun initClick() {
@@ -137,6 +146,7 @@ class HomeTalentFragment : BaseFragment() {
 
         iv_more_menu.setOnClickListener {
             (activity as MainIndustriActivity).initMenuTalent()
+            (activity as MainIndustriActivity).getTotalNotif()
         }
 
     }
