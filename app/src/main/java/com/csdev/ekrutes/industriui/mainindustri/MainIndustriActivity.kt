@@ -209,7 +209,7 @@ class MainIndustriActivity : BaseActivity() {
         }
 
         cl_keluar.setOnClickListener {
-            logout(this)
+            logout(this, true)
         }
     }
 

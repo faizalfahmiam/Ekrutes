@@ -354,10 +354,10 @@ class EkrutesRepository constructor(
         idSesi: String
     ): Observable<ApiDataResponse<DetailTes>> = remote.postDetailTest(token, idSesi)
 
-    override fun getUndanganTest(token: String): Observable<ApiPaginationResponse<UndanganTes>> =
+    override fun getUndanganTest(token: String): Observable<ApiDataResponse<ResultUndanganTes>> =
         remote.getUndanganTest(token)
 
-    override fun getHistoryTest(token: String): Observable<ApiPaginationResponse<HistoryTes>> =
+    override fun getHistoryTest(token: String): Observable<ApiDataResponse<ResultHistoryTes>> =
         remote.getHistoryTest(token)
 
     override fun postCaptureTest(

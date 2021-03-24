@@ -60,7 +60,7 @@ class TestTalentViewModel (private val repository: EkrutesRepository) : BaseView
             io = {
                 if (it.status) {
                     _networkStateHistory.postValue(NetworkState.SUCCESS)
-                    if (it.data.result?.isNotEmpty() as Boolean) {
+                    if (it.data?.result?.isNotEmpty() as Boolean) {
                         _listHistory.postValue(it.data.result)
                     }else{
                         _networkStateHistory.postValue(NetworkState.FAILED)

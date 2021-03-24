@@ -48,6 +48,14 @@ data class KategoriTes(
     val jumlahSoal : String
 )
 
+data class ResultUndanganTes (
+    @SerializedName("result")
+    var result: List<UndanganTes>? = null,
+
+    @SerializedName("pagination")
+    var pagination: Pagination? = null
+)
+
 data class UndanganTes(
     @SerializedName("id_sesi")
     val idSesi : String,
@@ -67,6 +75,14 @@ data class UndanganTes(
     val statusTes : String,
     @SerializedName("url")
     val url : String
+)
+
+data class ResultHistoryTes (
+    @SerializedName("result")
+    var result: List<HistoryTes>? = null,
+
+    @SerializedName("pagination")
+    var pagination: Pagination? = null
 )
 
 data class HistoryTes(

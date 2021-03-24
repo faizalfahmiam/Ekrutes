@@ -116,14 +116,22 @@ object Helper {
         }
     }
 
-    fun logout(context: Context) {
+    fun logout(context: Context, isLogout: Boolean) {
         UserSession.clearSession()
 
-        Toast.makeText(
-            context,
-            "Sesi anda telah habis, silahkan login kembali",
-            Toast.LENGTH_SHORT
-        ).show()
+        if (isLogout){
+            Toast.makeText(
+                context,
+                "Berhasil logout, silahkan login kembali",
+                Toast.LENGTH_SHORT
+            ).show()
+        }else {
+            Toast.makeText(
+                context,
+                "Sesi anda telah habis, silahkan login kembali",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
 
         val intent = Intent(context, OnBoardingActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

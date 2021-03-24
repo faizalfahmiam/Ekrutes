@@ -32,7 +32,7 @@ fun <T> CompositeDisposable.route(
                     val code = httpException.code()
 
                     if (code == 401){
-                        App.context?.let { it1 -> logout(it1) }
+                        App.context?.let { it1 -> logout(it1, false) }
                     }
 
                     error?.invoke(it, code, httpException)

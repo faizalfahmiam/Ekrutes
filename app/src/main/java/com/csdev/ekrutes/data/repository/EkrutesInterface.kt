@@ -175,9 +175,9 @@ interface EkrutesInterface {
         idSesi: String
     ): Observable<ApiDataResponse<DetailTes>>
 
-    fun getUndanganTest(token: String): Observable<ApiPaginationResponse<UndanganTes>>
+    fun getUndanganTest(token: String): Observable<ApiDataResponse<ResultUndanganTes>>
 
-    fun getHistoryTest(token: String): Observable<ApiPaginationResponse<HistoryTes>>
+    fun getHistoryTest(token: String): Observable<ApiDataResponse<ResultHistoryTes>>
 
     fun postCaptureTest(token: String, idSesi: RequestBody, file_capture: MultipartBody.Part): Observable<ApiResponseArray>
 

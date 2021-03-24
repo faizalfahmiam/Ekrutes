@@ -418,12 +418,12 @@ interface RemoteInterface {
     @GET(RemoteEndPoint.ENDPOINT_UNDANGAN_TEST)
     fun getUndanganTest(
         @Header("Authorization") token: String
-    ): Observable<ApiPaginationResponse<UndanganTes>>
+    ): Observable<ApiDataResponse<ResultUndanganTes>>
 
     @GET(RemoteEndPoint.ENDPOINT_HISTORY_TEST)
     fun getHistoryTest(
         @Header("Authorization") token: String
-    ): Observable<ApiPaginationResponse<HistoryTes>>
+    ): Observable<ApiDataResponse<ResultHistoryTes>>
 
     @Multipart
     @POST(RemoteEndPoint.ENDPOINT_CAPTURE_TEST)
