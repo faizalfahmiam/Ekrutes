@@ -50,8 +50,10 @@ class HomeTalentFragment : BaseFragment() {
     private fun initViewModel() {
 
         viewModel.isExpired.observe(this, Observer {
-            if (it){
-                logout(activity as Activity)
+            if (it != null) {
+                if (it) {
+                    logout(activity as Activity)
+                }
             }
         })
 
