@@ -1,93 +1,0 @@
-
-�#
-9
-android*http://schemas.android.com/apk/res/androidLinearLayout"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"R
-*http://schemas.android.com/apk/res/androidorientationvertical"(ā�2:0*
-
-    #*^
-Vinclude"Klayout@layout/month_view_header"2"
- 䀴�layout/month_view_header*
-
-    2*�
-�RelativeLayout"e
-*http://schemas.android.com/apk/res/androidid@+id/picker_view"	(Ё�2
-����id/picker_view"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"	(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"	(�2:0���������*
-
-
-        -*�
-�ListView"_
-*http://schemas.android.com/apk/res/androidid@+id/listview"(Ё�2
-����id/listview"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������*
-
-
-        3*�
-�,com.whiteelephant.monthpicker.YearPickerView"_
-*http://schemas.android.com/apk/res/androidid@+id/yearView"(Ё�2
-׆��id/yearView"S
-*http://schemas.android.com/apk/res/androidlayout_height265dp"(���2:h��"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"M
-*http://schemas.android.com/apk/res/android
-visibilitygone"(܁�2:0*
-    (	*
-
-    *�
-�RelativeLayout"k
-*http://schemas.android.com/apk/res/androidid@+id/action_btn_lay"(Ё�2
-����id/action_btn_lay"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"Q
-*http://schemas.android.com/apk/res/androidpaddingBottom10dp"(ف�2:h�"P
-*http://schemas.android.com/apk/res/androidpaddingRight20dp"(؁�2:h�(*
-
-
-        $*�	
-�TextView"�
-*http://schemas.android.com/apk/res/android
-foreground&?android:attr/selectableItemBackground""(���20
-.���%android:attr/selectableItemBackground"a
-*http://schemas.android.com/apk/res/androidid@+id/ok_action""(Ё�2
-����id/ok_action"Z
-*http://schemas.android.com/apk/res/androidlayout_alignParentRighttrue""(���2:@"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content""(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthwrap_content""(�2:0���������"P
-*http://schemas.android.com/apk/res/androidpaddingBottom8dp""(ف�2:h�"O
-*http://schemas.android.com/apk/res/androidpaddingLeft24dp""(ց�2:h�0"P
-*http://schemas.android.com/apk/res/androidpaddingRight24dp""(؁�2:h�0"M
-*http://schemas.android.com/apk/res/android
-paddingTop8dp""(ׁ�2:h�"k
-*http://schemas.android.com/apk/res/androidtext@android:string/ok""(ς�2
-���android:string/ok"N
-*http://schemas.android.com/apk/res/androidtextAllCapstrue""(���2:@"L
-*http://schemas.android.com/apk/res/android	textStylebold""(���2:8"*
-
-
-        .I*�	
-�	TextView"�
-*http://schemas.android.com/apk/res/android
-foreground&?android:attr/selectableItemBackground"0(���20
-.���%android:attr/selectableItemBackground"i
-*http://schemas.android.com/apk/res/androidid@+id/cancel_action"0(Ё�2
-����id/cancel_action"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"0(���2:0���������"n
-*http://schemas.android.com/apk/res/androidlayout_toLeftOf@+id/ok_action"0(���2
-����id/ok_action"`
-*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"0(�2:0���������"P
-*http://schemas.android.com/apk/res/androidpaddingBottom8dp"0(ف�2:h�"O
-*http://schemas.android.com/apk/res/androidpaddingLeft24dp"0(ց�2:h�0"P
-*http://schemas.android.com/apk/res/androidpaddingRight24dp"0(؁�2:h�0"M
-*http://schemas.android.com/apk/res/android
-paddingTop8dp"0(ׁ�2:h�"s
-*http://schemas.android.com/apk/res/androidtext@android:string/cancel"0(ς�2
-���android:string/cancel"N
-*http://schemas.android.com/apk/res/androidtextAllCapstrue"0(���2:@"L
-*http://schemas.android.com/apk/res/android	textStylebold"0(���2:80*
-    <I*
-
-
-=

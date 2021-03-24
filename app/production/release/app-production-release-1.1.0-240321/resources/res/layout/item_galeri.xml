@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="wrap_content" android:layout_height="wrap_content">
-    <ImageView android:id="@+id/splash_imageview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/img_onboard_company" android:scaleType="centerCrop"/>
-    <TextView android:textColor="#ffffffff" android:layout_gravity="center_horizontal" android:id="@+id/tv_des" android:background="#aa000000" android:padding="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:text="SomeText"/>
-</RelativeLayout>

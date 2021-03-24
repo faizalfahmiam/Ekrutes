@@ -1,76 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/android
-layer-list*
-
-    G*�
-�item*	
-        
-*�
-�shape*
-            *\
-Tcorners"I
-*http://schemas.android.com/apk/res/androidradius6dp"(���2:h�*
-            ,*�
-ysolid"p
-*http://schemas.android.com/apk/res/androidcolor@android:color/white"(���2
-���android:color/white*	
-        :*
-    *
-    	*�
-�item*	
-        
-
-*�
-�shape*
-            *�
-xsolid"o
-*http://schemas.android.com/apk/res/androidcolor@color/colorPrimary"(���2
-����color/colorPrimary*
-            9*]
-Ucorners"J
-*http://schemas.android.com/apk/res/androidradius10dp"(���2:h�*	
-        -*
-    
-*
-    *�
-�item"H
-*http://schemas.android.com/apk/res/androidleft47dp"(���2:h�^*	
-        *	
-        ?*	
-        *�
-�shape*
-            *�
-�solid"y
-*http://schemas.android.com/apk/res/androidcolor@color/colorSoftlessGrey"(���2!
-À��color/colorSoftlessGrey*
-            >*�
-�corners"R
-*http://schemas.android.com/apk/res/androidbottomLeftRadius0dp"(���2:h"T
-*http://schemas.android.com/apk/res/androidbottomRightRadius6dp"(���2:h�"I
-*http://schemas.android.com/apk/res/androidradius6dp"(���2:h�"O
-*http://schemas.android.com/apk/res/androidtopLeftRadius0dp"(���2:h"Q
-*http://schemas.android.com/apk/res/androidtopRightRadius6dp"(���2:h�*	
-        0*
-    *
-    *�
-�item*	
-        
-*�
-�shape*
-            *\
-Tcorners"I
-*http://schemas.android.com/apk/res/androidradius6dp"(���2:h�*
-            ,*�
-�solid"|
-*http://schemas.android.com/apk/res/androidcolor@android:color/transparent" (���2"
- ���android:color/transparent *
-             @*�
-�stroke"|
-*http://schemas.android.com/apk/res/androidcolor@android:color/transparent"!(���2"
- ���android:color/transparent"H
-*http://schemas.android.com/apk/res/androidwidth1dp"!(ق�2:h�!*	
-        #=*
-    $*	
-%

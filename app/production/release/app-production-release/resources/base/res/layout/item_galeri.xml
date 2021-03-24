@@ -1,35 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/androidRelativeLayout"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"(�2:0���������*
-
-    )*�
-�	ImageView"o
-*http://schemas.android.com/apk/res/androidid@+id/splash_imageview"(Ё�2
-愨�id/splash_imageview"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"(�2:0���������"R
-*http://schemas.android.com/apk/res/android	scaleType
-centerCrop"(���2:0"�
-*http://schemas.android.com/apk/res/androidsrc@drawable/img_onboard_company"(���2&
-$����drawable/img_onboard_company*
-
-    )*�
-�TextView"V
-*http://schemas.android.com/apk/res/android
-background	#AA000000"(ԁ�2:H����
-"[
-*http://schemas.android.com/apk/res/androidid@+id/tv_des"(Ё�2
-����	id/tv_des"^
-*http://schemas.android.com/apk/res/androidlayout_gravitycenter_horizontal"(���2:8"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"X
-*http://schemas.android.com/apk/res/androidlayout_marginBottom20dip"(���2:h�("`
-*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"(�2:0���������"L
-*http://schemas.android.com/apk/res/androidpadding12dip"(Ձ�2:h�"A
-*http://schemas.android.com/apk/res/androidtextSomeText(ς�"U
-*http://schemas.android.com/apk/res/android	textColor	#ffffffff"(���2:H����*
-
-
-(

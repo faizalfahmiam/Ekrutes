@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <array name="label_image_picker_items">
-        <item>Gallery</item>
-        <item>Camera</item>
-    </array>
-</resources>

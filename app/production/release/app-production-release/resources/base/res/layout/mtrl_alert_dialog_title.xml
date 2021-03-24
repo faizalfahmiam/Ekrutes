@@ -1,41 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/androidLinearLayout"_
-*http://schemas.android.com/apk/res/androidid@+id/topPanel"(Ё�2
-����id/topPanel"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"R
-*http://schemas.android.com/apk/res/androidorientationvertical"(ā�2:0*
-
-  #*
-
-  C*�
-�LinearLayout"jstyle(?attr/materialAlertDialogTitlePanelStyle"23
-1؄��'attr/materialAlertDialogTitlePanelStyle"k
-*http://schemas.android.com/apk/res/androidid@+id/title_template"(Ё�2
-����id/title_template*
-
-    7*�
-�	ImageView"hstyle'?attr/materialAlertDialogTitleIconStyle"22
-0ׄ��&attr/materialAlertDialogTitleIconStyle"e
-*http://schemas.android.com/apk/res/androidid@android:id/icon"(Ё�2
-���android:id/icon*
-
-    "9*�
-�%androidx.appcompat.widget.DialogTitle"hstyle'?attr/materialAlertDialogTitleTextStyle"$22
-0ل��&attr/materialAlertDialogTitleTextStyle"c
-*http://schemas.android.com/apk/res/androidid@+id/alertTitle"$(Ё�2
-̀��id/alertTitle$*
-  &9*
-
-  '*�
-�android.widget.Space"w
-*http://schemas.android.com/apk/res/androidid@+id/titleDividerNoCustom")(Ё�2!
-����id/titleDividerNoCustom"�
-*http://schemas.android.com/apk/res/androidlayout_height(@dimen/abc_dialog_title_divider_material")(���21
-/����'dimen/abc_dialog_title_divider_material"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent")(�2:0���������"M
-*http://schemas.android.com/apk/res/android
-visibilitygone")(܁�2:0)*	
--!

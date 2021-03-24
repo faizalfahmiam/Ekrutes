@@ -1,30 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/androidFrameLayout"�
-*http://schemas.android.com/apk/res/androidlayout_height%?attr/dropdownListPreferredItemHeight"(���20
-.����$attr/dropdownListPreferredItemHeight"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"O
-*http://schemas.android.com/apk/res/androidminWidth196dip"(���2:h��"P
-*http://schemas.android.com/apk/res/androidpaddingLeft16dip"(ց�2:h� "Q
-*http://schemas.android.com/apk/res/androidpaddingRight16dip"(؁�2:h� *
-
-    **�
-�TextView"O
-*http://schemas.android.com/apk/res/android	ellipsizemarquee"(���2:0"T
-*http://schemas.android.com/apk/res/android
-fadingEdge
-horizontal"(߁�2:8� "g
-*http://schemas.android.com/apk/res/androidid@android:id/title"(Ё�2
-���android:id/title"\
-*http://schemas.android.com/apk/res/androidlayout_gravitycenter_vertical"(���2:8"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"M
-*http://schemas.android.com/apk/res/android
-singleLinetrue"(݂�2:@"U
-*http://schemas.android.com/apk/res/androidtextAlignment	viewStart"(���2:0"�
-*http://schemas.android.com/apk/res/androidtextAppearance#?attr/textAppearancePopupMenuHeader"(���2.
-,膐�"attr/textAppearancePopupMenuHeader*
-
-
-#0

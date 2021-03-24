@@ -1,36 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/androidanimated-selector*
-    *�
-�item"�
-*http://schemas.android.com/apk/res/androiddrawable@drawable/btn_radio_on_mtrl"(���2$
-"����drawable/btn_radio_on_mtrl"S
-*http://schemas.android.com/apk/res/androidid@+id/on"(Ё�2
-����id/on"P
-*http://schemas.android.com/apk/res/androidstate_checkedtrue"(���2:@*
-    =*�
-�item"�
-*http://schemas.android.com/apk/res/androiddrawable@drawable/btn_radio_off_mtrl"(���2%
-#����drawable/btn_radio_off_mtrl"U
-*http://schemas.android.com/apk/res/androidid@+id/off"(Ё�2
-����id/off*
-    >*�
-�
-transition"�
-*http://schemas.android.com/apk/res/androiddrawable,@drawable/btn_radio_on_to_off_mtrl_animation"(���25
-3����+drawable/btn_radio_on_to_off_mtrl_animation"W
-*http://schemas.android.com/apk/res/androidfromId@+id/on"(ʈ�2
-����id/on"W
-*http://schemas.android.com/apk/res/androidtoId@+id/off"(Ɉ�2
-����id/off*
-     N*�
-�
-transition"�
-*http://schemas.android.com/apk/res/androiddrawable,@drawable/btn_radio_off_to_on_mtrl_animation"!(���25
-3����+drawable/btn_radio_off_to_on_mtrl_animation"Y
-*http://schemas.android.com/apk/res/androidfromId@+id/off"!(ʈ�2
-����id/off"U
-*http://schemas.android.com/apk/res/androidtoId@+id/on"!(Ɉ�2
-����id/on!*	
-$N

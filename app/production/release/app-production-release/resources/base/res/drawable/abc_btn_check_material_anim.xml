@@ -1,39 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/androidanimated-selector*
-    *�
-�item"�
-*http://schemas.android.com/apk/res/androiddrawable#@drawable/btn_checkbox_checked_mtrl"(���2,
-*����"drawable/btn_checkbox_checked_mtrl"]
-*http://schemas.android.com/apk/res/androidid@+id/checked"(Ё�2
-����
-id/checked"P
-*http://schemas.android.com/apk/res/androidstate_checkedtrue"(���2:@*
-    E*�
-�item"�
-*http://schemas.android.com/apk/res/androiddrawable%@drawable/btn_checkbox_unchecked_mtrl"(���2.
-,����$drawable/btn_checkbox_unchecked_mtrl"a
-*http://schemas.android.com/apk/res/androidid@+id/unchecked"(Ё�2
-����id/unchecked*
-    G*�
-�
-transition"�
-*http://schemas.android.com/apk/res/androiddrawable:@drawable/btn_checkbox_unchecked_to_checked_mtrl_animation"(���2C
-A����9drawable/btn_checkbox_unchecked_to_checked_mtrl_animation"e
-*http://schemas.android.com/apk/res/androidfromId@+id/unchecked"(ʈ�2
-����id/unchecked"_
-*http://schemas.android.com/apk/res/androidtoId@+id/checked"(Ɉ�2
-����
-id/checked*
-     \*�
-�
-transition"�
-*http://schemas.android.com/apk/res/androiddrawable:@drawable/btn_checkbox_checked_to_unchecked_mtrl_animation"!(���2C
-A����9drawable/btn_checkbox_checked_to_unchecked_mtrl_animation"a
-*http://schemas.android.com/apk/res/androidfromId@+id/checked"!(ʈ�2
-����
-id/checked"c
-*http://schemas.android.com/apk/res/androidtoId@+id/unchecked"!(Ɉ�2
-����id/unchecked!*	
-$\

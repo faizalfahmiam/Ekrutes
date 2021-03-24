@@ -1,19 +1,0 @@
-
-�	
-9
-android*http://schemas.android.com/apk/res/android/androidx.appcompat.view.menu.ActionMenuItemView"Hstyle?attr/actionButtonStyle"2"
- ����attr/actionButtonStyle"L
-*http://schemas.android.com/apk/res/android	focusabletrue"(ځ�2:@"L
-*http://schemas.android.com/apk/res/androidgravitycenter"(���2:8"S
-*http://schemas.android.com/apk/res/androidlayout_gravitycenter"(���2:8"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"(�2:0���������"Q
-*http://schemas.android.com/apk/res/androidpaddingBottom4dip"(ف�2:h�"O
-*http://schemas.android.com/apk/res/androidpaddingLeft8dip"(ց�2:h�"P
-*http://schemas.android.com/apk/res/androidpaddingRight8dip"(؁�2:h�"N
-*http://schemas.android.com/apk/res/android
-paddingTop4dip"(ׁ�2:h�"�
-*http://schemas.android.com/apk/res/androidtextAppearance?attr/actionMenuTextAppearance"(���2)
-'����attr/actionMenuTextAppearance"�
-*http://schemas.android.com/apk/res/android	textColor?attr/actionMenuTextColor"(���2$
-"����attr/actionMenuTextColor

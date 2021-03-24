@@ -1,72 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/androidRelativeLayout"a
-*http://schemas.android.com/apk/res/androidlayout_heightmatch_parent"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"M
-*http://schemas.android.com/apk/res/android
-visibilitygone"(܁�2:0*
-
-    +*�
-�TextView"Vstyle@style/ucrop_TextViewWidgetText"
-2(
-&���style/ucrop_TextViewWidgetText"o
-*http://schemas.android.com/apk/res/androidid@+id/text_view_rotate"
-(Ё�2
-����id/text_view_rotate">
-*http://schemas.android.com/apk/res/androidtext100°(ς�
-*
-
-    *�
-�:com.yalantis.ucrop.view.widget.HorizontalProgressWheelView"u
-*http://schemas.android.com/apk/res/androidid@+id/rotate_scroll_wheel"(Ё�2 
-����id/rotate_scroll_wheel"y
-*http://schemas.android.com/apk/res/androidlayout_below@+id/text_view_rotate"(���2
-����id/text_view_rotate"a
-*http://schemas.android.com/apk/res/androidlayout_heightmatch_parent"(���2:0���������"�
-*http://schemas.android.com/apk/res/androidlayout_toEndOf@+id/wrapper_reset_rotate"(���2!
-ц��id/wrapper_reset_rotate"�
-*http://schemas.android.com/apk/res/androidlayout_toLeftOf@+id/wrapper_rotate_by_angle"(���2$
-"҆��id/wrapper_rotate_by_angle"�
-*http://schemas.android.com/apk/res/androidlayout_toRightOf@+id/wrapper_reset_rotate"(���2!
-ц��id/wrapper_reset_rotate"�
-*http://schemas.android.com/apk/res/androidlayout_toStartOf@+id/wrapper_rotate_by_angle"(���2$
-"҆��id/wrapper_rotate_by_angle"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������*
-
-    A*�
-�FrameLayout"Xstyle @style/ucrop_WrapperRotateButton"2)
-'����style/ucrop_WrapperRotateButton"w
-*http://schemas.android.com/apk/res/androidid@+id/wrapper_reset_rotate"(Ё�2!
-ц��id/wrapper_reset_rotate"X
-*http://schemas.android.com/apk/res/androidlayout_centerVerticaltrue"(���2:@*
-
-
-        -*�
-�	ImageView"Xstyle @style/ucrop_ImageViewWidgetIcon"2)
-'���style/ucrop_ImageViewWidgetIcon"w
-*http://schemas.android.com/apk/res/androidsrc@drawable/ucrop_ic_reset"(���2!
-����drawable/ucrop_ic_reset*
-
-     4*
-
-    "*�
-�FrameLayout"Xstyle @style/ucrop_WrapperRotateButton"$2)
-'����style/ucrop_WrapperRotateButton"}
-*http://schemas.android.com/apk/res/androidid@+id/wrapper_rotate_by_angle"$(Ё�2$
-"҆��id/wrapper_rotate_by_angle"X
-*http://schemas.android.com/apk/res/androidlayout_alignParentEndtrue"$(���2:@"Z
-*http://schemas.android.com/apk/res/androidlayout_alignParentRighttrue"$(���2:@"X
-*http://schemas.android.com/apk/res/androidlayout_centerVerticaltrue"$(���2:@*
-
-
-        )-*�
-�	ImageView"Xstyle @style/ucrop_ImageViewWidgetIcon"+2)
-'���style/ucrop_ImageViewWidgetIcon"w
-*http://schemas.android.com/apk/res/androidsrc@drawable/ucrop_ic_angle"+(���2!
-����drawable/ucrop_ic_angle+*
-
-    -4$*
-
-
-/

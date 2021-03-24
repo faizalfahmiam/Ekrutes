@@ -1,15 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/android
-2
-app'http://schemas.android.com/apk/res-auto%com.google.android.material.chip.Chip"pstyle,@style/Widget.MaterialComponents.Chip.Action"25
-3����+style/Widget.MaterialComponents.Chip.Action"P
-'http://schemas.android.com/apk/res-autochipCornerRadius0dp"(����2:h"K
-*http://schemas.android.com/apk/res/android	ellipsizeend"(���2:0"o
-*http://schemas.android.com/apk/res/androidid@+id/zero_corner_chip"(Ё�2
-؆��id/zero_corner_chip"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"(�2:0���������"j
-*http://schemas.android.com/apk/res/androidtext@string/chip_text"(ς�2
-����string/chip_text

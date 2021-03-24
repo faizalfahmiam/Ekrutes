@@ -1,23 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/androidshape*
-    B*�
-�solid"�
-*http://schemas.android.com/apk/res/androidcolor@color/colorBackgroundSukses"(���2%
-#����color/colorBackgroundSukses*
-    9*�
-�stroke"u
-*http://schemas.android.com/apk/res/androidcolor@color/colorLineSukses"(���2
-����color/colorLineSukses"H
-*http://schemas.android.com/apk/res/androidwidth1dp"(ق�2:h�*
-    I*]
-Ucorners"J
-*http://schemas.android.com/apk/res/androidradius10dp"(���2:h�*
-    $*�
-�padding"H
-*http://schemas.android.com/apk/res/androidbottom0dp"(���2:h"H
-*http://schemas.android.com/apk/res/androidleft10dp"(���2:h�"I
-*http://schemas.android.com/apk/res/androidright10dp"(���2:h�"E
-*http://schemas.android.com/apk/res/androidtop0dp"(���2:h*	
-_

@@ -1,49 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/android
-2
-app'http://schemas.android.com/apk/res-autoRelativeLayout"�
-'http://schemas.android.com/apk/res-autolayout_behavior&@string/appbar_scrolling_view_behavior"(����2/
--����%string/appbar_scrolling_view_behavior"a
-*http://schemas.android.com/apk/res/androidlayout_heightmatch_parent"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������*
-
-    A*�
-�WebView"c
-*http://schemas.android.com/apk/res/androidid@+id/wv_privacy"	(Ё�2
-Ԇ��id/wv_privacy"a
-*http://schemas.android.com/apk/res/androidlayout_heightmatch_parent"	(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"	(�2:0���������"i
-*http://schemas.android.com/apk/res/android	minHeight@dimen/_300sdp"	(���2
-����dimen/_300sdp	*
-    ,*�
-�LinearLayout"K
-*http://schemas.android.com/apk/res/androidgravityright"(���2:8"[
-*http://schemas.android.com/apk/res/androidlayout_alignParentBottomtrue"(���2:@"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"k
-*http://schemas.android.com/apk/res/androidlayout_margin@dimen/_20sdp"(���2
-����dimen/_20sdp"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"R
-*http://schemas.android.com/apk/res/androidorientationvertical"(ā�2:0*	
-        '*�
-�TextView"8style@style/textwhite"2
-���style/textwhite"|
-*http://schemas.android.com/apk/res/android
-background@drawable/bg_rounded_bt"(ԁ�2 
-䀠�drawable/bg_rounded_bt"L
-*http://schemas.android.com/apk/res/androidgravitycenter"(���2:8"Y
-*http://schemas.android.com/apk/res/androidid
-@+id/tv_ok"(Ё�2
-����id/tv_ok"k
-*http://schemas.android.com/apk/res/androidlayout_height@dimen/_40sdp"(���2
-����dimen/_40sdp"q
-*http://schemas.android.com/apk/res/androidlayout_marginBottom@dimen/_20sdp"(���2
-����dimen/_20sdp"l
-*http://schemas.android.com/apk/res/androidlayout_width@dimen/_100sdp"(�2
-����dimen/_100sdp";
-*http://schemas.android.com/apk/res/androidtextOK(ς�"L
-*http://schemas.android.com/apk/res/androidtextSize16sp"(���2:h� *
-
-    *	
- 

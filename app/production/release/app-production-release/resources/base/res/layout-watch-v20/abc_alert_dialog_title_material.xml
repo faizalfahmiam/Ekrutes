@@ -1,57 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/androidLinearLayout"[
-*http://schemas.android.com/apk/res/androidgravitytop|center_horizontal"(���2:81"_
-*http://schemas.android.com/apk/res/androidid@+id/topPanel"(Ё�2
-����id/topPanel"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"R
-*http://schemas.android.com/apk/res/androidorientationvertical"(ā�2:0*
-
-    -*
-
-    E*�
-�LinearLayout"W
-*http://schemas.android.com/apk/res/androidgravitycenter_horizontal"(���2:8"k
-*http://schemas.android.com/apk/res/androidid@+id/title_template"(Ё�2
-����id/title_template"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"T
-*http://schemas.android.com/apk/res/androidlayout_marginTop24dp"(���2:h�0"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"R
-*http://schemas.android.com/apk/res/androidorientationvertical"(ā�2:0*
-
-
-        !'*�
-�	ImageView"S
-*http://schemas.android.com/apk/res/androidadjustViewBoundstrue"#(���2:@"e
-*http://schemas.android.com/apk/res/androidid@android:id/icon"#(Ё�2
-���android:id/icon"^
-*http://schemas.android.com/apk/res/androidlayout_gravitycenter_horizontal"#(���2:8"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"#(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"#(�2:0���������"M
-*http://schemas.android.com/apk/res/android	maxHeight24dp"#(���2:h�0"L
-*http://schemas.android.com/apk/res/androidmaxWidth24dp"#(���2:h�0#*
-
-
-        *3*�
-�%androidx.appcompat.widget.DialogTitle"Ustyle?android:attr/windowTitleStyle",2(
-&ۀ�android:attr/windowTitleStyle"L
-*http://schemas.android.com/apk/res/androidgravitycenter",(���2:8"c
-*http://schemas.android.com/apk/res/androidid@+id/alertTitle",(Ё�2
-̀��id/alertTitle"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content",(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent",(�2:0���������,*
-
-    1'*
-
-    3*�
-�android.widget.Space"w
-*http://schemas.android.com/apk/res/androidid@+id/titleDividerNoCustom"5(Ё�2!
-����id/titleDividerNoCustom"�
-*http://schemas.android.com/apk/res/androidlayout_height(@dimen/abc_dialog_title_divider_material"5(���21
-/����'dimen/abc_dialog_title_divider_material"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"5(�2:0���������"M
-*http://schemas.android.com/apk/res/android
-visibilitygone"5(܁�2:05*	
-9#

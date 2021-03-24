@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/cv_banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_marginBottom="4dp" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" app:cardCornerRadius="10dp" app:cardElevation="2dp">
-    <ImageView android:id="@+id/iv_banner" android:background="@color/colorPrimary" android:layout_width="match_parent" android:layout_height="96dp" android:scaleType="fitXY"/>
-</androidx.cardview.widget.CardView>

@@ -1,25 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/androidRelativeLayout"a
-*http://schemas.android.com/apk/res/androidlayout_heightmatch_parent"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������*
-
-    (*�
-�TextView"Vstyle@style/ucrop_TextViewWidgetText"	2(
-&���style/ucrop_TextViewWidgetText"m
-*http://schemas.android.com/apk/res/androidid@+id/text_view_scale"	(Ё�2
-����id/text_view_scale"=
-*http://schemas.android.com/apk/res/androidtext100%(ς�	*
-
-    *�
-�:com.yalantis.ucrop.view.widget.HorizontalProgressWheelView"s
-*http://schemas.android.com/apk/res/androidid@+id/scale_scroll_wheel"(Ё�2
-ń��id/scale_scroll_wheel"w
-*http://schemas.android.com/apk/res/androidlayout_below@+id/text_view_scale"(���2
-����id/text_view_scale"a
-*http://schemas.android.com/apk/res/androidlayout_heightmatch_parent"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������*
-
-
-5

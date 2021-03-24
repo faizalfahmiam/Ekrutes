@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/cl_history" android:layout_width="match_parent" android:layout_height="wrap_content">
-    <TextView android:id="@+id/tv_judul_tes" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="8dp" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/baijamJureeSmall"/>
-    <TextView android:textColor="@color/colorTextDisabled" android:id="@+id/tv_tanggal_dikerjakan" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginBottom="8dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="@+id/tv_judul_tes" app:layout_constraintStart_toStartOf="@+id/tv_judul_tes" app:layout_constraintTop_toBottomOf="@+id/tv_judul_tes" style="@style/baijamJureeExtraSmall"/>
-</androidx.constraintlayout.widget.ConstraintLayout>

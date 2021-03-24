@@ -1,43 +1,0 @@
-
-�
-9
-android*http://schemas.android.com/apk/res/android*com.google.android.material.chip.ChipGroup"c
-*http://schemas.android.com/apk/res/androidid@+id/chip_group"(Ё�2
-����id/chip_group"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"Q
-*http://schemas.android.com/apk/res/androidlayout_margin16dp"(���2:h� "`
-*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������*
-  !*�
-�%com.google.android.material.chip.Chip"pstyle,@style/Widget.MaterialComponents.Chip.Filter"25
-3����+style/Widget.MaterialComponents.Chip.Filter"K
-*http://schemas.android.com/apk/res/android	ellipsizeend"(���2:0"Y
-*http://schemas.android.com/apk/res/androidid
-@+id/chip1"(Ё�2
-����id/chip1"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"(�2:0���������"j
-*http://schemas.android.com/apk/res/androidtext@string/chip_text"(ς�2
-����string/chip_text*
-  &*�
-�%com.google.android.material.chip.Chip"pstyle,@style/Widget.MaterialComponents.Chip.Filter" 25
-3����+style/Widget.MaterialComponents.Chip.Filter"K
-*http://schemas.android.com/apk/res/android	ellipsizeend" (���2:0"Y
-*http://schemas.android.com/apk/res/androidid
-@+id/chip2" (Ё�2
-����id/chip2"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content" (���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthwrap_content" (�2:0���������"j
-*http://schemas.android.com/apk/res/androidtext@string/chip_text" (ς�2
-����string/chip_text *
-  &&*�
-�%com.google.android.material.chip.Chip"pstyle,@style/Widget.MaterialComponents.Chip.Filter"'25
-3����+style/Widget.MaterialComponents.Chip.Filter"K
-*http://schemas.android.com/apk/res/android	ellipsizeend"'(���2:0"Y
-*http://schemas.android.com/apk/res/androidid
-@+id/chip3"'(Ё�2
-����id/chip3"a
-*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"'(���2:0���������"`
-*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"'(�2:0���������"j
-*http://schemas.android.com/apk/res/androidtext@string/chip_text"'(ς�2
-����string/chip_text'*
-  -&
