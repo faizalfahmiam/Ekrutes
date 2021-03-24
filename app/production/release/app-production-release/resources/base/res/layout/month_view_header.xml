@@ -1,0 +1,64 @@
+
+�
+9
+android*http://schemas.android.com/apk/res/androidLinearLayout"L
+*http://schemas.android.com/apk/res/androidgravitycenter"(���2:8"[
+*http://schemas.android.com/apk/res/androidid@+id/header"(Ё�2
+݂��	id/header"a
+*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
+*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"R
+*http://schemas.android.com/apk/res/androidorientationvertical"(ā�2:0"N
+*http://schemas.android.com/apk/res/android
+paddingTop16dp"(ׁ�2:h� *
+
+
+    	*�
+�TextView"L
+*http://schemas.android.com/apk/res/androidgravitycenter"(���2:8"Y
+*http://schemas.android.com/apk/res/androidid
+@+id/title"(Ё�2
+����id/title"a
+*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
+*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"�
+*http://schemas.android.com/apk/res/android	textColor*@android:color/primary_text_dark_nodisable"(���22
+0���)android:color/primary_text_dark_nodisable"L
+*http://schemas.android.com/apk/res/androidtextSize16sp"(���2:h� "M
+*http://schemas.android.com/apk/res/android
+visibilitygone"(܁�2:0*
+
+    H*�
+�LinearLayout"L
+*http://schemas.android.com/apk/res/androidgravitycenter"(���2:8"a
+*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
+*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������*
+
+
+        !*�
+�TextView"Y
+*http://schemas.android.com/apk/res/androidid
+@+id/month"(Ё�2
+Ճ��id/month"a
+*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
+*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"(�2:0���������"Q
+*http://schemas.android.com/apk/res/androidpaddingBottom20dp"(ف�2:h�("O
+*http://schemas.android.com/apk/res/androidpaddingLeft30dp"(ց�2:h�<"P
+*http://schemas.android.com/apk/res/androidpaddingRight10dp"(؁�2:h�"�
+*http://schemas.android.com/apk/res/android	textColor*@android:color/primary_text_dark_nodisable"(���22
+0���)android:color/primary_text_dark_nodisable"L
+*http://schemas.android.com/apk/res/androidtextSize35sp"(���2:h�F*
+
+
+        #L*�
+�TextView"W
+*http://schemas.android.com/apk/res/androidid	@+id/year"%(Ё�2
+ֆ��id/year"a
+*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"%(���2:0���������"`
+*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"%(�2:0���������"Q
+*http://schemas.android.com/apk/res/androidpaddingBottom20dp"%(ف�2:h�("O
+*http://schemas.android.com/apk/res/androidpaddingLeft10dp"%(ց�2:h�"P
+*http://schemas.android.com/apk/res/androidpaddingRight30dp"%(؁�2:h�<"�
+*http://schemas.android.com/apk/res/android	textColor*@android:color/primary_text_dark_nodisable"%(���22
+0���)android:color/primary_text_dark_nodisable"L
+*http://schemas.android.com/apk/res/androidtextSize35sp"%(���2:h�F%*
+    .L*	
+/

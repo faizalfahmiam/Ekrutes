@@ -1,0 +1,292 @@
+package s0.b.c;
+
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import s0.b.g.a;
+import s0.b.h.a1;
+import s0.e.c;
+import s0.l.b.e;
+
+public class h extends e implements i {
+    public j t;
+
+    public h() {
+    }
+
+    public h(int i) {
+        super(i);
+    }
+
+    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        r().c(view, layoutParams);
+    }
+
+    public void attachBaseContext(Context context) {
+        super.attachBaseContext(r().d(context));
+    }
+
+    public void closeOptionsMenu() {
+        a s = s();
+        if (!getWindow().hasFeature(0)) {
+            return;
+        }
+        if (s == null || !s.a()) {
+            super.closeOptionsMenu();
+        }
+    }
+
+    @Override // s0.h.b.f
+    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        int keyCode = keyEvent.getKeyCode();
+        a s = s();
+        if (keyCode != 82 || s == null || !s.j(keyEvent)) {
+            return super.dispatchKeyEvent(keyEvent);
+        }
+        return true;
+    }
+
+    @Override // s0.b.c.i
+    public void f(a aVar) {
+    }
+
+    @Override // android.app.Activity
+    public <T extends View> T findViewById(int i) {
+        return (T) r().e(i);
+    }
+
+    public MenuInflater getMenuInflater() {
+        return r().g();
+    }
+
+    public Resources getResources() {
+        boolean z = a1.a;
+        return super.getResources();
+    }
+
+    @Override // s0.b.c.i
+    public void h(a aVar) {
+    }
+
+    public void invalidateOptionsMenu() {
+        r().j();
+    }
+
+    @Override // s0.b.c.i
+    public a j(a.AbstractC0203a aVar) {
+        return null;
+    }
+
+    @Override // s0.l.b.e
+    public void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        r().k(configuration);
+    }
+
+    public void onContentChanged() {
+    }
+
+    @Override // androidx.activity.ComponentActivity, s0.h.b.f, s0.l.b.e
+    public void onCreate(Bundle bundle) {
+        j r = r();
+        r.i();
+        r.l(bundle);
+        super.onCreate(bundle);
+    }
+
+    @Override // s0.l.b.e
+    public void onDestroy() {
+        super.onDestroy();
+        r().m();
+    }
+
+    public boolean onKeyDown(int i, KeyEvent keyEvent) {
+        Window window;
+        if (Build.VERSION.SDK_INT < 26 && !keyEvent.isCtrlPressed() && !KeyEvent.metaStateHasNoModifiers(keyEvent.getMetaState()) && keyEvent.getRepeatCount() == 0 && !KeyEvent.isModifierKey(keyEvent.getKeyCode()) && (window = getWindow()) != null && window.getDecorView() != null && window.getDecorView().dispatchKeyShortcutEvent(keyEvent)) {
+            return true;
+        }
+        return super.onKeyDown(i, keyEvent);
+    }
+
+    @Override // s0.l.b.e
+    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
+        if (super.onMenuItemSelected(i, menuItem)) {
+            return true;
+        }
+        a s = s();
+        if (menuItem.getItemId() != 16908332 || s == null || (s.d() & 4) == 0) {
+            return false;
+        }
+        return w();
+    }
+
+    public boolean onMenuOpened(int i, Menu menu) {
+        return super.onMenuOpened(i, menu);
+    }
+
+    @Override // s0.l.b.e
+    public void onPanelClosed(int i, Menu menu) {
+        super.onPanelClosed(i, menu);
+    }
+
+    public void onPostCreate(Bundle bundle) {
+        super.onPostCreate(bundle);
+        r().n(bundle);
+    }
+
+    @Override // s0.l.b.e
+    public void onPostResume() {
+        super.onPostResume();
+        r().o();
+    }
+
+    @Override // androidx.activity.ComponentActivity, s0.h.b.f, s0.l.b.e
+    public void onSaveInstanceState(Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        r().p(bundle);
+    }
+
+    @Override // s0.l.b.e
+    public void onStart() {
+        super.onStart();
+        r().q();
+    }
+
+    @Override // s0.l.b.e
+    public void onStop() {
+        super.onStop();
+        r().r();
+    }
+
+    public void onTitleChanged(CharSequence charSequence, int i) {
+        super.onTitleChanged(charSequence, i);
+        r().z(charSequence);
+    }
+
+    public void openOptionsMenu() {
+        a s = s();
+        if (!getWindow().hasFeature(0)) {
+            return;
+        }
+        if (s == null || !s.k()) {
+            super.openOptionsMenu();
+        }
+    }
+
+    @Override // s0.l.b.e
+    public void q() {
+        r().j();
+    }
+
+    public j r() {
+        if (this.t == null) {
+            c<WeakReference<j>> cVar = j.f;
+            this.t = new k(this, null, this, this);
+        }
+        return this.t;
+    }
+
+    public a s() {
+        return r().h();
+    }
+
+    @Override // android.app.Activity
+    public void setContentView(int i) {
+        r().u(i);
+    }
+
+    @Override // android.app.Activity
+    public void setContentView(View view) {
+        r().v(view);
+    }
+
+    public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        r().w(view, layoutParams);
+    }
+
+    @Override // android.view.ContextThemeWrapper, android.app.Activity
+    public void setTheme(int i) {
+        super.setTheme(i);
+        r().y(i);
+    }
+
+    public Intent t() {
+        return s0.h.b.c.z(this);
+    }
+
+    public void u() {
+    }
+
+    public void v() {
+    }
+
+    public boolean w() {
+        Intent z = s0.h.b.c.z(this);
+        if (z == null) {
+            return false;
+        }
+        if (shouldUpRecreateTask(z)) {
+            ArrayList arrayList = new ArrayList();
+            Intent t2 = t();
+            if (t2 == null) {
+                t2 = s0.h.b.c.z(this);
+            }
+            if (t2 != null) {
+                ComponentName component = t2.getComponent();
+                if (component == null) {
+                    component = t2.resolveActivity(getPackageManager());
+                }
+                int size = arrayList.size();
+                while (true) {
+                    try {
+                        Intent A = s0.h.b.c.A(this, component);
+                        if (A == null) {
+                            break;
+                        }
+                        arrayList.add(size, A);
+                        component = A.getComponent();
+                    } catch (PackageManager.NameNotFoundException e) {
+                        Log.e("TaskStackBuilder", "Bad ComponentName while traversing activity parent metadata");
+                        throw new IllegalArgumentException(e);
+                    }
+                }
+                arrayList.add(t2);
+            }
+            v();
+            if (!arrayList.isEmpty()) {
+                Intent[] intentArr = (Intent[]) arrayList.toArray(new Intent[arrayList.size()]);
+                intentArr[0] = new Intent(intentArr[0]).addFlags(268484608);
+                Object obj = s0.h.c.a.a;
+                startActivities(intentArr, null);
+                try {
+                    int i = s0.h.b.a.b;
+                    finishAffinity();
+                    return true;
+                } catch (IllegalStateException unused) {
+                    finish();
+                    return true;
+                }
+            } else {
+                throw new IllegalStateException("No intents added to TaskStackBuilder; cannot startActivities");
+            }
+        } else {
+            navigateUpTo(z);
+            return true;
+        }
+    }
+}

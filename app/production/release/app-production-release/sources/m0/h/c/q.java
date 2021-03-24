@@ -1,0 +1,15 @@
+package m0.h.c;
+
+import m0.h.c.a0.s;
+
+public final class q extends n {
+    public final s<String, n> a = new s<>();
+
+    public boolean equals(Object obj) {
+        return obj == this || ((obj instanceof q) && ((q) obj).a.equals(this.a));
+    }
+
+    public int hashCode() {
+        return this.a.hashCode();
+    }
+}

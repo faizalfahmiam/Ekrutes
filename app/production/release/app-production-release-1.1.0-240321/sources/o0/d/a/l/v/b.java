@@ -1,0 +1,119 @@
+package o0.d.a.l.v;
+
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.nio.ByteBuffer;
+import o0.d.a.e;
+import o0.d.a.l.o;
+import o0.d.a.l.t.d;
+import o0.d.a.l.v.n;
+
+public class b<Data> implements n<byte[], Data> {
+    public final AbstractC0051b<Data> a;
+
+    public static class a implements o<byte[], ByteBuffer> {
+
+        /* renamed from: o0.d.a.l.v.b$a$a  reason: collision with other inner class name */
+        public class C0050a implements AbstractC0051b<ByteBuffer> {
+            public C0050a(a aVar) {
+            }
+
+            @Override // o0.d.a.l.v.b.AbstractC0051b
+            public Class<ByteBuffer> a() {
+                return ByteBuffer.class;
+            }
+
+            /* Return type fixed from 'java.lang.Object' to match base method */
+            @Override // o0.d.a.l.v.b.AbstractC0051b
+            public ByteBuffer b(byte[] bArr) {
+                return ByteBuffer.wrap(bArr);
+            }
+        }
+
+        @Override // o0.d.a.l.v.o
+        public n<byte[], ByteBuffer> b(r rVar) {
+            return new b(new C0050a(this));
+        }
+    }
+
+    /* renamed from: o0.d.a.l.v.b$b  reason: collision with other inner class name */
+    public interface AbstractC0051b<Data> {
+        Class<Data> a();
+
+        Data b(byte[] bArr);
+    }
+
+    public static class c<Data> implements o0.d.a.l.t.d<Data> {
+        public final byte[] f;
+        public final AbstractC0051b<Data> g;
+
+        public c(byte[] bArr, AbstractC0051b<Data> bVar) {
+            this.f = bArr;
+            this.g = bVar;
+        }
+
+        @Override // o0.d.a.l.t.d
+        public Class<Data> a() {
+            return this.g.a();
+        }
+
+        @Override // o0.d.a.l.t.d
+        public void b() {
+        }
+
+        @Override // o0.d.a.l.t.d
+        public void cancel() {
+        }
+
+        @Override // o0.d.a.l.t.d
+        public o0.d.a.l.a e() {
+            return o0.d.a.l.a.LOCAL;
+        }
+
+        @Override // o0.d.a.l.t.d
+        public void f(e eVar, d.a<? super Data> aVar) {
+            aVar.d(this.g.b(this.f));
+        }
+    }
+
+    public static class d implements o<byte[], InputStream> {
+
+        public class a implements AbstractC0051b<InputStream> {
+            public a(d dVar) {
+            }
+
+            @Override // o0.d.a.l.v.b.AbstractC0051b
+            public Class<InputStream> a() {
+                return InputStream.class;
+            }
+
+            /* Return type fixed from 'java.lang.Object' to match base method */
+            @Override // o0.d.a.l.v.b.AbstractC0051b
+            public InputStream b(byte[] bArr) {
+                return new ByteArrayInputStream(bArr);
+            }
+        }
+
+        @Override // o0.d.a.l.v.o
+        public n<byte[], InputStream> b(r rVar) {
+            return new b(new a(this));
+        }
+    }
+
+    public b(AbstractC0051b<Data> bVar) {
+        this.a = bVar;
+    }
+
+    /* JADX DEBUG: Method arguments types fixed to match base method, original types: [java.lang.Object, int, int, o0.d.a.l.o] */
+    @Override // o0.d.a.l.v.n
+    public n.a a(byte[] bArr, int i, int i2, o oVar) {
+        byte[] bArr2 = bArr;
+        return new n.a(new o0.d.a.q.d(bArr2), new c(bArr2, this.a));
+    }
+
+    /* JADX DEBUG: Method arguments types fixed to match base method, original types: [java.lang.Object] */
+    @Override // o0.d.a.l.v.n
+    public /* bridge */ /* synthetic */ boolean b(byte[] bArr) {
+        return true;
+    }
+}

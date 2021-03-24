@@ -1,0 +1,41 @@
+
+�
+9
+android*http://schemas.android.com/apk/res/androidFrameLayout"c
+*http://schemas.android.com/apk/res/androidid@+id/icon_group"(Ё�2
+��id/icon_group"�
+*http://schemas.android.com/apk/res/androidlayout_height%@dimen/notification_large_icon_height"(���2.
+,Ĉ��$dimen/notification_large_icon_height"�
+*http://schemas.android.com/apk/res/androidlayout_width$@dimen/notification_large_icon_width"(�2-
++ň��#dimen/notification_large_icon_width*
+    *�
+�	ImageView"W
+*http://schemas.android.com/apk/res/androidid	@+id/icon"(Ё�2
+��id/icon"a
+*http://schemas.android.com/apk/res/androidlayout_heightmatch_parent"(���2:0���������"�
+*http://schemas.android.com/apk/res/androidlayout_marginBottom%@dimen/notification_big_circle_margin"(���2.
+,��$dimen/notification_big_circle_margin"�
+*http://schemas.android.com/apk/res/androidlayout_marginEnd%@dimen/notification_big_circle_margin"(���2.
+,��$dimen/notification_big_circle_margin"�
+*http://schemas.android.com/apk/res/androidlayout_marginStart%@dimen/notification_big_circle_margin"(���2.
+,��$dimen/notification_big_circle_margin"�
+*http://schemas.android.com/apk/res/androidlayout_marginTop%@dimen/notification_big_circle_margin"(���2.
+,��$dimen/notification_big_circle_margin"`
+*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"T
+*http://schemas.android.com/apk/res/android	scaleTypecenterInside"(���2:0*
+     *�
+�	ImageView"c
+*http://schemas.android.com/apk/res/androidid@+id/right_icon"!(Ё�2
+����id/right_icon"Z
+*http://schemas.android.com/apk/res/androidlayout_gravity
+end|bottom"!(���2:8Հ�"�
+*http://schemas.android.com/apk/res/androidlayout_height#@dimen/notification_right_icon_size"!(���2,
+*Ȉ��"dimen/notification_right_icon_size"V
+*http://schemas.android.com/apk/res/androidlayout_marginBottom8dp"!(���2:h�"S
+*http://schemas.android.com/apk/res/androidlayout_marginEnd8dp"!(���2:h�"�
+*http://schemas.android.com/apk/res/androidlayout_width#@dimen/notification_right_icon_size"!(�2,
+*Ȉ��"dimen/notification_right_icon_size"T
+*http://schemas.android.com/apk/res/android	scaleTypecenterInside"!(���2:0"M
+*http://schemas.android.com/apk/res/android
+visibilitygone"!(܁�2:0!*	
+)

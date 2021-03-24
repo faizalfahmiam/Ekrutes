@@ -89,14 +89,6 @@ class JobTalentFragment : BaseFragment() {
     }
 
     private fun initViewModel() {
-        viewModel.isExpired.observe(this, Observer {
-            if (it != null) {
-                if (it) {
-                    logout(activity as Activity)
-                }
-            }
-        })
-
         viewModel.eventData.observe(this, Observer {
             if (it != null) {
                 if (it.isNotEmpty()) {

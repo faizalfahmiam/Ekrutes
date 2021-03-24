@@ -1,0 +1,22 @@
+
+�
+
+9
+android*http://schemas.android.com/apk/res/android
+2
+app'http://schemas.android.com/apk/res-auto	ImageView"Zstyle ?attr/actionModeCloseButtonStyle"2+
+)����attr/actionModeCloseButtonStyle"�
+'http://schemas.android.com/apk/res-auto	srcCompat?attr/actionModeCloseDrawable"(����2(
+&����attr/actionModeCloseDrawable"L
+*http://schemas.android.com/apk/res/android	clickabletrue"(偄2:@"�
+*http://schemas.android.com/apk/res/androidcontentDescription@string/abc_action_mode_done"(�2%
+#����string/abc_action_mode_done"L
+*http://schemas.android.com/apk/res/android	focusabletrue"(ځ�2:@"
+*http://schemas.android.com/apk/res/androidid@+id/action_mode_close_button"(Ё�2%
+#ƀ��id/action_mode_close_button"a
+*http://schemas.android.com/apk/res/androidlayout_heightmatch_parent"(���2:0���������"U
+*http://schemas.android.com/apk/res/androidlayout_marginEnd16dip"(���2:h� "W
+*http://schemas.android.com/apk/res/androidlayout_marginRight16dip"(���2:h� "`
+*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"(�2:0���������"N
+*http://schemas.android.com/apk/res/androidpaddingLeft8dp"(ց�2:h�"O
+*http://schemas.android.com/apk/res/androidpaddingStart8dp"(���2:h�

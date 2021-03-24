@@ -1,0 +1,126 @@
+
+�6
+9
+android*http://schemas.android.com/apk/res/android
+2
+app'http://schemas.android.com/apk/res-auto
+navigation"�
+'http://schemas.android.com/apk/res-autostartDestination@id/menuIndustriFragment"(����2!
+σ��id/menuIndustriFragment"u
+*http://schemas.android.com/apk/res/androidid@+id/industri_navigation"(Ё�2 
+����id/industri_navigation*
+
+    4*�
+�fragment"w
+*http://schemas.android.com/apk/res/androidid@+id/menuIndustriFragment"(Ё�2!
+σ��id/menuIndustriFragment"N
+*http://schemas.android.com/apk/res/androidlabelMenuIndustriFragment(���"w
+*http://schemas.android.com/apk/res/androidname>com.csdev.ekrutes.industriui.menuindustri.MenuIndustriFragment(���*	
+        6*�
+�action"
+'http://schemas.android.com/apk/res-autodestination@id/profileTalentFragment"(����2"
+ ����id/profileTalentFragment"�
+'http://schemas.android.com/apk/res-auto	enterAnim@android:anim/slide_in_left"(ς��2#
+!���android:anim/slide_in_left"�
+'http://schemas.android.com/apk/res-autoexitAnim@android:anim/slide_out_right"(ׂ��2%
+#���android:anim/slide_out_right"�
+'http://schemas.android.com/apk/res-autopopEnterAnim@anim/fragment_open_enter"(����2"
+ ����anim/fragment_open_enter"}
+'http://schemas.android.com/apk/res-autopopExitAnim@anim/fragment_open_exit"(����2!
+����anim/fragment_open_exit"�
+*http://schemas.android.com/apk/res/androidid9@+id/action_menuIndustriFragment_to_profileTalentFragment"(Ё�2A
+?����7id/action_menuIndustriFragment_to_profileTalentFragment*	
+        9*�
+�action"�
+'http://schemas.android.com/apk/res-autodestination@id/bookmarkTalentFragment"(����2#
+!ဨ�id/bookmarkTalentFragment"�
+'http://schemas.android.com/apk/res-auto	enterAnim@android:anim/slide_in_left"(ς��2#
+!���android:anim/slide_in_left"�
+'http://schemas.android.com/apk/res-autoexitAnim@android:anim/slide_out_right"(ׂ��2%
+#���android:anim/slide_out_right"�
+'http://schemas.android.com/apk/res-autopopEnterAnim@anim/fragment_open_enter"(����2"
+ ����anim/fragment_open_enter"}
+'http://schemas.android.com/apk/res-autopopExitAnim@anim/fragment_open_exit"(����2!
+����anim/fragment_open_exit"�
+*http://schemas.android.com/apk/res/androidid:@+id/action_menuIndustriFragment_to_bookmarkTalentFragment"(Ё�2B
+@����8id/action_menuIndustriFragment_to_bookmarkTalentFragment*	
+        8*�
+�action"
+'http://schemas.android.com/apk/res-autodestination@id/lamaranTalentFragment"(����2"
+ ����id/lamaranTalentFragment"�
+'http://schemas.android.com/apk/res-auto	enterAnim@android:anim/slide_in_left"(ς��2#
+!���android:anim/slide_in_left"�
+'http://schemas.android.com/apk/res-autoexitAnim@android:anim/slide_out_right"(ׂ��2%
+#���android:anim/slide_out_right"�
+'http://schemas.android.com/apk/res-autopopEnterAnim@anim/fragment_open_enter"(����2"
+ ����anim/fragment_open_enter"}
+'http://schemas.android.com/apk/res-autopopExitAnim@anim/fragment_open_exit"(����2!
+����anim/fragment_open_exit"�
+*http://schemas.android.com/apk/res/androidid9@+id/action_menuIndustriFragment_to_lamaranTalentFragment"(Ё�2A
+?����7id/action_menuIndustriFragment_to_lamaranTalentFragment*	
+        !8*�
+�action"�
+'http://schemas.android.com/apk/res-autodestination@id/wawancaraTalentFragment""(����2$
+"ʆ��id/wawancaraTalentFragment"�
+'http://schemas.android.com/apk/res-auto	enterAnim@android:anim/slide_in_left""(ς��2#
+!���android:anim/slide_in_left"�
+'http://schemas.android.com/apk/res-autoexitAnim@android:anim/slide_out_right""(ׂ��2%
+#���android:anim/slide_out_right"�
+'http://schemas.android.com/apk/res-autopopEnterAnim@anim/fragment_open_enter""(����2"
+ ����anim/fragment_open_enter"}
+'http://schemas.android.com/apk/res-autopopExitAnim@anim/fragment_open_exit""(����2!
+����anim/fragment_open_exit"�
+*http://schemas.android.com/apk/res/androidid;@+id/action_menuIndustriFragment_to_wawancaraTalentFragment""(Ё�2C
+A����9id/action_menuIndustriFragment_to_wawancaraTalentFragment"*
+    (8*
+
+    )*�	
+�	fragment"y
+*http://schemas.android.com/apk/res/androidid@+id/profileTalentFragment"+(Ё�2"
+ ����id/profileTalentFragment"O
+*http://schemas.android.com/apk/res/androidlabelProfileTalentFragment(���"y
+*http://schemas.android.com/apk/res/androidname@com.csdev.ekrutes.industriui.profiletalent.ProfileTalentFragment(���*	
+        /7*�
+�action"u
+'http://schemas.android.com/apk/res-autodestination@id/profiletalentact"0(����2
+����id/profiletalentact"�
+'http://schemas.android.com/apk/res-auto	enterAnim@android:anim/slide_in_left"0(ς��2#
+!���android:anim/slide_in_left"�
+'http://schemas.android.com/apk/res-autoexitAnim@android:anim/slide_out_right"0(ׂ��2%
+#���android:anim/slide_out_right"�
+'http://schemas.android.com/apk/res-autopopEnterAnim@anim/fragment_open_enter"0(����2"
+ ����anim/fragment_open_enter"}
+'http://schemas.android.com/apk/res-autopopExitAnim@anim/fragment_open_exit"0(����2!
+����anim/fragment_open_exit"�
+*http://schemas.android.com/apk/res/androidid&@+id/profileTalentFragmenttoeditTalent"0(Ё�2.
+,����$id/profileTalentFragmenttoeditTalent0*
+    68+*
+    7*�
+�fragment"{
+*http://schemas.android.com/apk/res/androidid@+id/bookmarkTalentFragment"8(Ё�2#
+!ဨ�id/bookmarkTalentFragment"P
+*http://schemas.android.com/apk/res/androidlabelBookmarkTalentFragment(���"{
+*http://schemas.android.com/apk/res/androidnameBcom.csdev.ekrutes.industriui.bookmarktalent.BookmarkTalentFragment(���*
+    <88*
+    =*�
+�fragment"}
+*http://schemas.android.com/apk/res/androidid@+id/wawancaraTalentFragment">(Ё�2$
+"ʆ��id/wawancaraTalentFragment"Q
+*http://schemas.android.com/apk/res/androidlabelWawancaraTalentFragment(���"}
+*http://schemas.android.com/apk/res/androidnameDcom.csdev.ekrutes.industriui.wawancaratalent.WawancaraTalentFragment(���>*
+    B:*�
+�fragment"y
+*http://schemas.android.com/apk/res/androidid@+id/lamaranTalentFragment"C(Ё�2"
+ ����id/lamaranTalentFragment"O
+*http://schemas.android.com/apk/res/androidlabelLamaranTalentFragment(���"y
+*http://schemas.android.com/apk/res/androidname@com.csdev.ekrutes.industriui.lamarantalent.LamaranTalentFragment(���C*
+    G8*�
+�activity"o
+*http://schemas.android.com/apk/res/androidid@+id/profiletalentact"H(Ё�2
+����id/profiletalentact"G
+*http://schemas.android.com/apk/res/androidlabeledittalentact(���"�
+*http://schemas.android.com/apk/res/androidnameHcom.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity(���*
+    L<H*
+
+
+M

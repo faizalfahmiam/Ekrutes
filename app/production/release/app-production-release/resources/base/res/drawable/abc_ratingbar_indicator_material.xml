@@ -1,0 +1,28 @@
+
+�
+9
+android*http://schemas.android.com/apk/res/android
+layer-list*
+    G*�
+�item"�
+*http://schemas.android.com/apk/res/androiddrawable @drawable/abc_ic_star_black_36dp"(���2)
+'����drawable/abc_ic_star_black_36dp"q
+*http://schemas.android.com/apk/res/androidid@android:id/background"(Ё�2
+���android:id/background*
+    =*�
+�item"�
+*http://schemas.android.com/apk/res/androiddrawable%@drawable/abc_ic_star_half_black_36dp"(���2.
+,����$drawable/abc_ic_star_half_black_36dp"
+*http://schemas.android.com/apk/res/androidid@android:id/secondaryProgress"(Ё�2%
+#���android:id/secondaryProgress*
+    B*�
+�item"m
+*http://schemas.android.com/apk/res/androidid@android:id/progress"(Ё�2
+���android:id/progress*	
+        ,*�
+�bitmap"�
+*http://schemas.android.com/apk/res/androidsrc @drawable/abc_ic_star_black_36dp"(���2)
+'����drawable/abc_ic_star_black_36dp"N
+*http://schemas.android.com/apk/res/android	tileModeXrepeat"(���2:0*
+    (*	
+

@@ -1,5 +1,7 @@
 package com.csdev.ekrutes.utils.ext
 
+import com.csdev.ekrutes.App
+import com.csdev.ekrutes.utils.Helper.logout
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -28,7 +30,13 @@ fun <T> CompositeDisposable.route(
                 if (it is HttpException) {
                     val httpException = it
                     val code = httpException.code()
+
+                    if (code == 401){
+                        App.context?.let { it1 -> logout(it1) }
+                    }
+
                     error?.invoke(it, code, httpException)
+
                 }
             })
 

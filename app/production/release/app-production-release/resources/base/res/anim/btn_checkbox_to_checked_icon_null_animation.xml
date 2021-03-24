@@ -1,0 +1,47 @@
+
+�
+9
+android*http://schemas.android.com/apk/res/androidset*
+    @*�	
+�	set"S
+*http://schemas.android.com/apk/res/androidorderingsequentially"(⅄2:0*	
+        )*�
+�objectAnimator"K
+*http://schemas.android.com/apk/res/androidduration200"(���2:0�"�
+*http://schemas.android.com/apk/res/androidinterpolatorB@interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1"(���2K
+I����Ainterpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1"G
+*http://schemas.android.com/apk/res/androidpropertyNamescaleX(ᅄ"N
+*http://schemas.android.com/apk/res/android	valueFrom0.2"(ޅ�2:��L>"M
+*http://schemas.android.com/apk/res/androidvalueTo0.18"(߅�2:�Q8>*	
+        k*�
+�objectAnimator"K
+*http://schemas.android.com/apk/res/androidduration300"(���2:0�"�
+*http://schemas.android.com/apk/res/androidinterpolatorB@interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1"(���2K
+I����Ainterpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1"G
+*http://schemas.android.com/apk/res/androidpropertyNamescaleX(ᅄ"O
+*http://schemas.android.com/apk/res/android	valueFrom0.18"(ޅ�2:�Q8>"L
+*http://schemas.android.com/apk/res/androidvalueTo0.2"(߅�2:��L>*
+    k*
+     
+*�	
+�	set"S
+*http://schemas.android.com/apk/res/androidorderingsequentially"!(⅄2:0*	
+        !)*�
+�objectAnimator"K
+*http://schemas.android.com/apk/res/androidduration200""(���2:0�"�
+*http://schemas.android.com/apk/res/androidinterpolatorB@interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1""(���2K
+I����Ainterpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1"G
+*http://schemas.android.com/apk/res/androidpropertyNamescaleY(ᅄ"N
+*http://schemas.android.com/apk/res/android	valueFrom0.2""(ޅ�2:��L>"M
+*http://schemas.android.com/apk/res/androidvalueTo0.18""(߅�2:�Q8>"*	
+        'k*�
+�objectAnimator"K
+*http://schemas.android.com/apk/res/androidduration300"((���2:0�"�
+*http://schemas.android.com/apk/res/androidinterpolatorB@interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1"((���2K
+I����Ainterpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1"G
+*http://schemas.android.com/apk/res/androidpropertyNamescaleY(ᅄ"O
+*http://schemas.android.com/apk/res/android	valueFrom0.18"((ޅ�2:�Q8>"L
+*http://schemas.android.com/apk/res/androidvalueTo0.2"((߅�2:��L>(*
+    -k!*	
+.
+

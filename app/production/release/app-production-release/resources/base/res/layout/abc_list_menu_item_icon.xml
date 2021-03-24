@@ -1,0 +1,15 @@
+
+�
+9
+android*http://schemas.android.com/apk/res/android	ImageView"W
+*http://schemas.android.com/apk/res/androidduplicateParentStatetrue"(遄2:@"W
+*http://schemas.android.com/apk/res/androidid	@+id/icon"(Ё�2
+��id/icon"\
+*http://schemas.android.com/apk/res/androidlayout_gravitycenter_vertical"(���2:8"a
+*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"W
+*http://schemas.android.com/apk/res/androidlayout_marginBottom8dip"(���2:h�"U
+*http://schemas.android.com/apk/res/androidlayout_marginLeft8dip"(���2:h�"Z
+*http://schemas.android.com/apk/res/androidlayout_marginRight-8dip"(���2:h����"T
+*http://schemas.android.com/apk/res/androidlayout_marginTop8dip"(���2:h�"`
+*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"(�2:0���������"T
+*http://schemas.android.com/apk/res/android	scaleTypecenterInside"(���2:0

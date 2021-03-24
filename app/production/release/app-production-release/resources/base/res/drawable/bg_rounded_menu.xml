@@ -1,0 +1,23 @@
+
+�
+9
+android*http://schemas.android.com/apk/res/androidshape*
+    B*�
+�solid"w
+*http://schemas.android.com/apk/res/androidcolor@color/colorMenuPressed"(���2 
+����color/colorMenuPressed*
+    4*]
+Ucorners"J
+*http://schemas.android.com/apk/res/androidradius25dp"(���2:h�2*
+    $*�
+�padding"b
+*http://schemas.android.com/apk/res/androidbottom@dimen/_8sdp"(���2
+����dimen/_8sdp"b
+*http://schemas.android.com/apk/res/androidleft@dimen/_10sdp"(���2
+����dimen/_10sdp"c
+*http://schemas.android.com/apk/res/androidright@dimen/_10sdp"(���2
+����dimen/_10sdp"_
+*http://schemas.android.com/apk/res/androidtop@dimen/_8sdp"(���2
+����dimen/_8sdp*
+
+�

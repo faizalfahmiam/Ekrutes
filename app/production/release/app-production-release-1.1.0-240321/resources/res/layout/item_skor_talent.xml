@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/ll_test1" android:background="@drawable/bg_rounded_grey" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="2dp" android:layout_marginTop="10dp" android:layout_marginRight="2dp" android:layout_marginBottom="10dp" app:cardCornerRadius="10dp" app:cardElevation="2dp" app:cardMaxElevation="2dp">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:background="@drawable/bg_rounded_top_home" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginBottom="10dp">
+            <ImageView android:layout_gravity="center" android:id="@+id/iv_icon" android:layout_width="match_parent" android:layout_height="40dp" android:layout_weight="80"/>
+            <TextView android:textSize="13sp" android:textStyle="bold" android:gravity="center_vertical" android:layout_gravity="center" android:id="@+id/tv_judul_tes" android:paddingLeft="@dimen/_30sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="nama text" android:layout_weight="20" style="@style/textblack"/>
+        </LinearLayout>
+        <com.github.mikephil.charting.charts.RadarChart android:id="@+id/mChart" android:background="@color/md_white_1000" android:paddingTop="10dp" android:layout_width="match_parent" android:layout_height="@dimen/_200sdp"/>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

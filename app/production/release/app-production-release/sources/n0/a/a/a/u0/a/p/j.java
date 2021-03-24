@@ -1,0 +1,45 @@
+package n0.a.a.a.u0.a.p;
+
+import java.util.List;
+import java.util.Objects;
+import n0.a.a.a.u0.b.b1.c;
+import n0.a.a.a.u0.b.w;
+import n0.a.a.a.u0.b.x;
+import n0.a.a.a.u0.c.a.c;
+import n0.a.a.a.u0.d.b.k;
+import n0.a.a.a.u0.k.b.a;
+import n0.a.a.a.u0.k.b.d;
+import n0.a.a.a.u0.k.b.i;
+import n0.a.a.a.u0.k.b.m;
+import n0.a.a.a.u0.k.b.p;
+import n0.a.a.a.u0.k.b.q;
+import n0.a.a.a.u0.k.b.t;
+import n0.a.a.a.u0.m.l1.l;
+import n0.v.f;
+import n0.z.c.i;
+
+public final class j extends a {
+    /* JADX INFO: super call moved to the top of the method (can break code semantics) */
+    public j(n0.a.a.a.u0.l.j jVar, k kVar, w wVar, x xVar, n0.a.a.a.u0.b.b1.a aVar, c cVar, n0.a.a.a.u0.k.b.k kVar2, l lVar) {
+        super(jVar, kVar, wVar);
+        if (aVar == null) {
+            i.f("additionalClassPartsProvider");
+            throw null;
+        } else if (cVar != null) {
+            m mVar = new m(this);
+            n0.a.a.a.u0.k.b.f0.a aVar2 = n0.a.a.a.u0.k.b.f0.a.m;
+            d dVar = new d(wVar, xVar, aVar2);
+            t.a aVar3 = t.a.a;
+            p pVar = p.a;
+            i.b(pVar, "ErrorReporter.DO_NOTHING");
+            c.a aVar4 = c.a.a;
+            q.a aVar5 = q.a.a;
+            List B = f.B(new n0.a.a.a.u0.a.o.a(jVar, wVar), new e(jVar, wVar, null, 4));
+            Objects.requireNonNull(n0.a.a.a.u0.k.b.i.a);
+            this.a = new n0.a.a.a.u0.k.b.j(jVar, wVar, kVar2, mVar, dVar, this, aVar3, pVar, aVar4, aVar5, B, xVar, i.a.a, aVar, cVar, aVar2.a, lVar);
+        } else {
+            n0.z.c.i.f("platformDependentDeclarationFilter");
+            throw null;
+        }
+    }
+}

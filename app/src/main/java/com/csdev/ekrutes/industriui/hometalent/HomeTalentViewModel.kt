@@ -20,9 +20,6 @@ class HomeTalentViewModel(private val repository: EkrutesRepository) : BaseViewM
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
 
-    private var _isExpired = SingleLiveEvent<Boolean>()
-    val isExpired: SingleLiveEvent<Boolean> get() = _isExpired
-
     private var _totalNotif = SingleLiveEvent<TotalNotif>()
     val totalNotif: SingleLiveEvent<TotalNotif> get() = _totalNotif
 
@@ -45,12 +42,6 @@ class HomeTalentViewModel(private val repository: EkrutesRepository) : BaseViewM
                     val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
                     val userMessage: String = jsonObject.getString("error")
                     _message.postValue(userMessage)
-                }
-                if (code == 401) {
-                    /*val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
-                    val userMessage: String = jsonObject.getString("error")
-                    _message.postValue(userMessage)*/
-                    _isExpired.postValue(true)
                 }
             }
         )

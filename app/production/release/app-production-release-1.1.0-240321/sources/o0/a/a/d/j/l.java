@@ -1,0 +1,55 @@
+package o0.a.a.d.j;
+
+import a1.h0;
+import com.csdev.ekrutes.industriui.lamarantalent.LamaranViewModel;
+import d1.a0;
+import o0.a.a.b.c.a;
+import org.json.JSONObject;
+import p0.t;
+import p0.z.b.q;
+import p0.z.c.i;
+import p0.z.c.j;
+
+public final class l extends j implements q<Throwable, Integer, d1.l, t> {
+    public final /* synthetic */ LamaranViewModel g;
+
+    /* JADX INFO: super call moved to the top of the method (can break code semantics) */
+    public l(LamaranViewModel lamaranViewModel) {
+        super(3);
+        this.g = lamaranViewModel;
+    }
+
+    /* Return type fixed from 'java.lang.Object' to match base method */
+    /* JADX DEBUG: Method arguments types fixed to match base method, original types: [java.lang.Object, java.lang.Object, java.lang.Object] */
+    @Override // p0.z.b.q
+    public t g(Throwable th, Integer num, d1.l lVar) {
+        h0 h0Var;
+        Throwable th2 = th;
+        int intValue = num.intValue();
+        d1.l lVar2 = lVar;
+        String str = null;
+        if (th2 == null) {
+            i.f("<anonymous parameter 0>");
+            throw null;
+        } else if (lVar2 != null) {
+            this.g.d.i(a.i);
+            if (intValue == 400) {
+                a0<?> a0Var = lVar2.g;
+                if (!(a0Var == null || (h0Var = a0Var.c) == null)) {
+                    str = h0Var.h();
+                }
+                if (str != null) {
+                    String string = new JSONObject(str).getString("error");
+                    i.b(string, "jsonObject.getString(\"error\")");
+                    this.g.e.i(string);
+                } else {
+                    throw new p0.q("null cannot be cast to non-null type kotlin.String");
+                }
+            }
+            return t.a;
+        } else {
+            i.f("http");
+            throw null;
+        }
+    }
+}

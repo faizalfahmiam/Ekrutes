@@ -1,0 +1,4 @@
+package o0.k.a.i;
+
+public interface d {
+}

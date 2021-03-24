@@ -1,0 +1,56 @@
+
+�
+9
+android*http://schemas.android.com/apk/res/android
+2
+app'http://schemas.android.com/apk/res-auto0androidx.appcompat.widget.ActionBarOverlayLayout"T
+*http://schemas.android.com/apk/res/androidfitsSystemWindowstrue"(݁�2:@"w
+*http://schemas.android.com/apk/res/androidid@+id/decor_content_parent"(Ё�2!
+����id/decor_content_parent"a
+*http://schemas.android.com/apk/res/androidlayout_heightmatch_parent"(���2:0���������"`
+*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������*
+
+    %*p
+hinclude"]layout"@layout/abc_screen_content_include"2+
+)����!layout/abc_screen_content_include*
+
+    :*�
+�,androidx.appcompat.widget.ActionBarContainer"Bstyle?attr/actionBarStyle"2
+����attr/actionBarStyle"I
+*http://schemas.android.com/apk/res/androidgravitytop"(���2:80"w
+*http://schemas.android.com/apk/res/androidid@+id/action_bar_container"(Ё�2!
+����id/action_bar_container"\
+*http://schemas.android.com/apk/res/androidkeyboardNavigationClustertrue"(���2:@"X
+*http://schemas.android.com/apk/res/androidlayout_alignParentToptrue"(���2:@"a
+*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
+*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������"Y
+*http://schemas.android.com/apk/res/androidtouchscreenBlocksFocustrue"(���2:@*
+
+
+        #*�
+�!androidx.appcompat.widget.Toolbar">style?attr/toolbarStyle"%2
+����attr/toolbarStyle"�
+'http://schemas.android.com/apk/res-autonavigationContentDescription%@string/abc_action_bar_up_description"%(����2.
+,����$string/abc_action_bar_up_description"c
+*http://schemas.android.com/apk/res/androidid@+id/action_bar"%(Ё�2
+����id/action_bar"a
+*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"%(���2:0���������"`
+*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"%(�2:0���������%*
+
+
+        *(*�
+�.androidx.appcompat.widget.ActionBarContextView"Dstyle?attr/actionModeStyle",2 
+����attr/actionModeStyle"s
+*http://schemas.android.com/apk/res/androidid@+id/action_context_bar",(Ё�2
+����id/action_context_bar"a
+*http://schemas.android.com/apk/res/androidlayout_heightwrap_content",(���2:0���������"`
+*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent",(�2:0���������"s
+*http://schemas.android.com/apk/res/androidtheme?attr/actionBarTheme",(���2
+����attr/actionBarTheme"M
+*http://schemas.android.com/apk/res/android
+visibilitygone",(܁�2:0,*
+
+    2+*
+
+
+43

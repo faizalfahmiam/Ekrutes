@@ -1,0 +1,15 @@
+
+�
+9
+android*http://schemas.android.com/apk/res/android
+2
+app'http://schemas.android.com/apk/res-autoTextView"\style!?attr/materialCalendarHeaderTitle"2,
+*ㄐ� attr/materialCalendarHeaderTitle"�
+'http://schemas.android.com/apk/res-autofirstBaselineToTopHeight*@dimen/mtrl_calendar_title_baseline_to_top"(����23
+1㇜�)dimen/mtrl_calendar_title_baseline_to_top"U
+*http://schemas.android.com/apk/res/androidgravitystart|bottom"(���2:8Ӏ�"{
+*http://schemas.android.com/apk/res/androidid@+id/mtrl_picker_title_text"(Ё�2#
+!��id/mtrl_picker_title_text"Y
+*http://schemas.android.com/apk/res/androidlayout_gravity	top|start"(���2:8���"a
+*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
+*http://schemas.android.com/apk/res/androidlayout_widthmatch_parent"(�2:0���������

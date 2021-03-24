@@ -49,14 +49,6 @@ class HomeTalentFragment : BaseFragment() {
     @SuppressLint("SetTextI18n")
     private fun initViewModel() {
 
-        viewModel.isExpired.observe(this, Observer {
-            if (it != null) {
-                if (it) {
-                    logout(activity as Activity)
-                }
-            }
-        })
-
         viewModel.totalNotif.observe(this, Observer {
             if (it.jumlahNotif > 0){
                 civ_badge1.visibility = View.VISIBLE

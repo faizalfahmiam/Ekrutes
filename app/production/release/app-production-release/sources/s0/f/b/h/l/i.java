@@ -1,0 +1,91 @@
+package s0.f.b.h.l;
+
+import s0.f.b.h.d;
+import s0.f.b.h.f;
+
+public class i extends o {
+    public i(d dVar) {
+        super(dVar);
+        dVar.d.f();
+        dVar.e.f();
+        this.f = ((f) dVar).p0;
+    }
+
+    @Override // s0.f.b.h.l.d, s0.f.b.h.l.o
+    public void a(d dVar) {
+        f fVar = this.h;
+        if (fVar.c && !fVar.j) {
+            this.h.c((int) ((((float) fVar.l.get(0).g) * ((f) this.b).l0) + 0.5f));
+        }
+    }
+
+    @Override // s0.f.b.h.l.o
+    public void d() {
+        o oVar;
+        d dVar = this.b;
+        f fVar = (f) dVar;
+        int i = fVar.f73m0;
+        int i2 = fVar.f74n0;
+        if (fVar.p0 == 1) {
+            f fVar2 = this.h;
+            if (i != -1) {
+                fVar2.l.add(dVar.P.d.h);
+                this.b.P.d.h.k.add(this.h);
+                this.h.f = i;
+            } else if (i2 != -1) {
+                fVar2.l.add(dVar.P.d.i);
+                this.b.P.d.i.k.add(this.h);
+                this.h.f = -i2;
+            } else {
+                fVar2.b = true;
+                fVar2.l.add(dVar.P.d.i);
+                this.b.P.d.i.k.add(this.h);
+            }
+            m(this.b.d.h);
+            oVar = this.b.d;
+        } else {
+            f fVar3 = this.h;
+            if (i != -1) {
+                fVar3.l.add(dVar.P.e.h);
+                this.b.P.e.h.k.add(this.h);
+                this.h.f = i;
+            } else if (i2 != -1) {
+                fVar3.l.add(dVar.P.e.i);
+                this.b.P.e.i.k.add(this.h);
+                this.h.f = -i2;
+            } else {
+                fVar3.b = true;
+                fVar3.l.add(dVar.P.e.i);
+                this.b.P.e.i.k.add(this.h);
+            }
+            m(this.b.e.h);
+            oVar = this.b.e;
+        }
+        m(oVar.i);
+    }
+
+    @Override // s0.f.b.h.l.o
+    public void e() {
+        d dVar = this.b;
+        if (((f) dVar).p0 == 1) {
+            dVar.U = this.h.g;
+        } else {
+            dVar.V = this.h.g;
+        }
+    }
+
+    @Override // s0.f.b.h.l.o
+    public void f() {
+        this.h.b();
+    }
+
+    @Override // s0.f.b.h.l.o
+    public boolean k() {
+        return false;
+    }
+
+    public final void m(f fVar) {
+        this.h.k.add(fVar);
+        fVar.l.add(this.h);
+    }
+}

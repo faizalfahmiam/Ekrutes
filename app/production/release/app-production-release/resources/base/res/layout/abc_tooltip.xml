@@ -1,0 +1,44 @@
+
+�
+9
+android*http://schemas.android.com/apk/res/androidLinearLayout"a
+*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"`
+*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"(�2:0���������"R
+*http://schemas.android.com/apk/res/androidorientationvertical"(ā�2:0*
+
+    -*�
+�TextView"�
+*http://schemas.android.com/apk/res/android
+background?attr/tooltipFrameBackground"(ԁ�2'
+%����attr/tooltipFrameBackground"K
+*http://schemas.android.com/apk/res/android	ellipsizeend"(���2:0"]
+*http://schemas.android.com/apk/res/androidid@+id/message"(Ё�2
+҃��
+id/message"a
+*http://schemas.android.com/apk/res/androidlayout_heightwrap_content"(���2:0���������"{
+*http://schemas.android.com/apk/res/androidlayout_margin@dimen/tooltip_margin"(���2
+ۈ��dimen/tooltip_margin"`
+*http://schemas.android.com/apk/res/androidlayout_widthwrap_content"(�2:0���������"H
+*http://schemas.android.com/apk/res/androidmaxLines3"(ӂ�2:0"N
+*http://schemas.android.com/apk/res/androidmaxWidth256dp"(���2:h��"�
+*http://schemas.android.com/apk/res/androidpaddingBottom@dimen/tooltip_vertical_padding"(ف�2(
+&ވ��dimen/tooltip_vertical_padding"�
+*http://schemas.android.com/apk/res/android
+paddingEnd!@dimen/tooltip_horizontal_padding"(���2*
+(ڈ�� dimen/tooltip_horizontal_padding"�
+*http://schemas.android.com/apk/res/androidpaddingLeft!@dimen/tooltip_horizontal_padding"(ց�2*
+(ڈ�� dimen/tooltip_horizontal_padding"�
+*http://schemas.android.com/apk/res/androidpaddingRight!@dimen/tooltip_horizontal_padding"(؁�2*
+(ڈ�� dimen/tooltip_horizontal_padding"�
+*http://schemas.android.com/apk/res/androidpaddingStart!@dimen/tooltip_horizontal_padding"(���2*
+(ڈ�� dimen/tooltip_horizontal_padding"�
+*http://schemas.android.com/apk/res/android
+paddingTop@dimen/tooltip_vertical_padding"(ׁ�2(
+&ވ��dimen/tooltip_vertical_padding"�
+*http://schemas.android.com/apk/res/androidtextAppearance'@style/TextAppearance.AppCompat.Tooltip"(���20
+.ׂ��&style/TextAppearance.AppCompat.Tooltip"�
+*http://schemas.android.com/apk/res/android	textColor?attr/tooltipForegroundColor"(���2'
+%����attr/tooltipForegroundColor*
+
+
+(

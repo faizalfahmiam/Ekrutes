@@ -1,0 +1,397 @@
+
+��
+9
+android*http://schemas.android.com/apk/res/androidmanifest"packagecom.csdev.ekrutes"K
+*http://schemas.android.com/apk/res/androidversionCode5"(���2:0"E
+*http://schemas.android.com/apk/res/androidversionName1.1.0(���"R
+*http://schemas.android.com/apk/res/androidcompileSdkVersion30"(�2:0"(platformBuildVersionCode30"2:0"P
+*http://schemas.android.com/apk/res/androidcompileSdkVersionCodename11(�"(platformBuildVersionName11"2:0*
+
+    !*�
+�uses-sdk"N
+*http://schemas.android.com/apk/res/androidminSdkVersion21"(���2:0"Q
+*http://schemas.android.com/apk/res/androidtargetSdkVersion30"(���2:0*
+
+    	(*o
+guses-permission"T
+*http://schemas.android.com/apk/res/androidnameandroid.permission.INTERNET(���*
+    B*x
+puses-permission"]
+*http://schemas.android.com/apk/res/androidname$android.permission.ACCESS_WIFI_STATE(���*
+    K*{
+suses-permission"`
+*http://schemas.android.com/apk/res/androidname'android.permission.ACCESS_NETWORK_STATE(���*
+    N*}
+uuses-permission"b
+*http://schemas.android.com/apk/res/androidname)android.permission.WRITE_EXTERNAL_STORAGE(���*
+    P*|
+tuses-permission"a
+*http://schemas.android.com/apk/res/androidname(android.permission.READ_EXTERNAL_STORAGE(���*
+    O*m
+euses-permission"R
+*http://schemas.android.com/apk/res/androidnameandroid.permission.CAMERA(���*
+
+    @*�
+�uses-feature"P
+*http://schemas.android.com/apk/res/androidnameandroid.hardware.camera(���"K
+*http://schemas.android.com/apk/res/androidrequiredtrue"(���2:@*
+    "*r
+juses-feature"Z
+*http://schemas.android.com/apk/res/androidname!android.hardware.camera.autofocus(���*
+
+    E*p
+huses-permission"U
+*http://schemas.android.com/apk/res/androidnameandroid.permission.WAKE_LOCK(���*	 C*
+    �*~
+vuses-permission"c
+*http://schemas.android.com/apk/res/androidname*com.google.android.c2dm.permission.RECEIVE(���*
+    Q*�
+�uses-permission"
+*http://schemas.android.com/apk/res/androidnameFcom.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE(���*
+
+    m*�
+�application"N
+*http://schemas.android.com/apk/res/androidallowBackuptrue"(���2:@"n
+*http://schemas.android.com/apk/res/androidappComponentFactory&androidx.core.app.CoreComponentFactory(���"n
+*http://schemas.android.com/apk/res/androidicon@mipmap/ic_launcher"(���2
+����mipmap/ic_launcher"i
+*http://schemas.android.com/apk/res/androidlabel@string/app_name"(���2
+����string/app_name"N
+*http://schemas.android.com/apk/res/androidnamecom.csdev.ekrutes.App(���"_
+*http://schemas.android.com/apk/res/androidrequestLegacyExternalStoragetrue"(���2:@"
+*http://schemas.android.com/apk/res/android	roundIcon@mipmap/ic_launcher_round"(���2"
+ ����mipmap/ic_launcher_round"N
+*http://schemas.android.com/apk/res/androidsupportsRtltrue"(���2:@"q
+*http://schemas.android.com/apk/res/androidtheme@style/Theme.Ekrutes"(���2
+����style/Theme.Ekrutes"W
+*http://schemas.android.com/apk/res/androidusesCleartextTraffictrue"(쉄2:@*	
+        %-*�
+�activity"s
+*http://schemas.android.com/apk/res/androidname:com.csdev.ekrutes.industriui.filterlowongan.FilterActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"&(���2:0&*	
+        (3*�
+�activity"u
+*http://schemas.android.com/apk/res/androidname<com.csdev.ekrutes.industriui.undangantes.UndanganTesActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait")(���2:0)*	
+        +3*�
+�activity"q
+*http://schemas.android.com/apk/res/androidname8com.csdev.ekrutes.industriui.detailtes.DetailTesActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait",(���2:0,*	
+        .3*�
+�activity"s
+*http://schemas.android.com/apk/res/androidname:com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"/(���2:0/*	
+        13*�
+�activity"q
+*http://schemas.android.com/apk/res/androidname8com.csdev.ekrutes.industriui.daftartes.DaftarTesActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"2(���2:02*	
+        43*�
+�activity"n
+*http://schemas.android.com/apk/res/androidname5com.csdev.ekrutes.industriui.jobtalent.QrScanActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"5(���2:05*	
+        73*�
+�activity"
+*http://schemas.android.com/apk/res/androidnameFcom.csdev.ekrutes.industriui.kirimlamaran.BerhasilOrGagalKirimActivity(���8*	
+        8j*�
+�activity"}
+*http://schemas.android.com/apk/res/androidnameDcom.csdev.ekrutes.industriui.detailwawancara.DetailWawancaraActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"9(���2:09*	
+        ;3*�
+�activity"x
+*http://schemas.android.com/apk/res/androidname?com.csdev.ekrutes.industriui.kirimlamaran.KirimiLamaranActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"<(���2:0<*	
+        >3*�
+�activity"z
+*http://schemas.android.com/apk/res/androidnameAcom.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"?(���2:0?*	
+        A3*�
+�activity"f
+*http://schemas.android.com/apk/res/androidname-com.csdev.ekrutes.generalui.list.ListActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"B(���2:0B*	
+        D3*�
+�activity"�
+*http://schemas.android.com/apk/res/androidnameRcom.csdev.ekrutes.industriui.editprofiletalent.pengalaman.KelolaPengalamanActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"E(���2:0E*	
+        G3*�
+�activity"�
+*http://schemas.android.com/apk/res/androidnameScom.csdev.ekrutes.industriui.editprofiletalent.pengalaman.ProfilePengalamanActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"H(���2:0H*	
+        J3*�
+�activity"�
+*http://schemas.android.com/apk/res/androidnameRcom.csdev.ekrutes.industriui.editprofiletalent.pendidikan.KelolaPendidikanActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"K(���2:0K*	
+        M3*�
+�activity"�
+*http://schemas.android.com/apk/res/androidnameScom.csdev.ekrutes.industriui.editprofiletalent.pendidikan.ProfilePendidikanActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"N(���2:0N*	
+        P3*�
+�activity"�
+*http://schemas.android.com/apk/res/androidnameNcom.csdev.ekrutes.industriui.editprofiletalent.keahlian.KelolaKeahlianActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"Q(���2:0Q*	
+        S3*�
+�activity"�
+*http://schemas.android.com/apk/res/androidnameOcom.csdev.ekrutes.industriui.editprofiletalent.keahlian.ProfileKeahlianActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"T(���2:0T*	
+        V3*�
+�activity"�
+*http://schemas.android.com/apk/res/androidname_com.csdev.ekrutes.industriui.editprofiletalent.informasipribadi.ProfileInformasiPribadiActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"W(���2:0W*	
+        Y3*�
+�activity"|
+*http://schemas.android.com/apk/res/androidnameCcom.csdev.ekrutes.industriui.editprofiletalent.cv.ProfileCvActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"Z(���2:0Z*	
+        \3*�
+�activity"�
+*http://schemas.android.com/apk/res/androidnameYcom.csdev.ekrutes.industriui.editprofiletalent.ekspektasilokasi.ProfileEkspektasiActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"](���2:0]*	
+        _3*�
+�activity"�
+*http://schemas.android.com/apk/res/androidnameTcom.csdev.ekrutes.industriui.editprofiletalent.ekspektasilokasi.KelolaLokasiActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"`(���2:0`*	
+        b3*�
+�activity"�
+*http://schemas.android.com/apk/res/androidnameJcom.csdev.ekrutes.industriui.editprofiletalent.bahasa.KelolaBahasaActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"c(���2:0c*	
+        e3*�
+�activity"�
+*http://schemas.android.com/apk/res/androidnameKcom.csdev.ekrutes.industriui.editprofiletalent.bahasa.ProfileBahasaActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"f(���2:0f*	
+        h3*�
+�activity"�
+*http://schemas.android.com/apk/res/androidnameHcom.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"i(���2:0i*	
+        k3*�
+�activity"{
+*http://schemas.android.com/apk/res/androidnameBcom.csdev.ekrutes.industriui.registertalent.RegisterTalentActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"l(���2:0l*	
+        n3*�
+�activity"w
+*http://schemas.android.com/apk/res/androidname>com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"o(���2:0o*	
+        q3*�
+�activity"w
+*http://schemas.android.com/apk/res/androidname>com.csdev.ekrutes.industriui.lupapassword.LupaPasswordActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"r(���2:0r*	
+        t3*�
+�activity"r
+*http://schemas.android.com/apk/res/androidname9com.csdev.ekrutes.generalui.onboarding.OnBoardingActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"u(���2:0"^
+*http://schemas.android.com/apk/res/androidwindowSoftInputModeadjustResize"u(���2:8u*	
+        x9*�
+�activity"j
+*http://schemas.android.com/apk/res/androidname1com.csdev.ekrutes.generalui.splash.SplashActivity(���"X
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"y(���2:0"g
+*http://schemas.android.com/apk/res/androidtheme@style/Launcher"y(���2
+���style/Launcher*
+            |-*�
+�intent-filter*
+                }*e
+]action"S
+*http://schemas.android.com/apk/res/androidnameandroid.intent.action.MAIN(���~*
+
+                ~D*n
+ecategory"Y
+*http://schemas.android.com/apk/res/androidname android.intent.category.LAUNCHER(����*
+            �L}*	
+        �y*
+
+
+        �*�
+�service"m
+*http://schemas.android.com/apk/res/androidname4com.csdev.ekrutes.service.MyFirebaseMessagingService(���*
+            �V*�
+�intent-filter*
+                �*o
+faction"\
+*http://schemas.android.com/apk/res/androidname#com.google.firebase.MESSAGING_EVENT(����*
+            �M�*	
+        ��*
+
+
+        �*�
+�uses-library"O
+*http://schemas.android.com/apk/res/androidnameorg.apache.http.legacy(���"M
+*http://schemas.android.com/apk/res/androidrequiredfalse"�(���2:@ �*
+
+
+        �'*�
+�service"S
+*http://schemas.android.com/apk/res/androiddirectBootAwaretrue"�(���2:@"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "q
+*http://schemas.android.com/apk/res/androidname8com.google.firebase.components.ComponentDiscoveryService(���*
+            �&*�
+�	meta-data"�
+*http://schemas.android.com/apk/res/androidnameScom.google.firebase.components:com.google.firebase.crashlytics.CrashlyticsRegistrar(���"k
+*http://schemas.android.com/apk/res/androidvalue1com.google.firebase.components.ComponentRegistrar(����*
+            �T*�
+�	meta-data"�
+*http://schemas.android.com/apk/res/androidnameWcom.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar(���"k
+*http://schemas.android.com/apk/res/androidvalue1com.google.firebase.components.ComponentRegistrar(����*
+            �T*�
+�	meta-data"�
+*http://schemas.android.com/apk/res/androidnamekcom.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar(���"k
+*http://schemas.android.com/apk/res/androidvalue1com.google.firebase.components.ComponentRegistrar(����*
+            �T*�
+�	meta-data"y
+*http://schemas.android.com/apk/res/androidname@com.google.firebase.components:com.google.firebase.iid.Registrar(���"k
+*http://schemas.android.com/apk/res/androidvalue1com.google.firebase.components.ComponentRegistrar(����*
+            �T*�
+�	meta-data"�
+*http://schemas.android.com/apk/res/androidnameScom.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar(���"k
+*http://schemas.android.com/apk/res/androidvalue1com.google.firebase.components.ComponentRegistrar(����*
+            �T*�
+�	meta-data"�
+*http://schemas.android.com/apk/res/androidname_com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar(���"k
+*http://schemas.android.com/apk/res/androidvalue1com.google.firebase.components.ComponentRegistrar(����*	
+        �T�*
+
+
+        �*�
+�provider"f
+*http://schemas.android.com/apk/res/androidauthorities&com.csdev.ekrutes.com.squareup.picasso(���"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "]
+*http://schemas.android.com/apk/res/androidname$com.squareup.picasso.PicassoProvider(����*
+
+
+        �'*�
+�activity"n
+*http://schemas.android.com/apk/res/androidname5com.github.dhaval2404.imagepicker.ImagePickerActivity(���"e
+*http://schemas.android.com/apk/res/androidscreenOrientationunspecified"�(���2:0���������"�
+*http://schemas.android.com/apk/res/androidtheme$@style/Theme.Transparent.ImagePicker"�(���2-
++���#style/Theme.Transparent.ImagePicker�*	
+        �C*�
+�activity"Y
+*http://schemas.android.com/apk/res/androidname com.yalantis.ucrop.UCropActivity(���"Y
+*http://schemas.android.com/apk/res/androidscreenOrientationportrait"�(���2:0"�
+*http://schemas.android.com/apk/res/androidtheme(@style/Theme.AppCompat.Light.NoActionBar"�(���21
+/����'style/Theme.AppCompat.Light.NoActionBar�*
+
+
+        �G*�
+�provider"f
+*http://schemas.android.com/apk/res/androidauthorities&com.csdev.ekrutes.imagepicker.provider(���"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "W
+*http://schemas.android.com/apk/res/androidgrantUriPermissionstrue"�(���2:@"r
+*http://schemas.android.com/apk/res/androidname9com.github.dhaval2404.imagepicker.ImagePickerFileProvider(���*
+            �0*�
+�	meta-data"\
+*http://schemas.android.com/apk/res/androidname#android.support.FILE_PROVIDER_PATHS(���"�
+*http://schemas.android.com/apk/res/androidresource @xml/image_picker_provider_paths"�(���2)
+'����xml/image_picker_provider_paths�*	
+        �F�*
+
+
+        �*�
+�activity"Y
+*http://schemas.android.com/apk/res/androidname com.karumi.dexter.DexterActivity(���"�
+*http://schemas.android.com/apk/res/androidtheme(@style/Dexter.Internal.Theme.Transparent"�(���21
+/���'style/Dexter.Internal.Theme.Transparent�*	
+        �G*	
+        �*�
+�service"S
+*http://schemas.android.com/apk/res/androiddirectBootAwaretrue"�(���2:@"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "o
+*http://schemas.android.com/apk/res/androidname6com.google.firebase.messaging.FirebaseMessagingService(���*
+            �&*�
+�intent-filter"U
+*http://schemas.android.com/apk/res/androidpriority-500"�(���2:0���������*
+                �4*o
+faction"\
+*http://schemas.android.com/apk/res/androidname#com.google.firebase.MESSAGING_EVENT(����*
+            �M�*	
+        ��*
+
+
+        �*�
+�receiver"L
+*http://schemas.android.com/apk/res/androidexportedtrue"�(���2:@"k
+*http://schemas.android.com/apk/res/androidname2com.google.firebase.iid.FirebaseInstanceIdReceiver(���"f
+*http://schemas.android.com/apk/res/android
+permission'com.google.android.c2dm.permission.SEND(���*
+            �J*�
+�intent-filter*
+                �*r
+iaction"_
+*http://schemas.android.com/apk/res/androidname&com.google.android.c2dm.intent.RECEIVE(����*
+            �P�*	
+        ��*
+
+
+        �*�
+�provider"f
+*http://schemas.android.com/apk/res/androidauthorities&com.csdev.ekrutes.firebaseinitprovider(���"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "L
+*http://schemas.android.com/apk/res/android	initOrder100"�(���2:0d"j
+*http://schemas.android.com/apk/res/androidname1com.google.firebase.provider.FirebaseInitProvider(����*
+
+
+        �&*�
+�activity"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "l
+*http://schemas.android.com/apk/res/androidname3com.google.android.gms.common.api.GoogleApiActivity(���"�
+*http://schemas.android.com/apk/res/androidtheme+@android:style/Theme.Translucent.NoTitleBar"�(���23
+1���*android:style/Theme.Translucent.NoTitleBar�*
+
+
+        �J*�
+�receiver"K
+*http://schemas.android.com/apk/res/androidenabledtrue"�(���2:@"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "r
+*http://schemas.android.com/apk/res/androidname9com.google.android.gms.measurement.AppMeasurementReceiver(���*	
+        �&�*
+
+
+        �*�
+�service"K
+*http://schemas.android.com/apk/res/androidenabledtrue"�(���2:@"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "q
+*http://schemas.android.com/apk/res/androidname8com.google.android.gms.measurement.AppMeasurementService(����*	
+        �'*�
+�service"K
+*http://schemas.android.com/apk/res/androidenabledtrue"�(���2:@"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "t
+*http://schemas.android.com/apk/res/androidname;com.google.android.gms.measurement.AppMeasurementJobService(���"b
+*http://schemas.android.com/apk/res/android
+permission#android.permission.BIND_JOB_SERVICE(����*
+
+
+        �G*�
+�	meta-data"W
+*http://schemas.android.com/apk/res/androidnamecom.google.android.gms.version(���"�
+*http://schemas.android.com/apk/res/androidvalue%@integer/google_play_services_version"�(���2.
+,����$integer/google_play_services_version�*
+
+
+        �D*�
+�service"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "�
+*http://schemas.android.com/apk/res/androidnameKcom.google.android.datatransport.runtime.backends.TransportBackendDiscovery(���*
+            �&*�
+�	meta-data"w
+*http://schemas.android.com/apk/res/androidname>backend:com.google.android.datatransport.cct.CctBackendFactory(���"=
+*http://schemas.android.com/apk/res/androidvaluecct(����*	
+        �&�*	
+        �*�
+�service"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "�
+*http://schemas.android.com/apk/res/androidnameYcom.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService(���"b
+*http://schemas.android.com/apk/res/android
+permission#android.permission.BIND_JOB_SERVICE(���*	
+        �F�*
+
+
+        �*�
+�receiver"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "�
+*http://schemas.android.com/apk/res/androidnamehcom.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver(����*
+
+
+        �'*�
+�provider"c
+*http://schemas.android.com/apk/res/androidauthorities#com.csdev.ekrutes.lifecycle-process(���"M
+*http://schemas.android.com/apk/res/androidexportedfalse"�(���2:@ "P
+*http://schemas.android.com/apk/res/androidmultiprocesstrue"�(���2:@"l
+*http://schemas.android.com/apk/res/androidname3androidx.lifecycle.ProcessLifecycleOwnerInitializer(����*
+    �**
+
+�

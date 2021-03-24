@@ -8,12 +8,12 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.EditText
 import android.widget.Toast
-import com.google.i18n.phonenumbers.PhoneNumberUtil
-import com.google.i18n.phonenumbers.Phonenumber
 import com.csdev.ekrutes.data.pref.UserSession
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingActivity
 import com.csdev.ekrutes.utils.ext.DateTimeHelper
 import com.csdev.ekrutes.utils.ext.startActivityWithFade
+import com.google.i18n.phonenumbers.PhoneNumberUtil
+import com.google.i18n.phonenumbers.Phonenumber
 import java.net.URLEncoder
 import java.text.SimpleDateFormat
 import java.util.*
@@ -116,14 +116,17 @@ object Helper {
         }
     }
 
-    fun logout(activity: Activity) {
+    fun logout(context: Context) {
         UserSession.clearSession()
+
         Toast.makeText(
-            activity,
+            context,
             "Sesi anda telah habis, silahkan login kembali",
             Toast.LENGTH_SHORT
         ).show()
-        startActivityWithFade(activity, OnBoardingActivity::class.java)
-        activity.finish()
+
+        val intent = Intent(context, OnBoardingActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        context.startActivity(intent)
     }
 }

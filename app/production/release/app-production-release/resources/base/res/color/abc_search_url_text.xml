@@ -1,0 +1,19 @@
+
+�
+9
+android*http://schemas.android.com/apk/res/androidselector*
+    E*�
+�item"�
+*http://schemas.android.com/apk/res/androidcolor"@color/abc_search_url_text_pressed"(���2+
+)����!color/abc_search_url_text_pressed"P
+*http://schemas.android.com/apk/res/androidstate_pressedtrue"(���2:@*
+    [*�
+�item"�
+*http://schemas.android.com/apk/res/androidcolor#@color/abc_search_url_text_selected"(���2,
+*����"color/abc_search_url_text_selected"Q
+*http://schemas.android.com/apk/res/androidstate_selectedtrue"(���2:@*
+    ]*�
+�item"�
+*http://schemas.android.com/apk/res/androidcolor!@color/abc_search_url_text_normal"(���2*
+(���� color/abc_search_url_text_normal*	
+=

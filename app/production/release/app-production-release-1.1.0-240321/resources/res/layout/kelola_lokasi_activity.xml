@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.google.android.material.appbar.AppBarLayout android:id="@+id/layout_toolbar" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?android:attr/actionBarSize" app:navigationIcon="@drawable/ic_icon_back_white" app:title="Tambah Lokasi" app:titleTextAppearance="@style/Toolbar.TitleText" app:titleTextColor="@color/md_white_1000"/>
+    </com.google.android.material.appbar.AppBarLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <TextView android:textColor="@color/colorHeaderHome" android:id="@+id/tv_provinsi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/str_provinsi" android:layout_marginStart="16dp" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <LinearLayout android:id="@+id/ll_prov" android:background="@drawable/bg_rounded_rectangle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginEnd="16dp" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="@+id/tv_provinsi" app:layout_constraintTop_toBottomOf="@+id/tv_provinsi">
+            <Spinner android:textSize="12sp" android:textColor="@color/md_black_1000" android:id="@+id/et_provinsi" android:layout_width="match_parent" android:layout_height="48dp" android:hint="@string/str_provinsi" android:fontFamily="@font/baijamjuree_regular"/>
+        </LinearLayout>
+        <TextView android:textColor="@color/colorHeaderHome" android:id="@+id/tv_kota" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/str_kota_kabupaten" app:layout_constraintStart_toStartOf="@+id/ll_prov" app:layout_constraintTop_toBottomOf="@+id/ll_prov"/>
+        <LinearLayout android:id="@+id/ll_kot" android:background="@drawable/bg_rounded_rectangle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="8dp" app:layout_constraintEnd_toEndOf="@+id/ll_prov" app:layout_constraintStart_toStartOf="@+id/ll_prov" app:layout_constraintTop_toBottomOf="@+id/tv_kota">
+            <Spinner android:enabled="false" android:id="@+id/et_kota" android:layout_width="match_parent" android:layout_height="48dp" android:hint="@string/str_kota_kabupaten"/>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_berikutnya" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginBottom="24dp" android:text="@string/str_tambahkan" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="@+id/ll_kot" app:layout_constraintStart_toStartOf="@+id/ll_kot" style="@style/MaterialRoundedPrimaryStyle"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
