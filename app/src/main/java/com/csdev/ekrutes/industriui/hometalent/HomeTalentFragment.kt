@@ -59,19 +59,31 @@ class HomeTalentFragment : BaseFragment() {
 
         viewModel.homeData.observe(this, Observer {
             if (it != null) {
+
                 Glide.with(this)
                     .load(it.urlFoto)
+                    .placeholder(R.drawable.img_profil_default)
                     .error(R.drawable.img_profil_default)
                     .into(iv_user)
+
                 tv_nama.text = it.nama
-                tv_bidang.text = it.pengalaman
+
+                if (it.pengalaman != null){
+                    tv_bidang.text = it.pengalaman
+                }else{
+                    tv_bidang.text = ""
+                }
+
                 tv_jumlah_lamaran.text = it.jumlahLamaran.toString()
                 tv_jumlah_bookmark.text = it.jumlahBookmark.toString()
                 tv_jumlah_profile.text = it.persentase.toString() + "%"
-                if (it.jadwalUndanganTerdekat?.isNotEmpty() as Boolean) {
-                    tv_belum_ada_wawancara.text = it.jadwalUndanganTerdekat
-                } else {
-                    tv_belum_ada_wawancara.text = "Belum ada wawancara"
+
+                if (it.jadwalUndanganTerdekat != null) {
+                    if (it.jadwalUndanganTerdekat?.isNotEmpty() as Boolean) {
+                        tv_belum_ada_wawancara.text = it.jadwalUndanganTerdekat
+                    } else {
+                        tv_belum_ada_wawancara.text = "Belum ada wawancara"
+                    }
                 }
                 if(it.skor!!.isNotEmpty()){
                     it.skor?.let { it1 -> renderList(it1) }

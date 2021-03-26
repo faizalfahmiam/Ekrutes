@@ -22,7 +22,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class KirimiLamaranActivity : BaseActivity() {
     private val viewModel by viewModel<KirimLamaranViewModel>()
     var idLowongan = 0
-    private lateinit var infoLamaranUser : infoLamaranUser
+    private  var infoLamaranUser : infoLamaranUser? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,12 +40,23 @@ class KirimiLamaranActivity : BaseActivity() {
         }
     }
     fun postKirim(){
-        if (infoLamaranUser.pendidikan?.isEmpty() as Boolean || infoLamaranUser.pengalaman.isNullOrEmpty() || infoLamaranUser.gaji.isNullOrEmpty()){
+
+        if (infoLamaranUser == null){
             Toast.makeText(this, "Silahkan lengkapi profile terlebih dahulu", Toast.LENGTH_SHORT).show()
             return
         }
 
-       val keterangan =  et_deskripsi.text.toString()
+        if (infoLamaranUser?.pendidikan?.isEmpty() as Boolean || infoLamaranUser?.pengalaman.isNullOrEmpty() || infoLamaranUser?.gaji.isNullOrEmpty()){
+            Toast.makeText(this, "Silahkan lengkapi profile terlebih dahulu", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+       var keterangan =  et_deskripsi.text.toString()
+
+        if (keterangan.isEmpty()){
+            keterangan = ""
+        }
+
         viewModel.postKirimLamaran(idLowongan, keterangan)
     }
     private fun initTollbar(){
