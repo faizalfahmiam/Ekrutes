@@ -15,16 +15,15 @@ import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
 import com.csdev.ekrutes.utils.ext.startActivityWithFade
 import kotlinx.android.synthetic.main.profile_ekspektasi_activity.*
-import kotlinx.android.synthetic.main.profile_ekspektasi_activity.toolbar
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
  * Created by Yudi Kurniyawan on 17/01/2021
  */
-class ProfileEkspektasiActivity : BaseActivity(){
+class ProfileEkspektasiActivity : BaseActivity() {
     private val viewModel by viewModel<EditProfileTalentViewModel>()
     private lateinit var adapter: LokasiAdapter
-    private  var lokasi: List<lokasiHarapan> = ArrayList()
+    private var lokasi: List<lokasiHarapan> = ArrayList()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.profile_ekspektasi_activity)
@@ -32,40 +31,52 @@ class ProfileEkspektasiActivity : BaseActivity(){
 
     override fun onInit() {
         initClick()
-        lokasi= ArrayList()
+        lokasi = ArrayList()
         setupUI()
         initViewModel()
     }
+
     private fun setupUI() {
         rv_lokasi.layoutManager = LinearLayoutManager(this)
         adapter = LokasiAdapter(arrayListOf(), viewModel)
         rv_lokasi.adapter = adapter
         et_gaji.setOnEditorActionListener { v, actionId, event ->
-            if(actionId == EditorInfo.IME_ACTION_DONE){
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
                 var nominal = et_gaji.text.toString()
-                viewModel.updateEkspektasiGaji(nominal.toInt())
+                if (nominal.isNotEmpty()) {
+                    viewModel.updateEkspektasiGaji(nominal.toInt())
+                } else {
+                    nominal = "0"
+                    viewModel.updateEkspektasiGaji(nominal.toInt())
+                }
                 true
             } else {
                 false
             }
         }
     }
+
     private fun renderList(data: List<lokasiHarapan>) {
         adapter.addData(data)
         adapter.notifyDataSetChanged()
     }
+
     private fun initViewModel() {
         viewModel.ekpektasi.observe(this, Observer {
             if (it != null) {
-                if(it.gaji != null){
-                    var gaji  = it.gaji.toString()
-                    et_gaji.setText( gaji)
+
+                if (it.gaji != null) {
+                    if (it.gaji.toString().isNotEmpty()) {
+                        et_gaji.setText(it.gaji.toString())
+                    }
                 }
 
-                if(it.lokasiHarapan?.size!!>0){
-                    inc_no_data.visibility  = View.INVISIBLE
+                if (it.lokasiHarapan != null) {
+                    if (it.lokasiHarapan?.size!! > 0) {
+                        inc_no_data.visibility = View.INVISIBLE
+                    }
+                    it.lokasiHarapan?.let { it1 -> renderList(it1) }
                 }
-                it.lokasiHarapan?.let { it1 -> renderList(it1) }
             }
         })
         viewModel.message.observe(this, Observer {
@@ -104,7 +115,7 @@ class ProfileEkspektasiActivity : BaseActivity(){
         })
     }
 
-    private fun initClick(){
+    private fun initClick() {
         toolbar.setNavigationOnClickListener {
             finish()
         }

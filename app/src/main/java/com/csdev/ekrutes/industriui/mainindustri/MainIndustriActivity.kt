@@ -71,29 +71,37 @@ class MainIndustriActivity : BaseActivity() {
 
     private fun initViewModel(){
         viewModel.name.observe(this, Observer {
-            if (it.isNotEmpty()){
-                tv_nama.text = it
+            if (it != null) {
+                if (it.isNotEmpty()) {
+                    tv_nama.text = it
+                }
             }
         })
 
         viewModel.foto.observe(this, Observer {
-            if (it.isNotEmpty()){
-                Glide.with(this).load(it).into(cv_user)
+            if (it != null) {
+                if (it.isNotEmpty()) {
+                    Glide.with(this).load(it).into(cv_user)
+                }
             }
         })
 
         viewModel.totalNotif.observe(this, Observer {
-            if (it.jumlahNotif > 0){
-                civ_badge2.visibility = View.VISIBLE
-            }else{
-                civ_badge2.visibility = View.GONE
+            if (it != null) {
+                if (it.jumlahNotif > 0) {
+                    civ_badge2.visibility = View.VISIBLE
+                } else {
+                    civ_badge2.visibility = View.GONE
+                }
             }
         })
 
 
         viewModel.messageVersion.observe(this, Observer {
-            if (it.isNotEmpty()){
-                messageVersion = it
+            if (it != null) {
+                if (it.isNotEmpty()) {
+                    messageVersion = it
+                }
             }
         })
 

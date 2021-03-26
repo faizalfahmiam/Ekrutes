@@ -22,7 +22,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class KirimiLamaranActivity : BaseActivity() {
     private val viewModel by viewModel<KirimLamaranViewModel>()
     var idLowongan = 0
-    private  var infoLamaranUser : infoLamaranUser? = null
+    private var infoLamaranUser : infoLamaranUser? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

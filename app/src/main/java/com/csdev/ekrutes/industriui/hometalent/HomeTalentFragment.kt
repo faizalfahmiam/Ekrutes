@@ -50,10 +50,12 @@ class HomeTalentFragment : BaseFragment() {
     private fun initViewModel() {
 
         viewModel.totalNotif.observe(this, Observer {
-            if (it.jumlahNotif > 0){
-                civ_badge1.visibility = View.VISIBLE
-            }else{
-                civ_badge1.visibility = View.GONE
+            if (it != null) {
+                if (it.jumlahNotif > 0) {
+                    civ_badge1.visibility = View.VISIBLE
+                } else {
+                    civ_badge1.visibility = View.GONE
+                }
             }
         })
 
@@ -66,7 +68,9 @@ class HomeTalentFragment : BaseFragment() {
                     .error(R.drawable.img_profil_default)
                     .into(iv_user)
 
-                tv_nama.text = it.nama
+                if (it.nama != null) {
+                    tv_nama.text = it.nama
+                }
 
                 if (it.pengalaman != null){
                     tv_bidang.text = it.pengalaman
@@ -74,9 +78,17 @@ class HomeTalentFragment : BaseFragment() {
                     tv_bidang.text = ""
                 }
 
-                tv_jumlah_lamaran.text = it.jumlahLamaran.toString()
-                tv_jumlah_bookmark.text = it.jumlahBookmark.toString()
-                tv_jumlah_profile.text = it.persentase.toString() + "%"
+                if (it.jumlahLamaran != null) {
+                    tv_jumlah_lamaran.text = it.jumlahLamaran.toString()
+                }
+
+                if (it.jumlahBookmark != null) {
+                    tv_jumlah_bookmark.text = it.jumlahBookmark.toString()
+                }
+
+                if (it.persentase != null) {
+                    tv_jumlah_profile.text = it.persentase.toString() + "%"
+                }
 
                 if (it.jadwalUndanganTerdekat != null) {
                     if (it.jadwalUndanganTerdekat?.isNotEmpty() as Boolean) {
@@ -85,15 +97,18 @@ class HomeTalentFragment : BaseFragment() {
                         tv_belum_ada_wawancara.text = "Belum ada wawancara"
                     }
                 }
-                if(it.skor!!.isNotEmpty()){
-                    it.skor?.let { it1 -> renderList(it1) }
-                    cl_nodata.visibility = View.GONE
-                }
-                else{
-                    cl_nodata.visibility = View.VISIBLE
+
+                if (it.skor != null) {
+                    if (it.skor!!.isNotEmpty()) {
+                        it.skor?.let { it1 -> renderList(it1) }
+                        cl_nodata.visibility = View.GONE
+                    } else {
+                        cl_nodata.visibility = View.VISIBLE
+                    }
                 }
             }
         })
+
         viewModel.message.observe(this, Observer {
             if (it.isNotEmpty()) {
                 Toast.makeText(context, it, Toast.LENGTH_SHORT).show()

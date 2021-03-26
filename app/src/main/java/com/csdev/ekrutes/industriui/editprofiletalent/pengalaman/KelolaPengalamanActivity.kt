@@ -62,16 +62,54 @@ class KelolaPengalamanActivity : BaseActivity() {
         if (isUpdate) {
             pengalaman = intent.getParcelableExtra("pengalaman")
             if (pengalaman != null){
-                et_nama_perusahaan.setText(pengalaman?.namaPerusahaan)
-                et_posisi.setText(pengalaman?.posisiKerja)
-                et_struktural.setText(pengalaman?.jabatanStruktural)
-                et_gaji.setText(pengalaman?.nominal)
-                et_deskripsi.setText(pengalaman?.deskripsi)
-                et_tanggalmulai.setText(pengalaman?.mulaiBekerja)
-                idPosisi = pengalaman?.idPosisi as Int
-                positionPerusahaan = pengalaman?.idPerusahaan as Int
-                namaPerusahaan = pengalaman?.namaPerusahaan as String
-                idUserPengalaman = pengalaman?.idUserPengalaman as Int
+
+                if (pengalaman?.namaPerusahaan != null) {
+                    et_nama_perusahaan.setText(pengalaman?.namaPerusahaan)
+                }
+
+                if (pengalaman?.posisiKerja != null) {
+                    et_posisi.setText(pengalaman?.posisiKerja)
+                }
+
+                if (pengalaman?.jabatanStruktural != null) {
+                    et_struktural.setText(pengalaman?.jabatanStruktural)
+                }
+
+                if (pengalaman?.nominal != null) {
+                    et_gaji.setText(pengalaman?.nominal)
+                }
+
+                if (pengalaman?.deskripsi != null) {
+                    et_deskripsi.setText(pengalaman?.deskripsi)
+                }
+
+                if (pengalaman?.mulaiBekerja != null) {
+                    et_tanggalmulai.setText(pengalaman?.mulaiBekerja)
+                }
+
+                if (pengalaman?.akhirBekerja != null) {
+                    et_tanggalberhenti.setText(pengalaman?.akhirBekerja)
+                }
+
+                if (pengalaman?.idPosisi != null) {
+                    idPosisi = pengalaman?.idPosisi as Int
+                }
+
+                if (pengalaman?.idPerusahaan != null) {
+                    positionPerusahaan = pengalaman?.idPerusahaan as Int
+                }
+
+                if (pengalaman?.namaPerusahaan != null) {
+                    namaPerusahaan = pengalaman?.namaPerusahaan as String
+                }
+
+                if (pengalaman?.idUserPengalaman != null) {
+                    idUserPengalaman = pengalaman?.idUserPengalaman as Int
+                }
+
+                if (pengalaman?.statusKerja != null) {
+                    cb_pengalaman.isChecked = pengalaman?.statusKerja == 0
+                }
 
                 if (idPosisi != 0){
                     header10.visibility = View.GONE
@@ -82,11 +120,6 @@ class KelolaPengalamanActivity : BaseActivity() {
                     et_posisi_lainnya.setText(pengalaman?.customJabatan)
                 }
 
-                cb_pengalaman.isChecked = pengalaman?.statusKerja == 0
-
-                if (pengalaman?.akhirBekerja != null) {
-                    et_tanggalberhenti.setText(pengalaman?.akhirBekerja)
-                }
             }
         }
     }
@@ -144,22 +177,24 @@ class KelolaPengalamanActivity : BaseActivity() {
 
     private fun initViewModel(){
         viewModel.dataPerusahaan.observe(this, Observer {
-            if (it.isNotEmpty()){
-                listPerusahaan.addAll(it)
+            if (it != null) {
+                if (it.isNotEmpty()) {
+                    listPerusahaan.addAll(it)
 
-                val perusahaan: ArrayList<String> = ArrayList()
+                    val perusahaan: ArrayList<String> = ArrayList()
 
-                for (i in 0 until listPerusahaan.size) {
-                    perusahaan.add(listPerusahaan[i].namaPerusahaan)
+                    for (i in 0 until listPerusahaan.size) {
+                        perusahaan.add(listPerusahaan[i].namaPerusahaan)
+                    }
+
+                    val adapter = ArrayAdapter(
+                        this,
+                        android.R.layout.simple_dropdown_item_1line,
+                        perusahaan
+                    )
+                    et_nama_perusahaan.setAdapter(adapter)
+                    et_nama_perusahaan.threshold = 1
                 }
-
-                val adapter = ArrayAdapter(
-                    this,
-                    android.R.layout.simple_dropdown_item_1line,
-                    perusahaan
-                )
-                et_nama_perusahaan.setAdapter(adapter)
-                et_nama_perusahaan.threshold = 1
             }
         })
 

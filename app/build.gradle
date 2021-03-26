@@ -37,11 +37,17 @@ android {
             dimension "api"
             buildConfigField 'String', 'M_API_URL', endpointProperties['DEVELOPMENT_URL_API']
             buildConfigField 'String', 'M_API_KEY', endpointProperties['DEVELOPMENT_API_KEY']
+            firebaseCrashlytics {
+                mappingFileUploadEnabled false
+            }
         }
         production {
             dimension "api"
             buildConfigField 'String', 'M_API_URL', endpointProperties['PRODUCTION_URL_API']
             buildConfigField 'String', 'M_API_KEY', endpointProperties['PRODUCTION_API_KEY']
+            firebaseCrashlytics {
+                mappingFileUploadEnabled true
+            }
         }
     }
 
@@ -50,6 +56,9 @@ android {
             shrinkResources false
             minifyEnabled false
             debuggable true
+            firebaseCrashlytics {
+                mappingFileUploadEnabled false
+            }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             proguardFiles fileTree('proguard').asList().toArray()
         }
@@ -57,6 +66,9 @@ android {
             shrinkResources true
             minifyEnabled true
             debuggable false
+            firebaseCrashlytics {
+                mappingFileUploadEnabled true
+            }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             proguardFiles fileTree('proguard').asList().toArray()
         }

@@ -21,3 +21,5 @@
 #-renamesourcefileattribute SourceFile
 
 -keep public class com.csdev.ekrutes.data.model.* { *; }
+-keepattributes SourceFile,LineNumberTable
+-keep public class * extends java.lang.Exception
