@@ -105,6 +105,9 @@ data class Pengalaman (
     @SerializedName("id_posisi")
     var idPosisi: Int? = null,
 
+    @SerializedName("id_level_struktural")
+    var idLevelStruktural: Int? = null,
+
     @SerializedName("custom_jabatan")
     var customJabatan: String? = null,
 

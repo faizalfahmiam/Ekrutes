@@ -3,7 +3,6 @@ package com.csdev.ekrutes.industriui.editprofiletalent.pengalaman
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -34,7 +33,7 @@ class KelolaPengalamanActivity : BaseActivity() {
     private var idPosisi = 0
     private var idLevel = 0
     private var idUserPengalaman = 0
-    private var positionPerusahaan = 0
+    private var positionPerusahaan = -1
     private var namaPerusahaan = ""
     private var listPerusahaan: ArrayList<Perusahaan> = ArrayList()
 
@@ -93,6 +92,10 @@ class KelolaPengalamanActivity : BaseActivity() {
 
                 if (pengalaman?.idPosisi != null) {
                     idPosisi = pengalaman?.idPosisi as Int
+                }
+
+                if (pengalaman?.idLevelStruktural != null) {
+                    idLevel = pengalaman?.idLevelStruktural as Int
                 }
 
                 if (pengalaman?.idPerusahaan != null) {
@@ -301,12 +304,12 @@ class KelolaPengalamanActivity : BaseActivity() {
                 }
             }
         }else{
-            if (positionPerusahaan == 0){
+            if (positionPerusahaan == -1){
                 if (idPosisi == 0){
                     //custom
-                    viewModel.addPengalaman(idUserPengalaman.toString(), perusahaans, idPosisi.toString(), idLevel.toString(), posisiLainnya, gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja)
+                    viewModel.addPengalaman("0", perusahaans, idPosisi.toString(), idLevel.toString(), posisiLainnya, gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja)
                 }else{
-                    viewModel.addPengalaman(idUserPengalaman.toString(), perusahaans, idPosisi.toString(), idLevel.toString(), "", gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja)
+                    viewModel.addPengalaman("0", perusahaans, idPosisi.toString(), idLevel.toString(), "", gaji, deskripsi, tanggalmulai, tanggalberhenti, statusKerja)
                 }
 
             }else{
