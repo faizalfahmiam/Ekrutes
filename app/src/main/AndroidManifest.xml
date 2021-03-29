@@ -42,7 +42,13 @@
         <activity android:name="com.csdev.ekrutes.industriui.detailtes.DetailTesActivity"
             android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="intentDetailSesiTest" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
         <activity android:name="com.csdev.ekrutes.industriui.daftartes.DaftarTesActivity"
             android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.jobtalent.QrScanActivity"
@@ -50,7 +56,14 @@
         <activity android:name="com.csdev.ekrutes.industriui.kirimlamaran.BerhasilOrGagalKirimActivity" />
         <activity
             android:name="com.csdev.ekrutes.industriui.detailwawancara.DetailWawancaraActivity"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="intentDetailWawancara" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+        </activity>
         <activity
             android:name="com.csdev.ekrutes.industriui.kirimlamaran.KirimiLamaranActivity"
             android:screenOrientation="portrait" />
