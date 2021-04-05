@@ -7,8 +7,13 @@ import java.text.DecimalFormat
  */
 object CurrencyHelper {
 
-    fun RupiahFormat(nominal : String) : String{
+    fun RupiahFormat(nominal : String?) : String{
         val formatter = DecimalFormat("###,###,##0")
+
+        if(nominal == null){
+            return "Rp "+formatter.format(java.lang.Double.parseDouble("0"))
+        }
+
         return "Rp "+formatter.format(java.lang.Double.parseDouble(nominal))
     }
 
