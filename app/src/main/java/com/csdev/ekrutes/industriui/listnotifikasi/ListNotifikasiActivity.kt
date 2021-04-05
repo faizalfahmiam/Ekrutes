@@ -94,11 +94,6 @@ class ListNotifikasiActivity : BaseActivity() {
                 "1" -> {
                     val intent = Intent(this, DetailWawancaraActivity::class.java)
                     intent.putExtra("idUndangan", notif.idDetail)
-                    if (notif.statusUndangan != null) {
-                        intent.putExtra("statusUndangan", notif.statusUndangan)
-                    } else {
-                        intent.putExtra("statusUndangan", "0")
-                    }
                     startActivity(intent)
                 }
                 "2" -> {

@@ -53,5 +53,7 @@ data class DetailWawancara(
     @SerializedName("deskripsi")
     val deskripsi : String,
     @SerializedName("log_terakhir")
-    val logTerakhir : String
+    val logTerakhir : String,
+    @SerializedName("status_undangan")
+    val statusUndangan : String
 )

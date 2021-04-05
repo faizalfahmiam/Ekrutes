@@ -53,7 +53,6 @@ class DetailWawancaraActivity : BaseActivity() {
 
     private fun initIntent() {
         idUndangan = intent.getStringExtra("idUndangan") as String
-        statusUndangan = intent.getStringExtra("statusUndangan") as String
     }
 
     private fun initData() {
@@ -268,6 +267,7 @@ class DetailWawancaraActivity : BaseActivity() {
 
     @SuppressLint("SetTextI18n")
     private fun initView(data: DetailWawancara) {
+        statusUndangan = data.statusUndangan
 
         if (statusUndangan != null) {
             cl_status.visibility = View.VISIBLE
