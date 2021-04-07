@@ -80,10 +80,15 @@ class QrScanActivity : BaseActivity(), ZXingScannerView.ResultHandler {
         if (urlLamaran.isNotEmpty()) {
             val splitUrl = urlLamaran.split("/detail/")
             if (splitUrl.isNotEmpty()) {
-                val intent = Intent(this, DetaiLowonganActivity::class.java)
-                intent.putExtra("id_lowongan", splitUrl[1].toInt())
-                intent.putExtra("is_hide", false)
-                startActivity(intent)
+                try {
+                    val intent = Intent(this, DetaiLowonganActivity::class.java)
+                    intent.putExtra("id_lowongan", splitUrl[1].toInt())
+                    intent.putExtra("is_hide", false)
+                    startActivity(intent)
+                }catch (e: Exception){
+                    Toast.makeText(this, "QR tidak dikenali", Toast.LENGTH_SHORT).show()
+                    resumeCamera()
+                }
             }else{
                 Toast.makeText(this, "QR tidak dikenali", Toast.LENGTH_SHORT).show()
             }
