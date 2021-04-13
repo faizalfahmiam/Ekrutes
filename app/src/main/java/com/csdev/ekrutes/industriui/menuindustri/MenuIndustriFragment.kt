@@ -9,6 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.industriui.hometalent.HomeTalentFragment
+import com.csdev.ekrutes.industriui.jobtalent.JobAsuw
 import com.csdev.ekrutes.industriui.jobtalent.JobTalentFragment
 import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
 import com.csdev.ekrutes.industriui.testtalent.TestTalentFragment
@@ -43,7 +44,7 @@ class MenuIndustriFragment : BaseFragment() {
 
     private fun initViewPagerTalent() {
         fragmentListTalent = arrayListOf(
-            JobTalentFragment(),
+            JobAsuw(),
             HomeTalentFragment(),
             TestTalentFragment()
         )
