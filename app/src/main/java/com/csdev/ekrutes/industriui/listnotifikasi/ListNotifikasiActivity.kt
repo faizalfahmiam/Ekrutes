@@ -1,6 +1,7 @@
 package com.csdev.ekrutes.industriui.listnotifikasi
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -10,6 +11,7 @@ import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.ListNotif
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.detailwawancara.DetailWawancaraActivity
+import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -97,25 +99,15 @@ class ListNotifikasiActivity : BaseActivity() {
                     startActivity(intent)
                 }
                 "2" -> {
-
-                }
-                "3" -> {
-
-                }
-                "4" -> {
-
-                }
-                "5" -> {
-
-                }
-                "6" -> {
-
-                }
-                "7" -> {
-
+                    val intent = Intent(this, WebviewTesActivity::class.java)
+                    intent.putExtra("idSesi", notif.idDetail)
+                    intent.putExtra("url", notif.urlDetail)
+                    startActivity(intent)
                 }
                 else -> {
-
+                    val intent = Intent(Intent.ACTION_VIEW)
+                    intent.data = Uri.parse(notif.urlDetail)
+                    startActivity(intent)
                 }
             }
 
