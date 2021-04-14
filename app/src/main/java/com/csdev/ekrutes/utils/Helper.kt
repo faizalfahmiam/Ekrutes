@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
@@ -135,6 +136,15 @@ object Helper {
             snackBar.dismiss()
         }
         snackBar.show()
+    }
+
+    fun enableGroupView(view: View, enabled: Boolean) {
+        view.isEnabled = enabled
+        if (view is ViewGroup) {
+            for (idx in 0 until view.childCount) {
+                enableGroupView(view.getChildAt(idx), enabled)
+            }
+        }
     }
 
     fun logout(context: Context, isLogout: Boolean) {

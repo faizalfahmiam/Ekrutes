@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="colorPrimary">#3198aa</color>
+    <color name="colorPrimaryTransparent">#de3198aa</color>
     <color name="colorVariant">#2c8999</color>
     <color name="colorSecondVariant">#3198aa</color>
     <color name="colorOnPrimary">#ffffff</color>
