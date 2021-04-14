@@ -28,8 +28,10 @@ class RemoteSource(private val remote: RemoteInterface) {
         namaJudul: String,
         gajiDari: String,
         gajiSampai: String,
-        idKota: String
-    ) = remote.searchJobFilter(token, namaJudul, gajiDari, gajiSampai, idKota)
+        idKota: String,
+        page: Int,
+        perPage: Int
+    ) = remote.searchJobFilter(token, namaJudul, gajiDari, gajiSampai, idKota, page, perPage)
 
     fun getAllBahasa(token: String) = remote.getAllBahasa(token)
     fun addBahasa(token: String, idref: Int, lisan: Int, tulisan: Int) =

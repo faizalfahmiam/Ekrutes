@@ -27,6 +27,7 @@ import com.csdev.ekrutes.industriui.detailevent.DetailEventActivity
 import com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
 import com.csdev.ekrutes.industriui.filterlowongan.FilterActivity
 import com.csdev.ekrutes.industriui.listevent.ListEventActivity
+import com.csdev.ekrutes.utils.Helper.snackBar
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.delay
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
@@ -52,7 +53,7 @@ class JobTalentFragment : BaseFragment() {
     private var isLastPage = false
     private var isLoading = false
     private var isFilter = false
-    private val pageSize = 20
+    private val pageSize = 15
     private var currentPage = 1
 
     private val viewModel by viewModel<JobTalentViewModel>()
@@ -116,9 +117,10 @@ class JobTalentFragment : BaseFragment() {
                 }
             }
         })
+
         viewModel.message.observe(this, Observer {
             if (it.isNotEmpty()) {
-                Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
+                snackBar(requireContext(), cl_job, it)
             }
         })
 
@@ -138,6 +140,7 @@ class JobTalentFragment : BaseFragment() {
                 }
                 NetworkState.FAILED -> {
                     isLoading = false
+                    isLastPage = true
                     idKota = 0
                     gajiSampai = 0
                     gajiDari = 0
@@ -164,18 +167,26 @@ class JobTalentFragment : BaseFragment() {
                 judul = et_cari_lowongan.text.toString()
                 if (judul.length >= 3) {
                     if (idKota == 0) {
+                        isFilter = true
+                        currentPage = 1
                         viewModel.searchJobFilter(
                             judul,
                             gajiDari.toString(),
                             gajiSampai.toString(),
-                            ""
+                            "",
+                            currentPage,
+                            pageSize
                         )
                     } else {
+                        isFilter = true
+                        currentPage = 1
                         viewModel.searchJobFilter(
                             judul,
                             gajiDari.toString(),
                             gajiSampai.toString(),
-                            idKota.toString()
+                            idKota.toString(),
+                            currentPage,
+                            pageSize
                         )
                     }
                 } else {
@@ -201,6 +212,7 @@ class JobTalentFragment : BaseFragment() {
 
                 compositeDisposable.delay(200) {
                     if (judul.isEmpty()) {
+                        isFilter = false
                         currentPage = 1
                         viewModel.getJobTalent(currentPage, pageSize)
                     }
@@ -279,7 +291,29 @@ class JobTalentFragment : BaseFragment() {
                     ) {
                         isLoading = true
                         currentPage++
-                        viewModel.getJobTalent(currentPage, pageSize)
+                        if (isFilter){
+                            if (idKota == 0) {
+                                viewModel.searchJobFilter(
+                                    judul,
+                                    gajiDari.toString(),
+                                    gajiSampai.toString(),
+                                    "",
+                                    currentPage,
+                                    pageSize
+                                )
+                            } else {
+                                viewModel.searchJobFilter(
+                                    judul,
+                                    gajiDari.toString(),
+                                    gajiSampai.toString(),
+                                    idKota.toString(),
+                                    currentPage,
+                                    pageSize
+                                )
+                            }
+                        }else{
+                            viewModel.getJobTalent(currentPage, pageSize)
+                        }
                     }
                 }
             }
@@ -308,14 +342,20 @@ class JobTalentFragment : BaseFragment() {
 
                 if (idKota == 0) {
                     isFilter = true
-                    viewModel.searchJobFilter(judul, gajiDari.toString(), gajiSampai.toString(), "")
+                    isLastPage = false
+                    currentPage = 1
+                    viewModel.searchJobFilter(judul, gajiDari.toString(), gajiSampai.toString(), "", currentPage, pageSize)
                 } else {
                     isFilter = true
+                    isLastPage = false
+                    currentPage = 1
                     viewModel.searchJobFilter(
                         judul,
                         gajiDari.toString(),
                         gajiSampai.toString(),
-                        idKota.toString()
+                        idKota.toString(),
+                        currentPage,
+                        pageSize
                     )
                 }
             }
@@ -334,6 +374,7 @@ class JobTalentFragment : BaseFragment() {
     private val mMessageReceiver: BroadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent) {
             if (context != null && isAdded) {
+                isFilter = false
                 currentPage = 1
                 viewModel.getJobTalent(currentPage, pageSize)
                 viewModel.getListEvent()
