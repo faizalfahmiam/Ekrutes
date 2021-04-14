@@ -27,7 +27,6 @@ import com.csdev.ekrutes.industriui.detailevent.DetailEventActivity
 import com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
 import com.csdev.ekrutes.industriui.filterlowongan.FilterActivity
 import com.csdev.ekrutes.industriui.listevent.ListEventActivity
-import com.csdev.ekrutes.utils.Helper.logout
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.delay
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
@@ -48,12 +47,12 @@ class JobTalentFragment : BaseFragment() {
     private val codeFilter = 221
     private var judul = ""
 
+    private lateinit var jobsAdapter: JobsAdapter
     private lateinit var linearLayoutManager: LinearLayoutManager
     private var isLastPage = false
     private var isLoading = false
     private var isFilter = false
-    private var isPagination = false
-    private val pageSize = 0
+    private val pageSize = 20
     private var currentPage = 1
 
     private val viewModel by viewModel<JobTalentViewModel>()
@@ -67,6 +66,7 @@ class JobTalentFragment : BaseFragment() {
     override fun onInit() {
         initLocalBroadcast()
         initViewModel()
+        initListener()
         initData()
         initClick()
 
@@ -93,11 +93,13 @@ class JobTalentFragment : BaseFragment() {
             if (it != null) {
                 if (it.isNotEmpty()) {
                     tv_header_event.visibility = View.VISIBLE
+                    tv_header_lowongan.visibility = View.VISIBLE
                     tv_lihat_semua_event.visibility = View.VISIBLE
                     rv_event_banner.visibility = View.VISIBLE
                     initAdapterEvent(it)
                 } else {
                     tv_header_event.visibility = View.GONE
+                    tv_header_lowongan.visibility = View.GONE
                     tv_lihat_semua_event.visibility = View.GONE
                     rv_event_banner.visibility = View.GONE
                 }
@@ -105,9 +107,9 @@ class JobTalentFragment : BaseFragment() {
         })
 
         viewModel.homeData.observe(this, Observer {
-            isLoading = false
             if (it.result != null) {
                 if (it.result!!.isNotEmpty()) {
+                    isLastPage = false
                     it.result?.let { data -> initAdapter(data) }
                 } else {
                     isLastPage = true
@@ -131,45 +133,28 @@ class JobTalentFragment : BaseFragment() {
                     }
                 }
                 NetworkState.SUCCESS -> {
+                    isLoading = false
                     dismissProgressDialog()
                 }
                 NetworkState.FAILED -> {
+                    isLoading = false
                     idKota = 0
                     gajiSampai = 0
                     gajiDari = 0
                     dismissProgressDialog()
                 }
                 NetworkState.ERROR -> {
+                    isLoading = false
                     idKota = 0
                     gajiSampai = 0
                     gajiDari = 0
                     dismissProgressDialog()
                 }
                 else -> {
-                }
-            }
-        })
-
-        viewModel.networkStateEvent.observe(this, Observer {
-            when (it) {
-                NetworkState.LOADING -> {
-                    context?.let { it1 ->
-                        showProgressDialog(
-                            it1,
-                            getString(R.string.str_menuunggu)
-                        )
-                    }
-                }
-                NetworkState.SUCCESS -> {
-                    dismissProgressDialog()
-                }
-                NetworkState.FAILED -> {
-                    dismissProgressDialog()
-                }
-                NetworkState.ERROR -> {
-                    dismissProgressDialog()
-                }
-                else -> {
+                    isLoading = false
+                    idKota = 0
+                    gajiSampai = 0
+                    gajiDari = 0
                 }
             }
         })
@@ -216,6 +201,7 @@ class JobTalentFragment : BaseFragment() {
 
                 compositeDisposable.delay(200) {
                     if (judul.isEmpty()) {
+                        currentPage = 1
                         viewModel.getJobTalent(currentPage, pageSize)
                     }
                 }
@@ -230,7 +216,7 @@ class JobTalentFragment : BaseFragment() {
             val intent = Intent(activity, DetailEventActivity::class.java)
             intent.putExtra("idEvent", event.idEvent)
             startActivity(intent)
-            }
+        }
         )
 
         eventBannerAdapter.setData(data)
@@ -248,54 +234,56 @@ class JobTalentFragment : BaseFragment() {
     }
 
     private fun initAdapter(data: List<Lowongan>) {
-        val jobsAdapter = JobsAdapter(onItemClicked = { lowongan, _ ->
-            val myIntent = Intent(activity, DetaiLowonganActivity::class.java)
-            myIntent.putExtra("id_lowongan", lowongan.idLowongan)
-            myIntent.putExtra("is_hide", false)
-            startActivity(myIntent)
-        },
-            onFavoriteClicked = { lowongan, bookmark ->
-                if (bookmark) {
-                    viewModel.bookJobTalent(lowongan.idLowongan.toString())
-                } else {
-                    viewModel.deleteBookJobTalent(lowongan.idLowongan.toString())
-                }
-            })
+        if (currentPage == 1) {
+            jobsAdapter = JobsAdapter(onItemClicked = { lowongan, _ ->
+                val myIntent = Intent(activity, DetaiLowonganActivity::class.java)
+                myIntent.putExtra("id_lowongan", lowongan.idLowongan)
+                myIntent.putExtra("is_hide", false)
+                startActivity(myIntent)
+            },
+                onFavoriteClicked = { lowongan, bookmark, pos ->
+                    if (bookmark) {
+                        lowongan.isBookmark = 1
+                        jobsAdapter.notifyItemChanged(pos)
+                        viewModel.bookJobTalent(lowongan.idLowongan.toString())
+                    } else {
+                        lowongan.isBookmark = 0
+                        jobsAdapter.notifyItemChanged(pos)
+                        viewModel.deleteBookJobTalent(lowongan.idLowongan.toString())
+                    }
+                })
+            linearLayoutManager = LinearLayoutManager(context)
+            jobsAdapter.setData(data)
+            rv_lowongan.apply {
+                layoutManager = linearLayoutManager
+                setHasFixedSize(true)
+                adapter = jobsAdapter
+            }
+        } else {
+            jobsAdapter.insertNewData(data)
+        }
+    }
 
-        jobsAdapter.setData(data)
-
-        linearLayoutManager = LinearLayoutManager(context)
-
-        rv_lowongan.apply {
-            layoutManager = linearLayoutManager
-            setHasFixedSize(true)
-            adapter = jobsAdapter
-            addOnScrollListener(object : RecyclerView.OnScrollListener() {
-                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                    super.onScrolled(recyclerView, dx, dy)
-                    val visibleItemCount = linearLayoutManager.childCount
-                    val totalItemCount = linearLayoutManager.itemCount
-                    val firstVisibleItemPosition =
-                        linearLayoutManager.findFirstVisibleItemPosition()
-                    if (isPagination) {
-                        if (!isFilter) {
-                            if (!isLoading && !isLastPage) {
-                                if (visibleItemCount + firstVisibleItemPosition >= totalItemCount
-                                    && firstVisibleItemPosition >= 0
-                                    && totalItemCount >= pageSize
-                                ) {
-                                    isLoading = true
-                                    currentPage++
-                                    viewModel.getJobTalent(currentPage, pageSize)
-                                }
-                            }
-                        }
+    private fun initListener() {
+        rv_lowongan.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                val visibleItemCount = linearLayoutManager.childCount
+                val totalItemCount = linearLayoutManager.itemCount
+                val firstVisibleItemPosition =
+                    linearLayoutManager.findFirstVisibleItemPosition()
+                if (!isLoading && !isLastPage) {
+                    if (visibleItemCount + firstVisibleItemPosition >= totalItemCount
+                        && firstVisibleItemPosition >= 0
+                        && totalItemCount >= pageSize
+                    ) {
+                        isLoading = true
+                        currentPage++
+                        viewModel.getJobTalent(currentPage, pageSize)
                     }
                 }
-            })
-        }
-
-        jobsAdapter.notifyDataSetChanged()
+            }
+        })
     }
 
     private fun initData() {
