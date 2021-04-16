@@ -17,7 +17,7 @@ import kotlinx.android.synthetic.main.item_lowongan.view.*
  */
 class JobsAdapter(
     private val onItemClicked: (lowongan: Lowongan, position: Int) -> Unit,
-    private val onFavoriteClicked: (lowongan: Lowongan, bookmark: Boolean) -> Unit
+    private val onFavoriteClicked: (lowongan: Lowongan, bookmark: Boolean, pos: Int) -> Unit
 ) :
     RecyclerView.Adapter<JobsAdapter.JobsViewHolder>() {
 
@@ -29,9 +29,9 @@ class JobsAdapter(
         listLowongan.addAll(lowongan)
     }
 
-    fun insertNewData(lowongan: List<Lowongan>?) {
-        if (lowongan == null) return
+    fun insertNewData(lowongan: List<Lowongan>) {
         listLowongan.addAll(lowongan)
+        notifyItemRangeChanged(0, this.listLowongan.size)
     }
 
     override fun onCreateViewHolder(
@@ -60,7 +60,7 @@ class JobsAdapter(
             lowongan: Lowongan,
             position: Int,
             onItemClicked: (lowongan: Lowongan, pos: Int) -> Unit,
-            onFavoriteClicked: (lowongan: Lowongan, bookmark: Boolean) -> Unit
+            onFavoriteClicked: (lowongan: Lowongan, bookmark: Boolean, pos: Int) -> Unit
         ) {
             with(itemView) {
 
@@ -113,21 +113,9 @@ class JobsAdapter(
 
                 iv_bookmark.setOnClickListener {
                     if (lowongan.isBookmark == 1){
-
-                        lowongan.isBookmark = 0
-                        Glide.with(context)
-                            .load(R.drawable.icon_bookmark_grey)
-                            .into(iv_bookmark)
-                        onFavoriteClicked(lowongan, false)
-
+                        onFavoriteClicked(lowongan, false, position)
                     }else{
-
-                        lowongan.isBookmark = 1
-                        Glide.with(context)
-                            .load(R.drawable.icon_bookmark_active)
-                            .into(iv_bookmark)
-                        onFavoriteClicked(lowongan, true)
-
+                        onFavoriteClicked(lowongan, true, position)
                     }
                 }
 

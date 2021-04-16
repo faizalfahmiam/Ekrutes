@@ -6,12 +6,17 @@ import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
+import androidx.core.content.ContextCompat
+import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.pref.UserSession
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingActivity
 import com.csdev.ekrutes.utils.ext.DateTimeHelper
-import com.csdev.ekrutes.utils.ext.startActivityWithFade
+import com.google.android.material.snackbar.Snackbar
 import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.google.i18n.phonenumbers.Phonenumber
 import java.net.URLEncoder
@@ -75,11 +80,15 @@ object Helper {
         }
 
         editText.setOnClickListener {
-            TimePickerDialog(context, timeSetListener, cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), true).show()
+            TimePickerDialog(
+                context, timeSetListener, cal.get(Calendar.HOUR_OF_DAY), cal.get(
+                    Calendar.MINUTE
+                ), true
+            ).show()
         }
     }
 
-    fun generateBulan(kodeBulan : String) : String{
+    fun generateBulan(kodeBulan: String) : String{
         return when(kodeBulan){
             "01" -> "Jan"
             "02" -> "Feb"
@@ -96,7 +105,7 @@ object Helper {
         }
     }
 
-    fun generateStatusWawancara(status : String) : String{
+    fun generateStatusWawancara(status: String) : String{
         return when(status){
             "-1" -> "Ditolak"
             "1" -> "Akan Hadir"
@@ -104,7 +113,7 @@ object Helper {
         }
     }
 
-    fun generateStatusLamaran(status : String) : String{
+    fun generateStatusLamaran(status: String) : String{
         return when(status){
             "-1" -> "Lamaran ditolak"
             "0" -> "Lamaran dibatalkan"
@@ -113,6 +122,28 @@ object Helper {
             "3" -> "Diundang wawancara"
             "4" -> "Diundang tes"
             else -> "Direkrut"
+        }
+    }
+
+    fun snackBar(context: Context, view: View, message: String){
+        val snackBar: Snackbar = Snackbar.make(view, message, Snackbar.LENGTH_INDEFINITE)
+        val snackbarView = snackBar.view
+        snackbarView.setBackgroundColor(ContextCompat.getColor(context, R.color.colorPrimary))
+        val textView = snackbarView.findViewById<View>(R.id.snackbar_text) as TextView
+        textView.setTextColor(ContextCompat.getColor(context, R.color.md_white_1000))
+        snackBar.setActionTextColor(ContextCompat.getColor(context, R.color.md_white_1000))
+        snackBar.setAction("Ok") {
+            snackBar.dismiss()
+        }
+        snackBar.show()
+    }
+
+    fun enableGroupView(view: View, enabled: Boolean) {
+        view.isEnabled = enabled
+        if (view is ViewGroup) {
+            for (idx in 0 until view.childCount) {
+                enableGroupView(view.getChildAt(idx), enabled)
+            }
         }
     }
 

@@ -1,7 +1,6 @@
 package com.csdev.ekrutes.industriui.hometalent
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -11,6 +10,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
@@ -21,19 +21,24 @@ import com.csdev.ekrutes.data.model.Skor
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.hometalent.adapter.SkorAdapter
 import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
-import com.csdev.ekrutes.utils.Helper.logout
+import com.csdev.ekrutes.utils.Helper.enableGroupView
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
 import kotlinx.android.synthetic.main.home_talent_fragment.*
-import kotlinx.android.synthetic.main.job_talent_fragment.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import uk.co.deanwild.materialshowcaseview.MaterialShowcaseSequence
+import uk.co.deanwild.materialshowcaseview.MaterialShowcaseView
+import uk.co.deanwild.materialshowcaseview.ShowcaseConfig
 
 
 /**
  * Created by Yudi Kurniyawan on 12/01/2021
  */
 class HomeTalentFragment : BaseFragment() {
+
+    private val showcaseId = "ekrutesshow"
+
     private val viewModel by viewModel<HomeTalentViewModel>()
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -41,6 +46,7 @@ class HomeTalentFragment : BaseFragment() {
     ): View? = inflater.inflate(R.layout.home_talent_fragment, container, false)
 
     override fun onInit() {
+        presentShowcaseSequence()
         initViewModel()
         initLocalBroadcast()
         initClick()
@@ -72,9 +78,9 @@ class HomeTalentFragment : BaseFragment() {
                     tv_nama.text = it.nama
                 }
 
-                if (it.pengalaman != null){
+                if (it.pengalaman != null) {
                     tv_bidang.text = it.pengalaman
-                }else{
+                } else {
                     tv_bidang.text = ""
                 }
 
@@ -156,6 +162,7 @@ class HomeTalentFragment : BaseFragment() {
         }
 
         cv_profil.setOnClickListener {
+            //MaterialShowcaseView.resetSingleUse(activity, showcaseId)
             findNavController().navigate(R.id.action_menuIndustriFragment_to_profileTalentFragment)
         }
         iv_user.setOnClickListener {
@@ -203,6 +210,100 @@ class HomeTalentFragment : BaseFragment() {
         }
 
         skorAdapter.notifyDataSetChanged()
+    }
+
+    private fun presentShowcaseSequence() {
+        val config = ShowcaseConfig()
+        config.delay = 200
+        config.renderOverNavigationBar = true
+        val sequence = MaterialShowcaseSequence(activity, showcaseId)
+
+        if (sequence.hasFired()){
+            enableGroupView(nsv_home, true)
+        }else{
+            enableGroupView(nsv_home, false)
+        }
+
+        sequence.setOnItemShownListener { _, position ->
+            if (position == 4){
+                enableGroupView(nsv_home, true)
+            }
+        }
+
+        sequence.setConfig(config)
+
+        sequence.addSequenceItem(
+            MaterialShowcaseView.Builder(activity)
+                .setTarget(iv_more_menu)
+                .setMaskColour(
+                    (ContextCompat.getColor(
+                        requireContext(),
+                        R.color.colorPrimaryTransparent
+                    ))
+                )
+                .setDismissOnTouch(true)
+                .setContentText("Notifikasi, pengaturan, dan keluar dari akun terdapat pada menu ini.")
+                .build()
+        )
+
+        sequence.addSequenceItem(
+            MaterialShowcaseView.Builder(activity)
+                .setTarget(cv_profil)
+                .setMaskColour(
+                    (ContextCompat.getColor(
+                        requireContext(),
+                        R.color.colorPrimaryTransparent
+                    ))
+                )
+                .setDismissOnTouch(true)
+                .setContentText("Lakukan pengisian data-data pribadi anda sebelum melamar pekerjaan pada menu ini.")
+                .build()
+        )
+
+        sequence.addSequenceItem(
+            MaterialShowcaseView.Builder(activity)
+                .setTarget(cv_lamaran)
+                .setMaskColour(
+                    (ContextCompat.getColor(
+                        requireContext(),
+                        R.color.colorPrimaryTransparent
+                    ))
+                )
+                .setDismissOnTouch(true)
+                .setContentText("Status lamaran dapat anda lihat pada menu ini.")
+                .build()
+        )
+
+        sequence.addSequenceItem(
+            MaterialShowcaseView.Builder(activity)
+                .setTarget(cv_bookmark)
+                .setMaskColour(
+                    (ContextCompat.getColor(
+                        requireContext(),
+                        R.color.colorPrimaryTransparent
+                    ))
+                )
+                .setDismissOnTouch(true)
+                .setContentText("Daftar pekerjaan yang telah disimpan dapat anda lihat pada menu ini.")
+                .build()
+        )
+
+        sequence.addSequenceItem(
+            MaterialShowcaseView.Builder(activity)
+                .setTarget(cv_wawancara)
+                .setMaskColour(
+                    (ContextCompat.getColor(
+                        requireContext(),
+                        R.color.colorPrimaryTransparent
+                    ))
+                )
+                .setDismissOnTouch(true)
+                .setContentText("Undangan wawancara dan waktu undangan tes dapat anda lihat pada menu ini.")
+                .withRectangleShape()
+                .build()
+        )
+
+        sequence.start()
     }
 
     override fun onDestroy() {

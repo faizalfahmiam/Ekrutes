@@ -51,19 +51,15 @@ class JobTalentViewModel(private val repository: EkrutesRepository) : BaseViewMo
     }
     fun bookJobTalent(id_lowongan:String) {
         val bearer = "Bearer "+repository.getToken()
-        _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.bookJobTalent(bearer,id_lowongan),
             io = {
                 if (it.status) {
                     _message.postValue(it.message)
-                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
-                    _networkStateIndustri.postValue(NetworkState.FAILED)
                 }
             },
             error = { _, code, http ->
-                _networkStateIndustri.postValue(NetworkState.ERROR)
                 if (code == 400) {
                     val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
                     val userMessage: String = jsonObject.getString("error")
@@ -74,19 +70,15 @@ class JobTalentViewModel(private val repository: EkrutesRepository) : BaseViewMo
     }
     fun deleteBookJobTalent(id_bookmark:String) {
         val bearer = "Bearer "+repository.getToken()
-        _networkStateIndustri.postValue(NetworkState.LOADING)
         compositeDisposable.route(repository.deleteBookJobTalent(bearer,id_bookmark),
             io = {
                 if (it.status) {
                     _message.postValue(it.message)
-                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)
-                    _networkStateIndustri.postValue(NetworkState.FAILED)
                 }
             },
             error = { _, code, http ->
-                _networkStateIndustri.postValue(NetworkState.ERROR)
                 if (code == 400) {
                     val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
                     val userMessage: String = jsonObject.getString("error")
@@ -119,10 +111,10 @@ class JobTalentViewModel(private val repository: EkrutesRepository) : BaseViewMo
         )
     }
 
-    fun searchJobFilter(judul:String, gajiDari: String, gajiSampai: String, idKota: String) {
+    fun searchJobFilter(judul:String, gajiDari: String, gajiSampai: String, idKota: String, page: Int, perPage: Int) {
         val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
-        compositeDisposable.route(repository.searchJobFilter(bearer,judul, gajiDari, gajiSampai, idKota),
+        compositeDisposable.route(repository.searchJobFilter(bearer,judul, gajiDari, gajiSampai, idKota, page, perPage),
             io = {
                 if (it.status) {
                     _homeData.postValue(it.data)

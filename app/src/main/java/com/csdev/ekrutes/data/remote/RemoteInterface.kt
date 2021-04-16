@@ -84,7 +84,9 @@ interface RemoteInterface {
         @Field("nama_judul") namaJudul: String,
         @Field("gaji_dari") gajiDari: String,
         @Field("gaji_sampai") gajiSampai: String,
-        @Field("id_kota") idKota: String
+        @Field("id_kota") idKota: String,
+        @Field("page") page: Int,
+        @Field("per_page") perPage: Int
     ): Observable<ApiDataResponse<Job>>
 
     @GET(RemoteEndPoint.ENDPOINT_ALL_BAHASA_TALENT)

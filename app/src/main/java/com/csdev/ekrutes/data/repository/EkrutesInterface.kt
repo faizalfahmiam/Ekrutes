@@ -33,7 +33,9 @@ interface EkrutesInterface {
         namaJudul: String,
         gajiDari: String,
         gajiSampai: String,
-        idKota: String
+        idKota: String,
+        page: Int,
+        perPage: Int
     ): Observable<ApiDataResponse<Job>>
     fun getAllBahasa(token: String): Observable<ApiListResponse<Bahasa>>
     fun addBahasa(token: String,idref:Int,lisan:Int,tulisan:Int): Observable<ApiResponseArray>
