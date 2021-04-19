@@ -10,6 +10,7 @@ import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.UndanganTes
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
+import com.csdev.ekrutes.utils.Helper.snackBar
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -83,15 +84,19 @@ class UndanganTesActivity : BaseActivity() {
         })
     }
 
-    private fun initAdapterUndanganTes(data: List<UndanganTes>) {
+    private fun initAdapterUndanganTes(dataUndangan: List<UndanganTes>) {
         val undanganTestAdapter = UndanganTestAdapter(
-            onItemClicked = { data, pos ->
-                val intent = Intent(this, WebviewTesActivity::class.java)
-                intent.putExtra("url", data.url)
-                startActivity(intent)
-        })
+            onItemClicked = { data, _ ->
+                if (data.statusTes == "1") {
+                    snackBar(this, cl_undangan, "Undangan tes sudah selesai")
+                } else {
+                    val intent = Intent(this, WebviewTesActivity::class.java)
+                    intent.putExtra("url", data.url)
+                    startActivity(intent)
+                }
+            })
 
-        undanganTestAdapter.setData(data)
+        undanganTestAdapter.setData(dataUndangan)
         rv_undangantes.apply {
             layoutManager = LinearLayoutManager(context)
             setHasFixedSize(true)

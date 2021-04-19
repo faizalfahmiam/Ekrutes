@@ -49,7 +49,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-        <activity android:name="com.csdev.ekrutes.industriui.daftartes.DaftarTesActivity"
+        <activity android:name="com.csdev.ekrutes.industriui.historytes.HistoryTesActivity"
             android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.jobtalent.QrScanActivity"
             android:screenOrientation="portrait"/>

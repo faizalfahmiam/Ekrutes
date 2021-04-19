@@ -1,7 +1,6 @@
-package com.csdev.ekrutes.industriui.daftartes
+package com.csdev.ekrutes.industriui.historytes
 
-import com.csdev.ekrutes.data.model.BasicTes
-import com.csdev.ekrutes.data.model.Lowongan
+import com.csdev.ekrutes.data.model.HistoryTes
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.data.repository.EkrutesRepository
 import com.csdev.ekrutes.utils.SingleLiveEvent
@@ -13,10 +12,10 @@ import org.json.JSONObject
 /**
  * Created By Yudi kurniyawan on 06/02/21.
  */
-class DaftarTesViewModel (private val repository: EkrutesRepository) : BaseViewModel(){
+class HistoryTesViewModel(private val repository: EkrutesRepository) : BaseViewModel() {
 
-    private var _listBasicTes = SingleLiveEvent<List<BasicTes>>()
-    val listBasicTes: SingleLiveEvent<List<BasicTes>> get() = _listBasicTes
+    private var _listHistory = SingleLiveEvent<List<HistoryTes>>()
+    val listHistory: SingleLiveEvent<List<HistoryTes>> get() = _listHistory
 
     private var _networkStateIndustri = SingleLiveEvent<NetworkState>()
     val networkStateIndustri: SingleLiveEvent<NetworkState> get() = _networkStateIndustri
@@ -24,17 +23,20 @@ class DaftarTesViewModel (private val repository: EkrutesRepository) : BaseViewM
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
 
-    private var token = "Bearer "+repository.getToken()
+    private var token = "Bearer " + repository.getToken()
 
-    fun getListBasicTes(){
+    fun getHistoryTes() {
         _networkStateIndustri.postValue(NetworkState.LOADING)
-        compositeDisposable.route(repository.getListBasicTest(token),
+        compositeDisposable.route(repository.getHistoryTest(token),
             io = {
                 if (it.status) {
-                    _listBasicTes.postValue(it.data)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                    if (it.data?.result?.isNotEmpty() as Boolean) {
+                        _listHistory.postValue(it.data.result)
+                    } else {
+                        _networkStateIndustri.postValue(NetworkState.FAILED)
+                    }
                 } else {
-                    _message.postValue(it.message)
                     _networkStateIndustri.postValue(NetworkState.FAILED)
                 }
             },

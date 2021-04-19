@@ -18,20 +18,44 @@
             android:layout_width="match_parent"
             android:layout_height="?android:attr/actionBarSize"
             app:navigationIcon="@drawable/ic_icon_back_white"
-            app:title="Daftar Tes"
+            app:title="History Tes"
             app:titleTextAppearance="@style/Toolbar.TitleText"
             app:titleTextColor="@color/md_white_1000" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_daftartes"
+    <TextView
+        android:id="@+id/tv_test_diselesaikan"
+        style="@style/baijamJureeExtraSmall"
         android:layout_width="0dp"
-        android:layout_height="0dp"
-        tools:listitem="@layout/item_daftar_tes"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:text="@string/str_0_tes_diselesaikan"
+        android:textColor="@color/colorTextDisabled"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/layout_toolbar" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_test"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/tv_test_diselesaikan"
+        app:layout_constraintStart_toStartOf="@+id/tv_test_diselesaikan"
+        app:layout_constraintTop_toBottomOf="@+id/tv_test_diselesaikan" />
+
+    <include
+        android:id="@+id/inc_no_tes"
+        layout="@layout/layout_no_tes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

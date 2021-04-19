@@ -1,4 +1,4 @@
-package com.csdev.ekrutes.industriui.daftartes
+package com.csdev.ekrutes.industriui.testtalent
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater

@@ -1,6 +1,6 @@
 package com.csdev.ekrutes.industriui.testtalent
 
-import com.csdev.ekrutes.data.model.HistoryTes
+import com.csdev.ekrutes.data.model.BasicTes
 import com.csdev.ekrutes.data.model.TesTerbuka
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.data.repository.EkrutesRepository
@@ -12,13 +12,13 @@ import org.json.JSONObject
 /**
  * Created by Yudi Kurniyawan on 07/02/2021
  */
-class TestTalentViewModel (private val repository: EkrutesRepository) : BaseViewModel() {
+class TestTalentViewModel(private val repository: EkrutesRepository) : BaseViewModel() {
 
     private var _networkStateTes = SingleLiveEvent<NetworkState>()
     val networkStateTes: SingleLiveEvent<NetworkState> get() = _networkStateTes
 
-    private var _networkStateHistory = SingleLiveEvent<NetworkState>()
-    val networkStateHistory: SingleLiveEvent<NetworkState> get() = _networkStateHistory
+    private var _networkStateIndustri = SingleLiveEvent<NetworkState>()
+    val networkStateIndustri: SingleLiveEvent<NetworkState> get() = _networkStateIndustri
 
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
@@ -26,8 +26,8 @@ class TestTalentViewModel (private val repository: EkrutesRepository) : BaseView
     private var _tesTerbuka = SingleLiveEvent<TesTerbuka>()
     val tesTerbuka: SingleLiveEvent<TesTerbuka> get() = _tesTerbuka
 
-    private var _listHistory = SingleLiveEvent<List<HistoryTes>>()
-    val listHistory: SingleLiveEvent<List<HistoryTes>> get() = _listHistory
+    private var _listBasicTes = SingleLiveEvent<List<BasicTes>>()
+    val listBasicTes: SingleLiveEvent<List<BasicTes>> get() = _listBasicTes
 
     private val token = "Bearer " + repository.getToken()
 
@@ -54,23 +54,20 @@ class TestTalentViewModel (private val repository: EkrutesRepository) : BaseView
         )
     }
 
-    fun getHistoryTes() {
-        _networkStateHistory.postValue(NetworkState.LOADING)
-        compositeDisposable.route(repository.getHistoryTest(token),
+    fun getListBasicTes() {
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getListBasicTest(token),
             io = {
                 if (it.status) {
-                    _networkStateHistory.postValue(NetworkState.SUCCESS)
-                    if (it.data?.result?.isNotEmpty() as Boolean) {
-                        _listHistory.postValue(it.data.result)
-                    }else{
-                        _networkStateHistory.postValue(NetworkState.FAILED)
-                    }
+                    _listBasicTes.postValue(it.data)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
-                    _networkStateHistory.postValue(NetworkState.FAILED)
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
                 }
             },
             error = { _, code, http ->
-                _networkStateHistory.postValue(NetworkState.ERROR)
+                _networkStateIndustri.postValue(NetworkState.ERROR)
                 if (code == 400) {
                     val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
                     val userMessage: String = jsonObject.getString("error")

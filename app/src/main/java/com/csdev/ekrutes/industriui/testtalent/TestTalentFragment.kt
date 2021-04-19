@@ -10,15 +10,17 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.csdev.ekrutes.R
-import com.csdev.ekrutes.data.model.HistoryTes
+import com.csdev.ekrutes.data.model.BasicTes
 import com.csdev.ekrutes.data.remote.NetworkState
-import com.csdev.ekrutes.industriui.daftartes.DaftarTesActivity
+import com.csdev.ekrutes.industriui.historytes.HistoryTesActivity
 import com.csdev.ekrutes.industriui.undangantes.UndanganTesActivity
 import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
+import com.csdev.ekrutes.utils.Helper.enableGroupView
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.expand
@@ -29,11 +31,16 @@ import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.bottom_sheet_ikuti_tes.*
 import kotlinx.android.synthetic.main.test_talent_fragment.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import uk.co.deanwild.materialshowcaseview.MaterialShowcaseSequence
+import uk.co.deanwild.materialshowcaseview.MaterialShowcaseView
+import uk.co.deanwild.materialshowcaseview.ShowcaseConfig
 
 /**
  * Created by Yudi Kurniyawan on 12/01/2021
  */
 class TestTalentFragment : BaseFragment() {
+
+    private val showcaseId = "tesshow"
 
     private val viewModel by viewModel<TestTalentViewModel>()
     private val compositeDisposable by lazy { CompositeDisposable() }
@@ -45,6 +52,7 @@ class TestTalentFragment : BaseFragment() {
     ): View? = inflater.inflate(R.layout.test_talent_fragment, container, false)
 
     override fun onInit() {
+        presentShowcaseSequence()
         initViewModel()
         initLocalBroadcast()
         initBottomSheet()
@@ -53,7 +61,7 @@ class TestTalentFragment : BaseFragment() {
     }
 
     @SuppressLint("SetTextI18n")
-    private fun initViewModel(){
+    private fun initViewModel() {
         viewModel.message.observe(this, Observer {
             if (it.isNotEmpty()) {
                 Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
@@ -69,15 +77,12 @@ class TestTalentFragment : BaseFragment() {
             }
         })
 
-        viewModel.listHistory.observe(this, Observer {
-            if (it != null){
-                rv_test.visibility = View.VISIBLE
-                inc_no_tes.visibility = View.GONE
-                tv_test_diselesaikan.text = "${it.size} Tes diselesaikan"
-                initAdapterHistory(it)
-            }else{
-                rv_test.visibility = View.GONE
-                inc_no_tes.visibility = View.VISIBLE
+        viewModel.listBasicTes.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                rv_daftartes.visibility = View.VISIBLE
+                initAdapterDaftarTes(it)
+            } else {
+                rv_daftartes.visibility = View.GONE
             }
         })
 
@@ -109,7 +114,7 @@ class TestTalentFragment : BaseFragment() {
             }
         })
 
-        viewModel.networkStateHistory.observe(this, Observer {
+        viewModel.networkStateIndustri.observe(this, Observer {
             when (it) {
                 NetworkState.LOADING -> {
                     context?.let { it1 ->
@@ -123,8 +128,6 @@ class TestTalentFragment : BaseFragment() {
                     dismissProgressDialog()
                 }
                 NetworkState.FAILED -> {
-                    rv_test.visibility = View.GONE
-                    inc_no_tes.visibility = View.VISIBLE
                     dismissProgressDialog()
                 }
                 NetworkState.ERROR -> {
@@ -137,8 +140,8 @@ class TestTalentFragment : BaseFragment() {
         })
     }
 
-    private fun initData(){
-        viewModel.getHistoryTes()
+    private fun initData() {
+        viewModel.getListBasicTes()
     }
 
     private fun initClick() {
@@ -156,8 +159,8 @@ class TestTalentFragment : BaseFragment() {
             postTesTerbuka()
         }
 
-        cv_daftar_test.setOnClickListener {
-            val intent = Intent(activity, DaftarTesActivity::class.java)
+        cv_history_test.setOnClickListener {
+            val intent = Intent(activity, HistoryTesActivity::class.java)
             startActivity(intent)
         }
 
@@ -188,10 +191,10 @@ class TestTalentFragment : BaseFragment() {
         bottomSheetBehavior.hide()
     }
 
-    private fun postTesTerbuka(){
+    private fun postTesTerbuka() {
         val kodeSesi = pv_kodetes.text.toString().trim()
 
-        if (kodeSesi.isEmpty()){
+        if (kodeSesi.isEmpty()) {
             Toast.makeText(activity, "Masukan kode sesi terlebih dahulu", Toast.LENGTH_SHORT).show()
             return
         }
@@ -199,14 +202,102 @@ class TestTalentFragment : BaseFragment() {
         viewModel.postTesTerbuka(kodeSesi)
     }
 
-    private fun initAdapterHistory(data : List<HistoryTes>){
-        val historyTestAdapter = HistoryTestAdapter()
-        historyTestAdapter.setData(data)
-        rv_test.apply {
+    private fun initAdapterDaftarTes(data: List<BasicTes>) {
+        val daftarTesAdapter = DaftarTesAdapter(
+            onItemClicked = { tes, pos ->
+                val intent = Intent(activity, WebviewTesActivity::class.java)
+                intent.putExtra("url", tes.urlTes)
+                intent.putExtra("idSesi", tes.idSesi)
+                startActivity(intent)
+            })
+
+        daftarTesAdapter.setData(data)
+        rv_daftartes.apply {
             layoutManager = LinearLayoutManager(context)
             setHasFixedSize(true)
-            adapter = historyTestAdapter
+            adapter = daftarTesAdapter
         }
+    }
+
+    private fun presentShowcaseSequence() {
+        val config = ShowcaseConfig()
+        config.delay = 200
+        config.renderOverNavigationBar = true
+        val sequence = MaterialShowcaseSequence(activity, showcaseId)
+
+        if (sequence.hasFired()) {
+            enableGroupView(cl_maintes, true)
+        } else {
+            enableGroupView(cl_maintes, false)
+        }
+
+        sequence.setOnItemShownListener { _, position ->
+            if (position == 3) {
+                enableGroupView(cl_maintes, true)
+            }
+        }
+
+        sequence.setConfig(config)
+
+        sequence.addSequenceItem(
+            MaterialShowcaseView.Builder(activity)
+                .setTarget(rv_daftartes)
+                .setMaskColour(
+                    (ContextCompat.getColor(
+                        requireContext(),
+                        R.color.colorPrimaryTransparent
+                    ))
+                )
+                .setDismissOnTouch(true)
+                .setContentText("Lakukan pengerjaan basic tes terlebih dahulu agar perusahaan dapat melihat kepribadian anda.")
+                .withRectangleShape()
+                .build()
+        )
+
+        sequence.addSequenceItem(
+            MaterialShowcaseView.Builder(activity)
+                .setTarget(efab_ikuti_test)
+                .setMaskColour(
+                    (ContextCompat.getColor(
+                        requireContext(),
+                        R.color.colorPrimaryTransparent
+                    ))
+                )
+                .setDismissOnTouch(true)
+                .withCircleShape()
+                .setContentText("Fitur ini adalah tes khusus yang hanya dapat diakses menggunakan kode dari pengundang atau perusahaan kepada anda.")
+                .build()
+        )
+
+        sequence.addSequenceItem(
+            MaterialShowcaseView.Builder(activity)
+                .setTarget(cv_history_test)
+                .setMaskColour(
+                    (ContextCompat.getColor(
+                        requireContext(),
+                        R.color.colorPrimaryTransparent
+                    ))
+                )
+                .setDismissOnTouch(true)
+                .setContentText("Riwayat tes yang pernah di kerjakan dapat anda lihat pada menu ini.")
+                .build()
+        )
+
+        sequence.addSequenceItem(
+            MaterialShowcaseView.Builder(activity)
+                .setTarget(cv_undangan_test)
+                .setMaskColour(
+                    (ContextCompat.getColor(
+                        requireContext(),
+                        R.color.colorPrimaryTransparent
+                    ))
+                )
+                .setDismissOnTouch(true)
+                .setContentText("Undangan tes perusahaan yang dikirimkan kepada anda, dapat dilihat pada menu ini.")
+                .build()
+        )
+
+        sequence.start()
     }
 
     private fun initLocalBroadcast() {

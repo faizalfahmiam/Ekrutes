@@ -67,11 +67,7 @@ class UndanganTestAdapter(
 
 
                 cl_undangan_tes.setOnClickListener {
-                    if (undanganTes.statusTes == "1") {
-                        Toast.makeText(context, "Undangan tes sudah selesai", Toast.LENGTH_SHORT).show()
-                    } else {
                         onItemClicked(undanganTes, position)
-                    }
                 }
             }
         }
