@@ -59,7 +59,7 @@ class MainIndustriActivity : BaseActivity() {
 
     private fun initData(){
         val version = BuildConfig.VERSION_NAME
-        viewModel.postCekVersion(version)
+        viewModel.postCekVersion("1.1.1")
         viewModel.getTotalNotif()
         viewModel.getName()
         viewModel.getFoto()

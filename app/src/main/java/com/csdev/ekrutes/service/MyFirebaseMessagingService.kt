@@ -78,7 +78,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             "2" -> {
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 intent.putExtra("idSesi", fcmData.idDetail)
-                intent.putExtra("url", fcmData.urlDetail)
+                intent.putExtra("jenisDetail", fcmData.jenisDetail)
                 val pendingIntent = PendingIntent.getActivity(
                     this, 0, intent,
                     PendingIntent.FLAG_ONE_SHOT

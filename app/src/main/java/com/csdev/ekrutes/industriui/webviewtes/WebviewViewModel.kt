@@ -1,5 +1,6 @@
 package com.csdev.ekrutes.industriui.webviewtes
 
+import com.csdev.ekrutes.data.model.DetailTes
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.data.repository.EkrutesRepository
 import com.csdev.ekrutes.utils.SingleLiveEvent
@@ -23,6 +24,9 @@ class WebviewViewModel (private val repository: EkrutesRepository) : BaseViewMod
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
 
+    private var _detailTes = SingleLiveEvent<DetailTes>()
+    val detailTes: SingleLiveEvent<DetailTes> get() = _detailTes
+
     fun postCaptureTest(
         idSesi: String,
         fileCapture: File
@@ -36,6 +40,32 @@ class WebviewViewModel (private val repository: EkrutesRepository) : BaseViewMod
             io = {
                 if (it.status) {
                     _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun getDetailTest(
+        idSesi: String
+    ){
+        val token = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.postDetailTest(token, idSesi),
+            io = {
+                if (it.status) {
+                    _detailTes.postValue(it.data)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
                     _message.postValue(it.message)

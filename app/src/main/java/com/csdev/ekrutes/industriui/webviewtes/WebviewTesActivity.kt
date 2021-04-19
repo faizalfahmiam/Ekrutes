@@ -23,9 +23,11 @@ import com.androidhiddencamera.config.CameraImageFormat
 import com.androidhiddencamera.config.CameraResolution
 import com.androidhiddencamera.config.CameraRotation
 import com.csdev.ekrutes.R
+import com.csdev.ekrutes.data.model.FcmData
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.utils.*
 import com.csdev.ekrutes.utils.ext.logi
+import com.google.gson.Gson
 import kotlinx.android.synthetic.main.webview_tes_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.io.File
@@ -39,6 +41,7 @@ class WebviewTesActivity : HiddenCameraActivity() {
 
     private var url = ""
     private var idSesi: String? = null
+    private var jenisDetail: String? = null
     private lateinit var cameraConfig: CameraConfig
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,9 +51,8 @@ class WebviewTesActivity : HiddenCameraActivity() {
             WindowManager.LayoutParams.FLAG_SECURE,
             WindowManager.LayoutParams.FLAG_SECURE
         )
-        initIntent()
         initViewModel()
-        initCamera()
+        initIntent()
     }
 
     private fun initCamera() {
@@ -83,8 +85,23 @@ class WebviewTesActivity : HiddenCameraActivity() {
     }
 
     private fun initIntent() {
-        url = intent.getStringExtra("url") as String
-        idSesi = intent.getStringExtra("idSesi") as String
+        idSesi = intent.getStringExtra("idSesi")
+        if (idSesi != null) {
+            jenisDetail = intent.getStringExtra("jenisDetail")
+            if (jenisDetail != null) {
+                viewModel.getDetailTest(idSesi as String)
+            } else {
+                url = intent.getStringExtra("url") as String
+                initCamera()
+            }
+        }else{
+            val extras = intent.extras
+            if (extras != null) {
+                val fcmData = Gson().fromJson(extras.getString("datafcm"), FcmData::class.java)
+                idSesi = fcmData.idDetail
+                viewModel.getDetailTest(idSesi as String)
+            }
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -111,6 +128,13 @@ class WebviewTesActivity : HiddenCameraActivity() {
     }
 
     private fun initViewModel() {
+        viewModel.detailTes.observe(this, Observer {
+            if (it != null){
+                url = it.url
+                initCamera()
+            }
+        })
+
         viewModel.message.observe(this, Observer {
             if (it.isNotEmpty()) {
                 logi(it)

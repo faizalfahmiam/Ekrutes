@@ -8,9 +8,9 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.text.HtmlCompat
 import androidx.lifecycle.Observer
-import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.DetailWawancara
+import com.csdev.ekrutes.data.model.FcmData
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.utils.Helper.generateBulan
 import com.csdev.ekrutes.utils.Helper.generateStatusWawancara
@@ -18,6 +18,8 @@ import com.csdev.ekrutes.utils.Helper.showDatePicker
 import com.csdev.ekrutes.utils.Helper.showTimePicker
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.*
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.gson.Gson
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.bottom_sheet_ganti_jadwal.*
 import kotlinx.android.synthetic.main.bottom_sheet_tanggapi.*
@@ -36,7 +38,7 @@ class DetailWawancaraActivity : BaseActivity() {
     private lateinit var bottomSheetTolakBehavior: BottomSheetBehavior<*>
     private lateinit var bottomSheetRescheduleBehavior: BottomSheetBehavior<*>
 
-    private lateinit var idUndangan: String
+    private var idUndangan: String? = null
     private var statusUndangan: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,11 +54,18 @@ class DetailWawancaraActivity : BaseActivity() {
     }
 
     private fun initIntent() {
-        idUndangan = intent.getStringExtra("idUndangan") as String
+        idUndangan = intent.getStringExtra("idUndangan")
+        if (idUndangan == null) {
+            val extras = intent.extras
+            if (extras != null) {
+                val fcmData = Gson().fromJson(extras.getString("datafcm"), FcmData::class.java)
+                idUndangan = fcmData.idDetail
+            }
+        }
     }
 
     private fun initData() {
-        viewModel.getDetailWawancara(idUndangan)
+        viewModel.getDetailWawancara(idUndangan as String)
     }
 
     private fun initClick() {
@@ -114,15 +123,15 @@ class DetailWawancaraActivity : BaseActivity() {
         when (tanggapan) {
             "hadiri" -> {
                 statusUndangan = "1"
-                viewModel.postResponseWawancara(idUndangan, statusUndangan, "-", "-")
+                viewModel.postResponseWawancara(idUndangan as String, statusUndangan, "-", "-")
             }
             "tolak" -> {
                 statusUndangan = "-1"
                 val deskripsi = et_deskripsi_tolak.text.toString().trim()
                 if (deskripsi.isEmpty()){
-                    viewModel.postResponseWawancara(idUndangan, statusUndangan, "-", "-")
+                    viewModel.postResponseWawancara(idUndangan as String, statusUndangan, "-", "-")
                 }else{
-                    viewModel.postResponseWawancara(idUndangan, statusUndangan, deskripsi, "-")
+                    viewModel.postResponseWawancara(idUndangan as String, statusUndangan, deskripsi, "-")
                 }
             }
             "reschedule" -> {
@@ -144,9 +153,9 @@ class DetailWawancaraActivity : BaseActivity() {
                 val reschedule = "$tanggal $waktu:00"
 
                 if (deskripsi.isEmpty()){
-                    viewModel.postResponseWawancara(idUndangan, statusUndangan, "-", reschedule)
+                    viewModel.postResponseWawancara(idUndangan as String, statusUndangan, "-", reschedule)
                 }else{
-                    viewModel.postResponseWawancara(idUndangan, statusUndangan, deskripsi, reschedule)
+                    viewModel.postResponseWawancara(idUndangan as String, statusUndangan, deskripsi, reschedule)
                 }
             }
         }
