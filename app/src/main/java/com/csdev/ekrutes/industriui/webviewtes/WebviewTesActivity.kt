@@ -5,7 +5,6 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -41,7 +40,6 @@ class WebviewTesActivity : HiddenCameraActivity() {
 
     private var url = ""
     private var idSesi: String? = null
-    private var jenisDetail: String? = null
     private lateinit var cameraConfig: CameraConfig
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -87,14 +85,8 @@ class WebviewTesActivity : HiddenCameraActivity() {
     private fun initIntent() {
         idSesi = intent.getStringExtra("idSesi")
         if (idSesi != null) {
-            jenisDetail = intent.getStringExtra("jenisDetail")
-            if (jenisDetail != null) {
-                viewModel.getDetailTest(idSesi as String)
-            } else {
-                url = intent.getStringExtra("url") as String
-                initCamera()
-            }
-        }else{
+            viewModel.getDetailTest(idSesi as String)
+        } else {
             val extras = intent.extras
             if (extras != null) {
                 val fcmData = Gson().fromJson(extras.getString("datafcm"), FcmData::class.java)
@@ -129,7 +121,7 @@ class WebviewTesActivity : HiddenCameraActivity() {
 
     private fun initViewModel() {
         viewModel.detailTes.observe(this, Observer {
-            if (it != null){
+            if (it != null) {
                 url = it.url
                 initCamera()
             }
@@ -171,7 +163,7 @@ class WebviewTesActivity : HiddenCameraActivity() {
             if (compressFile != null) {
 
                 viewModel.postCaptureTest(idSesi as String, compressFile)
-            }else{
+            } else {
                 Log.d("CaptureTes", "onImageCapture: Gagal Sending")
             }
 
