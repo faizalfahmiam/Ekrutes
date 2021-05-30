@@ -70,4 +70,6 @@ object RemoteEndPoint {
     const val ENDPOINT_TOTAL_NOTIF = "total-notif-talent"
     const val ENDPOINT_LIST_NOTIF = "list-notif-talent"
     const val ENDPOINT_OPEN_NOTIF = "open-notif-talent"
+    const val ENDPOINT_LIST_PESAN = "list-pesan-talent"
+    const val ENDPOINT_DETAIL_PESAN = "detail-pesan-talent"
 }

@@ -393,4 +393,6 @@ class EkrutesRepository constructor(
 
     override fun getOpenNotif(token: String, idNotifikasi: String): Observable<ApiResponseArray> = remote.getOpenNotif(token, idNotifikasi)
 
+    override fun getListPesan(token: String): Observable<ApiListResponse<Pesan>> = remote.getListPesan(token)
+
 }

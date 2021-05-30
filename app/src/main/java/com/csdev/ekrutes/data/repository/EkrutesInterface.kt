@@ -218,4 +218,8 @@ interface EkrutesInterface {
         token: String,
         idNotifikasi: String
     ): Observable<ApiResponseArray>
+
+    fun getListPesan(
+        token: String
+    ): Observable<ApiListResponse<Pesan>>
 }

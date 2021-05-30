@@ -3,6 +3,7 @@ package com.csdev.ekrutes.industriui.listnotifikasi
 import android.util.Log
 import com.csdev.ekrutes.data.model.ListEvent
 import com.csdev.ekrutes.data.model.ListNotif
+import com.csdev.ekrutes.data.model.Pesan
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.data.repository.EkrutesRepository
 import com.csdev.ekrutes.utils.SingleLiveEvent
@@ -17,6 +18,9 @@ class ListNotifikasiViewModel (private val repository: EkrutesRepository) : Base
 
     private var _listNotifikasi = SingleLiveEvent<List<ListNotif>>()
     val listNotifikasi: SingleLiveEvent<List<ListNotif>> get() = _listNotifikasi
+
+    private var _listPesan = SingleLiveEvent<List<Pesan>>()
+    val listPesan: SingleLiveEvent<List<Pesan>> get() = _listPesan
 
     private var _networkStateIndustri = SingleLiveEvent<NetworkState>()
     val networkStateIndustri: SingleLiveEvent<NetworkState> get() = _networkStateIndustri
@@ -69,5 +73,27 @@ class ListNotifikasiViewModel (private val repository: EkrutesRepository) : Base
         )
     }
 
+    fun getListPesan() {
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.getListPesan(token),
+            io = {
+                if (it.status) {
+                    _listPesan.postValue(it.data)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
 
 }

@@ -475,4 +475,10 @@ interface RemoteInterface {
         @Query("id_notifikasi") idNotifikasi: String
     ): Observable<ApiResponseArray>
 
+    @GET(RemoteEndPoint.ENDPOINT_LIST_PESAN)
+    fun getListPesan(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<Pesan>>
+
+
 }

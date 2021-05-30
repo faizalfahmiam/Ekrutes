@@ -295,4 +295,9 @@ class RemoteSource(private val remote: RemoteInterface) {
         token: String,
         idNotifikasi: String
     ) = remote.getOpenNotif(token, idNotifikasi)
+
+    fun getListPesan(
+        token: String
+    ) = remote.getListPesan(token)
+
 }

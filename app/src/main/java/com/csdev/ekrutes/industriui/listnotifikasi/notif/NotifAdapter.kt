@@ -1,4 +1,4 @@
-package com.csdev.ekrutes.industriui.listnotifikasi
+package com.csdev.ekrutes.industriui.listnotifikasi.notif
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
@@ -13,10 +13,10 @@ import kotlinx.android.synthetic.main.item_notifikasi.view.*
 /**
  * Created by Yudi Kurniyawan on 24/03/2021
  */
-class ListNotifikasiAdapter(
+class NotifAdapter(
     private val onItemClicked: (data: ListNotif, position: Int) -> Unit
 ) :
-    RecyclerView.Adapter<ListNotifikasiAdapter.ListNotifikasiViewHolder>() {
+    RecyclerView.Adapter<NotifAdapter.ListNotifikasiViewHolder>() {
 
     private var listData = ArrayList<ListNotif>()
 
