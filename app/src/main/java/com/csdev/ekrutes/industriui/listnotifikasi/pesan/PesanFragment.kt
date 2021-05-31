@@ -1,5 +1,6 @@
 package com.csdev.ekrutes.industriui.listnotifikasi.pesan
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Pesan
 import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.industriui.detailpesan.DetailPesanActivity
 import com.csdev.ekrutes.industriui.listnotifikasi.ListNotifikasiViewModel
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
@@ -88,7 +90,9 @@ class PesanFragment : BaseFragment() {
             }
 
             pesanAdapter = PesanAdapter(onItemClicked = { pesan, _ ->
-
+                val intent = Intent(activity, DetailPesanActivity::class.java)
+                intent.putExtra("idPesan", pesan.idPesan)
+                startActivity(intent)
             })
 
             pesanAdapter.setData(data)

@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Theme.Ekrutes" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.Ekrutes" parent="Theme.MaterialComponents.Light.NoActionBar">
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryVariant">@color/colorVariant</item>
@@ -15,7 +15,6 @@
         <item name="fontFamily">@font/baijamjuree_regular</item>
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">@color/md_black_1000</item>
-
     </style>
 
     <style name="Launcher" parent="Theme.Ekrutes">

@@ -2,6 +2,8 @@ package com.csdev.ekrutes.data.remote
 
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import retrofit2.http.Header
+import retrofit2.http.Query
 
 /**
  * Created by Yudi Kurniyawan on 11/01/2021
@@ -299,5 +301,10 @@ class RemoteSource(private val remote: RemoteInterface) {
     fun getListPesan(
         token: String
     ) = remote.getListPesan(token)
+
+    fun getDetailPesan(
+        token: String,
+        idPesan: String
+    ) = remote.getDetailPesan(token, idPesan)
 
 }

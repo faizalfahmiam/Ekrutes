@@ -222,4 +222,10 @@ interface EkrutesInterface {
     fun getListPesan(
         token: String
     ): Observable<ApiListResponse<Pesan>>
+
+    fun getDetailPesan(
+        token: String,
+        idPesan: String
+    ): Observable<ApiDataResponse<DetailPesan>>
+
 }
