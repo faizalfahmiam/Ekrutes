@@ -39,8 +39,8 @@ class KirimiLamaranActivity : BaseActivity() {
             startActivityWithFade(this, EditProfileTalentActivity::class.java)
         }
     }
-    fun postKirim(){
 
+    private fun postKirim(){
         if (infoLamaranUser == null){
             Toast.makeText(this, "Silahkan lengkapi profile terlebih dahulu", Toast.LENGTH_SHORT).show()
             return
@@ -51,10 +51,11 @@ class KirimiLamaranActivity : BaseActivity() {
             return
         }
 
-       var keterangan =  et_deskripsi.text.toString()
+       val keterangan =  et_deskripsi.text.toString()
 
         if (keterangan.isEmpty()){
-            keterangan = ""
+            Toast.makeText(this, "Silahkan isi deskripsi terlebih dahulu", Toast.LENGTH_SHORT).show()
+            return
         }
 
         viewModel.postKirimLamaran(idLowongan, keterangan)

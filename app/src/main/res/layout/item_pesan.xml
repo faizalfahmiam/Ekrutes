@@ -74,4 +74,12 @@
         app:layout_constraintTop_toBottomOf="@+id/tv_judul"
         tools:text="Dapatkan voucher belanja hingga 300 ribu di marketpla..." />
 
+    <View
+        android:background="@color/colorSoftGrey"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

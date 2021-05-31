@@ -13,7 +13,7 @@ repositories {
 android {
     signingConfigs {
         key {
-            storeFile file('D:\\Kerjaan\\Ekrutes Baru\\Ekrutes\\ekrutes.jks')
+            storeFile file('/Users/user/Projects/Android/JNEOnDemand/JOBMobile.jks')
             storePassword 'comnet'
             keyAlias 'key0'
             keyPassword 'comnet'

@@ -8,6 +8,7 @@
         android:id="@+id/layout_toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        app:elevation="0dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -25,13 +26,38 @@
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tl_notif"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="@+id/layout_toolbar"
-        app:layout_constraintStart_toStartOf="@+id/layout_toolbar"
-        app:layout_constraintTop_toBottomOf="@+id/layout_toolbar" />
+        style="@style/TabLayoutCustomIduy"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:background="@color/colorPrimary"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layout_toolbar"
+        app:tabGravity="fill"
+        app:tabIconTint="@color/tab_color"
+        app:tabIndicatorColor="@color/colorMenuDarkPressed"
+        app:tabInlineLabel="true"
+        app:tabMode="fixed"
+        app:tabRippleColor="@color/colorPrimary"
+        app:tabTextColor="@color/tab_color"
+        app:tabUnboundedRipple="false">
+
+        <com.google.android.material.tabs.TabItem
+            android:icon="@drawable/ic_icon_notifikasi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/str_notif" />
+
+        <com.google.android.material.tabs.TabItem
+            android:icon="@drawable/icon_email"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/str_pesan" />
+
+    </com.google.android.material.tabs.TabLayout>
 
     <androidx.viewpager.widget.ViewPager
+        android:id="@+id/vp_notifikasi"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"

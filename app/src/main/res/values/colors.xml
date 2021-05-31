@@ -8,6 +8,7 @@
     <color name="colorOnNight">#000000</color>
 
     <color name="colorMenuPressed">#2c8999</color>
+    <color name="colorMenuDarkPressed">#277a88</color>
     <color name="colorSoftPrimary">#f4fafb</color>
     <color name="colorSoftPrimarySecond">#f5fcfb</color>
     <color name="colorSoftGrey">#e4e4e4</color>

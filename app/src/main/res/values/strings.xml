@@ -164,4 +164,6 @@
     <string name="str_perusahaan">Perusahaan</string>
     <string name="str_24_mar">24 Mar</string>
     <string name="str_history_tes">History Tes</string>
+    <string name="str_notif">Notif</string>
+    <string name="str_pesan">Pesan</string>
 </resources>
