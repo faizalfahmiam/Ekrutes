@@ -12,9 +12,10 @@
         <!-- Status bar color. -->
         <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
         <!-- Customize your theme here. -->
-        <item name="fontFamily">@font/baijamjuree_regular</item>
+        <item name="fontFamily">@font/opensansregular</item>
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">@color/md_black_1000</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
     </style>
 
     <style name="Launcher" parent="Theme.Ekrutes">
@@ -25,7 +26,7 @@
         <item name="android:background">@null</item>
         <item name="android:minHeight">0dp</item>
         <item name="android:maxLines">1</item>
-        <item name="android:fontFamily">@font/baijamjuree_bold</item>
+        <item name="android:fontFamily">@font/opensansbold</item>
     </style>
 
      <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
@@ -34,7 +35,7 @@
 
     <style name="Toolbar.TitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
         <item name="android:textSize">18sp</item>
-        <item name="fontFamily">@font/baijamjuree_regular</item>
+        <item name="fontFamily">@font/opensansregular</item>
     </style>
 
     <style name="clickableBorder">
@@ -50,7 +51,7 @@
     </style>
 
     <style name="editTextSelect">
-        <item name="android:fontFamily">@font/baijamjuree_regular</item>
+        <item name="android:fontFamily">@font/opensansregular</item>
         <item name="android:textColor">@color/md_black_1000</item>
         <item name="android:textColorHint">@color/colorTextDisabled</item>
         <item name="android:textSize">12sp</item>
@@ -67,7 +68,7 @@
     </style>
 
     <style name="editTextInput">
-        <item name="android:fontFamily">@font/baijamjuree_regular</item>
+        <item name="android:fontFamily">@font/opensansregular</item>
         <item name="android:textColor">@color/md_black_1000</item>
         <item name="android:textColorHint">@color/colorTextDisabled</item>
         <item name="android:textSize">12sp</item>
@@ -91,7 +92,7 @@
     <style name="MaterialRoundedPrimaryStyle" parent="Widget.MaterialComponents.Button">
         <item name="cornerRadius">25dp</item>
         <item name="android:textSize">12sp</item>
-        <item name="android:fontFamily">@font/baijamjuree_bold</item>
+        <item name="android:fontFamily">@font/opensansbold</item>
         <item name="android:textColor">@color/md_white_1000</item>
         <item name="rippleColor">@android:color/transparent</item>
     </style>
@@ -99,7 +100,7 @@
     <style name="MaterialRoundedBorderPrimaryStyle" parent="Widget.MaterialComponents.Button.OutlinedButton">
         <item name="cornerRadius">25dp</item>
         <item name="android:textSize">12sp</item>
-        <item name="android:fontFamily">@font/baijamjuree_bold</item>
+        <item name="android:fontFamily">@font/opensansbold</item>
         <item name="android:textColor">@color/colorPrimary</item>
         <item name="strokeWidth">1dp</item>
         <item name="strokeColor">@color/colorPrimary</item>
@@ -131,77 +132,77 @@
 
     //baijamjuree regular
     <style name="baijamJureeExtraSmall" parent="fontExtraSmall">
-        <item name="fontFamily">@font/baijamjuree_regular</item>
+        <item name="fontFamily">@font/opensansregular</item>
     </style>
 
     <style name="baijamJureeSmall" parent="fontSmall">
-        <item name="fontFamily">@font/baijamjuree_regular</item>
+        <item name="fontFamily">@font/opensansregular</item>
     </style>
 
     <style name="baijamJureeNormal" parent="fontNormal">
-        <item name="fontFamily">@font/baijamjuree_regular</item>
+        <item name="fontFamily">@font/opensansregular</item>
     </style>
 
     <style name="baijamJureeMedium" parent="fontMedium">
-        <item name="fontFamily">@font/baijamjuree_regular</item>
+        <item name="fontFamily">@font/opensansregular</item>
     </style>
 
     <style name="baijamJureeLarge" parent="fontLarge">
-        <item name="fontFamily">@font/baijamjuree_regular</item>
+        <item name="fontFamily">@font/opensansregular</item>
     </style>
 
     <style name="baijamJureeExtraLarge" parent="fontExtraLarge">
-        <item name="fontFamily">@font/baijamjuree_regular</item>
+        <item name="fontFamily">@font/opensansregular</item>
     </style>
 
     //baijamjuree medium
     <style name="baijamJureeMedExtraSmall" parent="fontExtraSmall">
-        <item name="fontFamily">@font/baijamjuree_medium</item>
+        <item name="fontFamily">@font/opensansmedium</item>
     </style>
 
     <style name="baijamJureeMedSmall" parent="fontSmall">
-        <item name="fontFamily">@font/baijamjuree_medium</item>
+        <item name="fontFamily">@font/opensansmedium</item>
     </style>
 
     <style name="baijamJureeMedNormal" parent="fontNormal">
-        <item name="fontFamily">@font/baijamjuree_medium</item>
+        <item name="fontFamily">@font/opensansmedium</item>
     </style>
 
     <style name="baijamJureeMedMedium" parent="fontMedium">
-        <item name="fontFamily">@font/baijamjuree_medium</item>
+        <item name="fontFamily">@font/opensansmedium</item>
     </style>
 
     <style name="baijamJureeMedLarge" parent="fontLarge">
-        <item name="fontFamily">@font/baijamjuree_medium</item>
+        <item name="fontFamily">@font/opensansmedium</item>
     </style>
 
     <style name="baijamJureeMedExtraLarge" parent="fontExtraLarge">
-        <item name="fontFamily">@font/baijamjuree_medium</item>
+        <item name="fontFamily">@font/opensansmedium</item>
     </style>
 
     //baijamjuree bold
     <style name="baijamJureeBoldExtraSmall" parent="fontExtraSmall">
-        <item name="fontFamily">@font/baijamjuree_bold</item>
+        <item name="fontFamily">@font/opensansbold</item>
     </style>
 
     <style name="baijamJureeBoldSmall" parent="fontSmall">
-        <item name="fontFamily">@font/baijamjuree_bold</item>
+        <item name="fontFamily">@font/opensansbold</item>
     </style>
 
     <style name="baijamJureeBoldNormal" parent="fontNormal">
-        <item name="fontFamily">@font/baijamjuree_bold</item>
+        <item name="fontFamily">@font/opensansbold</item>
     </style>
 
     <style name="baijamJureeBoldMedium" parent="fontMedium">
-        <item name="fontFamily">@font/baijamjuree_bold</item>
+        <item name="fontFamily">@font/opensansbold</item>
     </style>
 
     <style name="baijamJureeBoldLarge" parent="fontLarge">
-        <item name="fontFamily">@font/baijamjuree_bold</item>
+        <item name="fontFamily">@font/opensansbold</item>
     </style>
 
     <style name="baijamJureeBoldExtraLarge" parent="fontExtraLarge">
-        <item name="fontFamily">@font/baijamjuree_bold</item>
+        <item name="fontFamily">@font/opensansbold</item>
     </style>
 
     <style name="TabLayoutCustomIduy" parent="Widget.MaterialComponents.TabLayout">
