@@ -70,9 +70,9 @@ class PengalamanAdapter(
                 }
 
                 if (pengalaman.nominal != null){
-                    tv_gaji.text = CurrencyHelper.RupiahFormat(pengalaman.nominal as String)
+                    tv_gaji.text = CurrencyHelper.rupiahFormat(pengalaman.nominal as String)
                 }else{
-                    tv_gaji.text = CurrencyHelper.RupiahFormat("0")
+                    tv_gaji.text = CurrencyHelper.rupiahFormat("0")
                 }
 
                 tv_deskripsi.text = pengalaman.deskripsi

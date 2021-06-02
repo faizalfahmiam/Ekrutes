@@ -20,7 +20,7 @@ import com.csdev.ekrutes.industriui.profiletalent.adapter.ProfileBahasaAdapter
 import com.csdev.ekrutes.industriui.profiletalent.adapter.ProfileKeahlianAdapter
 import com.csdev.ekrutes.industriui.profiletalent.adapter.ProfilePendidikanAdapter
 import com.csdev.ekrutes.industriui.profiletalent.adapter.ProfilePengalamanAdapter
-import com.csdev.ekrutes.utils.CurrencyHelper.RupiahFormat
+import com.csdev.ekrutes.utils.CurrencyHelper.rupiahFormat
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -100,9 +100,9 @@ class ProfileTalentFragment : BaseFragment() {
         }
 
         if (profileTalent.infoPribadiProfile.gajiHarapan != null) {
-            tv_salary.text = RupiahFormat(profileTalent.infoPribadiProfile.gajiHarapan)
+            tv_salary.text = rupiahFormat(profileTalent.infoPribadiProfile.gajiHarapan)
         } else {
-            tv_salary.text = RupiahFormat("0")
+            tv_salary.text = rupiahFormat("0")
         }
 
         if (profileTalent.infoPribadiProfile.lokasiHarapan.isNotEmpty()) {

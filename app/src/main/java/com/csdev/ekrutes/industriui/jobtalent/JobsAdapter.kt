@@ -90,7 +90,7 @@ class JobsAdapter(
 
                 if(lowongan.visibilityGaji == 1){
                     if (lowongan.gajiDari != null && lowongan.gajiSampai != null){
-                        tv_salary.text = CurrencyHelper.RupiahFormat(lowongan.gajiDari.toString())+" - "+ CurrencyHelper.RupiahFormat(
+                        tv_salary.text = CurrencyHelper.rupiahFormat(lowongan.gajiDari.toString())+" - "+ CurrencyHelper.rupiahFormat(
                             lowongan.gajiSampai.toString()
                         )
                         tv_salary.visibility = View.VISIBLE

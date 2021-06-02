@@ -22,7 +22,6 @@ import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
 import kotlinx.android.synthetic.main.detail_lowongan_activity.*
-import kotlinx.android.synthetic.main.item_lowongan.view.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class DetaiLowonganActivity : BaseActivity() {
@@ -123,7 +122,7 @@ class DetaiLowonganActivity : BaseActivity() {
         tv_posisi.text = it.judul
         tv_kota.text = it.alamat?.size.toString() +" Lokasi Penempatan"
         if(it.visibiltyGaji==1){
-            tv_salary.text = "Rp "+CurrencyHelper.RupiahFormat( it.gajiDari.toString()) +" - "+ CurrencyHelper.RupiahFormat( it.gajiSampai.toString())
+            tv_salary.text = "Rp "+CurrencyHelper.rupiahFormat( it.gajiDari.toString()) +" - "+ CurrencyHelper.rupiahFormat( it.gajiSampai.toString())
         }
 
         tv_waktu_publikasi.text = "Dupublikasi "+it.tanggal

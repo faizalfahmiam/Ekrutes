@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.PengalamanProfile
-import com.csdev.ekrutes.utils.CurrencyHelper.RupiahFormat
+import com.csdev.ekrutes.utils.CurrencyHelper.rupiahFormat
 import kotlinx.android.synthetic.main.item_pengalaman.view.*
 
 /**
@@ -60,9 +60,9 @@ class ProfilePengalamanAdapter(
                 tv_posisi.text = pengalaman.posisiKerja
 
                 if (pengalaman.nominal != null){
-                    tv_gaji.text = RupiahFormat(pengalaman.nominal)
+                    tv_gaji.text = rupiahFormat(pengalaman.nominal)
                 }else{
-                    tv_gaji.text = RupiahFormat("0")
+                    tv_gaji.text = rupiahFormat("0")
                 }
 
                 tv_deskripsi.text = pengalaman.deskripsi

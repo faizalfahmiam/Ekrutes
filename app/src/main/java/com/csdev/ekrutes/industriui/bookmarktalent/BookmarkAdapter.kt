@@ -30,7 +30,7 @@ class BookmarkAdapter(
             var alamat_harapan ="-"
             if(list.size>0) alamat_harapan = list!!.joinToString(",")
             itemView.tv_penempatan.text = alamat_harapan
-            itemView.tv_salary.text = CurrencyHelper.RupiahFormat(low.gajiDari.toString())+" - "+ CurrencyHelper.RupiahFormat(
+            itemView.tv_salary.text = CurrencyHelper.rupiahFormat(low.gajiDari.toString())+" - "+ CurrencyHelper.rupiahFormat(
                 low.gajiSampai.toString()
             )
             Glide.with(itemView.civ_perusahaan.context)
