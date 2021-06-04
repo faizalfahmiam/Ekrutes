@@ -242,7 +242,7 @@ class MainIndustriActivity : BaseActivity() {
         dialog.setContentView(R.layout.custom_layout_privacy)
         val yesBtn = dialog.findViewById(R.id.tv_ok) as TextView
         val wv_privacy = dialog.findViewById(R.id.wv_privacy) as WebView
-        val url = "ekrutes.id/user/terms.html"
+        val url = "ekrutes.id/how-to.html"
         initWebview(wv_privacy,url)
         yesBtn.setOnClickListener {
             dialog.dismiss()
@@ -263,7 +263,7 @@ class MainIndustriActivity : BaseActivity() {
         wv_privacy.scrollBarStyle = View.SCROLLBARS_INSIDE_OVERLAY
         wv_privacy.settings.javaScriptEnabled = true
         wv_privacy.settings.javaScriptCanOpenWindowsAutomatically = true
-        wv_privacy.loadUrl("https://ekrutes.id/user/terms.html?device=mobile")
+        wv_privacy.loadUrl("https://ekrutes.id/how-to.html?device=mobile")
         wv_privacy.addJavascriptInterface(
             WebviewTesActivity.JavaScriptInterface(this),
             "WebviewInterface"

@@ -1,11 +1,11 @@
 package com.csdev.ekrutes.industriui.editprofiletalent.cv
 
+import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
@@ -13,10 +13,10 @@ import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
 import com.csdev.ekrutes.utils.FileUtils
-import com.csdev.ekrutes.utils.FileUtilss
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
+import com.csdev.ekrutes.utils.ext.toast
 import kotlinx.android.synthetic.main.profile_cv_activity.*
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
@@ -32,6 +32,8 @@ import java.io.File
 class ProfileCvActivity : BaseActivity() {
     private val viewModel by viewModel<EditProfileTalentViewModel>()
     private var urlCv = "ekrutes.id"
+    private var token = ""
+    private val OPEN_DOCUMENT_REQUEST_CODE = 0x33
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,9 +44,20 @@ class ProfileCvActivity : BaseActivity() {
         initClick()
         initViewModel()
         btn_pilih_file.setOnClickListener {
-
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R){
-                Toast.makeText(this, "Saat ini Versi Android R tidak dapat menggunakan fitur upload cv, untuk alternatif silahkan upload melalu website kami", Toast.LENGTH_LONG).show()
+                toast("Versi android R belum support untuk fitur ini, silahkan upload cv melalui platform website kami")
+                if (token.isNotEmpty()) {
+                    val url = "https://talent.ekrutes.id/mobile/uploadcv?token=$token"
+                    val i = Intent(Intent.ACTION_VIEW)
+                    i.data = Uri.parse(url)
+                    startActivity(i)
+                }
+                /*val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    type = "application/pdf"
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
+                }
+                startActivityForResult(intent, OPEN_DOCUMENT_REQUEST_CODE)*/
             } else{
 
             val mimeTypes = arrayOf(
@@ -73,6 +86,12 @@ class ProfileCvActivity : BaseActivity() {
     }
 
     private fun initViewModel() {
+        viewModel.getToken()
+
+        viewModel.token.observe(this, Observer {
+            token = it
+        })
+
         viewModel.message.observe(this, Observer {
             if (it.isNotEmpty()) {
                 Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
@@ -183,6 +202,20 @@ class ProfileCvActivity : BaseActivity() {
             )
             viewModel.uploadCv(fileToUpload)
 
+        }
+
+        if (requestCode == OPEN_DOCUMENT_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+            data?.data?.let { documentUri ->
+                val file = File(documentUri.toString())
+                val requestBody: RequestBody = file.asRequestBody("application/pdf".toMediaTypeOrNull())
+                val fileToUpload: MultipartBody.Part = MultipartBody.Part.createFormData(
+                    "file_cv",
+                    file.name,
+                    requestBody
+                )
+                toast(file.name)
+                viewModel.uploadCv(fileToUpload)
+            }
         }
     }
 

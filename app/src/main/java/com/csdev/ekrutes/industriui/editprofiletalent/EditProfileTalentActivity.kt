@@ -1,8 +1,6 @@
 package com.csdev.ekrutes.industriui.editprofiletalent
 
-import android.os.Build
 import android.os.Bundle
-import android.widget.Toast
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.industriui.editprofiletalent.bahasa.ProfileBahasaActivity
 import com.csdev.ekrutes.industriui.editprofiletalent.cv.ProfileCvActivity
@@ -49,11 +47,7 @@ class EditProfileTalentActivity : BaseActivity() {
             startActivityWithFade(this, ProfileInformasiPribadiActivity::class.java)
         }
         tv_cv.setOnClickListener {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R){
-                Toast.makeText(this, "Saat ini Versi Android R tidak dapat menggunakan fitur upload cv, untuk alternatif silahkan upload melalu website kami", Toast.LENGTH_LONG).show()
-            }else{
-                startActivityWithFade(this, ProfileCvActivity::class.java)
-            }
+            startActivityWithFade(this, ProfileCvActivity::class.java)
         }
         toolbar.setNavigationOnClickListener {
             finish()

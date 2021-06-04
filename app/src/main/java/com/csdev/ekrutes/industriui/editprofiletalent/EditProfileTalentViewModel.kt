@@ -70,7 +70,14 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     private var _urlcv = SingleLiveEvent<Auth>()
     val urlcv: SingleLiveEvent<Auth> get() = _urlcv
 
+    private var _token = SingleLiveEvent<String>()
+    val token: SingleLiveEvent<String> get() = _token
+
     private val bearer = "Bearer "+repository.getToken()
+
+    fun getToken(){
+        _token.postValue("Bearer "+repository.getToken())
+    }
 
     fun addBahasaTalent(idRef:Int,tulisan:Int,lisan:Int) {
         _networkStateIndustri.postValue(NetworkState.LOADING)
@@ -448,7 +455,7 @@ class EditProfileTalentViewModel (private val repository: EkrutesRepository) : B
     }
     fun uploadCv(file_cv: MultipartBody.Part) {
         _networkStateIndustri.postValue(NetworkState.LOADING)
-        compositeDisposable.route(repository.uploadCv(bearer,file_cv!!),
+        compositeDisposable.route(repository.uploadCv(bearer,file_cv),
             io = {
                 if (it.status) {
                     _message.postValue(it.message)

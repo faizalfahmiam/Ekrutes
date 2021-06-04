@@ -109,6 +109,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_pointsaya"
+        android:visibility="gone"
         style="@style/clickableBorder"
         android:layout_width="0dp"
         android:layout_height="50dp"
@@ -135,6 +136,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_pengaturan"
         style="@style/clickableBorder"
+        android:visibility="gone"
         android:layout_width="0dp"
         android:layout_height="50dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -160,6 +162,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_undang"
         style="@style/clickableBorder"
+        android:visibility="gone"
         android:layout_width="0dp"
         android:layout_height="50dp"
         app:layout_constraintEnd_toEndOf="parent"

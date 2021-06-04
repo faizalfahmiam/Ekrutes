@@ -27,6 +27,8 @@
         android:theme="@style/Theme.Ekrutes"
         android:usesCleartextTraffic="true"
         tools:ignore="AllowBackup,UnusedAttribute">
+        <activity android:name="com.csdev.ekrutes.industriui.editprofiletalent.cv.WebviewCvActivity"
+            android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.detailpesan.DetailPesanActivity"
             android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.listnotifikasi.ListNotifikasiActivity"
