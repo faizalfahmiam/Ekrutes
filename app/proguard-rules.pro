@@ -23,3 +23,6 @@
 -keep public class com.csdev.ekrutes.data.model.* { *; }
 -keepattributes SourceFile,LineNumberTable
 -keep public class * extends java.lang.Exception
+-keepnames class * implements android.os.Parcelable {
+    public static final ** CREATOR;
+}
