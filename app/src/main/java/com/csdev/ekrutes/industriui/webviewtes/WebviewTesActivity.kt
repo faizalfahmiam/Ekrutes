@@ -10,6 +10,8 @@ import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.Observer
@@ -98,6 +100,8 @@ class WebviewTesActivity : HiddenCameraActivity() {
 
     @SuppressLint("SetJavaScriptEnabled")
     private fun initWebview() {
+
+        wv_tes.clearCache(true)
         wv_tes.settings.loadsImagesAutomatically = true
         wv_tes.settings.domStorageEnabled = true
         wv_tes.settings.setSupportZoom(true)
@@ -111,11 +115,19 @@ class WebviewTesActivity : HiddenCameraActivity() {
         wv_tes.settings.javaScriptCanOpenWindowsAutomatically = true
         wv_tes.loadUrl("$url&mobile=true")
 
+        wv_tes.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
+                if (url != null) {
+                    view?.loadUrl("$url&mobile=true")
+                }
+                return true
+            }
+        }
+
         wv_tes.addJavascriptInterface(
             JavaScriptInterface(this),
             "WebviewInterface"
         )
-
 
     }
 

@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Pengalaman
 import com.csdev.ekrutes.utils.CurrencyHelper
@@ -62,6 +63,12 @@ class PengalamanAdapter(
             with(itemView) {
 
                 tv_nama_perusahaan.text = pengalaman.namaPerusahaan
+
+                if (pengalaman.urlLogo != null){
+                    Glide.with(this)
+                        .load(pengalaman.urlLogo)
+                        .into(civ_perusahaan)
+                }
 
                 if (pengalaman.idPosisi == 0){
                     tv_posisi.text = pengalaman.customJabatan

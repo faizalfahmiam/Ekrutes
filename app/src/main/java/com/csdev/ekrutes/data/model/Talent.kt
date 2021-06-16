@@ -84,6 +84,9 @@ data class Pengalaman (
     @SerializedName("nama_perusahaan")
     var namaPerusahaan: String? = null,
 
+    @SerializedName("url_logo")
+    var urlLogo: String? = null,
+
     @SerializedName("id_industri_ref")
     var idIndustriRef: Int? = null,
 

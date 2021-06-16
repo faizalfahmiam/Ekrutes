@@ -97,7 +97,7 @@ data class PengalamanProfile (
     @SerializedName("nama_perusahaan")
     val namaPerusahaan : String,
     @SerializedName("url_logo")
-    val urlLogo : String,
+    val urlLogo : String? = null,
     @SerializedName("posisi_kerja")
     val posisiKerja : String
 )

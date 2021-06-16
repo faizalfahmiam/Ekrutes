@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.PengalamanProfile
 import com.csdev.ekrutes.utils.CurrencyHelper.rupiahFormat
@@ -58,6 +59,12 @@ class ProfilePengalamanAdapter(
 
                 tv_nama_perusahaan.text = pengalaman.namaPerusahaan
                 tv_posisi.text = pengalaman.posisiKerja
+
+                if (pengalaman.urlLogo != null){
+                    Glide.with(this)
+                        .load("https://storage.googleapis.com/ekrutes-prod-static-file/media/"+pengalaman.urlLogo)
+                        .into(civ_perusahaan)
+                }
 
                 if (pengalaman.nominal != null){
                     tv_gaji.text = rupiahFormat(pengalaman.nominal)

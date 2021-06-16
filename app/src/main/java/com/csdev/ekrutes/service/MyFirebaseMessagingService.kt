@@ -14,6 +14,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.FcmData
+import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.google.gson.Gson
@@ -56,7 +57,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         when (fcmData.jenisDetail){
             "1" -> {
-
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 intent.putExtra("idUndangan", fcmData.idDetail)
                 val pendingIntent = PendingIntent.getActivity(
@@ -95,13 +95,50 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .setDefaults(Notification.DEFAULT_VIBRATE)
 
             }
-            else -> {
 
+            "3" -> {
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                intent.putExtra("idPesan", fcmData.idDetail)
+                val pendingIntent = PendingIntent.getActivity(
+                    this, 0, intent,
+                    PendingIntent.FLAG_ONE_SHOT
+                )
+
+                notificationBuilder.setSmallIcon(R.mipmap.ic_launcher)
+                    .setContentTitle(notification.title)
+                    .setContentText(notification.body)
+                    .setSound(defaultSoundUri)
+                    .setAutoCancel(true)
+                    .setContentIntent(pendingIntent)
+                    .setPriority(NotificationCompat.PRIORITY_HIGH)
+                    .setLights(Color.RED, 1000, 300)
+                    .setDefaults(Notification.DEFAULT_VIBRATE)
+
+            }
+
+            "4" -> {
                 val notificationIntent = Intent(Intent.ACTION_VIEW)
                 notificationIntent.data = Uri.parse(fcmData.urlDetail)
-
                 val pendingIntent = PendingIntent.getActivity(
                     this, 0, notificationIntent,
+                    PendingIntent.FLAG_ONE_SHOT
+                )
+
+                notificationBuilder.setSmallIcon(R.mipmap.ic_launcher)
+                    .setContentTitle(notification.title)
+                    .setContentText(notification.body)
+                    .setSound(defaultSoundUri)
+                    .setAutoCancel(true)
+                    .setContentIntent(pendingIntent)
+                    .setLights(Color.RED, 1000, 300)
+                    .setDefaults(Notification.DEFAULT_VIBRATE)
+            }
+
+            else -> {
+                val intents = Intent(this, MainIndustriActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                val pendingIntent = PendingIntent.getActivity(
+                    this, 0, intents,
                     PendingIntent.FLAG_ONE_SHOT
                 )
 

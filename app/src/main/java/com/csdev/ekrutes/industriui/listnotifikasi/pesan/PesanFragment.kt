@@ -90,6 +90,11 @@ class PesanFragment : BaseFragment() {
             }
 
             pesanAdapter = PesanAdapter(onItemClicked = { pesan, _ ->
+
+                if (pesan.isRead == "0") {
+                    pesan.idPesan.let { viewModel.getOpenNotif(it) }
+                }
+
                 val intent = Intent(activity, DetailPesanActivity::class.java)
                 intent.putExtra("idPesan", pesan.idPesan)
                 startActivity(intent)

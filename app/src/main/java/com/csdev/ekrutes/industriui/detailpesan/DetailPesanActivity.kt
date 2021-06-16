@@ -7,11 +7,13 @@ import androidx.lifecycle.Observer
 import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.DetailPesan
+import com.csdev.ekrutes.data.model.FcmData
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.detailevent.DetailEventViewModel
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
+import com.google.gson.Gson
 import kotlinx.android.synthetic.main.detail_pesan_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -35,8 +37,18 @@ class DetailPesanActivity : BaseActivity() {
         initClick()
     }
 
-    private fun initIntent(){
+    private fun initIntent() {
         idPesan = intent.getStringExtra("idPesan")
+        if (idPesan != null){
+            viewModel.getDetailPesan(idPesan as String)
+        }else{
+            val extras = intent.extras
+            if (extras != null) {
+                val fcmData = Gson().fromJson(extras.getString("datafcm"), FcmData::class.java)
+                idPesan = fcmData.idDetail
+                viewModel.getDetailPesan(idPesan as String)
+            }
+        }
     }
 
     private fun initViewModel() {
@@ -93,10 +105,4 @@ class DetailPesanActivity : BaseActivity() {
         tv_deskripsi.text = HtmlCompat.fromHtml(data.deskripsi, HtmlCompat.FROM_HTML_MODE_LEGACY)
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (idPesan != null) {
-            viewModel.getDetailPesan(idPesan as String)
-        }
-    }
 }

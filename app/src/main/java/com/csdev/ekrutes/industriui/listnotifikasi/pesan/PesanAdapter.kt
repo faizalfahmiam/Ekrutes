@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.text.HtmlCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
@@ -56,7 +57,7 @@ class PesanAdapter(
         ) {
             with(itemView) {
                 tv_judul.text = data.judul
-                tv_deskripsi.text = data.deskripsi
+                tv_deskripsi.text = HtmlCompat.fromHtml(data.deskripsi, HtmlCompat.FROM_HTML_MODE_LEGACY)
                 tv_tanggal.text = data.createdAt
 
                 if (!data.gambar.isNullOrEmpty()) {
