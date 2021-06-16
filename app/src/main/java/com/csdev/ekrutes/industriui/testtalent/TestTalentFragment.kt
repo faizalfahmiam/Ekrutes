@@ -1,6 +1,7 @@
 package com.csdev.ekrutes.industriui.testtalent
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -45,6 +46,7 @@ class TestTalentFragment : BaseFragment() {
     private val viewModel by viewModel<TestTalentViewModel>()
     private val compositeDisposable by lazy { CompositeDisposable() }
     private lateinit var bottomSheetBehavior: BottomSheetBehavior<*>
+    private var codeTes = 777
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -208,7 +210,7 @@ class TestTalentFragment : BaseFragment() {
                 val intent = Intent(activity, WebviewTesActivity::class.java)
                 intent.putExtra("url", tes.urlTes)
                 intent.putExtra("idSesi", tes.idSesi)
-                startActivity(intent)
+                startActivityForResult(intent, codeTes)
             })
 
         daftarTesAdapter.setData(data)
@@ -307,6 +309,16 @@ class TestTalentFragment : BaseFragment() {
                 IntentFilter("testtalent")
             )
         }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode == Activity.RESULT_OK) {
+            if (requestCode == codeTes) {
+                initData()
+            }
+        }
+
     }
 
     private val mMessageReceiver: BroadcastReceiver = object : BroadcastReceiver() {

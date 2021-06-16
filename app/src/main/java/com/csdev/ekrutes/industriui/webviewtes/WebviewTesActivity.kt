@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
@@ -13,6 +14,7 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.Observer
 import com.androidhiddencamera.CameraConfig
@@ -219,6 +221,8 @@ class WebviewTesActivity : HiddenCameraActivity() {
 
         @JavascriptInterface
         fun exitWebview() {
+            val intent = Intent()
+            (con as Activity).setResult(RESULT_OK, intent)
             (con as Activity).finish()
         }
 
