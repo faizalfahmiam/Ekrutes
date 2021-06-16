@@ -92,6 +92,7 @@ class UndanganTesActivity : BaseActivity() {
                 } else {
                     val intent = Intent(this, WebviewTesActivity::class.java)
                     intent.putExtra("url", data.url)
+                    intent.putExtra("idSesi", data.idSesi)
                     startActivity(intent)
                 }
             })
