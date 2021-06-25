@@ -10,6 +10,8 @@ import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.lokasiHarapan
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
+import com.csdev.ekrutes.utils.ValidationHelper
+import com.csdev.ekrutes.utils.ValidationHelper.isValidNumber
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -44,9 +46,18 @@ class ProfileEkspektasiActivity : BaseActivity() {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 var nominal = et_gaji.text.toString()
                 if (nominal.isNotEmpty()) {
-                    viewModel.updateEkspektasiGaji(nominal.toInt())
-                } else {
+                    if (!isValidNumber(nominal)){
+                        Toast.makeText(this, "Nominal gaji hanya boleh menggunakan angka", Toast.LENGTH_SHORT).show()
+                    }else{
+                        if (nominal.length <= 9) {
+                            viewModel.updateEkspektasiGaji(nominal.toInt())
+                        } else {
+                            Toast.makeText(this, "Maksimal gaji di harapkan adalah 9 karakter", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }else {
                     nominal = "0"
+                    et_gaji.setText(nominal)
                     viewModel.updateEkspektasiGaji(nominal.toInt())
                 }
                 true

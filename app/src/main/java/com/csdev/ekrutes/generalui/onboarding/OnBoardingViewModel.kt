@@ -1,6 +1,7 @@
 package com.csdev.ekrutes.generalui.onboarding
 
 import com.csdev.ekrutes.data.model.TotalNotif
+import com.csdev.ekrutes.data.model.Version
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.data.repository.EkrutesRepository
 import com.csdev.ekrutes.utils.SingleLiveEvent
@@ -22,6 +23,9 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
 
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
+
+    private var _dataVersion = SingleLiveEvent<Version>()
+    val dataVersion: SingleLiveEvent<Version> get() = _dataVersion
 
     private var _messageVersion = SingleLiveEvent<String>()
     val messageVersion: SingleLiveEvent<String> get() = _messageVersion
@@ -81,13 +85,14 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
         )
     }
 
-    fun postCekVersion(versionApp: String) {
+    fun postCekVersion(versionCode: Int) {
         val token = "Bearer "+repository.getToken()
         _networkStateVersion.postValue(NetworkState.LOADING)
-        compositeDisposable.route(repository.postCekVersion(token, versionApp),
+        compositeDisposable.route(repository.postCekVersion(token, versionCode),
             io = {
                 if (it.status) {
                     _messageVersion.postValue(it.message)
+                    _dataVersion.postValue(it.data)
                     _networkStateVersion.postValue(NetworkState.SUCCESS)
                 } else {
                     _messageVersion.postValue(it.message)

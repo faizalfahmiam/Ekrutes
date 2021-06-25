@@ -268,8 +268,8 @@ class RemoteSource(private val remote: RemoteInterface) {
 
     fun postCekVersion(
         token: String,
-        versiApp: String
-    ) = remote.postCekVersion(token, versiApp)
+        versiCode: Int
+    ) = remote.postCekVersion(token, versiCode)
 
     fun getListEvent(
         token: String

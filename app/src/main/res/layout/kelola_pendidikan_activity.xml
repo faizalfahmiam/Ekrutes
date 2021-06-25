@@ -135,6 +135,7 @@
                 android:inputType="text"
                 android:maxLength="100"
                 android:maxLines="1"
+                android:longClickable="false"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
                 android:textColorHint="@color/colorTextDisabled"

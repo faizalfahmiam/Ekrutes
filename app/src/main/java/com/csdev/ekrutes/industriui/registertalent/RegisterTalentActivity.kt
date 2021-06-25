@@ -16,6 +16,10 @@ import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingActivity
 import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
+import com.csdev.ekrutes.utils.ValidationHelper.isValidEmail
+import com.csdev.ekrutes.utils.ValidationHelper.isValidNama
+import com.csdev.ekrutes.utils.ValidationHelper.isValidNewPassword
+import com.csdev.ekrutes.utils.ValidationHelper.isValidTelepon
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -118,8 +122,18 @@ class RegisterTalentActivity : BaseActivity() {
             return
         }
 
+        if (!isValidNama(namadepan)){
+            Toast.makeText(this, "Nama depan hanya boleh menggunakan huruf", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         if (namabelakang.isEmpty()) {
             Toast.makeText(this, "Nama belakang tidak boleh kosong", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!isValidNama(namabelakang)){
+            Toast.makeText(this, "Nama belakang hanya boleh menggunakan huruf", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -128,12 +142,22 @@ class RegisterTalentActivity : BaseActivity() {
             return
         }
 
+        if (telepon.length < 9) {
+            Toast.makeText(this, "No. Telepon tidak boleh kurang dari 9 karakter", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!isValidTelepon(telepon)) {
+            Toast.makeText(this, "No. Telepon tidak valid", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         if (email.isEmpty()) {
             Toast.makeText(this, "Email tidak boleh kosong", Toast.LENGTH_SHORT).show()
             return
         }
 
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+        if (!isValidEmail(email)) {
             Toast.makeText(this, "Format email salah", Toast.LENGTH_SHORT).show()
             return
         }
@@ -143,9 +167,20 @@ class RegisterTalentActivity : BaseActivity() {
             return
         }
 
-        if (password.length < 6) {
-            Toast.makeText(this, "Password tidak boleh kurang dari 6 karakter", Toast.LENGTH_SHORT)
+        if (password.length < 8) {
+            Toast.makeText(this, "Password tidak boleh kurang dari 8 karakter", Toast.LENGTH_SHORT)
                 .show()
+            return
+        }
+
+        if (password.length > 20) {
+            Toast.makeText(this, "Password tidak boleh lebih dari 20 karakter", Toast.LENGTH_SHORT)
+                .show()
+            return
+        }
+
+        if (!isValidNewPassword(password)){
+            Toast.makeText(this, "Password harus mengandung angka, simbol, dan huruf kapital", Toast.LENGTH_SHORT).show()
             return
         }
 

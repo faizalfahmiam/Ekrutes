@@ -33,7 +33,7 @@ class EkrutesRepository constructor(
     ): Observable<ApiDataResponse<Token>> = remote.postLoginTalent(email, password, tokenFcm)
 
     override fun postLupaPassword(email: String): Observable<ApiResponseArray> = remote.postLupaPassword(email)
-    override fun postCekVersion(token: String, versiApp: String): Observable<ApiResponse> = remote.postCekVersion(token, versiApp)
+    override fun postCekVersion(token: String, versiCode: Int): Observable<ApiDataResponse<Version>> = remote.postCekVersion(token, versiCode)
 
     override fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>> =
         remote.getHomeTalent(token)

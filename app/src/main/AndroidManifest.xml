@@ -79,7 +79,13 @@
             android:screenOrientation="portrait" />
         <activity
             android:name="com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="intentDetailLowongan" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
         <activity
             android:name="com.csdev.ekrutes.generalui.list.ListActivity"
             android:screenOrientation="portrait" />

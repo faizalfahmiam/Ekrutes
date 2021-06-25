@@ -21,8 +21,8 @@ interface EkrutesInterface {
     fun postLupaPassword(email: String): Observable<ApiResponseArray>
     fun postCekVersion(
         token: String,
-        versiApp: String
-    ): Observable<ApiResponse>
+        versiCode: Int
+    ): Observable<ApiDataResponse<Version>>
     fun getHomeTalent(token: String): Observable<ApiDataResponse<Home>>
     fun getJobTalent(token: String, page: Int, perPage: Int): Observable<ApiDataResponse<Job>>
     fun bookJobTalent(token: String,id_lwowongan:String): Observable<ApiResponseArray>

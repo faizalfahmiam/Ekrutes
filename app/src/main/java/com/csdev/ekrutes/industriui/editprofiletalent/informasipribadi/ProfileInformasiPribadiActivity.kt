@@ -24,6 +24,10 @@ import com.csdev.ekrutes.utils.AppConstants.REQUEST_CODE_IMAGE_CAPTURE
 import com.csdev.ekrutes.utils.AppConstants.REQUEST_CODE_IMAGE_GALLERY
 import com.csdev.ekrutes.utils.Compressors
 import com.csdev.ekrutes.utils.Helper.showDatePicker
+import com.csdev.ekrutes.utils.ValidationHelper
+import com.csdev.ekrutes.utils.ValidationHelper.isValidEmail
+import com.csdev.ekrutes.utils.ValidationHelper.isValidNama
+import com.csdev.ekrutes.utils.ValidationHelper.isValidTelepon
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -161,10 +165,21 @@ class ProfileInformasiPribadiActivity : BaseActivity() {
             return
         }
 
+        if (!isValidNama(namadepan)){
+            Toast.makeText(this, "Nama depan hanya boleh menggunakan huruf", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         if (namabelakang.isEmpty()) {
             Toast.makeText(this, "Nama belakang tidak boleh kosong", Toast.LENGTH_SHORT).show()
             return
         }
+
+        if (!isValidNama(namabelakang)){
+            Toast.makeText(this, "Nama belakang hanya boleh menggunakan huruf", Toast.LENGTH_SHORT).show()
+            return
+        }
+
 
         if (tanggallahir.isEmpty()) {
             Toast.makeText(this, "Nama belakang tidak boleh kosong", Toast.LENGTH_SHORT).show()
@@ -201,8 +216,23 @@ class ProfileInformasiPribadiActivity : BaseActivity() {
             return
         }
 
+        if (!isValidEmail(email)) {
+            Toast.makeText(this, "Format email salah", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         if (nohp.isEmpty()) {
-            Toast.makeText(this, "No telepon tidak boleh kosong", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "No. telepon tidak boleh kosong", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (nohp.length < 9) {
+            Toast.makeText(this, "No. Telepon tidak boleh kurang dari 9 karakter", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!isValidTelepon(nohp)) {
+            Toast.makeText(this, "No. Telepon tidak valid", Toast.LENGTH_SHORT).show()
             return
         }
 

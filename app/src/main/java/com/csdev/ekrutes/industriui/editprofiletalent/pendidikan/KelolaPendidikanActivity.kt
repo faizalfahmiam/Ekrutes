@@ -12,6 +12,8 @@ import com.csdev.ekrutes.data.model.Pendidikan
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.generalui.list.ListActivity
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
+import com.csdev.ekrutes.utils.ValidationHelper.isValidNumberDot
+import com.csdev.ekrutes.utils.ValidationHelper.isValidNumberLetterSpaceDot
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -70,6 +72,11 @@ class KelolaPendidikanActivity : BaseActivity() {
 
                 val jenjang = pendidikan?.jenjangPendidikan?.label
                 val id = pendidikan?.jenjangPendidikan?.value
+
+                if (id != null) {
+                    idJenjang = id.toInt()
+                }
+
                 et_jenjang_pendidikan.setText(jenjang)
 
                 if (id != "1" && id != "2" && jenjang != "3") {
@@ -189,6 +196,11 @@ class KelolaPendidikanActivity : BaseActivity() {
             return
         }
 
+        if (!isValidNumberLetterSpaceDot(instansi)){
+            Toast.makeText(this, "Instansi hanya boleh mengandung huruf, angka, spasi dan titik", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         if (jenjang.isEmpty()) {
             Toast.makeText(this, "Jenjang pendidikan tidak boleh kosong", Toast.LENGTH_SHORT).show()
             return
@@ -212,6 +224,11 @@ class KelolaPendidikanActivity : BaseActivity() {
                     return
                 }
 
+                if (!isValidNumberDot(ipk)){
+                    Toast.makeText(this, "IPK hanya boleh menggunakan angka dan titik/koma ", Toast.LENGTH_SHORT).show()
+                    return
+                }
+
                 viewModel.addPendidikan(idProgramStudi.toString(), instansi, jenjang,
                     "$tahunlulus-01", ipk)
 
@@ -223,7 +240,7 @@ class KelolaPendidikanActivity : BaseActivity() {
 
         }else{
 
-            if (jenjang != "SD" && jenjang != "SMP" && jenjang != "SMA/SMK") {
+            if (jenjang != "1" && jenjang != "2" && jenjang != "3") {
 
                 if (programstudi.isEmpty()) {
                     Toast.makeText(this, "Program studi tidak boleh kosong", Toast.LENGTH_SHORT).show()
@@ -232,6 +249,11 @@ class KelolaPendidikanActivity : BaseActivity() {
 
                 if (ipk.isEmpty()) {
                     Toast.makeText(this, "IPK tidak boleh kosong", Toast.LENGTH_SHORT).show()
+                    return
+                }
+
+                if (!isValidNumberDot(ipk)){
+                    Toast.makeText(this, "IPK hanya boleh menggunakan angka dan titik/koma ", Toast.LENGTH_SHORT).show()
                     return
                 }
 

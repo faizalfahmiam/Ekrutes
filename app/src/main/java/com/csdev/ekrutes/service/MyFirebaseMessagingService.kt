@@ -134,6 +134,26 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .setDefaults(Notification.DEFAULT_VIBRATE)
             }
 
+            "5" -> {
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                intent.putExtra("id_lowongan", fcmData.idDetail.toInt())
+                val pendingIntent = PendingIntent.getActivity(
+                    this, 0, intent,
+                    PendingIntent.FLAG_ONE_SHOT
+                )
+
+                notificationBuilder.setSmallIcon(R.mipmap.ic_launcher)
+                    .setContentTitle(notification.title)
+                    .setContentText(notification.body)
+                    .setSound(defaultSoundUri)
+                    .setAutoCancel(true)
+                    .setContentIntent(pendingIntent)
+                    .setPriority(NotificationCompat.PRIORITY_HIGH)
+                    .setLights(Color.RED, 1000, 300)
+                    .setDefaults(Notification.DEFAULT_VIBRATE)
+
+            }
+
             else -> {
                 val intents = Intent(this, MainIndustriActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)

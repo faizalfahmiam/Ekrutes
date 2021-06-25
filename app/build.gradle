@@ -13,7 +13,7 @@ repositories {
 android {
     signingConfigs {
         key {
-            storeFile file('/Users/user/Projects/Android/EkrutesV2/ekrutes-v2/ekrutes.jks')
+            storeFile file('D:\\Kerjaan\\Ekrutes Baru\\Ekrutes\\ekrutes.jks')
             storePassword 'comnet'
             keyAlias 'key0'
             keyPassword 'comnet'
@@ -26,8 +26,8 @@ android {
         applicationId "com.csdev.ekrutes"
         minSdkVersion rootProject.minSdkVersion
         targetSdkVersion rootProject.targetSdkVersion
-        versionCode 9
-        versionName "1.1.4"
+        versionCode 10
+        versionName "1.1.5"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 

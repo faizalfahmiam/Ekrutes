@@ -163,7 +163,7 @@
                 android:importantForAutofill="no"
                 android:inputType="number"
                 android:imeOptions="actionNext"
-                android:maxLength="10"
+                android:maxLength="9"
                 android:maxLines="1"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"

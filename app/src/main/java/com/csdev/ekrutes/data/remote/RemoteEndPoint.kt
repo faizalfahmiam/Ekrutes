@@ -7,7 +7,7 @@ object RemoteEndPoint {
     //Auth Talent
     const val ENDPOINT_LOGIN = "industry/login-talent"
     const val ENDPOINT_AUTH = "industry/get-auth"
-    const val ENDPOINT_CEKVERSION = "check-version-app"
+    const val ENDPOINT_CEKVERSION = "check-version-code"
     const val ENDPOINT_REGISTER_TALENT = "industry/register-talent"
     const val ENDPOINT_LUPA_PASSWORD = "industry/forgot-password"
     const val ENDPOINT_PROVINSI = "industry/get-provinsi"

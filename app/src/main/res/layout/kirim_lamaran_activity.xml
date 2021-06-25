@@ -275,7 +275,7 @@
             android:importantForAutofill="no"
             android:inputType="textMultiLine"
             android:lines="5"
-            android:maxLength="100"
+            android:maxLength="255"
             android:maxLines="4"
             android:imeOptions="actionDone"
             android:padding="16dp"

@@ -58,7 +58,7 @@ class MainIndustriActivity : BaseActivity() {
     }
 
     private fun initData(){
-        val version = BuildConfig.VERSION_NAME
+        val version = BuildConfig.VERSION_CODE
         viewModel.postCekVersion(version)
         viewModel.getTotalNotif()
         viewModel.getName()
@@ -96,12 +96,18 @@ class MainIndustriActivity : BaseActivity() {
             }
         })
 
-
         viewModel.messageVersion.observe(this, Observer {
             if (it != null) {
                 if (it.isNotEmpty()) {
                     messageVersion = it
                 }
+            }
+        })
+
+
+        viewModel.dataVersion.observe(this, Observer {
+            if (it != null) {
+                cekStatusVersion(it.codeUpdate)
             }
         })
 
@@ -120,7 +126,6 @@ class MainIndustriActivity : BaseActivity() {
                 }
                 NetworkState.FAILED -> {
                     dismissProgressDialog()
-                    intentPlaystore()
                 }
                 NetworkState.ERROR -> {
                     dismissProgressDialog()
@@ -132,18 +137,45 @@ class MainIndustriActivity : BaseActivity() {
         })
     }
 
-    private fun intentPlaystore(){
-        val builder = AlertDialog.Builder(this)
-        builder.setMessage(messageVersion)
-        builder.setPositiveButton("Perbaharui") { _, _ ->
-            try {
-                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")))
-            } catch (e: ActivityNotFoundException) {
-                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$packageName")))
+    private fun cekStatusVersion(codeUpdate : Int){
+        when(codeUpdate){
+            0 -> {
+                val builder = AlertDialog.Builder(this)
+                builder.setMessage(messageVersion)
+                builder.setPositiveButton("Perbaharui") { _, _ ->
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")))
+                    } catch (e: ActivityNotFoundException) {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$packageName")))
+                    }
+                }
+
+                builder.setCancelable(false)
+                builder.show()
+            }
+
+            1 -> {
+                val builder = AlertDialog.Builder(this)
+                builder.setMessage(messageVersion)
+                builder.setPositiveButton("Perbaharui") { _, _ ->
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")))
+                    } catch (e: ActivityNotFoundException) {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$packageName")))
+                    }
+                }
+                builder.setNegativeButton("Abaikan") { dialog, _ ->
+                    dialog.dismiss()
+                }
+
+                builder.setCancelable(true)
+                builder.show()
+            }
+
+            else -> {
+
             }
         }
-        builder.setCancelable(false)
-        builder.show()
     }
 
     fun refreshHomeTalent() {

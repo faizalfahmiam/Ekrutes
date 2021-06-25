@@ -29,8 +29,8 @@ interface RemoteInterface {
     @POST(RemoteEndPoint.ENDPOINT_CEKVERSION)
     fun postCekVersion(
         @Header("Authorization") token: String,
-        @Field("versi_app") versiApp: String
-    ): Observable<ApiResponse>
+        @Field("versi_code") versiCode: Int
+    ): Observable<ApiDataResponse<Version>>
 
     @FormUrlEncoded
     @POST(RemoteEndPoint.ENDPOINT_REGISTER_TALENT)

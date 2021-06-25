@@ -15,6 +15,8 @@ import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.generalui.list.ListActivity
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
 import com.csdev.ekrutes.utils.Helper.showDatePicker
+import com.csdev.ekrutes.utils.ValidationHelper.isValidNumber
+import com.csdev.ekrutes.utils.ValidationHelper.isValidNumberLetterSpaceDot
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
@@ -245,6 +247,11 @@ class KelolaPengalamanActivity : BaseActivity() {
             return
         }
 
+        if (!isValidNumberLetterSpaceDot(perusahaans)){
+            Toast.makeText(this, "Nama perusahaan hanya boleh mengandung huruf, angka, spasi dan titik", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         if (posisi.isEmpty()){
             Toast.makeText(this, "Posisi tidak boleh kosong", Toast.LENGTH_SHORT).show()
             return
@@ -271,6 +278,11 @@ class KelolaPengalamanActivity : BaseActivity() {
 
         if (gaji.isEmpty()){
             gaji = "0"
+        }
+
+        if (!isValidNumber(gaji)){
+            Toast.makeText(this, "Nominal gaji hanya boleh menggunakan angka", Toast.LENGTH_SHORT).show()
+            return
         }
 
         val statusKerja: String = if (cb_pengalaman.isChecked){

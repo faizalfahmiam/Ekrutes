@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.csdev.ekrutes.App.Companion.context
 import com.csdev.ekrutes.R
+import com.csdev.ekrutes.data.model.FcmData
 import com.csdev.ekrutes.data.model.Loker
 import com.csdev.ekrutes.data.model.gallery
 import com.csdev.ekrutes.data.remote.NetworkState
@@ -21,6 +22,7 @@ import com.csdev.ekrutes.utils.CurrencyHelper
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
+import com.google.gson.Gson
 import kotlinx.android.synthetic.main.detail_lowongan_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -34,8 +36,16 @@ class DetaiLowonganActivity : BaseActivity() {
         setContentView(R.layout.detail_lowongan_activity)
     }
     override fun onInit() {
-        idLowongan = intent.getIntExtra("id_lowongan",0)
+        idLowongan = intent.getIntExtra("id_lowongan", 0)
         isHide = intent.getBooleanExtra("is_hide",false)
+
+        if (idLowongan == 0) {
+            val extras = intent.extras
+            if (extras != null) {
+                val fcmData = Gson().fromJson(extras.getString("datafcm"), FcmData::class.java)
+                idLowongan = fcmData.idDetail.toInt()
+            }
+        }
 
         if (isHide){
             ll_menu_detail_lowongan.visibility = View.GONE
