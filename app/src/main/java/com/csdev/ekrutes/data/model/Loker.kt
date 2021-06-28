@@ -219,6 +219,10 @@ data class infoLamaranUser (
 
     var cv: String? = null,
 
+    @SerializedName("nama_cv")
+
+    var namaCv: String? = null,
+
     @SerializedName("url_foto_thumbnail")
 
     var urlFotoThumbnail: String? = null,

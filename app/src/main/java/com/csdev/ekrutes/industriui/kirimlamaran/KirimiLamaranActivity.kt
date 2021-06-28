@@ -1,11 +1,13 @@
 package com.csdev.ekrutes.industriui.kirimlamaran
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.widget.Toolbar
 import androidx.lifecycle.Observer
+import com.bumptech.glide.Glide
 import com.csdev.ekrutes.App.Companion.context
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.infoLamaranUser
@@ -115,6 +117,10 @@ class KirimiLamaranActivity : BaseActivity() {
     private fun setData(it: infoLamaranUser) {
         infoLamaranUser = it
 
+        if (it.urlFotoProfile != null){
+            Glide.with(this).load(it.urlFotoProfile).into(iv_user)
+        }
+
         tv_nama.text = it.namaLengkap
         tv_umur.text = it.umur.toString()
         tv_pengalaman.text = it.pengalaman
@@ -122,6 +128,18 @@ class KirimiLamaranActivity : BaseActivity() {
         tv_email.text = it.email
         tv_gaji.text = it.gaji
         tv_nohp.text = it.notelpon
-        tv_cv.text = it.cv
+
+        if (it.namaCv != null) {
+            tv_cv.text = it.namaCv
+        }
+
+        if (it.cv != null){
+            val urlCv = it.cv
+            tv_cv.setOnClickListener {
+                val intent = Intent(Intent.ACTION_VIEW)
+                intent.data = Uri.parse(urlCv)
+                startActivity(intent)
+            }
+        }
     }
 }
