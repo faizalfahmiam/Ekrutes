@@ -10,9 +10,9 @@
     {
       "type": "SINGLE",
       "filters": [],
-      "versionCode": 8,
-      "versionName": "1.1.3",
-      "outputFile": "app-production-release-1.1.3-160621.apk"
+      "versionCode": 10,
+      "versionName": "1.1.5",
+      "outputFile": "app-production-release-1.1.5-260621.apk"
     }
   ]
 }
