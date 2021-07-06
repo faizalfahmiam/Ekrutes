@@ -927,8 +927,9 @@
     <LinearLayout
         android:id="@+id/ll_menu_detail_lowongan"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="@dimen/_60sdp"
         android:layout_alignParentBottom="true"
+        android:elevation="@dimen/_5sdp"
         android:background="@color/md_white_1000"
         android:gravity="center"
         android:orientation="horizontal">
@@ -936,20 +937,19 @@
             android:id="@+id/tv_simpan"
             android:layout_weight="65"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/_35sdp"
             android:layout_margin="10dp"
             style="@style/textblack"
             android:background="@drawable/bg_rounded_line_blue"
             android:gravity="center"
             android:textStyle="bold"
-            android:paddingLeft="10dp"
             android:textColor="@color/colorPrimary"
-            android:text="Simpan"/>
+            android:text="SIMPAN"/>
         <TextView
             android:id="@+id/tv_lamar_sekarang"
             android:layout_weight="35"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/_35sdp"
             android:layout_margin="10dp"
             android:textSize="14sp"
             style="@style/textwhite"

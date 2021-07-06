@@ -8,7 +8,6 @@ import android.net.Uri
 import android.os.Bundle
 import android.transition.AutoTransition
 import android.transition.TransitionManager
-import android.util.Log
 import android.view.View
 import android.view.Window
 import android.webkit.WebView
@@ -23,6 +22,8 @@ import com.csdev.ekrutes.BuildConfig
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingViewModel
+import com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
+import com.csdev.ekrutes.industriui.detailpesan.DetailPesanActivity
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity
 import com.csdev.ekrutes.industriui.listnotifikasi.ListNotifikasiActivity
 import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
@@ -52,6 +53,68 @@ class MainIndustriActivity : BaseActivity() {
     }
 
     override fun onInit() {
+        val uri = intent.data
+
+        // checking if the uri is null or not.
+
+        // checking if the uri is null or not.
+        if (uri != null) {
+            // if the uri is not null then we are getting the
+            // path segments and storing it in list.
+            val parameters = uri.pathSegments
+
+            // after that we are extracting string from that parameters.
+            val toActivity = parameters[0]
+            when (toActivity) {
+                "lowongan" -> {
+                    val id = parameters[2]
+                    val intent = Intent(context, DetaiLowonganActivity::class.java)
+                    intent.putExtra("id_lowongan", id.toInt())
+                    intent.putExtra("is_hide", true)
+                    startActivity(intent)
+                }
+                "content" -> {
+                    val info = parameters[1]
+                    when (info) {
+                        "youtube" -> {
+                            val valueurl = parameters[2]
+                            val url = "https://www.youtube.com/watch?v=$valueurl"
+                            val i = Intent(Intent.ACTION_VIEW)
+                            i.data = Uri.parse(url)
+                            startActivity(i)
+                        }
+                        "instagram" -> {
+                            val valueurl = parameters[2]
+                            val url = "https://www.instagram.com/p/$valueurl"
+                            val i = Intent(Intent.ACTION_VIEW)
+                            i.data = Uri.parse(url)
+                            startActivity(i)
+                        }
+                        "blog" -> {
+                            val valueurl = parameters[2]
+                            val url = "http://blog.ekrutes.id/$valueurl"
+                            val i = Intent(Intent.ACTION_VIEW)
+                            i.data = Uri.parse(url)
+                            startActivity(i)
+                        }
+                    }
+                }
+                else -> {
+                    val info = parameters[1]
+                    when (info) {
+                        "pesan" -> {
+                            val pesan = parameters[2]
+                            val intent = Intent(this, DetailPesanActivity::class.java)
+                            intent.putExtra("idPesan", pesan)
+                            startActivity(intent)
+                        }
+                        "notif" -> {
+
+                        }
+                    }
+                }
+            }
+            }
         initViewModel()
         handleBackPressed()
         initClick()
@@ -137,16 +200,26 @@ class MainIndustriActivity : BaseActivity() {
         })
     }
 
-    private fun cekStatusVersion(codeUpdate : Int){
+    private fun cekStatusVersion(codeUpdate: Int){
         when(codeUpdate){
             0 -> {
                 val builder = AlertDialog.Builder(this)
                 builder.setMessage(messageVersion)
                 builder.setPositiveButton("Perbaharui") { _, _ ->
                     try {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")))
+                        startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse("market://details?id=$packageName")
+                            )
+                        )
                     } catch (e: ActivityNotFoundException) {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$packageName")))
+                        startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse("https://play.google.com/store/apps/details?id=$packageName")
+                            )
+                        )
                     }
                 }
 
@@ -159,9 +232,19 @@ class MainIndustriActivity : BaseActivity() {
                 builder.setMessage(messageVersion)
                 builder.setPositiveButton("Perbaharui") { _, _ ->
                     try {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")))
+                        startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse("market://details?id=$packageName")
+                            )
+                        )
                     } catch (e: ActivityNotFoundException) {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$packageName")))
+                        startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse("https://play.google.com/store/apps/details?id=$packageName")
+                            )
+                        )
                     }
                 }
                 builder.setNegativeButton("Abaikan") { dialog, _ ->
@@ -220,7 +303,7 @@ class MainIndustriActivity : BaseActivity() {
         }
 
         tv_editprofile.setOnClickListener {
-            startActivityWithFade(this,EditProfileTalentActivity::class.java)
+            startActivityWithFade(this, EditProfileTalentActivity::class.java)
         }
 
         cl_notifikasi.setOnClickListener {
@@ -268,14 +351,14 @@ class MainIndustriActivity : BaseActivity() {
     }
 
     private fun showDialog() {
-        val dialog = Dialog(this,android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        val dialog = Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(false)
         dialog.setContentView(R.layout.custom_layout_privacy)
         val yesBtn = dialog.findViewById(R.id.tv_ok) as TextView
         val wv_privacy = dialog.findViewById(R.id.wv_privacy) as WebView
         val url = "ekrutes.id/how-to.html"
-        initWebview(wv_privacy,url)
+        initWebview(wv_privacy, url)
         yesBtn.setOnClickListener {
             dialog.dismiss()
         }

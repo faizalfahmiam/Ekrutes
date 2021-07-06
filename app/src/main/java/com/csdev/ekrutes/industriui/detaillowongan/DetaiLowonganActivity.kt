@@ -31,6 +31,7 @@ class DetaiLowonganActivity : BaseActivity() {
     var idLowongan = 0
     private var isHide = false
     private lateinit var adapter:GalleryAdapter
+    var isbook = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.detail_lowongan_activity)
@@ -72,10 +73,21 @@ class DetaiLowonganActivity : BaseActivity() {
         adapter.notifyDataSetChanged()
     }
     private fun initViewModel() {
+        viewModel.isdelBook.observe(this, Observer {
+            if (it ==true) {
+                isbook = 0
+                tv_simpan.text =  "SIMPAN"
+                tv_simpan.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0)
+                tv_simpan.gravity = Gravity.CENTER
+                tv_simpan.setPadding(0, 0, 0, 0);
+            }
+        })
         viewModel.isUpdate.observe(this, Observer {
             if (it ==true) {
+                isbook =   1
                 tv_simpan.text =  "DISIMPAN"
-                tv_simpan.setCompoundDrawablesWithIntrinsicBounds(R.drawable.icon_bookmark_green, 0, 0, 0);
+                tv_simpan.setCompoundDrawablesWithIntrinsicBounds(R.drawable.icon_bookmark_green, 0, 0, 0)
+                tv_simpan.setPadding(10, 0, 0, 0);
             }
         })
         viewModel.dataDetail.observe(this, Observer {
@@ -113,10 +125,7 @@ class DetaiLowonganActivity : BaseActivity() {
                 }
             }
         })
-        if(idLowongan!=0) viewModel.getDetailLowongan(idLowongan)
-        else finish()
     }
-
     private fun setData(it: Loker) {
         Glide.with(this)
             .load(it.headerPerusahaan)
@@ -186,19 +195,20 @@ class DetaiLowonganActivity : BaseActivity() {
         tv_email.text = it.emailPerusahaan
         tv_jm_pelamar.text = it.applied.toString()+" Orang"
         it.gallery?.let { it1 -> renderList(it1) }
-        val isbook = it.isBookmark
+         isbook = it.isBookmark!!
         val idApply = it.id_apply
         tv_simpan.setOnClickListener {
             if(isbook==0){
                 viewModel.bookJobTalent(idLowongan.toString())}
             else{
-                Toast.makeText(this,"Sudah Ditambahkan",Toast.LENGTH_LONG).show()
+                viewModel.deletebookJobTalent(idLowongan.toString())
             }
         }
-        if(it.isBookmark==1){
+        if(isbook==1){
             tv_simpan.text =  "DISIMPAN"
-            tv_simpan.setCompoundDrawablesWithIntrinsicBounds(R.drawable.icon_bookmark_green, 0, 0, 0);
+            tv_simpan.setCompoundDrawablesWithIntrinsicBounds(R.drawable.icon_bookmark_green, 0, 0, 0)
             tv_simpan.gravity =  Gravity.CENTER_VERTICAL
+            tv_simpan.setPadding(10, 0, 0, 0);
         }
         if(it.isApply==1){
             tv_lamar_sekarang.text = "BATALKAN LAMARAN"
@@ -212,5 +222,10 @@ class DetaiLowonganActivity : BaseActivity() {
             tv_lamar_sekarang.text = "DIBATALKAN"
             tv_lamar_sekarang.isEnabled = false
         }
+    }
+    override fun onResume() {
+        super.onResume()
+        if(idLowongan!=0) viewModel.getDetailLowongan(idLowongan)
+        else finish()
     }
 }

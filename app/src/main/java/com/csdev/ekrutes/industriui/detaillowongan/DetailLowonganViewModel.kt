@@ -16,6 +16,10 @@ class DetailLowonganViewModel(private val repository: EkrutesRepository) : BaseV
     private var _isUpdate = SingleLiveEvent<Boolean>()
     val isUpdate: SingleLiveEvent<Boolean> get() = _isUpdate
 
+    private var _isdelBook = SingleLiveEvent<Boolean>()
+    val isdelBook: SingleLiveEvent<Boolean> get() = _isdelBook
+
+
     private var _networkStateIndustri = SingleLiveEvent<NetworkState>()
     val networkStateIndustri: SingleLiveEvent<NetworkState> get() = _networkStateIndustri
 
@@ -52,6 +56,31 @@ class DetailLowonganViewModel(private val repository: EkrutesRepository) : BaseV
             io = {
                 if (it.status) {
                     _isUpdate.postValue(true)
+                    _message.postValue(it?.message)
+                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
+                } else {
+                    _isUpdate.postValue(false)
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+    fun deletebookJobTalent(id_lowongan:String) {
+        val bearer = "Bearer "+repository.getToken()
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.deleteBookJobTalent(bearer,id_lowongan),
+            io = {
+                if (it.status) {
+                    _isdelBook.postValue(true)
                     _message.postValue(it?.message)
                     _networkStateIndustri.postValue(NetworkState.SUCCESS)
                 } else {
