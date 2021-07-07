@@ -159,15 +159,17 @@ class HomeTalentFragment : BaseFragment() {
             findNavController().navigate(R.id.action_menuIndustriFragment_to_bookmarkTalentFragment)
         }
 
+        cl_cv_wawancara.setOnClickListener {
+            findNavController().navigate(R.id.action_menuIndustriFragment_to_wawancaraTalentFragment)
+        }
+
         cl_cv_profile.setOnClickListener {
             //MaterialShowcaseView.resetSingleUse(activity, showcaseId)
             findNavController().navigate(R.id.action_menuIndustriFragment_to_profileTalentFragment)
         }
+
         iv_user.setOnClickListener {
             findNavController().navigate(R.id.action_menuIndustriFragment_to_profileTalentFragment)
-        }
-        cl_cv_profile.setOnClickListener {
-            findNavController().navigate(R.id.action_menuIndustriFragment_to_wawancaraTalentFragment)
         }
 
         iv_more_menu.setOnClickListener {
