@@ -79,10 +79,10 @@ class HomeTalentFragment : BaseFragment() {
                     tv_nama.text = it.nama
                 }
 
-                if (it.pengalaman != null) {
+                if (!it.pengalaman.isNullOrEmpty()) {
                     tv_bidang.text = it.pengalaman
                 } else {
-                    tv_bidang.text = ""
+                    tv_bidang.text = "Belum Ada"
                 }
 
                 if (it.jumlahLamaran != null) {
@@ -93,8 +93,8 @@ class HomeTalentFragment : BaseFragment() {
                     tv_jumlah_bookmark.text = it.jumlahBookmark.toString()
                 }
 
-                if (it.jadwalUndanganTerdekat != null) {
-                    tv_jumlah_wawanara.text = it.jadwalUndanganTerdekat
+                if (it.jumlahUndangan != null) {
+                    tv_jumlah_wawanara.text = it.jumlahUndangan.toString()
                 }
 
                 if (it.persentase != null) {
