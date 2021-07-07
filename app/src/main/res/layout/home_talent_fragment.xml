@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/nsv_home"
+    android:id="@+id/cl_home"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:background="@android:color/transparent"
+        app:elevation="0dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -15,8 +21,10 @@
                 android:layout_width="56dp"
                 android:layout_height="47dp"
                 android:layout_marginStart="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_24sdp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="24dp"
                 android:src="@drawable/img_profil_default"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -69,18 +77,33 @@
                 app:layout_constraintStart_toStartOf="@+id/tv_nama"
                 app:layout_constraintTop_toBottomOf="@+id/tv_nama" />
 
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
             <androidx.cardview.widget.CardView
                 android:id="@+id/cv_home"
                 style="@style/clickableBorder"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="@dimen/_16sdp"
                 app:cardCornerRadius="@dimen/_5sdp"
                 app:cardElevation="2dp"
                 app:cardMaxElevation="2dp"
-                app:layout_constraintEnd_toEndOf="@+id/iv_more_menu"
-                app:layout_constraintStart_toStartOf="@+id/iv_user"
-                app:layout_constraintTop_toBottomOf="@+id/tv_bidang">
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="fill_parent"
@@ -88,10 +111,10 @@
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/cl_cv_profile"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/cl_cv_skor"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent">
 
@@ -118,7 +141,7 @@
                             android:indeterminate="false"
                             android:max="100"
                             android:progress="0"
-                            android:progressDrawable="@drawable/custom_progressbar_drawable"
+                            android:progressDrawable="@drawable/custom_progressbar_drawable_satu"
                             android:secondaryProgress="100"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/tv_hprofile"
@@ -134,6 +157,58 @@
                             app:layout_constraintEnd_toEndOf="@+id/pb_profile"
                             app:layout_constraintStart_toStartOf="@+id/pb_profile"
                             app:layout_constraintTop_toTopOf="@+id/pb_profile"
+                            tools:text="100%" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/cl_cv_skor"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintBottom_toBottomOf="@+id/cl_cv_profile"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/cl_cv_profile"
+                        app:layout_constraintTop_toTopOf="@+id/cl_cv_profile">
+
+                        <TextView
+                            android:id="@+id/tv_hskor"
+                            style="@style/baijamJureeExtraSmall"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:text="@string/str_basic_test_dikerjakan"
+                            android:textColor="@color/colorHeaderHome"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <ProgressBar
+                            android:id="@+id/pb_skor"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="100dp"
+                            android:layout_height="92dp"
+                            android:layout_marginTop="16dp"
+                            android:layout_marginBottom="16dp"
+                            android:indeterminate="false"
+                            android:max="100"
+                            android:progress="0"
+                            android:progressDrawable="@drawable/custom_progressbar_drawable_dua"
+                            android:secondaryProgress="100"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="@+id/tv_hskor"
+                            app:layout_constraintStart_toStartOf="@+id/tv_hskor"
+                            app:layout_constraintTop_toBottomOf="@+id/tv_hskor" />
+
+                        <TextView
+                            android:id="@+id/tv_progress_skor"
+                            style="@style/baijamJureeBoldExtraSmall"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:layout_constraintBottom_toBottomOf="@+id/pb_skor"
+                            app:layout_constraintEnd_toEndOf="@+id/pb_skor"
+                            app:layout_constraintStart_toStartOf="@+id/pb_skor"
+                            app:layout_constraintTop_toTopOf="@+id/pb_skor"
                             tools:text="100%" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -161,17 +236,33 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
-                        <TextView
-                            android:id="@+id/tv_jumlah_lamaran"
-                            style="@style/baijamJureeMedium"
-                            android:layout_width="0dp"
+                        <LinearLayout
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:gravity="center_horizontal"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/tv_header_lamaran"
                             app:layout_constraintStart_toStartOf="@+id/tv_header_lamaran"
                             app:layout_constraintTop_toBottomOf="@+id/tv_header_lamaran"
-                            tools:text="@string/str_0" />
+                            tools:ignore="UseCompoundDrawables">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginEnd="16dp"
+                                android:src="@drawable/ic_icon_messages_grey"
+                                tools:ignore="ContentDescription" />
+
+                            <TextView
+                                android:id="@+id/tv_jumlah_lamaran"
+                                style="@style/baijamJureeMedium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_horizontal"
+                                tools:text="@string/str_0" />
+
+                        </LinearLayout>
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -179,9 +270,9 @@
                         android:layout_width="1dp"
                         android:layout_height="0dp"
                         android:background="@color/colorSoftGrey"
+                        app:layout_constraintBottom_toBottomOf="@+id/cl_cv_lamaran"
                         app:layout_constraintEnd_toStartOf="@id/cl_cv_bookmark"
                         app:layout_constraintStart_toEndOf="@id/cl_cv_lamaran"
-                        app:layout_constraintBottom_toBottomOf="@+id/cl_cv_lamaran"
                         app:layout_constraintTop_toTopOf="@+id/cl_cv_lamaran" />
 
                     <androidx.constraintlayout.widget.ConstraintLayout
@@ -208,17 +299,33 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
-                        <TextView
-                            android:id="@+id/tv_jumlah_bookmark"
-                            style="@style/baijamJureeMedium"
-                            android:layout_width="0dp"
+                        <LinearLayout
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:gravity="center_horizontal"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/tv_header_bookmark"
                             app:layout_constraintStart_toStartOf="@+id/tv_header_bookmark"
-                            app:layout_constraintTop_toBottomOf="@+id/tv_header_bookmark"
-                            tools:text="@string/str_0" />
+                            app:layout_constraintTop_toBottomOf="@+id/tv_header_bookmark">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginEnd="16dp"
+                                android:src="@drawable/ic_icons_bookmark_grey"
+                                tools:ignore="ContentDescription" />
+
+                            <TextView
+                                android:id="@+id/tv_jumlah_bookmark"
+                                style="@style/baijamJureeMedium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_horizontal"
+                                tools:text="@string/str_0" />
+
+                        </LinearLayout>
+
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -226,9 +333,9 @@
                         android:layout_width="1dp"
                         android:layout_height="0dp"
                         android:background="@color/colorSoftGrey"
+                        app:layout_constraintBottom_toBottomOf="@+id/cl_cv_lamaran"
                         app:layout_constraintEnd_toStartOf="@id/cl_cv_wawancara"
                         app:layout_constraintStart_toEndOf="@id/cl_cv_bookmark"
-                        app:layout_constraintBottom_toBottomOf="@+id/cl_cv_lamaran"
                         app:layout_constraintTop_toTopOf="@+id/cl_cv_lamaran" />
 
 
@@ -254,17 +361,33 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
-                        <TextView
-                            android:id="@+id/tv_jumlah_wawanara"
-                            style="@style/baijamJureeMedium"
-                            android:layout_width="0dp"
+                        <LinearLayout
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:gravity="center_horizontal"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/tv_header_wawancara"
                             app:layout_constraintStart_toStartOf="@+id/tv_header_wawancara"
                             app:layout_constraintTop_toBottomOf="@+id/tv_header_wawancara"
-                            tools:text="@string/str_0" />
+                            tools:ignore="UseCompoundDrawables">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginEnd="16dp"
+                                android:src="@drawable/ic_icon_calendar_grey"
+                                tools:ignore="ContentDescription" />
+
+                            <TextView
+                                android:id="@+id/tv_jumlah_wawancara"
+                                style="@style/baijamJureeMedium"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_horizontal"
+                                tools:text="@string/str_0" />
+
+                        </LinearLayout>
 
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -273,14 +396,12 @@
 
             </androidx.cardview.widget.CardView>
 
-
-
             <TextView
                 android:id="@+id/textView"
                 style="@style/baijamJureeBoldNormal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_24sdp"
+                android:layout_marginTop="28dp"
                 android:text="@string/str_berita_karir"
                 android:textColor="@color/md_black_1000"
                 app:layout_constraintStart_toStartOf="@+id/cv_home"
@@ -434,4 +555,6 @@
             </androidx.constraintlayout.widget.ConstraintLayout>-->
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-</androidx.core.widget.NestedScrollView>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

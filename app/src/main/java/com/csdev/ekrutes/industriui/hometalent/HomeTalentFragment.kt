@@ -94,7 +94,7 @@ class HomeTalentFragment : BaseFragment() {
                 }
 
                 if (it.jumlahUndangan != null) {
-                    tv_jumlah_wawanara.text = it.jumlahUndangan.toString()
+                    tv_jumlah_wawancara.text = it.jumlahUndangan.toString()
                 }
 
                 if (it.persentase != null) {
@@ -102,6 +102,9 @@ class HomeTalentFragment : BaseFragment() {
                     tv_progress_profile.text = it.persentase.toString() + "%"
                     pb_profile.progress = persentase
                 }
+
+
+                tv_progress_skor.text = "0%"
 
             }
         })
@@ -221,14 +224,14 @@ class HomeTalentFragment : BaseFragment() {
         val sequence = MaterialShowcaseSequence(activity, showcaseId)
 
         if (sequence.hasFired()) {
-            enableGroupView(nsv_home, true)
+            enableGroupView(cl_home, true)
         } else {
-            enableGroupView(nsv_home, false)
+            enableGroupView(cl_home, false)
         }
 
         sequence.setOnItemShownListener { _, position ->
             if (position == 4) {
-                enableGroupView(nsv_home, true)
+                enableGroupView(cl_home, true)
             }
         }
 

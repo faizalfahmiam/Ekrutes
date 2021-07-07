@@ -86,16 +86,32 @@
                 app:layout_constraintTop_toBottomOf="@+id/tv_tanggal_author_artikel"
                 tools:text="Ikuti Job Fair Online yang dihadiri oleh puluhan perusahaan dari berbagai bidang. Ada sekitar 3.000 lowongan pekerjaan dari 40 perusahaan, tersedia juga lowongan pekerjaan untuk penyandang disabilitas." />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_bagikan_artikel"
+                style="@style/MaterialRoundedBorderPrimaryStyleGrey"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textAllCaps="false"
+                app:icon="@drawable/ic_icon_share_black"
+                app:iconGravity="start"
+                app:iconPadding="12dp"
+                app:iconTint="@color/md_black_1000"
+                android:drawablePadding="12dp"
+                android:text="@string/str_bagikan"
+                app:layout_constraintStart_toStartOf="@+id/tv_deskripsi_artikel"
+                app:layout_constraintTop_toBottomOf="@+id/tv_deskripsi_artikel" />
+
             <TextView
                 android:id="@+id/tv_header_artikel"
                 style="@style/baijamJureeBoldExtraSmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="32dp"
                 android:text="@string/str_artikel_terkait"
                 android:textSize="13sp"
                 app:layout_constraintStart_toStartOf="@+id/tv_deskripsi_artikel"
-                app:layout_constraintTop_toBottomOf="@+id/tv_deskripsi_artikel" />
+                app:layout_constraintTop_toBottomOf="@+id/btn_bagikan_artikel" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_artikel_terkait"

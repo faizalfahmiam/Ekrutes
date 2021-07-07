@@ -170,4 +170,6 @@
     <string name="str_artikel_terkait">Artikel Terkait</string>
     <string name="str_profile_dilengkapi">Profile Dilengkapi</string>
     <string name="str_wawancara">Wawancara</string>
+    <string name="str_basic_test_dikerjakan">Basic Test Dikerjakan</string>
+    <string name="str_bagikan">Bagikan</string>
 </resources>

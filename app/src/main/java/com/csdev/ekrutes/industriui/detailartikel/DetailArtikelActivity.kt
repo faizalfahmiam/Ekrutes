@@ -3,6 +3,7 @@ package com.csdev.ekrutes.industriui.detailartikel
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.core.text.HtmlCompat
 import androidx.lifecycle.Observer
@@ -24,6 +25,7 @@ class DetailArtikelActivity : BaseActivity() {
 
     private val viewModel by viewModel<DetailArtikelViewModel>()
     private var idPost: String? = null
+    private var urlArtikel = "https://ekrutes.id"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -84,6 +86,14 @@ class DetailArtikelActivity : BaseActivity() {
         toolbar.setNavigationOnClickListener {
             finish()
         }
+
+        btn_bagikan_artikel.setOnClickListener {
+            val intent = Intent(Intent.ACTION_SEND)
+            intent.putExtra(Intent.EXTRA_SUBJECT, "Artikel Ekrutes")
+            intent.type = "text/plain"
+            intent.putExtra(Intent.EXTRA_TEXT, urlArtikel)
+            startActivity(Intent.createChooser(intent, "Share via"))
+        }
     }
 
     @SuppressLint("SetTextI18n")
@@ -105,6 +115,10 @@ class DetailArtikelActivity : BaseActivity() {
         if (data.content != null) {
             tv_deskripsi_artikel.text =
                 HtmlCompat.fromHtml(data.content, HtmlCompat.FROM_HTML_MODE_LEGACY)
+        }
+
+        if (data.relatedPost.isNullOrEmpty()){
+            tv_header_artikel.visibility = View.GONE
         }
 
         val detailArtikelAdapter = DetailArtikelAdapter(onItemClicked = { artikel, _ ->
