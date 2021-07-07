@@ -1,10 +1,7 @@
 package com.csdev.ekrutes.industriui.testtalent
 
 import android.annotation.SuppressLint
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,7 +9,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Skor
@@ -28,7 +24,6 @@ import com.csdev.ekrutes.utils.ext.*
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.bottom_sheet_ikuti_tes.*
-import kotlinx.android.synthetic.main.bottom_sheet_ikuti_tes.cl_bottomsheet_testerbuka
 import kotlinx.android.synthetic.main.bottom_sheet_lakukan_tes.*
 import kotlinx.android.synthetic.main.test_talent_fragment.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -56,7 +51,6 @@ class TestTalentFragment : BaseFragment() {
     override fun onInit() {
         presentShowcaseSequence()
         initViewModel()
-        initLocalBroadcast()
         initBottomSheet()
         initClick()
     }
@@ -145,9 +139,9 @@ class TestTalentFragment : BaseFragment() {
     private fun initClick() {
         ll_transparant.setOnClickListener {
             ll_transparant.visibility = View.GONE
-            if (bottomSheetBehaviorTesTerbuka.isExpand()){
+            if (bottomSheetBehaviorTesTerbuka.isExpand()) {
                 bottomSheetBehaviorTesTerbuka.hide()
-            }else if (bottomSheetBehaviorLakukanTes.isExpand()){
+            } else if (bottomSheetBehaviorLakukanTes.isExpand()) {
                 bottomSheetBehaviorLakukanTes.hide()
             }
 
@@ -329,23 +323,6 @@ class TestTalentFragment : BaseFragment() {
         )
 
         sequence.start()
-    }
-
-    private fun initLocalBroadcast() {
-        context?.let {
-            LocalBroadcastManager.getInstance(it).registerReceiver(
-                mMessageReceiver,
-                IntentFilter("testtalent")
-            )
-        }
-    }
-
-    private val mMessageReceiver: BroadcastReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context?, intent: Intent) {
-            if (context != null && isAdded) {
-                initData()
-            }
-        }
     }
 
     override fun onDestroy() {

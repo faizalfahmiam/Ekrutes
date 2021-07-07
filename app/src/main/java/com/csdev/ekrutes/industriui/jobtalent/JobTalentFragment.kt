@@ -1,10 +1,7 @@
 package com.csdev.ekrutes.industriui.jobtalent
 
 import android.app.Activity
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -15,7 +12,6 @@ import android.view.inputmethod.EditorInfo
 import android.widget.TextView.OnEditorActionListener
 import android.widget.Toast
 import androidx.lifecycle.Observer
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
@@ -65,12 +61,9 @@ class JobTalentFragment : BaseFragment() {
     ): View? = inflater.inflate(R.layout.job_talent_fragment, container, false)
 
     override fun onInit() {
-        initLocalBroadcast()
         initViewModel()
         initListener()
-        initData()
         initClick()
-
     }
 
     private fun initClick() {
@@ -291,7 +284,7 @@ class JobTalentFragment : BaseFragment() {
                     ) {
                         isLoading = true
                         currentPage++
-                        if (isFilter){
+                        if (isFilter) {
                             if (idKota == 0) {
                                 viewModel.searchJobFilter(
                                     judul,
@@ -311,7 +304,7 @@ class JobTalentFragment : BaseFragment() {
                                     pageSize
                                 )
                             }
-                        }else{
+                        } else {
                             viewModel.getJobTalent(currentPage, pageSize)
                         }
                     }
@@ -321,6 +314,7 @@ class JobTalentFragment : BaseFragment() {
     }
 
     private fun initData() {
+        isFilter = false
         currentPage = 1
         viewModel.getJobTalent(currentPage, pageSize)
         viewModel.getListEvent()
@@ -344,7 +338,14 @@ class JobTalentFragment : BaseFragment() {
                     isFilter = true
                     isLastPage = false
                     currentPage = 1
-                    viewModel.searchJobFilter(judul, gajiDari.toString(), gajiSampai.toString(), "", currentPage, pageSize)
+                    viewModel.searchJobFilter(
+                        judul,
+                        gajiDari.toString(),
+                        gajiSampai.toString(),
+                        "",
+                        currentPage,
+                        pageSize
+                    )
                 } else {
                     isFilter = true
                     isLastPage = false
@@ -362,24 +363,9 @@ class JobTalentFragment : BaseFragment() {
         }
     }
 
-    private fun initLocalBroadcast() {
-        context?.let {
-            LocalBroadcastManager.getInstance(it).registerReceiver(
-                mMessageReceiver,
-                IntentFilter("jobtalent")
-            )
-        }
-    }
-
-    private val mMessageReceiver: BroadcastReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context?, intent: Intent) {
-            if (context != null && isAdded) {
-                isFilter = false
-                currentPage = 1
-                viewModel.getJobTalent(currentPage, pageSize)
-                viewModel.getListEvent()
-            }
-        }
+    override fun onResume() {
+        super.onResume()
+        initData()
     }
 
     override fun onDestroy() {

@@ -1,5 +1,6 @@
 package com.csdev.ekrutes.industriui.mainindustri
 
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.Dialog
 import android.content.ActivityNotFoundException
@@ -261,21 +262,6 @@ class MainIndustriActivity : BaseActivity() {
         }
     }
 
-    fun refreshHomeTalent() {
-        val intent = Intent("hometalent")
-        LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
-    }
-
-    fun refreshJobTalent() {
-        val intent = Intent("jobtalent")
-        LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
-    }
-
-    fun refreshTestTalent() {
-        val intent = Intent("testtalent")
-        LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
-    }
-
     fun initMenuTalent() {
         if (cl_menu_talent.visibility == View.VISIBLE) {
             TransitionManager.beginDelayedTransition(cl_menu_talent, AutoTransition())
@@ -366,6 +352,7 @@ class MainIndustriActivity : BaseActivity() {
         dialog.show()
 
     }
+    @SuppressLint("SetJavaScriptEnabled")
     private fun initWebview(wv_privacy: WebView, url: String){
         wv_privacy.settings.loadsImagesAutomatically = true
         wv_privacy.settings.domStorageEnabled = true

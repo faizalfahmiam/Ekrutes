@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.viewpager2.widget.ViewPager2
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.industriui.hometalent.HomeTalentFragment
 import com.csdev.ekrutes.industriui.jobtalent.JobTalentFragment
@@ -22,7 +23,6 @@ class MenuIndustriFragment : BaseFragment() {
 
     private lateinit var adapterTalent: MenuIndustriPagerAdapter
     private lateinit var fragmentListTalent: ArrayList<Fragment>
-    private var pos = 1
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -30,13 +30,6 @@ class MenuIndustriFragment : BaseFragment() {
     ): View? = inflater.inflate(R.layout.menu_industri_fragment, container, false)
 
     override fun onInit() {
-
-        when(pos){
-            0 -> (activity as MainIndustriActivity).refreshJobTalent()
-            1 -> (activity as MainIndustriActivity).refreshHomeTalent()
-            2 -> (activity as MainIndustriActivity).refreshTestTalent()
-        }
-
         initViewPagerTalent()
         initClick()
     }
@@ -55,49 +48,54 @@ class MenuIndustriFragment : BaseFragment() {
         )
 
         vp_main_industri.adapter = adapterTalent
-        vp_main_industri.isUserInputEnabled = false
-        vp_main_industri.setCurrentItem(1, false)
+        vp_main_industri.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageScrollStateChanged(state: Int) {}
 
+            override fun onPageScrolled(
+                position: Int,
+                positionOffset: Float,
+                positionOffsetPixels: Int
+            ) {}
+
+            override fun onPageSelected(position: Int) {
+                initButton(position)
+            }
+
+        })
+
+        vp_main_industri.setCurrentItem(1, false)
+        initButton(1)
     }
 
     private fun initClick() {
         cl_job.setOnClickListener {
-            pos = 0
-            (activity as MainIndustriActivity).refreshJobTalent()
-            vp_main_industri.setCurrentItem(0, false)
-            initButton(btnJob = true, btnHome = false, btnTest = false)
+            vp_main_industri.currentItem = 0
         }
 
         cl_home.setOnClickListener {
-            pos = 1
-            (activity as MainIndustriActivity).refreshHomeTalent()
-            vp_main_industri.setCurrentItem(1, false)
-            initButton(btnJob = false, btnHome = true, btnTest = false)
+            vp_main_industri.currentItem = 1
         }
 
         cl_test.setOnClickListener {
-            pos = 2
-            (activity as MainIndustriActivity).refreshTestTalent()
-            vp_main_industri.setCurrentItem(2, false)
-            initButton(btnJob = false, btnHome = false, btnTest = true)
+            vp_main_industri.currentItem = 2
         }
     }
 
-    private fun initButton(btnJob: Boolean, btnHome: Boolean, btnTest: Boolean) {
-        when {
-            btnHome -> {
-                cl_item_home.background =
-                    ContextCompat.getDrawable(context as Context, R.drawable.bg_rounded_menu)
-                cl_item_job.background = null
-                cl_item_test.background = null
-            }
-            btnJob -> {
+    private fun initButton(position : Int) {
+        when(position){
+            0 -> {
                 cl_item_home.background = null
                 cl_item_job.background =
                     ContextCompat.getDrawable(context as Context, R.drawable.bg_rounded_menu)
                 cl_item_test.background = null
             }
-            btnTest -> {
+            1 -> {
+                cl_item_home.background =
+                    ContextCompat.getDrawable(context as Context, R.drawable.bg_rounded_menu)
+                cl_item_job.background = null
+                cl_item_test.background = null
+            }
+            2 -> {
                 cl_item_home.background = null
                 cl_item_job.background = null
                 cl_item_test.background =

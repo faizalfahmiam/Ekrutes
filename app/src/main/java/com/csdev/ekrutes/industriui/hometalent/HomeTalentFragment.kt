@@ -1,10 +1,7 @@
 package com.csdev.ekrutes.industriui.hometalent
 
 import android.annotation.SuppressLint
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,7 +9,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
@@ -48,9 +44,7 @@ class HomeTalentFragment : BaseFragment() {
     override fun onInit() {
         presentShowcaseSequence()
         initViewModel()
-        initLocalBroadcast()
         initClick()
-        initData()
     }
 
     @SuppressLint("SetTextI18n")
@@ -175,6 +169,10 @@ class HomeTalentFragment : BaseFragment() {
             findNavController().navigate(R.id.action_menuIndustriFragment_to_profileTalentFragment)
         }
 
+        tv_nama.setOnClickListener {
+            findNavController().navigate(R.id.action_menuIndustriFragment_to_profileTalentFragment)
+        }
+
         iv_more_menu.setOnClickListener {
             (activity as MainIndustriActivity).initMenuTalent()
             (activity as MainIndustriActivity).getTotalNotif()
@@ -197,25 +195,6 @@ class HomeTalentFragment : BaseFragment() {
             adapter = artikelAdapter
         }
     }
-
-    private fun initLocalBroadcast() {
-        context?.let {
-            LocalBroadcastManager.getInstance(it).registerReceiver(
-                mMessageReceiver,
-                IntentFilter("hometalent")
-            )
-        }
-    }
-
-    private val mMessageReceiver: BroadcastReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context?, intent: Intent) {
-            if (context != null && isAdded) {
-                initData()
-            }
-        }
-
-    }
-
 
     private fun presentShowcaseSequence() {
         val config = ShowcaseConfig()
@@ -309,6 +288,11 @@ class HomeTalentFragment : BaseFragment() {
         )
 
         sequence.start()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        initData()
     }
 
     override fun onDestroy() {
