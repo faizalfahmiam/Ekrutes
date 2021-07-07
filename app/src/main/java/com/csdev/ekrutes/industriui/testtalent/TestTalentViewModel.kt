@@ -1,6 +1,7 @@
 package com.csdev.ekrutes.industriui.testtalent
 
 import com.csdev.ekrutes.data.model.BasicTes
+import com.csdev.ekrutes.data.model.Home
 import com.csdev.ekrutes.data.model.TesTerbuka
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.data.repository.EkrutesRepository
@@ -26,10 +27,30 @@ class TestTalentViewModel(private val repository: EkrutesRepository) : BaseViewM
     private var _tesTerbuka = SingleLiveEvent<TesTerbuka>()
     val tesTerbuka: SingleLiveEvent<TesTerbuka> get() = _tesTerbuka
 
-    private var _listBasicTes = SingleLiveEvent<List<BasicTes>>()
-    val listBasicTes: SingleLiveEvent<List<BasicTes>> get() = _listBasicTes
+    private var _skorDataBasicTest = SingleLiveEvent<Home>()
+    val skorDataBasicTest: SingleLiveEvent<Home> get() = _skorDataBasicTest
 
     private val token = "Bearer " + repository.getToken()
+
+    fun getSkorBasicTest() {
+        compositeDisposable.route(repository.getHomeTalent(token),
+            io = {
+                if (it.status) {
+                    _skorDataBasicTest.postValue(it.data)
+                } else {
+                    _message.postValue(it.message)
+                }
+            },
+            error = { _, code, http ->
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
 
     fun postTesTerbuka(kodeSesi: String) {
         _networkStateTes.postValue(NetworkState.LOADING)
@@ -45,29 +66,6 @@ class TestTalentViewModel(private val repository: EkrutesRepository) : BaseViewM
             },
             error = { _, code, http ->
                 _networkStateTes.postValue(NetworkState.ERROR)
-                if (code == 400) {
-                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
-                    val userMessage: String = jsonObject.getString("error")
-                    _message.postValue(userMessage)
-                }
-            }
-        )
-    }
-
-    fun getListBasicTes() {
-        _networkStateIndustri.postValue(NetworkState.LOADING)
-        compositeDisposable.route(repository.getListBasicTest(token),
-            io = {
-                if (it.status) {
-                    _listBasicTes.postValue(it.data)
-                    _networkStateIndustri.postValue(NetworkState.SUCCESS)
-                } else {
-                    _message.postValue(it.message)
-                    _networkStateIndustri.postValue(NetworkState.FAILED)
-                }
-            },
-            error = { _, code, http ->
-                _networkStateIndustri.postValue(NetworkState.ERROR)
                 if (code == 400) {
                     val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
                     val userMessage: String = jsonObject.getString("error")

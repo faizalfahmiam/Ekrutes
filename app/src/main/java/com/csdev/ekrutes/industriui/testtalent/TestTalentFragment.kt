@@ -1,7 +1,6 @@
 package com.csdev.ekrutes.industriui.testtalent
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -16,20 +15,21 @@ import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.csdev.ekrutes.R
-import com.csdev.ekrutes.data.model.BasicTes
+import com.csdev.ekrutes.data.model.Skor
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.historytes.HistoryTesActivity
+import com.csdev.ekrutes.industriui.testtalent.adapter.SkorAdapter
+import com.csdev.ekrutes.industriui.testtalent.daftartes.DaftarTesActivity
 import com.csdev.ekrutes.industriui.undangantes.UndanganTesActivity
 import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.Helper.enableGroupView
 import com.csdev.ekrutes.utils.base.BaseFragment
-import com.csdev.ekrutes.utils.ext.dismissProgressDialog
-import com.csdev.ekrutes.utils.ext.expand
-import com.csdev.ekrutes.utils.ext.hide
-import com.csdev.ekrutes.utils.ext.showProgressDialog
+import com.csdev.ekrutes.utils.ext.*
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.bottom_sheet_ikuti_tes.*
+import kotlinx.android.synthetic.main.bottom_sheet_ikuti_tes.cl_bottomsheet_testerbuka
+import kotlinx.android.synthetic.main.bottom_sheet_lakukan_tes.*
 import kotlinx.android.synthetic.main.test_talent_fragment.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import uk.co.deanwild.materialshowcaseview.MaterialShowcaseSequence
@@ -45,8 +45,8 @@ class TestTalentFragment : BaseFragment() {
 
     private val viewModel by viewModel<TestTalentViewModel>()
     private val compositeDisposable by lazy { CompositeDisposable() }
-    private lateinit var bottomSheetBehavior: BottomSheetBehavior<*>
-    private var codeTes = 777
+    private lateinit var bottomSheetBehaviorTesTerbuka: BottomSheetBehavior<*>
+    private lateinit var bottomSheetBehaviorLakukanTes: BottomSheetBehavior<*>
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -59,7 +59,6 @@ class TestTalentFragment : BaseFragment() {
         initLocalBroadcast()
         initBottomSheet()
         initClick()
-        initData()
     }
 
     @SuppressLint("SetTextI18n")
@@ -79,12 +78,9 @@ class TestTalentFragment : BaseFragment() {
             }
         })
 
-        viewModel.listBasicTes.observe(this, Observer {
-            if (it.isNotEmpty()) {
-                rv_daftartes.visibility = View.VISIBLE
-                initAdapterDaftarTes(it)
-            } else {
-                rv_daftartes.visibility = View.GONE
+        viewModel.skorDataBasicTest.observe(this, Observer {
+            if (!it.skor.isNullOrEmpty()) {
+                initAdapterSkorBasicTest(it.skor)
             }
         })
 
@@ -101,7 +97,7 @@ class TestTalentFragment : BaseFragment() {
                 NetworkState.SUCCESS -> {
                     dismissProgressDialog()
                     ll_transparant.visibility = View.GONE
-                    bottomSheetBehavior.hide()
+                    bottomSheetBehaviorTesTerbuka.hide()
                     pv_kodetes.text = null
                 }
                 NetworkState.FAILED -> {
@@ -143,18 +139,37 @@ class TestTalentFragment : BaseFragment() {
     }
 
     private fun initData() {
-        viewModel.getListBasicTes()
+        viewModel.getSkorBasicTest()
     }
 
     private fun initClick() {
         ll_transparant.setOnClickListener {
             ll_transparant.visibility = View.GONE
-            bottomSheetBehavior.hide()
+            if (bottomSheetBehaviorTesTerbuka.isExpand()){
+                bottomSheetBehaviorTesTerbuka.hide()
+            }else if (bottomSheetBehaviorLakukanTes.isExpand()){
+                bottomSheetBehaviorLakukanTes.hide()
+            }
+
         }
 
         efab_ikuti_test.setOnClickListener {
             ll_transparant.visibility = View.VISIBLE
-            bottomSheetBehavior.expand(compositeDisposable)
+            bottomSheetBehaviorLakukanTes.expand(compositeDisposable)
+        }
+
+        cv_tes_terbuka.setOnClickListener {
+            bottomSheetBehaviorLakukanTes.hide()
+            bottomSheetBehaviorTesTerbuka.expand(compositeDisposable)
+        }
+
+        cv_basic_tes.setOnClickListener {
+            bottomSheetBehaviorLakukanTes.hide()
+            ll_transparant.visibility = View.GONE
+            compositeDisposable.delay(200) {
+                val intent = Intent(activity, DaftarTesActivity::class.java)
+                startActivity(intent)
+            }
         }
 
         btn_kerjakan.setOnClickListener {
@@ -173,8 +188,9 @@ class TestTalentFragment : BaseFragment() {
     }
 
     private fun initBottomSheet() {
-        bottomSheetBehavior = BottomSheetBehavior.from(cl_bottomsheet_ikutites)
-        bottomSheetBehavior.addBottomSheetCallback(object :
+        //Bottom Sheet Ikuti Tes
+        bottomSheetBehaviorLakukanTes = BottomSheetBehavior.from(cl_bottomsheet_lakukantes)
+        bottomSheetBehaviorLakukanTes.addBottomSheetCallback(object :
             BottomSheetBehavior.BottomSheetCallback() {
             override fun onSlide(p0: View, p1: Float) {
             }
@@ -184,13 +200,33 @@ class TestTalentFragment : BaseFragment() {
                 when (p1) {
                     BottomSheetBehavior.STATE_COLLAPSED -> {
                         ll_transparant.visibility = View.GONE
-                        bottomSheetBehavior.hide()
+                        bottomSheetBehaviorLakukanTes.hide()
                     }
                 }
             }
 
         })
-        bottomSheetBehavior.hide()
+        bottomSheetBehaviorLakukanTes.hide()
+
+        //Bottom Sheet Tes Terbuka
+        bottomSheetBehaviorTesTerbuka = BottomSheetBehavior.from(cl_bottomsheet_testerbuka)
+        bottomSheetBehaviorTesTerbuka.addBottomSheetCallback(object :
+            BottomSheetBehavior.BottomSheetCallback() {
+            override fun onSlide(p0: View, p1: Float) {
+            }
+
+            @SuppressLint("SwitchIntDef")
+            override fun onStateChanged(p0: View, p1: Int) {
+                when (p1) {
+                    BottomSheetBehavior.STATE_COLLAPSED -> {
+                        ll_transparant.visibility = View.GONE
+                        bottomSheetBehaviorTesTerbuka.hide()
+                    }
+                }
+            }
+
+        })
+        bottomSheetBehaviorTesTerbuka.hide()
     }
 
     private fun postTesTerbuka() {
@@ -204,20 +240,13 @@ class TestTalentFragment : BaseFragment() {
         viewModel.postTesTerbuka(kodeSesi)
     }
 
-    private fun initAdapterDaftarTes(data: List<BasicTes>) {
-        val daftarTesAdapter = DaftarTesAdapter(
-            onItemClicked = { tes, pos ->
-                val intent = Intent(activity, WebviewTesActivity::class.java)
-                intent.putExtra("url", tes.urlTes)
-                intent.putExtra("idSesi", tes.idSesi)
-                startActivityForResult(intent, codeTes)
-            })
-
-        daftarTesAdapter.setData(data)
-        rv_daftartes.apply {
+    private fun initAdapterSkorBasicTest(data: List<Skor>?) {
+        val skorAdapter = SkorAdapter()
+        skorAdapter.setData(data)
+        rv_skor.apply {
             layoutManager = LinearLayoutManager(context)
             setHasFixedSize(true)
-            adapter = daftarTesAdapter
+            adapter = skorAdapter
         }
     }
 
@@ -243,21 +272,6 @@ class TestTalentFragment : BaseFragment() {
 
         sequence.addSequenceItem(
             MaterialShowcaseView.Builder(activity)
-                .setTarget(rv_daftartes)
-                .setMaskColour(
-                    (ContextCompat.getColor(
-                        requireContext(),
-                        R.color.colorPrimaryTransparent
-                    ))
-                )
-                .setDismissOnTouch(true)
-                .setContentText("Lakukan pengerjaan basic tes terlebih dahulu agar perusahaan dapat melihat kepribadian anda.")
-                .withRectangleShape()
-                .build()
-        )
-
-        sequence.addSequenceItem(
-            MaterialShowcaseView.Builder(activity)
                 .setTarget(efab_ikuti_test)
                 .setMaskColour(
                     (ContextCompat.getColor(
@@ -267,7 +281,22 @@ class TestTalentFragment : BaseFragment() {
                 )
                 .setDismissOnTouch(true)
                 .withCircleShape()
-                .setContentText("Fitur ini adalah tes khusus yang hanya dapat diakses menggunakan kode dari pengundang atau perusahaan kepada anda.")
+                .setContentText("Lakukan pengerjaan tes (Basic Tes) terlebih dahulu yang ada di dalam fitur ini untuk melengkapi data melamar.")
+                .build()
+        )
+
+        sequence.addSequenceItem(
+            MaterialShowcaseView.Builder(activity)
+                .setTarget(horizontal_sv)
+                .setMaskColour(
+                    (ContextCompat.getColor(
+                        requireContext(),
+                        R.color.colorPrimaryTransparent
+                    ))
+                )
+                .setDismissOnTouch(true)
+                .setContentText("Hasil tes yang telah anda kerjakan dapat di lihat pada menu ini")
+                .withRectangleShape()
                 .build()
         )
 
@@ -311,16 +340,6 @@ class TestTalentFragment : BaseFragment() {
         }
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode == Activity.RESULT_OK) {
-            if (requestCode == codeTes) {
-                initData()
-            }
-        }
-
-    }
-
     private val mMessageReceiver: BroadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent) {
             if (context != null && isAdded) {
@@ -334,4 +353,8 @@ class TestTalentFragment : BaseFragment() {
         dismissProgressDialog()
     }
 
+    override fun onResume() {
+        super.onResume()
+        initData()
+    }
 }

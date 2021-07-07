@@ -83,15 +83,128 @@
 
         </androidx.cardview.widget.CardView>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_daftartes"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginBottom="8dp"
-            app:layout_constraintBottom_toTopOf="@+id/efab_ikuti_test"
-            app:layout_constraintEnd_toEndOf="@+id/cv_undangan_test"
+        <TextView
+            android:id="@+id/tv_header_hasiltes"
+            style="@style/baijamJureeBoldNormal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/str_hasil_tes"
             app:layout_constraintStart_toStartOf="@+id/cv_history_test"
             app:layout_constraintTop_toBottomOf="@+id/cv_history_test" />
+
+        <HorizontalScrollView
+            android:id="@+id/horizontal_sv"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:scrollbars="none"
+            app:layout_constraintEnd_toEndOf="@+id/cv_undangan_test"
+            app:layout_constraintStart_toStartOf="@+id/tv_header_hasiltes"
+            app:layout_constraintTop_toBottomOf="@+id/tv_header_hasiltes">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/cl_basictest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_rounded_soft"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        style="@style/baijamJureeMedExtraSmall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="@dimen/_16sdp"
+                        android:paddingTop="@dimen/_10sdp"
+                        android:paddingEnd="@dimen/_16sdp"
+                        android:paddingBottom="@dimen/_10sdp"
+                        android:text="@string/str_basic_test"
+                        android:textAllCaps="false"
+                        android:textColor="@color/colorPrimary"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/cl_careertest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_rounded_softgrey"
+                    app:layout_constraintBottom_toBottomOf="@+id/cl_basictest"
+                    app:layout_constraintStart_toEndOf="@+id/cl_basictest"
+                    app:layout_constraintTop_toTopOf="@+id/cl_basictest">
+
+                    <TextView
+                        style="@style/baijamJureeMedExtraSmall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="@dimen/_16sdp"
+                        android:paddingTop="@dimen/_10sdp"
+                        android:paddingEnd="@dimen/_16sdp"
+                        android:paddingBottom="@dimen/_10sdp"
+                        android:text="@string/str_career_test"
+                        android:textAllCaps="false"
+                        android:textColor="@color/colorTextDisabled"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/cl_managementcareer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_rounded_softgrey"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/cl_careertest"
+                    app:layout_constraintTop_toTopOf="@+id/cl_careertest">
+
+                    <TextView
+                        style="@style/baijamJureeMedExtraSmall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="@dimen/_16sdp"
+                        android:paddingTop="@dimen/_10sdp"
+                        android:paddingEnd="@dimen/_16sdp"
+                        android:paddingBottom="@dimen/_10sdp"
+                        android:text="@string/str_management_career"
+                        android:textAllCaps="false"
+                        android:textColor="@color/colorTextDisabled"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </HorizontalScrollView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_skor"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            app:layout_constraintBottom_toTopOf="@+id/efab_ikuti_test"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/horizontal_sv"
+            tools:listitem="@layout/item_skor" />
 
         <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
             android:id="@+id/efab_ikuti_test"
@@ -101,7 +214,7 @@
             android:layout_marginBottom="24dp"
             android:backgroundTint="@color/colorPrimary"
             android:elevation="1dp"
-            android:text="@string/str_ikuti_test"
+            android:text="@string/str_lakukan_tes"
             android:textColor="@color/md_white_1000"
             app:icon="@drawable/icon_test"
             app:iconTint="@color/md_white_1000"
@@ -126,5 +239,7 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <include layout="@layout/bottom_sheet_ikuti_tes" />
+
+    <include layout="@layout/bottom_sheet_lakukan_tes" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

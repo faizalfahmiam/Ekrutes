@@ -30,6 +30,7 @@ import com.csdev.ekrutes.industriui.lowonganevent.LowonganEventViewModel
 import com.csdev.ekrutes.industriui.profiletalent.ProfileTalentViewModel
 import com.csdev.ekrutes.industriui.registertalent.RegisterTalentViewModel
 import com.csdev.ekrutes.industriui.testtalent.TestTalentViewModel
+import com.csdev.ekrutes.industriui.testtalent.daftartes.DaftarTesViewModel
 import com.csdev.ekrutes.industriui.undangantes.UndanganTesViewModel
 import com.csdev.ekrutes.industriui.wawancaratalent.WawancaraViewModel
 import com.csdev.ekrutes.industriui.webviewtes.WebviewViewModel
@@ -134,6 +135,7 @@ val viewModelModule = module {
     viewModel { ListNotifikasiViewModel(get()) }
     viewModel { DetailPesanViewModel(get()) }
     viewModel { DetailArtikelViewModel(get()) }
+    viewModel { DaftarTesViewModel(get()) }
 }
 
 val appModule =

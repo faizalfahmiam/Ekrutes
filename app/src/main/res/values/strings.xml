@@ -25,8 +25,8 @@
     <string name="str_jadwal_wawancara">Jadwal Wawancara</string>
     <string name="str_belum_ada_wawancara">Belum ada wawancara</string>
     <string name="str_akumulasi_skor">Akumulasi Skor</string>
-    <string name="str_basic_test">Basic Test</string>
-    <string name="str_career_test">Career Test</string>
+    <string name="str_basic_test">Basic Tes</string>
+    <string name="str_career_test">Career Tes</string>
     <string name="str_management_career">Management Career</string>
     <string name="str_lokasi_diharapkan">Lokasi diharapkan</string>
     <string name="str_pengalaman">Pengalaman</string>
@@ -163,7 +163,7 @@
     <string name="str_selesai">Selesai</string>
     <string name="str_perusahaan">Perusahaan</string>
     <string name="str_24_mar">24 Mar</string>
-    <string name="str_history_tes">History Tes</string>
+    <string name="str_history_tes">Riwayat Tes</string>
     <string name="str_notif">Notif</string>
     <string name="str_pesan">Pesan</string>
     <string name="str_berita_karir">Berita Karir</string>
@@ -172,4 +172,6 @@
     <string name="str_wawancara">Wawancara</string>
     <string name="str_basic_test_dikerjakan">Basic Test Dikerjakan</string>
     <string name="str_bagikan">Bagikan</string>
+    <string name="str_hasil_tes">Hasil Tes</string>
+    <string name="str_lakukan_tes">Lakukan Tes</string>
 </resources>

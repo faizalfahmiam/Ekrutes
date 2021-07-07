@@ -1,4 +1,4 @@
-package com.csdev.ekrutes.industriui.hometalent.adapter
+package com.csdev.ekrutes.industriui.testtalent.adapter
 
 import android.view.LayoutInflater
 import android.view.View
