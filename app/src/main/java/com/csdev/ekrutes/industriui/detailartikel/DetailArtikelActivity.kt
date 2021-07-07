@@ -1,0 +1,125 @@
+package com.csdev.ekrutes.industriui.detailartikel
+
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Toast
+import androidx.core.text.HtmlCompat
+import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
+import com.csdev.ekrutes.R
+import com.csdev.ekrutes.data.model.Artikel
+import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.utils.base.BaseActivity
+import com.csdev.ekrutes.utils.ext.dismissProgressDialog
+import com.csdev.ekrutes.utils.ext.showProgressDialog
+import kotlinx.android.synthetic.main.detail_artikel_activity.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
+
+/**
+ * Created by Yudi Kurniyawan on 07/07/2021
+ */
+class DetailArtikelActivity : BaseActivity() {
+
+    private val viewModel by viewModel<DetailArtikelViewModel>()
+    private var idPost: String? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.detail_artikel_activity)
+    }
+
+    override fun onInit() {
+        initIntent()
+        initViewModel()
+        initClick()
+    }
+
+    private fun initIntent() {
+        idPost = intent.getStringExtra("idPost")
+        if (idPost != null) {
+            viewModel.getDetailArtikel(idPost as String)
+        }
+    }
+
+    private fun initViewModel() {
+        viewModel.dataDetailArtikel.observe(this, Observer {
+            if (it != null) {
+                initView(it)
+            }
+        })
+
+        viewModel.message.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
+            }
+        })
+
+        viewModel.networkStateIndustri.observe(this, Observer {
+            when (it) {
+                NetworkState.LOADING -> {
+                    showProgressDialog(
+                        this,
+                        getString(R.string.str_menuunggu)
+                    )
+                }
+                NetworkState.SUCCESS -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.FAILED -> {
+                    dismissProgressDialog()
+                }
+                NetworkState.ERROR -> {
+                    dismissProgressDialog()
+                }
+                else -> {
+
+                }
+            }
+        })
+    }
+
+    private fun initClick() {
+        toolbar.setNavigationOnClickListener {
+            finish()
+        }
+    }
+
+    @SuppressLint("SetTextI18n")
+    private fun initView(data: Artikel) {
+        if (!data.urlThumnail.isNullOrEmpty()) {
+            Glide.with(this)
+                .load(data.urlThumnail)
+                .into(iv_header_banner)
+        }
+
+        tv_header_deskripsi.text = data.title
+
+        if (!data.date.isNullOrEmpty() && !data.author.isNullOrEmpty()) {
+            tv_tanggal_author_artikel.text = "${data.date} oleh ${data.author}"
+        }else if (!data.date.isNullOrEmpty() && data.author.isNullOrEmpty()){
+            tv_tanggal_author_artikel.text = "${data.date}"
+        }
+
+        if (data.content != null) {
+            tv_deskripsi_artikel.text =
+                HtmlCompat.fromHtml(data.content, HtmlCompat.FROM_HTML_MODE_LEGACY)
+        }
+
+        val detailArtikelAdapter = DetailArtikelAdapter(onItemClicked = { artikel, _ ->
+            val intent = Intent(this, DetailArtikelActivity::class.java)
+            intent.putExtra("idPost", artikel.idArtikel)
+            startActivity(intent)
+        })
+
+        detailArtikelAdapter.setData(data.relatedPost)
+        rv_artikel_terkait.apply {
+            layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+            setHasFixedSize(true)
+            adapter = detailArtikelAdapter
+        }
+
+    }
+
+}

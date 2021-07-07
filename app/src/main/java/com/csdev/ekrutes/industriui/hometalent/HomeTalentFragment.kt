@@ -17,9 +17,9 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
-import com.csdev.ekrutes.data.model.Skor
+import com.csdev.ekrutes.data.model.Artikel
 import com.csdev.ekrutes.data.remote.NetworkState
-import com.csdev.ekrutes.industriui.hometalent.adapter.SkorAdapter
+import com.csdev.ekrutes.industriui.detailartikel.DetailArtikelActivity
 import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
 import com.csdev.ekrutes.utils.Helper.enableGroupView
 import com.csdev.ekrutes.utils.base.BaseFragment
@@ -52,6 +52,7 @@ class HomeTalentFragment : BaseFragment() {
         initClick()
         initData()
     }
+
     @SuppressLint("SetTextI18n")
     private fun initViewModel() {
 
@@ -92,26 +93,22 @@ class HomeTalentFragment : BaseFragment() {
                     tv_jumlah_bookmark.text = it.jumlahBookmark.toString()
                 }
 
-                if (it.persentase != null) {
-                    tv_jumlah_profile.text = it.persentase.toString() + "%"
-                }
-
                 if (it.jadwalUndanganTerdekat != null) {
-                    if (it.jadwalUndanganTerdekat?.isNotEmpty() as Boolean) {
-                        tv_belum_ada_wawancara.text = it.jadwalUndanganTerdekat
-                    } else {
-                        tv_belum_ada_wawancara.text = "Belum ada wawancara"
-                    }
+                    tv_jumlah_wawanara.text = it.jadwalUndanganTerdekat
                 }
 
-                if (it.skor != null) {
-                    if (it.skor!!.isNotEmpty()) {
-                        it.skor?.let { it1 -> renderList(it1) }
-                        cl_nodata.visibility = View.GONE
-                    } else {
-                        cl_nodata.visibility = View.VISIBLE
-                    }
+                if (it.persentase != null) {
+                    val persentase = it.persentase ?: 0
+                    tv_progress_profile.text = it.persentase.toString() + "%"
+                    pb_profile.progress = persentase
                 }
+
+            }
+        })
+
+        viewModel.dataArtikel.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                initAdapterArtikel(it)
             }
         })
 
@@ -150,25 +147,26 @@ class HomeTalentFragment : BaseFragment() {
     private fun initData() {
         viewModel.getHomeTalent()
         viewModel.getTotalNotif()
+        viewModel.getArtikel()
     }
 
     private fun initClick() {
-        cv_lamaran.setOnClickListener {
+        cl_cv_lamaran.setOnClickListener {
             findNavController().navigate(R.id.action_menuIndustriFragment_to_lamaranTalentFragment)
         }
 
-        cv_bookmark.setOnClickListener {
+        cl_cv_bookmark.setOnClickListener {
             findNavController().navigate(R.id.action_menuIndustriFragment_to_bookmarkTalentFragment)
         }
 
-        cv_profil.setOnClickListener {
+        cl_cv_profile.setOnClickListener {
             //MaterialShowcaseView.resetSingleUse(activity, showcaseId)
             findNavController().navigate(R.id.action_menuIndustriFragment_to_profileTalentFragment)
         }
         iv_user.setOnClickListener {
             findNavController().navigate(R.id.action_menuIndustriFragment_to_profileTalentFragment)
         }
-        cv_wawancara.setOnClickListener {
+        cl_cv_profile.setOnClickListener {
             findNavController().navigate(R.id.action_menuIndustriFragment_to_wawancaraTalentFragment)
         }
 
@@ -177,6 +175,22 @@ class HomeTalentFragment : BaseFragment() {
             (activity as MainIndustriActivity).getTotalNotif()
         }
 
+    }
+
+    private fun initAdapterArtikel(data: List<Artikel>) {
+        val artikelAdapter = ArtikelAdapter(onItemClicked = { artikel, _ ->
+            val intent = Intent(context, DetailArtikelActivity::class.java)
+            intent.putExtra("idPost", artikel.idArtikel)
+            startActivity(intent)
+        })
+
+        artikelAdapter.setData(data)
+
+        rv_artikel.apply {
+            layoutManager = LinearLayoutManager(context)
+            setHasFixedSize(true)
+            adapter = artikelAdapter
+        }
     }
 
     private fun initLocalBroadcast() {
@@ -197,20 +211,6 @@ class HomeTalentFragment : BaseFragment() {
 
     }
 
-    private fun renderList(data: List<Skor>) {
-
-        val skorAdapter = SkorAdapter()
-
-        skorAdapter.setData(data)
-
-        rv_skor.apply {
-            layoutManager = LinearLayoutManager(context)
-            setHasFixedSize(true)
-            adapter = skorAdapter
-        }
-
-        skorAdapter.notifyDataSetChanged()
-    }
 
     private fun presentShowcaseSequence() {
         val config = ShowcaseConfig()
@@ -218,14 +218,14 @@ class HomeTalentFragment : BaseFragment() {
         config.renderOverNavigationBar = true
         val sequence = MaterialShowcaseSequence(activity, showcaseId)
 
-        if (sequence.hasFired()){
+        if (sequence.hasFired()) {
             enableGroupView(nsv_home, true)
-        }else{
+        } else {
             enableGroupView(nsv_home, false)
         }
 
         sequence.setOnItemShownListener { _, position ->
-            if (position == 4){
+            if (position == 4) {
                 enableGroupView(nsv_home, true)
             }
         }
@@ -248,7 +248,7 @@ class HomeTalentFragment : BaseFragment() {
 
         sequence.addSequenceItem(
             MaterialShowcaseView.Builder(activity)
-                .setTarget(cv_profil)
+                .setTarget(cl_cv_profile)
                 .setMaskColour(
                     (ContextCompat.getColor(
                         requireContext(),
@@ -262,7 +262,7 @@ class HomeTalentFragment : BaseFragment() {
 
         sequence.addSequenceItem(
             MaterialShowcaseView.Builder(activity)
-                .setTarget(cv_lamaran)
+                .setTarget(cl_cv_lamaran)
                 .setMaskColour(
                     (ContextCompat.getColor(
                         requireContext(),
@@ -276,7 +276,7 @@ class HomeTalentFragment : BaseFragment() {
 
         sequence.addSequenceItem(
             MaterialShowcaseView.Builder(activity)
-                .setTarget(cv_bookmark)
+                .setTarget(cl_cv_bookmark)
                 .setMaskColour(
                     (ContextCompat.getColor(
                         requireContext(),
@@ -290,7 +290,7 @@ class HomeTalentFragment : BaseFragment() {
 
         sequence.addSequenceItem(
             MaterialShowcaseView.Builder(activity)
-                .setTarget(cv_wawancara)
+                .setTarget(cl_cv_wawancara)
                 .setMaskColour(
                     (ContextCompat.getColor(
                         requireContext(),

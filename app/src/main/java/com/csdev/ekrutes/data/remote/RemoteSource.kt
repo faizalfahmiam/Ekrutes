@@ -1,5 +1,8 @@
 package com.csdev.ekrutes.data.remote
 
+import com.csdev.ekrutes.data.model.Artikel
+import com.csdev.ekrutes.utils.base.ApiListResponse
+import io.reactivex.Observable
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.http.Header
@@ -306,5 +309,14 @@ class RemoteSource(private val remote: RemoteInterface) {
         token: String,
         idPesan: String
     ) = remote.getDetailPesan(token, idPesan)
+
+    fun getListArtikel(
+        token: String
+    ) = remote.getListArtikel(token)
+
+    fun getDetailArtikel(
+        token: String,
+        idPost: String
+    ) = remote.getDetailArtikel(token, idPost)
 
 }
