@@ -79,7 +79,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="16dp"
-                android:textColor="@color/colorTextDisabled"
+                android:textColor="@color/colorHeaderHome"
                 android:textSize="14sp"
                 app:layout_constraintEnd_toEndOf="@+id/tv_header_deskripsi"
                 app:layout_constraintStart_toStartOf="@+id/tv_header_deskripsi"

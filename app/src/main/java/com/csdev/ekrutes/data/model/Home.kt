@@ -21,6 +21,9 @@ data class Home(
     @SerializedName("persentase")
     var persentase: Int? = null,
 
+    @SerializedName("persentase_basic_test")
+    var persentaseBasicTest: Int? = null,
+
     @SerializedName("jumlah_undangan")
     var jumlahUndangan: Int? = null,
 

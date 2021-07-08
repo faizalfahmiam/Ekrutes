@@ -98,6 +98,11 @@ class DetailArtikelActivity : BaseActivity() {
 
     @SuppressLint("SetTextI18n")
     private fun initView(data: Artikel) {
+
+        if (!data.urlLink.isNullOrEmpty()){
+            urlArtikel = data.urlLink.toString()
+        }
+
         if (!data.urlThumnail.isNullOrEmpty()) {
             Glide.with(this)
                 .load(data.urlThumnail)

@@ -97,8 +97,11 @@ class HomeTalentFragment : BaseFragment() {
                     pb_profile.progress = persentase
                 }
 
-
-                tv_progress_skor.text = "0%"
+                if (it.persentaseBasicTest != null) {
+                    val persentase = it.persentaseBasicTest ?: 0
+                    tv_progress_skor.text = it.persentaseBasicTest.toString() + "%"
+                    pb_skor.progress = persentase
+                }
 
             }
         })

@@ -13,6 +13,7 @@ data class Artikel(
     @SerializedName("author") val author : String? = null,
     @SerializedName("date") val date : String? = null,
     @SerializedName("url_thumnail") val urlThumnail : String? = null,
+    @SerializedName("url_link") val urlLink : String? = null,
     @SerializedName("related_post") val relatedPost : List<ArtikelTerkait>? = null
 )
 
