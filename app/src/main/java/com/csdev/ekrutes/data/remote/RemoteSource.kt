@@ -311,8 +311,10 @@ class RemoteSource(private val remote: RemoteInterface) {
     ) = remote.getDetailPesan(token, idPesan)
 
     fun getListArtikel(
-        token: String
-    ) = remote.getListArtikel(token)
+        token: String,
+        perPage: Int,
+        page: Int
+    ) = remote.getListArtikel(token, perPage, page)
 
     fun getDetailArtikel(
         token: String,

@@ -107,8 +107,11 @@ class HomeTalentFragment : BaseFragment() {
         })
 
         viewModel.dataArtikel.observe(this, Observer {
-            if (it.isNotEmpty()) {
-                initAdapterArtikel(it)
+            if (it != null){
+                val listArtikel = it.data as List<Artikel>
+                if (listArtikel.isNotEmpty()){
+                    initAdapterArtikel(listArtikel)
+                }
             }
         })
 
@@ -147,7 +150,7 @@ class HomeTalentFragment : BaseFragment() {
     private fun initData() {
         viewModel.getHomeTalent()
         viewModel.getTotalNotif()
-        viewModel.getArtikel()
+        viewModel.getArtikel(perPage = 10, page = 1)
     }
 
     private fun initClick() {

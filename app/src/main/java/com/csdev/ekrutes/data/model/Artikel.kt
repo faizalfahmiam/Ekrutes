@@ -25,3 +25,13 @@ data class ArtikelTerkait(
     @SerializedName("date") val date : String? = null,
     @SerializedName("url_thumnail") val urlThumnail : String? = null
 )
+
+data class JumlahArtikel(
+    @SerializedName("total_post") val totalPost : Int,
+    @SerializedName("total_pages") val totalPages : Int
+)
+
+data class DataArtikel(
+    @SerializedName("meta_data") val jumlahArtikel : JumlahArtikel,
+    @SerializedName("artikel") val data : List<Artikel>? = null
+)

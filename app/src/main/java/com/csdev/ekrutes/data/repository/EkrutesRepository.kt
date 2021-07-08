@@ -400,7 +400,7 @@ class EkrutesRepository constructor(
         idPesan: String
     ): Observable<ApiDataResponse<DetailPesan>> = remote.getDetailPesan(token, idPesan)
 
-    override fun getListArtikel(token: String): Observable<ApiListResponse<Artikel>> = remote.getListArtikel(token)
+    override fun getListArtikel(token: String, perPage: Int, page: Int): Observable<ApiDataResponse<DataArtikel>> = remote.getListArtikel(token, perPage, page)
 
     override fun getDetailArtikel(
         token: String,

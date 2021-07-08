@@ -229,8 +229,10 @@ interface EkrutesInterface {
     ): Observable<ApiDataResponse<DetailPesan>>
 
     fun getListArtikel(
-        token: String
-    ): Observable<ApiListResponse<Artikel>>
+        token: String,
+        perPage: Int,
+        page: Int
+    ): Observable<ApiDataResponse<DataArtikel>>
 
     fun getDetailArtikel(
         token: String,

@@ -488,8 +488,10 @@ interface RemoteInterface {
 
     @GET(RemoteEndPoint.ENDPOINT_LIST_ARTIKEL)
     fun getListArtikel(
-        @Header("Authorization") token: String
-    ): Observable<ApiListResponse<Artikel>>
+        @Header("Authorization") token: String,
+        @Query("per_page") perPage: Int,
+        @Query("page") page: Int
+    ): Observable<ApiDataResponse<DataArtikel>>
 
     @GET(RemoteEndPoint.ENDPOINT_DETAIL_ARTIKEL)
     fun getDetailArtikel(
