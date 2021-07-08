@@ -18,7 +18,7 @@
             android:layout_width="match_parent"
             android:layout_height="?android:attr/actionBarSize"
             app:navigationIcon="@drawable/ic_icon_back_white"
-            app:title="Daftar Tes"
+            app:title="Basic Tes"
             app:titleTextAppearance="@style/Toolbar.TitleText"
             app:titleTextColor="@color/md_white_1000" />
 

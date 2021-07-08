@@ -11,10 +11,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Artikel
+import com.csdev.ekrutes.data.model.FcmData
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
+import com.google.gson.Gson
 import kotlinx.android.synthetic.main.detail_artikel_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -40,8 +42,15 @@ class DetailArtikelActivity : BaseActivity() {
 
     private fun initIntent() {
         idPost = intent.getStringExtra("idPost")
-        if (idPost != null) {
+        if (idPost != null){
             viewModel.getDetailArtikel(idPost as String)
+        }else{
+            val extras = intent.extras
+            if (extras != null) {
+                val fcmData = Gson().fromJson(extras.getString("datafcm"), FcmData::class.java)
+                idPost = fcmData.idDetail
+                viewModel.getDetailArtikel(idPost as String)
+            }
         }
     }
 

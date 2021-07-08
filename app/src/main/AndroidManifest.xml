@@ -30,14 +30,18 @@
         <activity android:name="com.csdev.ekrutes.industriui.testtalent.daftartes.DaftarTesActivity"
             android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.detailartikel.DetailArtikelActivity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="intentDetailArtikel" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
         <activity android:name="com.csdev.ekrutes.industriui.editprofiletalent.cv.WebviewCvActivity"
             android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.detailpesan.DetailPesanActivity"
             android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="intentDetailPesan" />
-
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
