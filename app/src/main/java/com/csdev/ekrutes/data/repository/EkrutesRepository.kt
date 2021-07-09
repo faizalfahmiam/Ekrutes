@@ -20,11 +20,11 @@ class EkrutesRepository constructor(
     override fun getToken(): String? = pref.getToken()
     override fun setToken(token: String) = pref.setToken(token)
     override fun getName(): String? = pref.getName()
-
     override fun setName(name: String) = pref.setName(name)
     override fun getFoto(): String? = pref.getImgProfile()
-
     override fun setFoto(foto: String) = pref.setImgProfile(foto)
+    override fun getReminder(): String? = pref.getReminder()
+    override fun setReminder(reminder: String) = pref.setReminder(reminder)
 
     override fun postLoginTalent(
         email: String,

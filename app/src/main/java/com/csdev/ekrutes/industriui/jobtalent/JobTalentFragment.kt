@@ -5,6 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.transition.AutoTransition
+import android.transition.TransitionManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -80,9 +82,22 @@ class JobTalentFragment : BaseFragment() {
             val intent = Intent(activity, ListEventActivity::class.java)
             startActivity(intent)
         }
+
+        tv_ok_remainder.setOnClickListener {
+            TransitionManager.beginDelayedTransition(cl_reminder, AutoTransition())
+            cl_reminder.visibility = View.GONE
+            viewModel.setReminder()
+        }
     }
 
     private fun initViewModel() {
+        viewModel.reminder.observe(this, Observer {
+            if (it.isEmpty()){
+                TransitionManager.beginDelayedTransition(cl_reminder, AutoTransition())
+                cl_reminder.visibility = View.VISIBLE
+            }
+        })
+
         viewModel.eventData.observe(this, Observer {
             if (it != null) {
                 if (it.isNotEmpty()) {
@@ -314,6 +329,7 @@ class JobTalentFragment : BaseFragment() {
     }
 
     private fun initData() {
+        viewModel.getReminder()
         isFilter = false
         currentPage = 1
         viewModel.getJobTalent(currentPage, pageSize)

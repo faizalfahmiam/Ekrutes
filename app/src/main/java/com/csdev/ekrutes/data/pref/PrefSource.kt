@@ -16,4 +16,9 @@ class PrefSource {
     fun setImgProfile(img: String) {
         UserSession.keyImg = img
     }
+
+    fun getReminder() : String? = UserSession.keyReminder
+    fun setReminder(reminder: String) {
+        UserSession.keyReminder = reminder
+    }
 }

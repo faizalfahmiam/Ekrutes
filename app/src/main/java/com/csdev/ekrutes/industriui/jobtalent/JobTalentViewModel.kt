@@ -26,6 +26,17 @@ class JobTalentViewModel(private val repository: EkrutesRepository) : BaseViewMo
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
 
+    private var _reminder = SingleLiveEvent<String>()
+    val reminder: SingleLiveEvent<String> get() = _reminder
+
+    fun getReminder() {
+        _reminder.postValue(repository.getReminder())
+    }
+
+    fun setReminder() {
+        repository.setReminder("yes")
+    }
+
     fun getJobTalent(page: Int, perPage: Int) {
         val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)

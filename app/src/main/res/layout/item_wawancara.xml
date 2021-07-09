@@ -103,6 +103,16 @@
         app:layout_constraintTop_toBottomOf="@id/tv_perusahaan"
         tools:text="Android Developer" />
 
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:visibility="gone"
+        android:id="@+id/civ_badge"
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:background="@drawable/bg_circle_red"
+        app:layout_constraintEnd_toEndOf="@+id/tv_tanggal_post"
+        app:layout_constraintStart_toStartOf="@+id/tv_tanggal_post"
+        app:layout_constraintTop_toTopOf="@id/tv_lowongan" />
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_status"
         android:visibility="invisible"

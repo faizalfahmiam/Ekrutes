@@ -22,7 +22,9 @@ data class ListWawancara(
     @SerializedName("waktu_mulai")
     val waktuMulai : String,
     @SerializedName("nama_perusahaan")
-    val namaPerusahaan : String
+    val namaPerusahaan : String,
+    @SerializedName("is_read")
+    val isRead : String
 )
 
 data class DetailWawancara(

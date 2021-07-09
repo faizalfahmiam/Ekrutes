@@ -102,6 +102,12 @@ class WawancaraAdapter(
                     splitwaktuCreated[2] + " " + generateBulan(splitwaktuCreated[1])
                 tv_tanggal_post.isAllCaps = false
 
+                if (wawancara.isRead == "0"){
+                    civ_badge.visibility = View.VISIBLE
+                }else{
+                    civ_badge.visibility = View.GONE
+                }
+
                 itemView.setOnClickListener {
                     onItemClicked(wawancara, position)
                 }
