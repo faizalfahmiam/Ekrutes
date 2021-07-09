@@ -17,6 +17,7 @@ import com.csdev.ekrutes.data.model.Artikel
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.industriui.detailartikel.DetailArtikelActivity
 import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
+import com.csdev.ekrutes.industriui.testtalent.daftartes.DaftarTesActivity
 import com.csdev.ekrutes.utils.Helper.enableGroupView
 import com.csdev.ekrutes.utils.base.BaseFragment
 import com.csdev.ekrutes.utils.ext.dismissProgressDialog
@@ -167,8 +168,13 @@ class HomeTalentFragment : BaseFragment() {
         }
 
         cl_cv_profile.setOnClickListener {
-            //MaterialShowcaseView.resetSingleUse(activity, showcaseId)
+            // Untuk reset shared preference gunakan : MaterialShowcaseView.resetSingleUse(activity, showcaseId)
             findNavController().navigate(R.id.action_menuIndustriFragment_to_profileTalentFragment)
+        }
+
+        cl_cv_skor.setOnClickListener {
+            val intent = Intent(activity, DaftarTesActivity::class.java)
+            startActivity(intent)
         }
 
         iv_user.setOnClickListener {
@@ -215,7 +221,7 @@ class HomeTalentFragment : BaseFragment() {
         }
 
         sequence.setOnItemShownListener { _, position ->
-            if (position == 4) {
+            if (position == 5) {
                 enableGroupView(cl_home, true)
             }
         }
@@ -247,6 +253,20 @@ class HomeTalentFragment : BaseFragment() {
                 )
                 .setDismissOnTouch(true)
                 .setContentText("Lakukan pengisian data-data pribadi anda sebelum melamar pekerjaan pada menu ini.")
+                .build()
+        )
+
+        sequence.addSequenceItem(
+            MaterialShowcaseView.Builder(activity)
+                .setTarget(cl_cv_skor)
+                .setMaskColour(
+                    (ContextCompat.getColor(
+                        requireContext(),
+                        R.color.colorPrimaryTransparent
+                    ))
+                )
+                .setDismissOnTouch(true)
+                .setContentText("Lakukan pengerjaan basic tes terlebih dahulu sebelum melamar pekerjaan pada menu ini.")
                 .build()
         )
 
