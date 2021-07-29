@@ -18,6 +18,7 @@ import com.csdev.ekrutes.utils.ext.dismissProgressDialog
 import com.csdev.ekrutes.utils.ext.showProgressDialog
 import com.google.gson.Gson
 import kotlinx.android.synthetic.main.detail_artikel_activity.*
+import kotlinx.android.synthetic.main.detail_lowongan_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
@@ -127,8 +128,10 @@ class DetailArtikelActivity : BaseActivity() {
         }
 
         if (data.content != null) {
-            tv_deskripsi_artikel.text =
-                HtmlCompat.fromHtml(data.content, HtmlCompat.FROM_HTML_MODE_LEGACY)
+
+            tv_deskripsi_artikel.loadData(data.content!!, "text/html", "UTF-8");
+//            tv_deskripsi_artikel.text =
+//                HtmlCompat.fromHtml(data.content, HtmlCompat.FROM_HTML_MODE_LEGACY)
         }
 
         if (data.relatedPost.isNullOrEmpty()){

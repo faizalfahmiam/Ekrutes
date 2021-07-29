@@ -145,11 +145,12 @@ class DetaiLowonganActivity : BaseActivity() {
         }
 
         tv_waktu_publikasi.text = "Dupublikasi "+it.tanggal
-        tv_deskripsi.text = HtmlCompat.fromHtml(it.deskripsi as String, HtmlCompat.FROM_HTML_MODE_LEGACY)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            tv_deskripsi.text = Html.fromHtml(it.deskripsi, Html.FROM_HTML_MODE_LEGACY)
-        } else
-            tv_deskripsi.text = Html.fromHtml(it.deskripsi)
+        tv_deskripsi.loadData(it.deskripsi!!, "text/html", "UTF-8");
+      //  tv_deskripsi.text = HtmlCompat.fromHtml(it.deskripsi as String, HtmlCompat.FROM_HTML_MODE_LEGACY)
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+//            tv_deskripsi.text = Html.fromHtml(it.deskripsi, Html.FROM_HTML_MODE_LEGACY)
+//        } else
+//            tv_deskripsi.text = Html.fromHtml(it.deskripsi)
         val arrayListPen = ArrayList<String>()
         for (i in it.pendidikan!!.indices){
             arrayListPen.add(it.pendidikan!![i].kualifikasi!!+" "+it.pendidikan!![i].namaProgramStudi!!)

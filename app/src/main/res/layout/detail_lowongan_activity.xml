@@ -185,13 +185,14 @@
                         android:text="Deskripsi Pekerjaan"
                         android:textStyle="bold" />
 
-                    <TextView
+                    <WebView
                         android:id="@+id/tv_deskripsi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         style="@style/textblack"
                         android:layout_marginLeft="40dp"
-                        android:text=""/>
+                        android:text=""
+                        tools:ignore="WebViewLayout" />
                 </LinearLayout>
 
                 <LinearLayout
