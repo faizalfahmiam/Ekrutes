@@ -79,7 +79,7 @@ data class Facet (
 
     @SerializedName("sub_facet")
 
-    var subFacet: List<SubFacet>? = null
+    var subFacet: List<SubFacet>
 )
 
 
@@ -97,4 +97,10 @@ data class SubFacet (
 
     @SerializedName("skor")
 
-    var skor: Int? = null )
+    var skor: Int? = null ,
+
+    @SerializedName("deskripsi")
+
+    var deskripsi: String? = null
+
+)

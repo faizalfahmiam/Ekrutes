@@ -17,6 +17,7 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.ListEvent
 import com.csdev.ekrutes.data.model.Lowongan
@@ -39,7 +40,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 /**
  * Created by Yudi Kurniyawan on 12/01/2021
  */
-class JobTalentFragment : BaseFragment() {
+class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
     private var idKota = 0
     private var gajiDari = 0
     private var gajiSampai = 0
@@ -63,9 +64,15 @@ class JobTalentFragment : BaseFragment() {
     ): View? = inflater.inflate(R.layout.job_talent_fragment, container, false)
 
     override fun onInit() {
+        initView()
         initViewModel()
+        initData()
         initListener()
         initClick()
+    }
+
+    private fun initView(){
+        swipe_container.setOnRefreshListener(this)
     }
 
     private fun initClick() {
@@ -379,14 +386,16 @@ class JobTalentFragment : BaseFragment() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        initData()
-    }
-
     override fun onDestroy() {
         super.onDestroy()
         dismissProgressDialog()
+    }
+
+    override fun onRefresh() {
+        jobsAdapter.clearData()
+        jobsAdapter.notifyDataSetChanged()
+        initData()
+        swipe_container.isRefreshing = false
     }
 
 }

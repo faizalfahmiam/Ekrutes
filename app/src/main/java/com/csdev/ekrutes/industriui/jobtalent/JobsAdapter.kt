@@ -34,6 +34,13 @@ class JobsAdapter(
         notifyItemRangeChanged(0, this.listLowongan.size)
     }
 
+    fun clearData(){
+        while (itemCount > 0) {
+            listLowongan.clear()
+            notifyItemRangeRemoved(0, itemCount)
+        }
+    }
+
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int

@@ -15,9 +15,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        tools:text="@string/str_keahlian"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="@string/str_keahlian" />
 
     <TextView
         android:id="@+id/tv_score_facet"
@@ -38,9 +38,19 @@
         android:layout_marginBottom="8dp"
         android:max="100"
         android:progressTint="@color/colorPrimary"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@+id/tv_score_facet"
         app:layout_constraintStart_toStartOf="@+id/tv_facet"
         app:layout_constraintTop_toBottomOf="@+id/tv_facet" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:visibility="visible"
+        android:id="@+id/rv_subfacet"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        tools:listitem="@layout/item_sub_facet"
+        app:layout_constraintEnd_toStartOf="@+id/tv_score_facet"
+        app:layout_constraintStart_toStartOf="@+id/tv_facet"
+        app:layout_constraintTop_toBottomOf="@+id/pb_facet" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
