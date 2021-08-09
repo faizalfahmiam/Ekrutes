@@ -18,8 +18,10 @@ class FilterActivity : BaseActivity() {
 
     private var idProvinsi = 0
     private var idKota = 0
+    private var idJenjang = 0
     private val codeProvinsi = 201
     private val codeKota = 202
+    private val codePendidikan = 203
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,10 +55,22 @@ class FilterActivity : BaseActivity() {
             }
         }
 
+        tv_header_pendidikan.setOnClickListener {
+            val intent = Intent(this, ListActivity::class.java)
+            intent.putExtra("type", "jenjangpendidikan")
+            intent.putExtra("search", 0)
+            startActivityForResult(intent, codePendidikan)
+        }
+
         iv_clear_kota.setOnClickListener {
             idProvinsi = 0
             idKota = 0
             cl_kota.visibility = View.GONE
+        }
+
+        iv_clear_pendidikan.setOnClickListener {
+            idJenjang = 0
+            cl_pendidikan.visibility = View.GONE
         }
 
         btn_terapkan.setOnClickListener {
@@ -77,6 +91,7 @@ class FilterActivity : BaseActivity() {
             intent.putExtra("gajiDari", gajiDari.toInt())
             intent.putExtra("gajiSampai", gajiSampai.toInt())
             intent.putExtra("idKota", idKota)
+            intent.putExtra("idJenjang", idJenjang)
             setResult(RESULT_OK, intent)
             finish()
 
@@ -100,6 +115,11 @@ class FilterActivity : BaseActivity() {
                 idKota = data?.getIntExtra("id", 0) as Int
                 tv_kota.text = data.getStringExtra("text")
                 cl_kota.visibility = View.VISIBLE
+            }
+            if (requestCode == codePendidikan) {
+                idJenjang = data?.getIntExtra("id", 0) as Int
+                tv_pendidikan.text = data.getStringExtra("text")
+                cl_pendidikan.visibility = View.VISIBLE
             }
         }
     }

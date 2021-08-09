@@ -60,9 +60,10 @@ class EkrutesRepository constructor(
         gajiDari: String,
         gajiSampai: String,
         idKota: String,
+        pendidikan: String,
         page: Int,
         perPage: Int
-    ): Observable<ApiDataResponse<Job>> = remote.searchJobFilter(token, namaJudul, gajiDari, gajiSampai, idKota, page, perPage)
+    ): Observable<ApiDataResponse<Job>> = remote.searchJobFilter(token, namaJudul, gajiDari, gajiSampai, idKota, pendidikan, page, perPage)
 
     override fun getAllBahasa(token: String): Observable<ApiListResponse<Bahasa>> =
         remote.getAllBahasa(token)

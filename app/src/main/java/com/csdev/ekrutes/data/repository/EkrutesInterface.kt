@@ -36,6 +36,7 @@ interface EkrutesInterface {
         gajiDari: String,
         gajiSampai: String,
         idKota: String,
+        pendidikan: String,
         page: Int,
         perPage: Int
     ): Observable<ApiDataResponse<Job>>

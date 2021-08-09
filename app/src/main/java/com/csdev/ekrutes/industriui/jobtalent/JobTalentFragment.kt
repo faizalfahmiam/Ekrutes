@@ -42,6 +42,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
  */
 class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
     private var idKota = 0
+    private var idJenjang = 0
     private var gajiDari = 0
     private var gajiSampai = 0
     private val codeFilter = 221
@@ -157,6 +158,7 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                     isLoading = false
                     isLastPage = true
                     idKota = 0
+                    idJenjang = 0
                     gajiSampai = 0
                     gajiDari = 0
                     dismissProgressDialog()
@@ -164,6 +166,7 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                 NetworkState.ERROR -> {
                     isLoading = false
                     idKota = 0
+                    idJenjang = 0
                     gajiSampai = 0
                     gajiDari = 0
                     dismissProgressDialog()
@@ -171,6 +174,7 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                 else -> {
                     isLoading = false
                     idKota = 0
+                    idJenjang = 0
                     gajiSampai = 0
                     gajiDari = 0
                 }
@@ -181,13 +185,38 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 judul = et_cari_lowongan.text.toString()
                 if (judul.length >= 3) {
-                    if (idKota == 0) {
+                    if (idKota == 0 && idJenjang == 0) {
                         isFilter = true
                         currentPage = 1
                         viewModel.searchJobFilter(
                             judul,
                             gajiDari.toString(),
                             gajiSampai.toString(),
+                            "",
+                            "",
+                            currentPage,
+                            pageSize
+                        )
+                    } else if (idKota == 0){
+                        isFilter = true
+                        currentPage = 1
+                        viewModel.searchJobFilter(
+                            judul,
+                            gajiDari.toString(),
+                            gajiSampai.toString(),
+                            "",
+                            idJenjang.toString(),
+                            currentPage,
+                            pageSize
+                        )
+                    } else if (idJenjang == 0){
+                        isFilter = true
+                        currentPage = 1
+                        viewModel.searchJobFilter(
+                            judul,
+                            gajiDari.toString(),
+                            gajiSampai.toString(),
+                            idKota.toString(),
                             "",
                             currentPage,
                             pageSize
@@ -200,6 +229,7 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                             gajiDari.toString(),
                             gajiSampai.toString(),
                             idKota.toString(),
+                            idJenjang.toString(),
                             currentPage,
                             pageSize
                         )
@@ -307,11 +337,32 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                         isLoading = true
                         currentPage++
                         if (isFilter) {
-                            if (idKota == 0) {
+                            if (idKota == 0 && idJenjang == 0) {
                                 viewModel.searchJobFilter(
                                     judul,
                                     gajiDari.toString(),
                                     gajiSampai.toString(),
+                                    "",
+                                    "",
+                                    currentPage,
+                                    pageSize
+                                )
+                            } else if (idKota == 0){
+                                viewModel.searchJobFilter(
+                                    judul,
+                                    gajiDari.toString(),
+                                    gajiSampai.toString(),
+                                    "",
+                                    idJenjang.toString(),
+                                    currentPage,
+                                    pageSize
+                                )
+                            } else if (idJenjang == 0){
+                                viewModel.searchJobFilter(
+                                    judul,
+                                    gajiDari.toString(),
+                                    gajiSampai.toString(),
+                                    idKota.toString(),
                                     "",
                                     currentPage,
                                     pageSize
@@ -322,6 +373,7 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                                     gajiDari.toString(),
                                     gajiSampai.toString(),
                                     idKota.toString(),
+                                    idJenjang.toString(),
                                     currentPage,
                                     pageSize
                                 )
@@ -350,6 +402,7 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                 gajiDari = data?.getIntExtra("gajiDari", 0) as Int
                 gajiSampai = data.getIntExtra("gajiSampai", 0)
                 idKota = data.getIntExtra("idKota", 0)
+                idJenjang = data.getIntExtra("idJenjang", 0)
 
                 if (judul.isEmpty() && gajiDari == 0 && gajiSampai == 0 && idKota == 0) {
                     currentPage = 1
@@ -357,7 +410,7 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                     return
                 }
 
-                if (idKota == 0) {
+                if (idKota == 0 && idJenjang == 0) {
                     isFilter = true
                     isLastPage = false
                     currentPage = 1
@@ -365,6 +418,33 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                         judul,
                         gajiDari.toString(),
                         gajiSampai.toString(),
+                        "",
+                        "",
+                        currentPage,
+                        pageSize
+                    )
+                } else if (idKota == 0){
+                    isFilter = true
+                    isLastPage = false
+                    currentPage = 1
+                    viewModel.searchJobFilter(
+                        judul,
+                        gajiDari.toString(),
+                        gajiSampai.toString(),
+                        "",
+                        idJenjang.toString(),
+                        currentPage,
+                        pageSize
+                    )
+                } else if (idJenjang == 0){
+                    isFilter = true
+                    isLastPage = false
+                    currentPage = 1
+                    viewModel.searchJobFilter(
+                        judul,
+                        gajiDari.toString(),
+                        gajiSampai.toString(),
+                        idKota.toString(),
                         "",
                         currentPage,
                         pageSize
@@ -378,6 +458,7 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                         gajiDari.toString(),
                         gajiSampai.toString(),
                         idKota.toString(),
+                        idJenjang.toString(),
                         currentPage,
                         pageSize
                     )
@@ -392,10 +473,13 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
     }
 
     override fun onRefresh() {
+        idKota = 0
+        idJenjang = 0
         jobsAdapter.clearData()
         jobsAdapter.notifyDataSetChanged()
         initData()
         swipe_container.isRefreshing = false
+        et_cari_lowongan.setText(null)
     }
 
 }

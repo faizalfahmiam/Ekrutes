@@ -122,10 +122,10 @@ class JobTalentViewModel(private val repository: EkrutesRepository) : BaseViewMo
         )
     }
 
-    fun searchJobFilter(judul:String, gajiDari: String, gajiSampai: String, idKota: String, page: Int, perPage: Int) {
+    fun searchJobFilter(judul:String, gajiDari: String, gajiSampai: String, idKota: String, pendidikan: String, page: Int, perPage: Int) {
         val bearer = "Bearer "+repository.getToken()
         _networkStateIndustri.postValue(NetworkState.LOADING)
-        compositeDisposable.route(repository.searchJobFilter(bearer,judul, gajiDari, gajiSampai, idKota, page, perPage),
+        compositeDisposable.route(repository.searchJobFilter(bearer,judul, gajiDari, gajiSampai, idKota, pendidikan, page, perPage),
             io = {
                 if (it.status) {
                     _homeData.postValue(it.data)
