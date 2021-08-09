@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Facet
 import kotlinx.android.synthetic.main.item_facet.view.*
-import kotlinx.android.synthetic.main.item_skor.view.*
 
 /**
  * Created by Yudi Kurniyawan on 08/03/2021
@@ -46,8 +45,10 @@ class FacetAdapter() : RecyclerView.Adapter<FacetAdapter.FacetViewHolder>() {
 
     class FacetViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         @SuppressLint("SetTextI18n")
-        fun bind(data: Facet, subFacetAdapter: SubFacetAdapter) {
+        fun bind(data: Facet,
+                 subFacetAdapter: SubFacetAdapter) {
             with(itemView) {
+
                 tv_facet.text = data.namaFacet1
                 val skorDouble = data.skor?.toDouble()
                 val skorInt = skorDouble?.toInt()
@@ -66,11 +67,10 @@ class FacetAdapter() : RecyclerView.Adapter<FacetAdapter.FacetViewHolder>() {
                         setHasFixedSize(true)
                         adapter = subFacetAdapter
                     }
-                    rv_subfacet.visibility = View.VISIBLE
+                    rv_subfacet.visibility = View.GONE
                 } else {
                     rv_subfacet.visibility = View.GONE
                 }
-
 
             }
         }

@@ -42,8 +42,22 @@
         app:layout_constraintStart_toStartOf="@+id/tv_facet"
         app:layout_constraintTop_toBottomOf="@+id/tv_facet" />
 
+    <TextView
+        android:visibility="gone"
+        android:id="@+id/tv_f_deskripsi"
+        style="@style/baijamJureeExtraSmall"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="4dp"
+        android:layout_marginBottom="4dp"
+        android:textColor="@color/md_black_1000"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/pb_facet"
+        app:layout_constraintTop_toBottomOf="@+id/pb_facet"
+        tools:text="@string/str_lorem" />
     <androidx.recyclerview.widget.RecyclerView
-        android:visibility="visible"
+        android:visibility="gone"
         android:id="@+id/rv_subfacet"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -51,6 +65,6 @@
         tools:listitem="@layout/item_sub_facet"
         app:layout_constraintEnd_toStartOf="@+id/tv_score_facet"
         app:layout_constraintStart_toStartOf="@+id/tv_facet"
-        app:layout_constraintTop_toBottomOf="@+id/pb_facet" />
+        app:layout_constraintTop_toBottomOf="@+id/tv_f_deskripsi" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

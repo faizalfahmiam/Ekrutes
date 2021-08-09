@@ -73,6 +73,10 @@ data class Facet (
 
     var skor: String? = null,
 
+    @SerializedName("deskripsi")
+
+    var deskripsi: String? = null,
+
     @SerializedName("bobot_maksimum")
 
     var bobotMaksimum: Int? = null,

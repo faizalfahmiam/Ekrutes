@@ -46,7 +46,8 @@ class SkorAdapter() : RecyclerView.Adapter<SkorAdapter.SkorViewHolder>() {
 
     class SkorViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         @SuppressLint("SetTextI18n")
-        fun bind(data: Skor, facetAdapter: FacetAdapter) {
+        fun bind(data: Skor,
+                 facetAdapter: FacetAdapter) {
             with(itemView) {
 
                 Glide.with(this)
@@ -67,13 +68,13 @@ class SkorAdapter() : RecyclerView.Adapter<SkorAdapter.SkorViewHolder>() {
                     cl_nodata.visibility = View.GONE
                     cl_kategori.visibility = View.GONE
                 }else{
-
                     val skor = data.skor?.toInt()
 
                     if (skor == 0){
-                        rv_skor.visibility = View.GONE
                         cl_kategori.visibility = View.GONE
                         cl_nodata.visibility = View.VISIBLE
+                        rv_skor.visibility = View.GONE
+                        cl_detail.visibility = View.GONE
                     }else{
 
                         if (data.hasil != null){
@@ -88,10 +89,17 @@ class SkorAdapter() : RecyclerView.Adapter<SkorAdapter.SkorViewHolder>() {
                         pb_kategori.progress = skor ?: 0
 
                         cl_kategori.visibility = View.VISIBLE
-                        rv_skor.visibility = View.GONE
                         cl_nodata.visibility = View.GONE
+                        rv_skor.visibility = View.GONE
+                        cl_detail.visibility = View.VISIBLE
                     }
                 }
+
+                cl_detail.setOnClickListener {
+
+
+                }
+
             }
         }
     }
