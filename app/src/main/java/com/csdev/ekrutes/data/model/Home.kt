@@ -1,6 +1,8 @@
 package com.csdev.ekrutes.data.model
+import android.os.Parcelable
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
+import kotlinx.android.parcel.Parcelize
 
 data class Home(
     @SerializedName("nama")
@@ -29,11 +31,12 @@ data class Home(
 
     @SerializedName("jadwal_undangan_terdekat")
     var jadwalUndanganTerdekat: String? = null,
+
     @SerializedName("skor")
-    var skor: List<Skor>? = null
+    var skor: List<Skor>
 )
 
-
+@Parcelize
 data class Skor (
     @SerializedName("id_kategori")
     var idKategori: Int? = null,
@@ -45,7 +48,7 @@ data class Skor (
     var urlIcon: String? = null,
 
     @SerializedName("facet")
-    var facet: List<Facet>? = null,
+    var facet: List<Facet>,
 
     @SerializedName("dominan")
     var dominan: Int? = null,
@@ -53,11 +56,14 @@ data class Skor (
     @SerializedName("skor")
     var skor: Double? = null,
 
+    @SerializedName("deskripsi")
+    var deskripsi: String? = null,
+
     @SerializedName("hasil")
     var hasil: String? = null
-)
+) : Parcelable
 
-
+@Parcelize
 data class Facet (
     @SerializedName("id_facet")
     var idFacet: Int? = null,
@@ -84,9 +90,10 @@ data class Facet (
     @SerializedName("sub_facet")
 
     var subFacet: List<SubFacet>
-)
 
+) : Parcelable
 
+@Parcelize
 data class SubFacet (
     @SerializedName("id_sub_facet")
 
@@ -106,5 +113,4 @@ data class SubFacet (
     @SerializedName("deskripsi")
 
     var deskripsi: String? = null
-
-)
+) : Parcelable

@@ -1,11 +1,10 @@
-package com.csdev.ekrutes.industriui.testtalent.adapter
+package com.csdev.ekrutes.industriui.detailskor
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.csdev.ekrutes.R
-import com.csdev.ekrutes.data.model.Facet
 import com.csdev.ekrutes.data.model.SubFacet
 import kotlinx.android.synthetic.main.item_sub_facet.view.*
 

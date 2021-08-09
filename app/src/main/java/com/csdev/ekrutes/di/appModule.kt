@@ -17,6 +17,7 @@ import com.csdev.ekrutes.industriui.historytes.HistoryTesViewModel
 import com.csdev.ekrutes.industriui.detailevent.DetailEventViewModel
 import com.csdev.ekrutes.industriui.detaillowongan.DetailLowonganViewModel
 import com.csdev.ekrutes.industriui.detailpesan.DetailPesanViewModel
+import com.csdev.ekrutes.industriui.detailskor.DetailSkorViewModel
 import com.csdev.ekrutes.industriui.detailtes.DetailTesViewModel
 import com.csdev.ekrutes.industriui.detailwawancara.DetailWawancaraViewModel
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentViewModel
@@ -136,6 +137,7 @@ val viewModelModule = module {
     viewModel { DetailPesanViewModel(get()) }
     viewModel { DetailArtikelViewModel(get()) }
     viewModel { DaftarTesViewModel(get()) }
+    viewModel { DetailSkorViewModel(get()) }
 }
 
 val appModule =

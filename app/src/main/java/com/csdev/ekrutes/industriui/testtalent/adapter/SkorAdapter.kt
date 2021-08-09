@@ -1,6 +1,7 @@
 package com.csdev.ekrutes.industriui.testtalent.adapter
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Skor
+import com.csdev.ekrutes.industriui.detailskor.DetailSkorActivity
 import kotlinx.android.synthetic.main.item_skor.view.*
 
 /**
@@ -41,13 +43,14 @@ class SkorAdapter() : RecyclerView.Adapter<SkorAdapter.SkorViewHolder>() {
         position: Int
     ) {
         val data = listData[position]
-        holder.bind(data, facetAdapter)
+        holder.bind(data, facetAdapter, position)
     }
 
     class SkorViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         @SuppressLint("SetTextI18n")
         fun bind(data: Skor,
-                 facetAdapter: FacetAdapter) {
+                 facetAdapter: FacetAdapter,
+                 position: Int) {
             with(itemView) {
 
                 Glide.with(this)
@@ -57,7 +60,7 @@ class SkorAdapter() : RecyclerView.Adapter<SkorAdapter.SkorViewHolder>() {
                     .into(civ_skor)
                 tv_skor.text = data.namaKategori
 
-                if (data.facet!!.isNotEmpty()) {
+                if (data.facet.isNotEmpty()) {
                     facetAdapter.setData(data.facet)
                     rv_skor.apply {
                         layoutManager = LinearLayoutManager(context)
@@ -74,7 +77,6 @@ class SkorAdapter() : RecyclerView.Adapter<SkorAdapter.SkorViewHolder>() {
                         cl_kategori.visibility = View.GONE
                         cl_nodata.visibility = View.VISIBLE
                         rv_skor.visibility = View.GONE
-                        cl_detail.visibility = View.GONE
                     }else{
 
                         if (data.hasil != null){
@@ -91,14 +93,15 @@ class SkorAdapter() : RecyclerView.Adapter<SkorAdapter.SkorViewHolder>() {
                         cl_kategori.visibility = View.VISIBLE
                         cl_nodata.visibility = View.GONE
                         rv_skor.visibility = View.GONE
-                        cl_detail.visibility = View.VISIBLE
+
+                        cl_kategori.setOnClickListener {
+                            val intent = Intent(context, DetailSkorActivity::class.java)
+                            intent.putExtra("skor", data)
+                            context.startActivity(intent)
+                        }
                     }
                 }
 
-                cl_detail.setOnClickListener {
-
-
-                }
 
             }
         }

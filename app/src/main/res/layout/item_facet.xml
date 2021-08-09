@@ -5,7 +5,7 @@
     android:clickable="true"
     android:focusable="true"
     android:background="?android:attr/selectableItemBackground"
-    android:id="@+id/cl_keahlian"
+    android:id="@+id/cl_facet"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 

@@ -1,22 +1,22 @@
 package com.csdev.ekrutes.industriui.testtalent.adapter
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Facet
+import com.csdev.ekrutes.industriui.detailskor.DetailSkorActivity
 import kotlinx.android.synthetic.main.item_facet.view.*
 
 /**
  * Created by Yudi Kurniyawan on 08/03/2021
  */
-class FacetAdapter() : RecyclerView.Adapter<FacetAdapter.FacetViewHolder>() {
+class FacetAdapter : RecyclerView.Adapter<FacetAdapter.FacetViewHolder>() {
 
     private var listData = ArrayList<Facet>()
-    private var subFacetAdapter : SubFacetAdapter = SubFacetAdapter()
 
     fun setData(data: List<Facet>?) {
         if (data == null) return
@@ -40,13 +40,12 @@ class FacetAdapter() : RecyclerView.Adapter<FacetAdapter.FacetViewHolder>() {
         position: Int
     ) {
         val data = listData[position]
-        holder.bind(data, subFacetAdapter)
+        holder.bind(data)
     }
 
     class FacetViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         @SuppressLint("SetTextI18n")
-        fun bind(data: Facet,
-                 subFacetAdapter: SubFacetAdapter) {
+        fun bind(data: Facet) {
             with(itemView) {
 
                 tv_facet.text = data.namaFacet1
@@ -60,16 +59,10 @@ class FacetAdapter() : RecyclerView.Adapter<FacetAdapter.FacetViewHolder>() {
                     pb_facet.progress = skorInt
                 }
 
-                if (data.subFacet.isNotEmpty()) {
-                    subFacetAdapter.setData(data.subFacet)
-                    rv_subfacet.apply {
-                        layoutManager = LinearLayoutManager(context)
-                        setHasFixedSize(true)
-                        adapter = subFacetAdapter
-                    }
-                    rv_subfacet.visibility = View.GONE
-                } else {
-                    rv_subfacet.visibility = View.GONE
+                cl_facet.setOnClickListener {
+                    val intent = Intent(context, DetailSkorActivity::class.java)
+                    intent.putExtra("facet", data)
+                    context.startActivity(intent)
                 }
 
             }
