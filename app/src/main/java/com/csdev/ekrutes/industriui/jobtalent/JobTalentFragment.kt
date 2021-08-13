@@ -143,16 +143,16 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
         viewModel.networkStateIndustri.observe(this, Observer {
             when (it) {
                 NetworkState.LOADING -> {
-                    context?.let { it1 ->
+                    /*context?.let { it1 ->
                         showProgressDialog(
                             it1,
                             getString(R.string.str_menuunggu)
                         )
-                    }
+                    }*/
                 }
                 NetworkState.SUCCESS -> {
                     isLoading = false
-                    dismissProgressDialog()
+                    //dismissProgressDialog()
                 }
                 NetworkState.FAILED -> {
                     isLoading = false
@@ -161,7 +161,7 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                     idJenjang = 0
                     gajiSampai = 0
                     gajiDari = 0
-                    dismissProgressDialog()
+                    //dismissProgressDialog()
                 }
                 NetworkState.ERROR -> {
                     isLoading = false
@@ -169,7 +169,7 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                     idJenjang = 0
                     gajiSampai = 0
                     gajiDari = 0
-                    dismissProgressDialog()
+                    //dismissProgressDialog()
                 }
                 else -> {
                     isLoading = false

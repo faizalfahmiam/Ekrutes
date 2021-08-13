@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.transition.AutoTransition
 import android.transition.TransitionManager
+import android.util.Log
 import android.view.View
 import android.view.Window
 import android.webkit.WebView
@@ -16,7 +17,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Observer
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.bumptech.glide.Glide
 import com.csdev.ekrutes.App.Companion.context
 import com.csdev.ekrutes.BuildConfig
@@ -30,15 +30,12 @@ import com.csdev.ekrutes.industriui.listnotifikasi.ListNotifikasiActivity
 import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.Helper.logout
 import com.csdev.ekrutes.utils.base.BaseActivity
-import com.csdev.ekrutes.utils.ext.dismissProgressDialog
-import com.csdev.ekrutes.utils.ext.doExitApp
-import com.csdev.ekrutes.utils.ext.showProgressDialog
-import com.csdev.ekrutes.utils.ext.startActivityWithFade
-import kotlinx.android.synthetic.main.home_talent_fragment.*
+import com.csdev.ekrutes.utils.ext.*
+import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.android.synthetic.main.main_industri_activity.*
 import kotlinx.android.synthetic.main.side_menu_talent.*
-import kotlinx.android.synthetic.main.side_menu_talent.tv_nama
 import org.koin.androidx.viewmodel.ext.android.viewModel
+
 
 /**
  * Created by Yudi Kurniyawan on 22/12/2020
@@ -54,6 +51,12 @@ class MainIndustriActivity : BaseActivity() {
     }
 
     override fun onInit() {
+
+        FirebaseMessaging.getInstance().subscribeToTopic("talent")
+            .addOnSuccessListener {
+                logi("Sukses hit topic fcm talent")
+            }
+
         val uri = intent.data
 
         // checking if the uri is null or not.
@@ -175,7 +178,7 @@ class MainIndustriActivity : BaseActivity() {
             }
         })
 
-        viewModel.networkStateVersion.observe(this, Observer {
+        /*viewModel.networkStateVersion.observe(this, Observer {
             when (it) {
                 NetworkState.LOADING -> {
                     context?.let { it1 ->
@@ -198,7 +201,7 @@ class MainIndustriActivity : BaseActivity() {
 
                 }
             }
-        })
+        })*/
     }
 
     private fun cekStatusVersion(codeUpdate: Int){
