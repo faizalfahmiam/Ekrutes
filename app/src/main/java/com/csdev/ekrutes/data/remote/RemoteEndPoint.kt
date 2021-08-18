@@ -74,4 +74,5 @@ object RemoteEndPoint {
     const val ENDPOINT_DETAIL_PESAN = "detail-pesan-talent"
     const val ENDPOINT_LIST_ARTIKEL = "getartikel"
     const val ENDPOINT_DETAIL_ARTIKEL= "detailartikel"
+    const val ENDPOINT_ADDS= "get-adds"
 }

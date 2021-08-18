@@ -1,5 +1,6 @@
 package com.csdev.ekrutes.generalui.onboarding
 
+import com.csdev.ekrutes.data.model.Adds
 import com.csdev.ekrutes.data.model.TotalNotif
 import com.csdev.ekrutes.data.model.Version
 import com.csdev.ekrutes.data.remote.NetworkState
@@ -38,6 +39,9 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
 
     private var _totalNotif = SingleLiveEvent<TotalNotif>()
     val totalNotif: SingleLiveEvent<TotalNotif> get() = _totalNotif
+
+    private var _dataAdds = SingleLiveEvent<List<Adds>>()
+    val dataAdds: SingleLiveEvent<List<Adds>> get() = _dataAdds
 
     fun postLoginTalent(email: String, password: String, tokenFcm: String) {
         _networkStateIndustri.postValue(NetworkState.LOADING)
@@ -144,6 +148,24 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
                     _totalNotif.postValue(it.data)
                 } else {
                     _message.postValue(it.message)
+                }
+            },
+            error = { _, code, http ->
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun getAdds() {
+        val bearer = "Bearer "+repository.getToken()
+        compositeDisposable.route(repository.getAdds(bearer),
+            io = {
+                if (it.status) {
+                    _dataAdds.postValue(it.data)
                 }
             },
             error = { _, code, http ->

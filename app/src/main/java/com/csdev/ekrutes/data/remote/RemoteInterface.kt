@@ -499,5 +499,10 @@ interface RemoteInterface {
         @Header("Authorization") token: String,
         @Query("id_post") idPost: String
     ): Observable<ApiDataResponse<Artikel>>
+
+    @GET(RemoteEndPoint.ENDPOINT_ADDS)
+    fun getAdds(
+        @Header("Authorization") token: String
+    ): Observable<ApiListResponse<Adds>>
     
 }

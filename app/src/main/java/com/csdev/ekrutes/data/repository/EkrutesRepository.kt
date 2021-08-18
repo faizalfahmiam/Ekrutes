@@ -408,4 +408,6 @@ class EkrutesRepository constructor(
         idPost: String
     ): Observable<ApiDataResponse<Artikel>> = remote.getDetailArtikel(token, idPost)
 
+    override fun getAdds(token: String): Observable<ApiListResponse<Adds>> = remote.getAdds(token)
+
 }

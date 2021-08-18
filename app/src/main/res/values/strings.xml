@@ -177,4 +177,5 @@
     <string name="str_pastikan_anda_telah_mengisi_lengkap_data_profil_dan_mengerjakan_basic_test_sebelum_melamar">Pastikan Anda telah mengisi lengkap data profil dan mengerjakan Basic Test sebelum melamar.</string>
     <string name="str_ok_saya_mengerti">OK, SAYA MENGERTI</string>
     <string name="str_detail">Detail</string>
+    <string name="str_close">Close</string>
 </resources>

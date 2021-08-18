@@ -242,4 +242,8 @@ interface EkrutesInterface {
         idPost: String
     ): Observable<ApiDataResponse<Artikel>>
 
+    fun getAdds(
+        token: String
+    ): Observable<ApiListResponse<Adds>>
+
 }

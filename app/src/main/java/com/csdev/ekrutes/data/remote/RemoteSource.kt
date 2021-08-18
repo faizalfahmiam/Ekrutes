@@ -322,4 +322,8 @@ class RemoteSource(private val remote: RemoteInterface) {
         idPost: String
     ) = remote.getDetailArtikel(token, idPost)
 
+    fun getAdds(
+        token: String
+    ) = remote.getAdds(token)
+
 }

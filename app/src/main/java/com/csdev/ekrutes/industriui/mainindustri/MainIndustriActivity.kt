@@ -5,6 +5,8 @@ import android.app.AlertDialog
 import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.transition.AutoTransition
@@ -12,6 +14,7 @@ import android.transition.TransitionManager
 import android.util.Log
 import android.view.View
 import android.view.Window
+import android.view.WindowManager
 import android.webkit.WebView
 import android.widget.TextView
 import android.widget.Toast
@@ -21,6 +24,7 @@ import com.bumptech.glide.Glide
 import com.csdev.ekrutes.App.Companion.context
 import com.csdev.ekrutes.BuildConfig
 import com.csdev.ekrutes.R
+import com.csdev.ekrutes.data.model.Adds
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
@@ -32,7 +36,10 @@ import com.csdev.ekrutes.utils.Helper.logout
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.*
 import com.google.firebase.messaging.FirebaseMessaging
+import com.smarteist.autoimageslider.IndicatorView.animation.type.IndicatorAnimationType
+import com.smarteist.autoimageslider.SliderAnimations
 import kotlinx.android.synthetic.main.main_industri_activity.*
+import kotlinx.android.synthetic.main.popup_iklan.*
 import kotlinx.android.synthetic.main.side_menu_talent.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -178,30 +185,14 @@ class MainIndustriActivity : BaseActivity() {
             }
         })
 
-        /*viewModel.networkStateVersion.observe(this, Observer {
-            when (it) {
-                NetworkState.LOADING -> {
-                    context?.let { it1 ->
-                        showProgressDialog(
-                            it1,
-                            getString(R.string.str_menuunggu)
-                        )
-                    }
-                }
-                NetworkState.SUCCESS -> {
-                    dismissProgressDialog()
-                }
-                NetworkState.FAILED -> {
-                    dismissProgressDialog()
-                }
-                NetworkState.ERROR -> {
-                    dismissProgressDialog()
-                }
-                else -> {
-
+        viewModel.dataAdds.observe(this, Observer {
+            if (it != null) {
+                if (it.isNotEmpty()) {
+                    showAdds(it)
                 }
             }
-        })*/
+        })
+
     }
 
     private fun cekStatusVersion(codeUpdate: Int){
@@ -253,6 +244,7 @@ class MainIndustriActivity : BaseActivity() {
                 }
                 builder.setNegativeButton("Abaikan") { dialog, _ ->
                     dialog.dismiss()
+                    viewModel.getAdds()
                 }
 
                 builder.setCancelable(true)
@@ -260,7 +252,7 @@ class MainIndustriActivity : BaseActivity() {
             }
 
             else -> {
-
+                viewModel.getAdds()
             }
         }
     }
@@ -339,6 +331,38 @@ class MainIndustriActivity : BaseActivity() {
         initData()
     }
 
+    private fun showAdds(data : List<Adds>) {
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.popup_iklan)
+        dialog.window?.apply {
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            setLayout(
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.WRAP_CONTENT
+            )
+        }
+
+        val addsAdapter = AddsAdapter(onItemClicked = { data, _ ->
+            /*val intent = Intent(activity, DetailAddsActivity::class.java)
+            intent.putExtra("idAdds", data.idAdds)
+            startActivity(intent)*/
+        })
+
+        addsAdapter.setData(data)
+        dialog.iv_iklan.setSliderAdapter(addsAdapter)
+        dialog.iv_iklan.setIndicatorAnimation(IndicatorAnimationType.WORM)
+        dialog.iv_iklan.setSliderTransformAnimation(SliderAnimations.SIMPLETRANSFORMATION)
+        dialog.iv_iklan.startAutoCycle()
+
+        dialog.tv_close.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
+    }
+
     private fun showDialog() {
         val dialog = Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -355,6 +379,7 @@ class MainIndustriActivity : BaseActivity() {
         dialog.show()
 
     }
+
     @SuppressLint("SetJavaScriptEnabled")
     private fun initWebview(wv_privacy: WebView, url: String){
         wv_privacy.settings.loadsImagesAutomatically = true
