@@ -7,28 +7,21 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.util.Log
+import android.util.Size
 import android.view.View
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.Observer
-import com.androidhiddencamera.CameraConfig
-import com.androidhiddencamera.CameraError
-import com.androidhiddencamera.HiddenCameraActivity
-import com.androidhiddencamera.HiddenCameraUtils
-import com.androidhiddencamera.config.CameraFacing
-import com.androidhiddencamera.config.CameraImageFormat
-import com.androidhiddencamera.config.CameraResolution
-import com.androidhiddencamera.config.CameraRotation
+import com.cottacush.android.hiddencam.HiddenCam
+import com.cottacush.android.hiddencam.OnImageCapturedListener
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.FcmData
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.utils.*
+import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.logi
 import com.google.gson.Gson
 import kotlinx.android.synthetic.main.webview_tes_activity.*
@@ -38,13 +31,13 @@ import java.io.File
 /**
  * Created by Yudi Kurniyawan on 07/02/2021
  */
-class WebviewTesActivity : HiddenCameraActivity() {
+class WebviewTesActivity : BaseActivity(), OnImageCapturedListener {
 
+    private lateinit var hiddenCam: HiddenCam
+    private lateinit var baseStorageFolder: File
     private val viewModel by viewModel<WebviewViewModel>()
-
     private var url = ""
     private var idSesi: String? = null
-    private lateinit var cameraConfig: CameraConfig
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,18 +47,23 @@ class WebviewTesActivity : HiddenCameraActivity() {
             WindowManager.LayoutParams.FLAG_SECURE,
             WindowManager.LayoutParams.FLAG_SECURE
         )
-        initViewModel()
+    }
+
+    override fun onInit() {
         initIntent()
+        initViewModel()
     }
 
     private fun initCamera() {
-        cameraConfig = CameraConfig()
-            .getBuilder(this)
-            .setCameraFacing(CameraFacing.FRONT_FACING_CAMERA)
-            .setCameraResolution(CameraResolution.HIGH_RESOLUTION)
-            .setImageFormat(CameraImageFormat.FORMAT_JPEG)
-            .setImageRotation(CameraRotation.ROTATION_270)
-            .build()
+        baseStorageFolder = File(getExternalFilesDir(null), "HiddenCam").apply {
+            if (exists()) deleteRecursively()
+            mkdir()
+        }
+
+        hiddenCam = HiddenCam(
+            this, baseStorageFolder, this,
+            targetResolution = Size(1080, 1920)
+        )
 
         if (ActivityCompat.checkSelfPermission(
                 this,
@@ -78,14 +76,11 @@ class WebviewTesActivity : HiddenCameraActivity() {
             )
             return
         } else {
-            startCamera(cameraConfig)
-            onInit()
+            hiddenCam.start()
+            initWebview()
         }
     }
 
-    private fun onInit() {
-        initWebview()
-    }
 
     private fun initIntent() {
         idSesi = intent.getStringExtra("idSesi")
@@ -103,7 +98,6 @@ class WebviewTesActivity : HiddenCameraActivity() {
 
     @SuppressLint("SetJavaScriptEnabled")
     private fun initWebview() {
-
         wv_tes.clearCache(true)
         wv_tes.settings.loadsImagesAutomatically = true
         wv_tes.settings.domStorageEnabled = true
@@ -169,54 +163,6 @@ class WebviewTesActivity : HiddenCameraActivity() {
         })
     }
 
-    override fun onImageCapture(imageFile: File) {
-        if (idSesi != null) {
-
-            val compressFile: File? = Compressors.compressImageFile(this, imageFile)
-
-
-            if (compressFile != null) {
-
-                viewModel.postCaptureTest(idSesi as String, compressFile)
-            } else {
-                Log.d("CaptureTes", "onImageCapture: Gagal Sending")
-            }
-
-        }
-    }
-
-    override fun onCameraError(errorCode: Int) {
-        when (errorCode) {
-            CameraError.ERROR_CAMERA_OPEN_FAILED -> {
-                logi("onCameraError: Butuh izin camera")
-            }
-            CameraError.ERROR_IMAGE_WRITE_FAILED -> {
-                Toast.makeText(
-                    this,
-                    "File tidak tersimpan, silahkan cek izin penyimpanan file dalam pengaturan aplikasi.",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-            CameraError.ERROR_CAMERA_PERMISSION_NOT_AVAILABLE -> {
-                Toast.makeText(
-                    this,
-                    "Camera tidak dapat dibuka, silahkan cek izin penggunaan camera dalam pengaturan aplikasi",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-            CameraError.ERROR_DOES_NOT_HAVE_OVERDRAW_PERMISSION -> {
-                HiddenCameraUtils.openDrawOverPermissionSetting(this)
-            }
-            CameraError.ERROR_DOES_NOT_HAVE_FRONT_CAMERA -> {
-                Toast.makeText(
-                    this,
-                    "Your device does not have front camera.",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-        }
-    }
-
     internal class JavaScriptInterface(contex: Context) {
         var con = contex
 
@@ -229,13 +175,38 @@ class WebviewTesActivity : HiddenCameraActivity() {
 
         @JavascriptInterface
         fun screenCapture() {
-            (con as WebviewTesActivity).takePicture()
+            (con as WebviewTesActivity).hiddenCam.captureImage()
         }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        hiddenCam.stop()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        stopCamera()
+        hiddenCam.destroy()
+    }
+
+    override fun onImageCaptureError(e: Throwable?) {
+        logi("onImageCapture: Gagal Sending = "+e?.localizedMessage)
+    }
+
+    override fun onImageCaptured(image: File) {
+        if (idSesi != null) {
+
+            val compressFile: File? = Compressors.compressImageFile(this, image)
+
+
+            if (compressFile != null) {
+
+                viewModel.postCaptureTest(idSesi as String, compressFile)
+            } else {
+                logi("onImageCapture: Gagal Sending")
+            }
+
+        }
     }
 
 }
