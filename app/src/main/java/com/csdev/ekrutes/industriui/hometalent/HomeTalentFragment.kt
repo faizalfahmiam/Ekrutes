@@ -122,7 +122,7 @@ class HomeTalentFragment : BaseFragment() {
             }
         })
 
-        viewModel.networkStateIndustri.observe(this, Observer {
+        /*viewModel.networkStateIndustri.observe(this, Observer {
             when (it) {
                 NetworkState.LOADING -> {
                     context?.let { it1 ->
@@ -145,7 +145,7 @@ class HomeTalentFragment : BaseFragment() {
 
                 }
             }
-        })
+        })*/
     }
 
     private fun initData() {

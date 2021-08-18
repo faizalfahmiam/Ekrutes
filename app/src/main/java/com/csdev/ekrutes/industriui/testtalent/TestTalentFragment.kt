@@ -81,24 +81,24 @@ class TestTalentFragment : BaseFragment() {
         viewModel.networkStateTes.observe(this, Observer {
             when (it) {
                 NetworkState.LOADING -> {
-                    context?.let { it1 ->
+                    /*context?.let { it1 ->
                         showProgressDialog(
                             it1,
                             getString(R.string.str_menuunggu)
                         )
-                    }
+                    }*/
                 }
                 NetworkState.SUCCESS -> {
-                    dismissProgressDialog()
+                    //dismissProgressDialog()
                     ll_transparant.visibility = View.GONE
                     bottomSheetBehaviorTesTerbuka.hide()
                     pv_kodetes.text = null
                 }
                 NetworkState.FAILED -> {
-                    dismissProgressDialog()
+                    //dismissProgressDialog()
                 }
                 NetworkState.ERROR -> {
-                    dismissProgressDialog()
+                    //dismissProgressDialog()
                 }
                 else -> {
 
