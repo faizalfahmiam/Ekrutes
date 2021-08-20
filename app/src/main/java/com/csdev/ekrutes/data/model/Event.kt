@@ -59,6 +59,8 @@ data class DetailEvent(
     var waktuTutup: String? = null,
     @SerializedName("created_at")
     var createdAt: String? = null,
+    @SerializedName("url_event")
+    var urlEvent: String? = null,
     @SerializedName("alamat_event")
     var alamatEvent: List<AlamatEvent>? = null,
     @SerializedName("perusahaan")

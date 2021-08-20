@@ -27,11 +27,14 @@ import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Adds
 import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingViewModel
+import com.csdev.ekrutes.industriui.detailadds.DetailAddsActivity
 import com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
 import com.csdev.ekrutes.industriui.detailpesan.DetailPesanActivity
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity
+import com.csdev.ekrutes.industriui.hometalent.HomeTalentFragment
 import com.csdev.ekrutes.industriui.listnotifikasi.ListNotifikasiActivity
 import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
+import com.csdev.ekrutes.utils.Helper.getCurrentDate
 import com.csdev.ekrutes.utils.Helper.logout
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.*
@@ -41,7 +44,9 @@ import com.smarteist.autoimageslider.SliderAnimations
 import kotlinx.android.synthetic.main.main_industri_activity.*
 import kotlinx.android.synthetic.main.popup_iklan.*
 import kotlinx.android.synthetic.main.side_menu_talent.*
+import kotlinx.android.synthetic.main.side_menu_talent.tv_nama
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import uk.co.deanwild.materialshowcaseview.MaterialShowcaseSequence
 
 
 /**
@@ -185,10 +190,21 @@ class MainIndustriActivity : BaseActivity() {
             }
         })
 
-        viewModel.dataAdds.observe(this, Observer {
+        viewModel.dataAdds.observe(this, {
             if (it != null) {
                 if (it.isNotEmpty()) {
+                    viewModel.setDateAdds(getCurrentDate())
                     showAdds(it)
+                }
+            }
+        })
+
+        viewModel.dateAdds.observe(this, {
+            if (it.isNullOrEmpty()){
+                viewModel.getAdds()
+            }else{
+                if (!it.equals(getCurrentDate())){
+                    viewModel.getAdds()
                 }
             }
         })
@@ -244,7 +260,10 @@ class MainIndustriActivity : BaseActivity() {
                 }
                 builder.setNegativeButton("Abaikan") { dialog, _ ->
                     dialog.dismiss()
-                    viewModel.getAdds()
+                    val sequence = MaterialShowcaseSequence(this, HomeTalentFragment.showcaseId)
+                    if (sequence.hasFired()) {
+                        viewModel.getDateAdds()
+                    }
                 }
 
                 builder.setCancelable(true)
@@ -252,7 +271,11 @@ class MainIndustriActivity : BaseActivity() {
             }
 
             else -> {
-                viewModel.getAdds()
+                val sequence = MaterialShowcaseSequence(this, HomeTalentFragment.showcaseId)
+                if (sequence.hasFired()) {
+                    viewModel.getDateAdds()
+                }
+
             }
         }
     }
@@ -345,9 +368,9 @@ class MainIndustriActivity : BaseActivity() {
         }
 
         val addsAdapter = AddsAdapter(onItemClicked = { data, _ ->
-            /*val intent = Intent(activity, DetailAddsActivity::class.java)
-            intent.putExtra("idAdds", data.idAdds)
-            startActivity(intent)*/
+            val intent = Intent(this, DetailAddsActivity::class.java)
+            intent.putExtra("adds", data)
+            startActivity(intent)
         })
 
         addsAdapter.setData(data)

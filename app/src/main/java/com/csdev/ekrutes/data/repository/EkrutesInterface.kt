@@ -19,6 +19,8 @@ interface EkrutesInterface {
     fun setFoto(foto: String)
     fun getReminder(): String?
     fun setReminder(reminder: String)
+    fun getDate(): String?
+    fun setDate(date: String)
     fun postLoginTalent(email: String, password: String, tokenFcm: String): Observable<ApiDataResponse<Token>>
     fun postLupaPassword(email: String): Observable<ApiResponseArray>
     fun postCekVersion(

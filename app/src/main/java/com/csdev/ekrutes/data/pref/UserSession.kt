@@ -10,6 +10,7 @@ object UserSession {
     private const val KEY_NAME = "Pref.keyName"
     private const val KEY_IMG = "Pref.keyImg"
     private const val KEY_REMINDER = "Pref.keyReminder"
+    private const val KEY_DATE = "Pref.keyDate"
 
     var keyToken: String?
         get() = App.spUser.getString(KEY_TOKEN, "")
@@ -26,6 +27,10 @@ object UserSession {
     var keyReminder: String?
         get() = App.spUser.getString(KEY_REMINDER, "")
         set(img) = App.spUser.edit().putString(KEY_REMINDER, img).apply()
+
+    var keyDate: String?
+        get() = App.spUser.getString(KEY_DATE, "")
+        set(date) = App.spUser.edit().putString(KEY_DATE, date).apply()
 
     fun clearSession() {
         App.spUser.edit().clear().apply()

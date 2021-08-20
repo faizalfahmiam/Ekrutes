@@ -28,6 +28,11 @@ import java.util.*
  */
 object Helper {
 
+    fun getCurrentDate() : String{
+        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        return sdf.format(Calendar.getInstance().time)
+    }
+
     fun onClickWhatsApp(context: Context, telepon: String?) {
         val pesan =
             "Halo Bapak/Ibu, apabila ada pertanyaan silahkan sampaikan melalui chat whatsapp ini"

@@ -2,6 +2,7 @@ package com.csdev.ekrutes.industriui.detailevent
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.core.text.HtmlCompat
@@ -112,14 +113,34 @@ class DetailEventActivity : BaseActivity() {
             tv_waktu_selesai.text = detailEvent.waktuTutup
         }
 
+        if (detailEvent.urlEvent != null){
+            tv_urlevent.text = detailEvent.urlEvent
+            tv_urlevent.setOnClickListener {
+                val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(detailEvent.urlEvent))
+                startActivity(browserIntent)
+            }
+        }
+
         if (detailEvent.deskripsi1 != null && detailEvent.deskripsi2 != null) {
-            val deskripsi1 = HtmlCompat.fromHtml(detailEvent.deskripsi1 as String, HtmlCompat.FROM_HTML_MODE_LEGACY)
-            val deskripsi2 = HtmlCompat.fromHtml(detailEvent.deskripsi2 as String, HtmlCompat.FROM_HTML_MODE_LEGACY)
+            val deskripsi1 = HtmlCompat.fromHtml(
+                detailEvent.deskripsi1 as String,
+                HtmlCompat.FROM_HTML_MODE_LEGACY
+            )
+            val deskripsi2 = HtmlCompat.fromHtml(
+                detailEvent.deskripsi2 as String,
+                HtmlCompat.FROM_HTML_MODE_LEGACY
+            )
             tv_deskripsi_event.text = "$deskripsi1$deskripsi2"
         } else if (detailEvent.deskripsi1 != null) {
-            tv_deskripsi_event.text = HtmlCompat.fromHtml(detailEvent.deskripsi1 as String, HtmlCompat.FROM_HTML_MODE_LEGACY)
+            tv_deskripsi_event.text = HtmlCompat.fromHtml(
+                detailEvent.deskripsi1 as String,
+                HtmlCompat.FROM_HTML_MODE_LEGACY
+            )
         } else if (detailEvent.deskripsi2 != null) {
-            tv_deskripsi_event.text = HtmlCompat.fromHtml(detailEvent.deskripsi2 as String, HtmlCompat.FROM_HTML_MODE_LEGACY)
+            tv_deskripsi_event.text = HtmlCompat.fromHtml(
+                detailEvent.deskripsi2 as String,
+                HtmlCompat.FROM_HTML_MODE_LEGACY
+            )
         }
 
         val listAlamat: ArrayList<String> = ArrayList()

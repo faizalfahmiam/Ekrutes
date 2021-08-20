@@ -74,10 +74,10 @@
 
             <TextView
                 android:id="@+id/tv_waktu_mulai"
-                style="@style/baijamJureeExtraSmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
+                style="@style/baijamJureeExtraSmall"
                 android:textColor="@color/colorPrimary"
                 android:textSize="13sp"
                 app:layout_constraintStart_toStartOf="@+id/tv_header_mulai"
@@ -155,14 +155,27 @@
                 tools:text="Ikuti Job Fair Online yang dihadiri oleh puluhan perusahaan dari berbagai bidang. Ada sekitar 3.000 lowongan pekerjaan dari 40 perusahaan, tersedia juga lowongan pekerjaan untuk penyandang disabilitas." />
 
             <TextView
+                android:id="@+id/tv_urlevent"
+                style="@style/baijamJureeExtraSmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/colorPrimary"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="@+id/tv_deskripsi_event"
+                app:layout_constraintStart_toStartOf="@+id/tv_deskripsi_event"
+                app:layout_constraintTop_toBottomOf="@+id/tv_deskripsi_event"
+                tools:text="www.google.com" />
+
+            <TextView
                 android:id="@+id/tv_header_perusahan"
                 style="@style/baijamJureeBoldNormal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
+                android:layout_marginTop="24dp"
                 android:text="@string/str_perusahaan"
                 app:layout_constraintStart_toStartOf="@+id/tv_judul_event"
-                app:layout_constraintTop_toBottomOf="@+id/tv_deskripsi_event" />
+                app:layout_constraintTop_toBottomOf="@+id/tv_urlevent" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_perusahaan_event"

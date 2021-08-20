@@ -21,4 +21,9 @@ class PrefSource {
     fun setReminder(reminder: String) {
         UserSession.keyReminder = reminder
     }
+
+    fun getDate() : String? = UserSession.keyDate
+    fun setDate(date: String) {
+        UserSession.keyDate = date
+    }
 }

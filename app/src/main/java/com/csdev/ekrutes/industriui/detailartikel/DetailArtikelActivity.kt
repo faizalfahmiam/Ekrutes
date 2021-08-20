@@ -129,7 +129,7 @@ class DetailArtikelActivity : BaseActivity() {
 
         if (data.content != null) {
 
-            tv_deskripsi_artikel.loadData(data.content!!, "text/html", "UTF-8");
+            tv_deskripsi_artikel.loadData(data.content, "text/html", "UTF-8")
 //            tv_deskripsi_artikel.text =
 //                HtmlCompat.fromHtml(data.content, HtmlCompat.FROM_HTML_MODE_LEGACY)
         }

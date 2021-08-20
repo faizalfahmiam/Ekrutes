@@ -25,6 +25,8 @@ class EkrutesRepository constructor(
     override fun setFoto(foto: String) = pref.setImgProfile(foto)
     override fun getReminder(): String? = pref.getReminder()
     override fun setReminder(reminder: String) = pref.setReminder(reminder)
+    override fun getDate(): String? = pref.getDate()
+    override fun setDate(date: String) = pref.setDate(date)
 
     override fun postLoginTalent(
         email: String,

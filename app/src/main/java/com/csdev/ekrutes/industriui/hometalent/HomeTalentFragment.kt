@@ -34,7 +34,9 @@ import uk.co.deanwild.materialshowcaseview.ShowcaseConfig
  */
 class HomeTalentFragment : BaseFragment() {
 
-    private val showcaseId = "ekrutesshow"
+    companion object{
+        const val showcaseId = "ekrutesshow"
+    }
 
     private val viewModel by viewModel<HomeTalentViewModel>()
     override fun onCreateView(

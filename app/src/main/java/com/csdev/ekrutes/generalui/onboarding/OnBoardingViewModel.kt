@@ -37,6 +37,9 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
     private var _foto = SingleLiveEvent<String>()
     val foto: SingleLiveEvent<String> get() = _foto
 
+    private var _dateAdds = SingleLiveEvent<String>()
+    val dateAdds: SingleLiveEvent<String> get() = _dateAdds
+
     private var _totalNotif = SingleLiveEvent<TotalNotif>()
     val totalNotif: SingleLiveEvent<TotalNotif> get() = _totalNotif
 
@@ -184,6 +187,14 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
 
     fun getFoto() {
         _foto.postValue(repository.getFoto())
+    }
+
+    fun getDateAdds() {
+        _dateAdds.postValue(repository.getDate())
+    }
+
+    fun setDateAdds(date : String) {
+        repository.setDate(date)
     }
 
 }
