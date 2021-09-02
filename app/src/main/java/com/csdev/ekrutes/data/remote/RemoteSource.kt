@@ -325,5 +325,11 @@ class RemoteSource(private val remote: RemoteInterface) {
     fun getAdds(
         token: String
     ) = remote.getAdds(token)
+    fun getDeskripsiSkorTalent(
+        token: String,tipe: String
+    ) = remote.getDeskripsiSkorTalent(token,tipe)
+    fun getDetailSkorTalent(
+        token: String,id_sesi: String,id_kategori:String
+    ) = remote.getDetailSkorTalent(token,id_sesi,id_kategori)
 
 }

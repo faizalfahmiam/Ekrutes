@@ -5,6 +5,8 @@ import com.csdev.ekrutes.utils.base.*
 import io.reactivex.Observable
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import retrofit2.http.Header
+import retrofit2.http.Query
 
 /**
  * Created by Yudi Kurniyawan on 11/01/2021
@@ -248,4 +250,9 @@ interface EkrutesInterface {
         token: String
     ): Observable<ApiListResponse<Adds>>
 
+    fun getDeskripsiSkorTalent(token: String,tipe: String
+    ): Observable<ApiDataResponse<DataSkor>>
+
+    fun getDetailSkorTalent(token: String,id_sesi: String,id_kategori: String
+    ): Observable<ApiDataResponse<DataDetailSkor>>
 }

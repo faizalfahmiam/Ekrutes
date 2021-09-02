@@ -12,6 +12,7 @@ import com.csdev.ekrutes.R
 import com.csdev.ekrutes.industriui.hometalent.HomeTalentFragment
 import com.csdev.ekrutes.industriui.jobtalent.JobTalentFragment
 import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
+import com.csdev.ekrutes.industriui.testtalent.NewTestTalentFragment
 import com.csdev.ekrutes.industriui.testtalent.TestTalentFragment
 import com.csdev.ekrutes.utils.base.BaseFragment
 import kotlinx.android.synthetic.main.menu_industri_fragment.*
@@ -38,7 +39,7 @@ class MenuIndustriFragment : BaseFragment() {
         fragmentListTalent = arrayListOf(
             JobTalentFragment(),
             HomeTalentFragment(),
-            TestTalentFragment()
+            NewTestTalentFragment()
         )
 
         adapterTalent = MenuIndustriPagerAdapter(

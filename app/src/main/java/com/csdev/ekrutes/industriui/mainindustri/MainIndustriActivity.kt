@@ -11,7 +11,6 @@ import android.net.Uri
 import android.os.Bundle
 import android.transition.AutoTransition
 import android.transition.TransitionManager
-import android.util.Log
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
@@ -25,7 +24,6 @@ import com.csdev.ekrutes.App.Companion.context
 import com.csdev.ekrutes.BuildConfig
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Adds
-import com.csdev.ekrutes.data.remote.NetworkState
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.csdev.ekrutes.industriui.detailadds.DetailAddsActivity
 import com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
@@ -44,7 +42,6 @@ import com.smarteist.autoimageslider.SliderAnimations
 import kotlinx.android.synthetic.main.main_industri_activity.*
 import kotlinx.android.synthetic.main.popup_iklan.*
 import kotlinx.android.synthetic.main.side_menu_talent.*
-import kotlinx.android.synthetic.main.side_menu_talent.tv_nama
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import uk.co.deanwild.materialshowcaseview.MaterialShowcaseSequence
 
@@ -200,10 +197,10 @@ class MainIndustriActivity : BaseActivity() {
         })
 
         viewModel.dateAdds.observe(this, {
-            if (it.isNullOrEmpty()){
+            if (it.isNullOrEmpty()) {
                 viewModel.getAdds()
-            }else{
-                if (!it.equals(getCurrentDate())){
+            } else {
+                if (!it.equals(getCurrentDate())) {
                     viewModel.getAdds()
                 }
             }
@@ -328,7 +325,11 @@ class MainIndustriActivity : BaseActivity() {
         }
 
         cl_bantuan.setOnClickListener {
-            showDialog()
+            val msg = "Hallo admin Ekrutes, saya butuh bantuannya/saya ada masukan dan saran..."
+            val url = "https://wa.me/628113210999?text=$msg"
+            val i = Intent(Intent.ACTION_VIEW)
+            i.data = Uri.parse(url)
+            startActivity(i)
         }
 
         cl_infoapp.setOnClickListener {
@@ -354,7 +355,7 @@ class MainIndustriActivity : BaseActivity() {
         initData()
     }
 
-    private fun showAdds(data : List<Adds>) {
+    private fun showAdds(data: List<Adds>) {
         val dialog = Dialog(this)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)

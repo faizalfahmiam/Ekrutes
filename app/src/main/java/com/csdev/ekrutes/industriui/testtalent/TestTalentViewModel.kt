@@ -1,6 +1,7 @@
 package com.csdev.ekrutes.industriui.testtalent
 
 import com.csdev.ekrutes.data.model.BasicTes
+import com.csdev.ekrutes.data.model.DataSkor
 import com.csdev.ekrutes.data.model.Home
 import com.csdev.ekrutes.data.model.TesTerbuka
 import com.csdev.ekrutes.data.remote.NetworkState
@@ -29,6 +30,9 @@ class TestTalentViewModel(private val repository: EkrutesRepository) : BaseViewM
 
     private var _skorDataBasicTest = SingleLiveEvent<Home>()
     val skorDataBasicTest: SingleLiveEvent<Home> get() = _skorDataBasicTest
+
+    private var _deskripsiSkorTalent = SingleLiveEvent<DataSkor>()
+    val deskripsiSkorTalent: SingleLiveEvent<DataSkor> get() = _deskripsiSkorTalent
 
     private val token = "Bearer " + repository.getToken()
 
@@ -75,4 +79,22 @@ class TestTalentViewModel(private val repository: EkrutesRepository) : BaseViewM
         )
     }
 
+    fun getDeskripsiSkorTalent() {
+        compositeDisposable.route(repository.getDeskripsiSkorTalent(token,"Basic"),
+            io = {
+                if (it.status) {
+                    deskripsiSkorTalent.postValue(it.data)
+                } else {
+                    _message.postValue(it.message)
+                }
+            },
+            error = { _, code, http ->
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
 }

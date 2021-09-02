@@ -504,5 +504,18 @@ interface RemoteInterface {
     fun getAdds(
         @Header("Authorization") token: String
     ): Observable<ApiListResponse<Adds>>
-    
+
+    @GET(RemoteEndPoint.ENDPOINT_DESKRIPSI_SKOR_TALENT)
+    fun getDeskripsiSkorTalent(
+        @Header("Authorization") token: String,
+        @Query("tipe") tipe: String
+    ): Observable<ApiDataResponse<DataSkor>>
+
+    @GET(RemoteEndPoint.ENDPOINT_DETAIL_SKOR_TALENT)
+    fun getDetailSkorTalent(
+        @Header("Authorization") token: String,
+        @Query("id_sesi_user") id_sesi: String,
+        @Query("id_kategori") id_kategori: String
+    ): Observable<ApiDataResponse<DataDetailSkor>>
+
 }

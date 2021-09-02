@@ -411,5 +411,15 @@ class EkrutesRepository constructor(
     ): Observable<ApiDataResponse<Artikel>> = remote.getDetailArtikel(token, idPost)
 
     override fun getAdds(token: String): Observable<ApiListResponse<Adds>> = remote.getAdds(token)
+    override fun getDeskripsiSkorTalent(
+        token: String,
+        tipe: String
+    ): Observable<ApiDataResponse<DataSkor>>  = remote.getDeskripsiSkorTalent(token,tipe)
+
+    override fun getDetailSkorTalent(
+        token: String,
+        id_sesi: String,
+        id_kategori: String
+    ): Observable<ApiDataResponse<DataDetailSkor>>  = remote.getDetailSkorTalent(token,id_sesi,id_kategori)
 
 }

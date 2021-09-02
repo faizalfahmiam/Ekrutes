@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -23,67 +24,157 @@
             app:titleTextColor="@color/md_white_1000" />
 
     </com.google.android.material.appbar.AppBarLayout>
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tv_judul"
+                android:textColor="@color/fontBlackEnable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="16dp"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/layout_toolbar"
+                tools:text="@string/str_keahlian" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginTop="10dp"
+                android:padding="10dp"
+                android:background="@drawable/bg_rounded_rectangle"
+                android:orientation="horizontal">
+                <LinearLayout
+                    android:layout_weight="60"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Dikerjakan pada:"
+                        android:textColor="@color/colorHeaderHome"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Waktu pengerjaan:"
+                        android:textColor="@color/colorHeaderHome"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Jumlah soal dskip:"
+                        android:textColor="@color/colorHeaderHome"/>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_weight="40"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/tv_facet"
-        style="@style/baijamJureeSmall"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/layout_toolbar"
-        tools:text="@string/str_keahlian" />
+                    <TextView
+                        android:id="@+id/tv_dikerjakan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/colorHeaderHome"
+                        android:textStyle="bold"/>
+                    <TextView
+                        android:id="@+id/tv_waktu_pengerjaan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/colorHeaderHome"
+                        android:textStyle="bold"/>
+                    <TextView
+                        android:id="@+id/tv_dskip"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/colorHeaderHome"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+            </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="20dp"
+                android:textColor="@color/colorLineDisable"
+                android:text="RINGKASAN SKOR"/>
 
-    <TextView
-        android:id="@+id/tv_score_facet"
-        style="@style/baijamJureeBoldSmall"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="16dp"
-        android:textColor="@color/colorPrimary"
-        app:layout_constraintBottom_toBottomOf="@+id/tv_facet"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/tv_facet"
-        tools:text="10" />
+            <LinearLayout
+                android:id="@+id/ll_singgle"
+                android:layout_width="@dimen/_168sdp"
+                android:layout_height="@dimen/_168sdp"
+                android:layout_gravity="center"
+                android:visibility="gone"
+                android:background="@drawable/bg_circle"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tv_kategori"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textSize="16sp"/>
+                <TextView
+                    android:id="@+id/tv_skor_user"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:layout_gravity="center"
+                    android:textSize="40sp"
+                    android:textColor="@color/colorAdd"/>
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:visibility="gone"
+                android:id="@+id/rv_skor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:padding="10dp"
+                android:background="@drawable/bg_rounded_rectangle"
+                android:layout_marginRight="20dp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="20dp"
+                android:textColor="@color/colorLineDisable"
+                android:text="RINCIAN DAN DESKRIPSI"/>
+            <LinearLayout
+                android:id="@+id/ll_rincian_singgle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tv_rincian_kategori"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/fontBlackEnable"/>
+                <TextView
+                    android:id="@+id/tv_rincian_narasi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:textSize="13sp"
+                    android:textColor="@color/colorHeaderHome"/>
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:visibility="gone"
+                android:id="@+id/rv_deskripsi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-    <ProgressBar
-        android:id="@+id/pb_facet"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="0dp"
-        android:layout_height="@dimen/_3sdp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp"
-        android:max="100"
-        android:progressTint="@color/colorPrimary"
-        app:layout_constraintEnd_toEndOf="@+id/tv_score_facet"
-        app:layout_constraintStart_toStartOf="@+id/tv_facet"
-        app:layout_constraintTop_toBottomOf="@+id/tv_facet" />
-
-    <TextView
-        android:visibility="gone"
-        android:id="@+id/tv_deskripsi_facet"
-        style="@style/baijamJureeExtraSmall"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textColor="@color/md_black_1000"
-        app:layout_constraintEnd_toEndOf="@+id/tv_score_facet"
-        app:layout_constraintStart_toStartOf="@+id/pb_facet"
-        app:layout_constraintTop_toBottomOf="@+id/pb_facet"
-        tools:text="@string/str_lorem" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:visibility="gone"
-        android:id="@+id/rv_subfacet"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/tv_score_facet"
-        app:layout_constraintStart_toStartOf="@+id/tv_facet"
-        app:layout_constraintTop_toBottomOf="@+id/tv_deskripsi_facet"
-        tools:listitem="@layout/item_sub_facet" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

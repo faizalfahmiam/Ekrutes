@@ -44,7 +44,7 @@ class SubFacetAdapter() : RecyclerView.Adapter<SubFacetAdapter.SubFacetViewHolde
         fun bind(data: SubFacet) {
             with(itemView) {
                 tv_subfacet.text = data.namaSubFacet2
-                tv_deskripsi.text = data.deskripsi
+                tv_deskripsi.text = data.deskripsi!!.replace("gtnama", "anda")
             }
         }
     }

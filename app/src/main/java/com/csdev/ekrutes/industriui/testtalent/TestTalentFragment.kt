@@ -147,7 +147,7 @@ class TestTalentFragment : BaseFragment() {
 
         }
 
-        efab_ikuti_test.setOnClickListener {
+        tv_tes_dengan_kode.setOnClickListener {
             ll_transparant.visibility = View.VISIBLE
             bottomSheetBehaviorLakukanTes.expand(compositeDisposable)
         }
@@ -170,12 +170,12 @@ class TestTalentFragment : BaseFragment() {
             postTesTerbuka()
         }
 
-        cv_history_test.setOnClickListener {
+        tv_daftartes.setOnClickListener {
             val intent = Intent(activity, HistoryTesActivity::class.java)
             startActivity(intent)
         }
 
-        cv_undangan_test.setOnClickListener {
+        tv_daftartes.setOnClickListener {
             val intent = Intent(activity, UndanganTesActivity::class.java)
             startActivity(intent)
         }
@@ -279,24 +279,10 @@ class TestTalentFragment : BaseFragment() {
                 .build()
         )
 
-        sequence.addSequenceItem(
-            MaterialShowcaseView.Builder(activity)
-                .setTarget(horizontal_sv)
-                .setMaskColour(
-                    (ContextCompat.getColor(
-                        requireContext(),
-                        R.color.colorPrimaryTransparent
-                    ))
-                )
-                .setDismissOnTouch(true)
-                .setContentText("Hasil tes yang telah anda kerjakan dapat di lihat pada menu ini")
-                .withRectangleShape()
-                .build()
-        )
 
         sequence.addSequenceItem(
             MaterialShowcaseView.Builder(activity)
-                .setTarget(cv_history_test)
+                .setTarget(tv_daftartes)
                 .setMaskColour(
                     (ContextCompat.getColor(
                         requireContext(),
@@ -310,7 +296,7 @@ class TestTalentFragment : BaseFragment() {
 
         sequence.addSequenceItem(
             MaterialShowcaseView.Builder(activity)
-                .setTarget(cv_undangan_test)
+                .setTarget(tv_undangan_tes)
                 .setMaskColour(
                     (ContextCompat.getColor(
                         requireContext(),
