@@ -2,6 +2,7 @@ package com.csdev.ekrutes.industriui.testtalent
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -62,6 +63,13 @@ class NewTestTalentFragment : BaseFragment() {
         viewModel.message.observe(this, Observer {
             if (it.isNotEmpty()) {
                 Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
+            }
+        })
+
+        viewModel.dataUrl.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(it))
+                startActivity(browserIntent)
             }
         })
 
@@ -186,6 +194,9 @@ class NewTestTalentFragment : BaseFragment() {
         tv_undangan_tes.setOnClickListener {
             val intent = Intent(activity, UndanganTesActivity::class.java)
             startActivity(intent)
+        }
+        tv_downlad.setOnClickListener {
+            viewModel.downloadReport()
         }
     }
 

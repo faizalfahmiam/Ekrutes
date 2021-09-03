@@ -25,6 +25,9 @@ class TestTalentViewModel(private val repository: EkrutesRepository) : BaseViewM
     private var _message = SingleLiveEvent<String>()
     val message: SingleLiveEvent<String> get() = _message
 
+    private var _dataUrl = SingleLiveEvent<String>()
+    val dataUrl: SingleLiveEvent<String> get() = _dataUrl
+
     private var _tesTerbuka = SingleLiveEvent<TesTerbuka>()
     val tesTerbuka: SingleLiveEvent<TesTerbuka> get() = _tesTerbuka
 
@@ -84,6 +87,26 @@ class TestTalentViewModel(private val repository: EkrutesRepository) : BaseViewM
             io = {
                 if (it.status) {
                     deskripsiSkorTalent.postValue(it.data)
+                } else {
+                    _message.postValue(it.message)
+                }
+            },
+            error = { _, code, http ->
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
+
+    fun downloadReport() {
+        compositeDisposable.route(repository.dowloadReport(token),
+            io = {
+                if (it.status) {
+                    _message.postValue(it.message)
+                    _dataUrl.postValue(it.data)
                 } else {
                     _message.postValue(it.message)
                 }

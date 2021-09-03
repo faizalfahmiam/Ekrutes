@@ -255,4 +255,6 @@ interface EkrutesInterface {
 
     fun getDetailSkorTalent(token: String,id_sesi: String,id_kategori: String
     ): Observable<ApiDataResponse<DataDetailSkor>>
+
+    fun dowloadReport(token: String): Observable<ApiResponseString>
 }

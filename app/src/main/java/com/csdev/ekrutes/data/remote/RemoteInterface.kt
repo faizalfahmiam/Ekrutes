@@ -518,4 +518,9 @@ interface RemoteInterface {
         @Query("id_kategori") id_kategori: String
     ): Observable<ApiDataResponse<DataDetailSkor>>
 
+    @GET(RemoteEndPoint.ENDPOINT_DOWNLOAD_REPORT_TALENT)
+    fun dowloadReport(
+        @Header("Authorization") token: String
+    ): Observable<ApiResponseString>
+
 }

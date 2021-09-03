@@ -331,5 +331,5 @@ class RemoteSource(private val remote: RemoteInterface) {
     fun getDetailSkorTalent(
         token: String,id_sesi: String,id_kategori:String
     ) = remote.getDetailSkorTalent(token,id_sesi,id_kategori)
-
+    fun dowloadReport( token: String) = remote.dowloadReport(token)
 }

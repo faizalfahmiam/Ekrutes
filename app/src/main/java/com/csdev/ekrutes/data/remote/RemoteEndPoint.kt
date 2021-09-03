@@ -77,4 +77,5 @@ object RemoteEndPoint {
     const val ENDPOINT_ADDS= "get-adds"
     const val ENDPOINT_DESKRIPSI_SKOR_TALENT= "industry/get-skor-talent"
     const val ENDPOINT_DETAIL_SKOR_TALENT= "industry/get-detail-skor-talent"
+    const val ENDPOINT_DOWNLOAD_REPORT_TALENT= "export-hasil-test"
 }
