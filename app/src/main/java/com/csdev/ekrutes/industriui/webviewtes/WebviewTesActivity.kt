@@ -14,13 +14,13 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.core.app.ActivityCompat
-import androidx.lifecycle.Observer
 import com.cottacush.android.hiddencam.HiddenCam
 import com.cottacush.android.hiddencam.OnImageCapturedListener
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.FcmData
 import com.csdev.ekrutes.data.remote.NetworkState
-import com.csdev.ekrutes.utils.*
+import com.csdev.ekrutes.utils.AppConstants
+import com.csdev.ekrutes.utils.Compressors
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.logi
 import com.google.gson.Gson
@@ -55,28 +55,40 @@ class WebviewTesActivity : BaseActivity(), OnImageCapturedListener {
     }
 
     private fun initCamera() {
-        baseStorageFolder = File(getExternalFilesDir(null), "HiddenCam").apply {
-            if (exists()) deleteRecursively()
-            mkdir()
-        }
-
-        hiddenCam = HiddenCam(
-            this, baseStorageFolder, this,
-            targetResolution = Size(1080, 1920)
-        )
-
         if (ActivityCompat.checkSelfPermission(
                 this,
                 Manifest.permission.CAMERA
+            ) + ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE
+            ) + ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.READ_EXTERNAL_STORAGE
             ) != PackageManager.PERMISSION_GRANTED
         ) {
             ActivityCompat.requestPermissions(
-                this, arrayOf(Manifest.permission.CAMERA),
+                this,
+                arrayOf(
+                    Manifest.permission.CAMERA,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                    Manifest.permission.READ_EXTERNAL_STORAGE
+                ),
                 AppConstants.REQUESTCODEPERMISSION
             )
             return
         } else {
+            baseStorageFolder = File(getExternalFilesDir(null), "HiddenCam").apply {
+                if (exists()) deleteRecursively()
+                mkdir()
+            }
+
+            hiddenCam = HiddenCam(
+                this, baseStorageFolder, this,
+                targetResolution = Size(1080, 1920)
+            )
+
             hiddenCam.start()
+
             initWebview()
         }
     }
@@ -129,20 +141,20 @@ class WebviewTesActivity : BaseActivity(), OnImageCapturedListener {
     }
 
     private fun initViewModel() {
-        viewModel.detailTes.observe(this, Observer {
+        viewModel.detailTes.observe(this, {
             if (it != null) {
                 url = it.url
                 initCamera()
             }
         })
 
-        viewModel.message.observe(this, Observer {
+        viewModel.message.observe(this, {
             if (it.isNotEmpty()) {
                 logi(it)
             }
         })
 
-        viewModel.networkStateIndustri.observe(this, Observer {
+        viewModel.networkStateIndustri.observe(this, {
             when (it) {
                 NetworkState.LOADING -> {
 
@@ -175,30 +187,40 @@ class WebviewTesActivity : BaseActivity(), OnImageCapturedListener {
 
         @JavascriptInterface
         fun screenCapture() {
-            (con as WebviewTesActivity).hiddenCam.captureImage()
+            try {
+                (con as WebviewTesActivity).hiddenCam.captureImage()
+            } catch (e: Exception) {
+                logi("hiddenCam Capture" + e.localizedMessage)
+            }
         }
     }
 
     override fun onStop() {
         super.onStop()
-        hiddenCam.stop()
+        try {
+            hiddenCam.stop()
+        } catch (e: Exception) {
+            logi("hiddenCam Stop" + e.localizedMessage)
+        }
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        hiddenCam.destroy()
+        try {
+            hiddenCam.destroy()
+        } catch (e: Exception) {
+            logi("hiddenCam Destroy" + e.localizedMessage)
+        }
     }
 
     override fun onImageCaptureError(e: Throwable?) {
-        logi("onImageCapture: Gagal Sending = "+e?.localizedMessage)
+        logi("onImageCapture: Gagal Sending = " + e?.localizedMessage)
     }
 
     override fun onImageCaptured(image: File) {
         if (idSesi != null) {
 
             val compressFile: File? = Compressors.compressImageFile(this, image)
-
-
             if (compressFile != null) {
 
                 viewModel.postCaptureTest(idSesi as String, compressFile)
