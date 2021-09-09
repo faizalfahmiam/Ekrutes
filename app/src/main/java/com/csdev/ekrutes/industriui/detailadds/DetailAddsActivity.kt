@@ -1,5 +1,7 @@
 package com.csdev.ekrutes.industriui.detailadds
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.core.text.HtmlCompat
 import com.bumptech.glide.Glide
@@ -43,7 +45,15 @@ class DetailAddsActivity : BaseActivity() {
                 .diskCacheStrategy(DiskCacheStrategy.ALL)
                 .into(iv_header_adds)
 
-            tv_deskripsi_adds.text = adds?.deskripsi?.let { HtmlCompat.fromHtml(it, HtmlCompat.FROM_HTML_MODE_LEGACY) }
+            tv_deskripsi_adds.text = adds?.deskripsi?.let { HtmlCompat.fromHtml(
+                it,
+                HtmlCompat.FROM_HTML_MODE_LEGACY
+            ) }
+            tv_url_link.text = "Klik :"+adds?.url
+            tv_url_link.setOnClickListener {
+                val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(adds?.url))
+                startActivity(browserIntent)
+            }
         }
     }
 

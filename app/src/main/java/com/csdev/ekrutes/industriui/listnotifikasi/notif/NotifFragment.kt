@@ -1,5 +1,7 @@
 package com.csdev.ekrutes.industriui.listnotifikasi.notif
 
+import android.app.AlertDialog
+import android.content.DialogInterface
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -104,10 +106,7 @@ class NotifFragment : BaseFragment(){
                     startActivity(intent)
                 }
                 "2" -> {
-                    val intent = Intent(activity, WebviewTesActivity::class.java)
-                    intent.putExtra("idSesi", notif.idDetail)
-                    intent.putExtra("url", notif.urlDetail)
-                    startActivity(intent)
+                    alertClick(notif)
                 }
                 else -> {
                     val intent = Intent(Intent.ACTION_VIEW)
@@ -125,7 +124,23 @@ class NotifFragment : BaseFragment(){
             adapter = notifAdapter
         }
     }
+    public fun alertClick(notif :ListNotif){
+        AlertDialog.Builder(context)
+            // Judul
+            .setTitle(notif.judul)
+            // Pesan yang di tamopilkan
+            .setMessage(notif.deskripsi)
+            .setPositiveButton("Ikuti Tes", DialogInterface.OnClickListener { dialogInterface, i ->
+                val intent = Intent(activity, WebviewTesActivity::class.java)
+                intent.putExtra("idSesi", notif.idDetail)
+                intent.putExtra("url", notif.urlDetail)
+                startActivity(intent)
+            })
+            .setNegativeButton("Tidak", DialogInterface.OnClickListener { dialogInterface, i ->
 
+            })
+            .show()
+    }
     override fun onResume() {
         super.onResume()
         viewModel.getListNotifikasi()
