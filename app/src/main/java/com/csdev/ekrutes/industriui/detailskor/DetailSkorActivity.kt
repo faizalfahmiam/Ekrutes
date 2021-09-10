@@ -97,7 +97,7 @@ class DetailSkorActivity : BaseActivity() {
             tv_skor_user.text = skor.skor.toString()
             var des =  data.deskripsi!![0]
             tv_rincian_kategori.text = des.namaKategori
-            tv_rincian_narasi.text = des.narasi
+            tv_rincian_narasi.text = des.narasi!!.replace("gtnama", "Anda")
         }
     }
 }
