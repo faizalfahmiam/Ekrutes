@@ -34,7 +34,8 @@
         <activity android:name="com.csdev.ekrutes.industriui.testtalent.daftartes.DaftarTesActivity"
             android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.detailartikel.DetailArtikelActivity"
-            android:screenOrientation="portrait">
+            android:screenOrientation="portrait"
+            android:exported="false">
             <intent-filter>
                 <action android:name="intentDetailArtikel" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -43,7 +44,8 @@
         <activity android:name="com.csdev.ekrutes.industriui.editprofiletalent.cv.WebviewCvActivity"
             android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.detailpesan.DetailPesanActivity"
-            android:screenOrientation="portrait">
+            android:screenOrientation="portrait"
+            android:exported="false">
             <intent-filter>
                 <action android:name="intentDetailPesan" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -64,10 +66,10 @@
         <activity android:name="com.csdev.ekrutes.industriui.detailtes.DetailTesActivity"
             android:screenOrientation="portrait"/>
         <activity android:name="com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity"
-            android:screenOrientation="portrait">
+            android:screenOrientation="portrait"
+            android:exported="false">
             <intent-filter>
                 <action android:name="intentDetailSesiTest" />
-
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -78,10 +80,10 @@
         <activity android:name="com.csdev.ekrutes.industriui.kirimlamaran.BerhasilOrGagalKirimActivity" />
         <activity
             android:name="com.csdev.ekrutes.industriui.detailwawancara.DetailWawancaraActivity"
-            android:screenOrientation="portrait">
+            android:screenOrientation="portrait"
+            android:exported="false">
             <intent-filter>
                 <action android:name="intentDetailWawancara" />
-
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
@@ -91,10 +93,10 @@
             android:screenOrientation="portrait" />
         <activity
             android:name="com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity"
-            android:screenOrientation="portrait">
+            android:screenOrientation="portrait"
+            android:exported="false">
             <intent-filter>
                 <action android:name="intentDetailLowongan" />
-
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -198,7 +200,9 @@
             </intent-filter>
         </activity>
 
-        <service android:name=".service.MyFirebaseMessagingService">
+        <service
+            android:name=".service.MyFirebaseMessagingService"
+            android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
