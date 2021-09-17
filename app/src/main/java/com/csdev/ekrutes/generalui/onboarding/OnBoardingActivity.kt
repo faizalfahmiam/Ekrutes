@@ -2,6 +2,7 @@ package com.csdev.ekrutes.generalui.onboarding
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.text.method.PasswordTransformationMethod
 import android.util.Log
@@ -10,12 +11,17 @@ import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
+import com.csdev.ekrutes.App
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
+import com.csdev.ekrutes.industriui.detailpesan.DetailPesanActivity
 import com.csdev.ekrutes.industriui.lupapassword.LupaPasswordActivity
 import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
 import com.csdev.ekrutes.industriui.registertalent.RegisterTalentActivity
+import com.csdev.ekrutes.industriui.resetpas.ResetPasswordActivity
+import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.*
 import com.google.firebase.iid.FirebaseInstanceId
@@ -48,6 +54,99 @@ class OnBoardingActivity : BaseActivity() {
             deviceToken = instanceIdResult.token
         }
 
+        val uri = intent.data
+
+        // checking if the uri is null or not.
+
+        // checking if the uri is null or not.
+        if (uri != null) {
+            // if the uri is not null then we are getting the
+            // path segments and storing it in list.
+            val parameters = uri.pathSegments
+            if(parameters.size>0 && !parameters.isNullOrEmpty()){
+                // after that we are extracting string from that parameters.
+                val toActivity = parameters[0]
+                when (toActivity) {
+                    "lowongan" -> {
+                        finish()
+                        val id = parameters[2]
+                        val intent = Intent(this, DetaiLowonganActivity::class.java)
+                        intent.putExtra("id_lowongan", id.toInt())
+                        intent.putExtra("is_hide", true)
+                        startActivity(intent)
+                    }
+                    "tes" -> {
+                        finish()
+                        val kode_sesi = parameters[3]
+                        val intent = Intent(this, WebviewTesActivity::class.java)
+                        intent.putExtra("url", uri.toString())
+                        intent.putExtra("type", "kodetes")
+                        startActivity(intent)
+                    }
+                    "content" -> {
+                        finish()
+                        val info = parameters[1]
+                        when (info) {
+                            "youtube" -> {
+                                val valueurl = parameters[2]
+                                val url = "https://www.youtube.com/watch?v=$valueurl"
+                                val i = Intent(Intent.ACTION_VIEW)
+                                i.data = Uri.parse(url)
+                                startActivity(i)
+                            }
+                            "instagram" -> {
+                                val valueurl = parameters[2]
+                                val url = "https://www.instagram.com/p/$valueurl"
+                                val i = Intent(Intent.ACTION_VIEW)
+                                i.data = Uri.parse(url)
+                                startActivity(i)
+                            }
+                            "blog" -> {
+                                val valueurl = parameters[2]
+                                val url = "http://blog.ekrutes.id/$valueurl"
+                                val i = Intent(Intent.ACTION_VIEW)
+                                i.data = Uri.parse(url)
+                                startActivity(i)
+                            }
+                        }
+                    }
+                    "reset-password" -> {
+//                        val browserIntent =
+//                            Intent(Intent.ACTION_VIEW, Uri.parse( uri.toString()))
+//                        startActivity(browserIntent)
+//
+                        Log.e("url", uri.toString());
+                        val intent = Intent(this, ResetPasswordActivity::class.java)
+                        intent.putExtra("url", uri.toString())
+                        startActivity(intent)
+                    }
+                    else -> {
+                        if (parameters.size>1){
+                            val info = parameters[1]
+                            when (info) {
+                                "pesan" -> {
+                                    finish()
+                                    val pesan = parameters[2]
+                                    val intent = Intent(this, DetailPesanActivity::class.java)
+                                    intent.putExtra("idPesan", pesan)
+                                    startActivity(intent)
+                                }
+                                "notif" -> {
+
+                                }
+                                else -> {}
+                            }
+                        }
+                        else {
+                            viewModel.getName()
+                        }
+                    }
+                }
+            }
+            else {
+                viewModel.getName()
+            }
+        }
         initViewModel()
         onBoardingSetup()
         initBottomSheet()
@@ -59,6 +158,13 @@ class OnBoardingActivity : BaseActivity() {
         viewModel.message.observe(this, Observer {
             if (it.isNotEmpty()) {
                 Toast.makeText(this, it, Toast.LENGTH_SHORT).show()
+            }
+        })
+        viewModel.name.observe(this, Observer {
+            if (it.isNotEmpty()) {
+                dismissProgressDialog()
+                startActivityWithFade(this, MainIndustriActivity::class.java)
+                finish()
             }
         })
 

@@ -6,19 +6,23 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.util.Size
 import android.view.View
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import com.cottacush.android.hiddencam.HiddenCam
 import com.cottacush.android.hiddencam.OnImageCapturedListener
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.FcmData
 import com.csdev.ekrutes.data.remote.NetworkState
+import com.csdev.ekrutes.di.repositoryModule
 import com.csdev.ekrutes.utils.AppConstants
 import com.csdev.ekrutes.utils.Compressors
 import com.csdev.ekrutes.utils.base.BaseActivity
@@ -38,6 +42,7 @@ class WebviewTesActivity : BaseActivity(), OnImageCapturedListener {
     private val viewModel by viewModel<WebviewViewModel>()
     private var url = ""
     private var idSesi: String? = null
+    private var type: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -95,16 +100,23 @@ class WebviewTesActivity : BaseActivity(), OnImageCapturedListener {
 
 
     private fun initIntent() {
-        idSesi = intent.getStringExtra("idSesi")
-        if (idSesi != null) {
-            viewModel.getDetailTest(idSesi as String)
-        } else {
-            val extras = intent.extras
-            if (extras != null) {
-                val fcmData = Gson().fromJson(extras.getString("datafcm"), FcmData::class.java)
-                idSesi = fcmData.idDetail
+        type =  intent.getStringExtra("type")
+        Log.e("tipe", type.toString())
+        if(type == null){
+            idSesi = intent.getStringExtra("idSesi")
+            if (idSesi != null) {
                 viewModel.getDetailTest(idSesi as String)
+            } else {
+                val extras = intent.extras
+                if (extras != null) {
+                    val fcmData = Gson().fromJson(extras.getString("datafcm"), FcmData::class.java)
+                    idSesi = fcmData.idDetail
+                    viewModel.getDetailTest(idSesi as String)
+                }
             }
+        }
+        else{
+            viewModel.getToken()
         }
     }
 
@@ -141,9 +153,27 @@ class WebviewTesActivity : BaseActivity(), OnImageCapturedListener {
     }
 
     private fun initViewModel() {
+        viewModel.token.observe(this, {
+            if (it != null) {
+                url = intent.getStringExtra("url").toString()
+                val uri: Uri = Uri.parse(url)
+                val token: String = uri.lastPathSegment.toString()
+                Log.e("token",token)
+                Log.e("token1",it)
+                Log.e("url",url)
+                if (token == it ){
+                    initCamera()
+                }
+                else{
+                    Toast.makeText(this,"Maaf anda tidak diundang di sesi tes ini",Toast.LENGTH_LONG).show()
+                    finish()
+                }
+            }
+        })
         viewModel.detailTes.observe(this, {
             if (it != null) {
-                url = it.url
+                url = it.url + "&mobile=true"
+                Log.e("url",url)
                 initCamera()
             }
         })

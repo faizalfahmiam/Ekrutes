@@ -1,7 +1,9 @@
 package com.csdev.ekrutes.industriui.detailskor
 
 import android.annotation.SuppressLint
+import android.os.Build
 import android.os.Bundle
+import android.text.Html
 import android.util.Log
 import android.view.View
 import android.widget.Toast
@@ -97,7 +99,12 @@ class DetailSkorActivity : BaseActivity() {
             tv_skor_user.text = skor.skor.toString()
             var des =  data.deskripsi!![0]
             tv_rincian_kategori.text = des.namaKategori
-            tv_rincian_narasi.text = des.narasi!!.replace("gtnama", "Anda")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                tv_rincian_narasi.text = Html.fromHtml(des.narasi!!.replace("gtnama", "Anda"), Html.FROM_HTML_MODE_COMPACT)
+            } else {
+                tv_rincian_narasi.text = Html.fromHtml(des.narasi!!.replace("gtnama", "Anda"))
+            }
+
         }
     }
 }

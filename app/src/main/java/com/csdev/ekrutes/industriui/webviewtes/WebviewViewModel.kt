@@ -27,6 +27,9 @@ class WebviewViewModel (private val repository: EkrutesRepository) : BaseViewMod
     private var _detailTes = SingleLiveEvent<DetailTes>()
     val detailTes: SingleLiveEvent<DetailTes> get() = _detailTes
 
+    private var _token = SingleLiveEvent<String>()
+    val token: SingleLiveEvent<String> get() = _token
+
     fun postCaptureTest(
         idSesi: String,
         fileCapture: File
@@ -83,5 +86,9 @@ class WebviewViewModel (private val repository: EkrutesRepository) : BaseViewMod
         )
     }
 
+    fun getToken(){
+        val token = repository.getToken()
+        _token.postValue(token)
+    }
 
 }

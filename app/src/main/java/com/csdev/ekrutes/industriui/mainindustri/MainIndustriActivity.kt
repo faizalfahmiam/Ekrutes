@@ -66,68 +66,6 @@ class MainIndustriActivity : BaseActivity() {
                 logi("Sukses hit topic fcm talent")
             }
 
-        val uri = intent.data
-
-        // checking if the uri is null or not.
-
-        // checking if the uri is null or not.
-        if (uri != null) {
-            // if the uri is not null then we are getting the
-            // path segments and storing it in list.
-            val parameters = uri.pathSegments
-
-            // after that we are extracting string from that parameters.
-            val toActivity = parameters[0]
-            when (toActivity) {
-                "lowongan" -> {
-                    val id = parameters[2]
-                    val intent = Intent(context, DetaiLowonganActivity::class.java)
-                    intent.putExtra("id_lowongan", id.toInt())
-                    intent.putExtra("is_hide", true)
-                    startActivity(intent)
-                }
-                "content" -> {
-                    val info = parameters[1]
-                    when (info) {
-                        "youtube" -> {
-                            val valueurl = parameters[2]
-                            val url = "https://www.youtube.com/watch?v=$valueurl"
-                            val i = Intent(Intent.ACTION_VIEW)
-                            i.data = Uri.parse(url)
-                            startActivity(i)
-                        }
-                        "instagram" -> {
-                            val valueurl = parameters[2]
-                            val url = "https://www.instagram.com/p/$valueurl"
-                            val i = Intent(Intent.ACTION_VIEW)
-                            i.data = Uri.parse(url)
-                            startActivity(i)
-                        }
-                        "blog" -> {
-                            val valueurl = parameters[2]
-                            val url = "http://blog.ekrutes.id/$valueurl"
-                            val i = Intent(Intent.ACTION_VIEW)
-                            i.data = Uri.parse(url)
-                            startActivity(i)
-                        }
-                    }
-                }
-                else -> {
-                    val info = parameters[1]
-                    when (info) {
-                        "pesan" -> {
-                            val pesan = parameters[2]
-                            val intent = Intent(this, DetailPesanActivity::class.java)
-                            intent.putExtra("idPesan", pesan)
-                            startActivity(intent)
-                        }
-                        "notif" -> {
-
-                        }
-                    }
-                }
-            }
-            }
         initViewModel()
         handleBackPressed()
         initClick()

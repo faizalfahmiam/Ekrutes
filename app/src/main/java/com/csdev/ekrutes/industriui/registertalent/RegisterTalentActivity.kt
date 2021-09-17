@@ -180,7 +180,7 @@ class RegisterTalentActivity : BaseActivity() {
         }
 
         if (!isValidNewPassword(password)){
-            Toast.makeText(this, "Password harus mengandung angka, simbol, dan huruf kapital", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Password harus mengandung angka, simbol, huruf kecil dan kapital", Toast.LENGTH_SHORT).show()
             return
         }
 
