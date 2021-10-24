@@ -179,10 +179,10 @@ class RegisterTalentActivity : BaseActivity() {
             return
         }
 
-        if (!isValidNewPassword(password)){
+        /*if (!isValidNewPassword(password)){
             Toast.makeText(this, "Password harus mengandung angka, simbol, huruf kecil dan kapital", Toast.LENGTH_SHORT).show()
             return
-        }
+        }*/
 
         viewModel.postRegisterTalent(namadepan, namabelakang, telepon, email, password)
 
