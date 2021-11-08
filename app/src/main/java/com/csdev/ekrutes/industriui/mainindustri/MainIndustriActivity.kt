@@ -11,6 +11,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.transition.AutoTransition
 import android.transition.TransitionManager
+import android.util.Log
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
@@ -20,14 +21,11 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Observer
 import com.bumptech.glide.Glide
-import com.csdev.ekrutes.App.Companion.context
 import com.csdev.ekrutes.BuildConfig
 import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.model.Adds
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingViewModel
 import com.csdev.ekrutes.industriui.detailadds.DetailAddsActivity
-import com.csdev.ekrutes.industriui.detaillowongan.DetaiLowonganActivity
-import com.csdev.ekrutes.industriui.detailpesan.DetailPesanActivity
 import com.csdev.ekrutes.industriui.editprofiletalent.EditProfileTalentActivity
 import com.csdev.ekrutes.industriui.hometalent.HomeTalentFragment
 import com.csdev.ekrutes.industriui.listnotifikasi.ListNotifikasiActivity
@@ -36,6 +34,9 @@ import com.csdev.ekrutes.utils.Helper.getCurrentDate
 import com.csdev.ekrutes.utils.Helper.logout
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.*
+import com.google.android.play.core.review.ReviewInfo
+import com.google.android.play.core.review.ReviewManagerFactory
+import com.google.android.play.core.tasks.Task
 import com.google.firebase.messaging.FirebaseMessaging
 import com.smarteist.autoimageslider.IndicatorView.animation.type.IndicatorAnimationType
 import com.smarteist.autoimageslider.SliderAnimations
@@ -69,6 +70,12 @@ class MainIndustriActivity : BaseActivity() {
         initViewModel()
         handleBackPressed()
         initClick()
+
+        var  rateit = intent.getStringExtra("rateit")
+        Log.e("rate", rateit.toString())
+        if(rateit=="1"){
+            askRatings()
+        }
     }
 
     private fun initData(){
@@ -198,6 +205,7 @@ class MainIndustriActivity : BaseActivity() {
                     val sequence = MaterialShowcaseSequence(this, HomeTalentFragment.showcaseId)
                     if (sequence.hasFired()) {
                         viewModel.getDateAdds()
+
                     }
                 }
 
@@ -282,7 +290,8 @@ class MainIndustriActivity : BaseActivity() {
     private fun handleBackPressed() {
         val onBackPressedCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                doExitApp(this@MainIndustriActivity)
+            //    doExitApp(this@MainIndustriActivity)
+
             }
         }
         onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
@@ -292,7 +301,42 @@ class MainIndustriActivity : BaseActivity() {
         super.onResume()
         initData()
     }
-
+    fun askRatings() {
+        val uri: Uri = Uri.parse("market://details?id=$packageName")
+        val goToMarket = Intent(Intent.ACTION_VIEW, uri)
+        // To count with Play market backstack, After pressing back button,
+        // to taken back to our application, we need to add following flags to intent.
+        goToMarket.addFlags(
+            Intent.FLAG_ACTIVITY_NO_HISTORY or
+                    Intent.FLAG_ACTIVITY_NEW_DOCUMENT or
+                    Intent.FLAG_ACTIVITY_MULTIPLE_TASK
+        )
+        try {
+            startActivity(goToMarket)
+        } catch (e: ActivityNotFoundException) {
+            startActivity(
+                Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("http://play.google.com/store/apps/details?id=$packageName")
+                )
+            )
+        }
+    }
+    fun askRatings_() {
+        val manager = ReviewManagerFactory.create(this@MainIndustriActivity)
+        val request = manager.requestReviewFlow()
+        request.addOnCompleteListener { task: Task<ReviewInfo?> ->
+            if (task.isSuccessful) {
+                // We can get the ReviewInfo object
+                val reviewInfo = task.result
+                val flow =
+                    manager.launchReviewFlow(this, reviewInfo)
+                flow.addOnCompleteListener { task2: Task<Void?>? -> }
+            } else {
+                // There was some problem, continue regardless of the result.
+            }
+        }
+    }
     private fun showAdds(data: List<Adds>) {
         val dialog = Dialog(this)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)

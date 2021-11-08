@@ -24,6 +24,10 @@ import com.csdev.ekrutes.industriui.resetpas.ResetPasswordActivity
 import com.csdev.ekrutes.industriui.webviewtes.WebviewTesActivity
 import com.csdev.ekrutes.utils.base.BaseActivity
 import com.csdev.ekrutes.utils.ext.*
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInClient
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.common.api.ApiException
 import com.google.firebase.iid.FirebaseInstanceId
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.bottom_sheet_login_talent.*
@@ -41,8 +45,10 @@ class OnBoardingActivity : BaseActivity() {
     private val compositeDisposable by lazy { CompositeDisposable() }
     private var deviceToken: String? = null
 
+    lateinit var mGoogleSignInClient: GoogleSignInClient
     private var showpass : Boolean = false
 
+    val Req_Code:Int=123
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.onboarding_activity)
@@ -50,10 +56,17 @@ class OnBoardingActivity : BaseActivity() {
 
     override fun onInit() {
 
+        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(getString(R.string.default_web_client_id))
+            .requestEmail()
+            .build()
+        mGoogleSignInClient= GoogleSignIn.getClient(this, gso)
         FirebaseInstanceId.getInstance().instanceId.addOnSuccessListener { instanceIdResult ->
             deviceToken = instanceIdResult.token
         }
-
+        ll_google_.setOnClickListener {
+            signInGoogle()
+        }
         val uri = intent.data
 
         // checking if the uri is null or not.
@@ -152,7 +165,26 @@ class OnBoardingActivity : BaseActivity() {
         initBottomSheet()
         initClick()
     }
+    private  fun signInGoogle(){
+        val signInIntent: Intent =mGoogleSignInClient.signInIntent
+        startActivityForResult(signInIntent, Req_Code)
+    }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if(requestCode==Req_Code){
+            val task = GoogleSignIn.getSignedInAccountFromIntent(data)
+            try {
+                // Google Sign In was successful, authenticate with Firebase
+                val account = task.getResult(ApiException::class.java)!!
+                viewModel.postLoginByGoole(account!!.displayName,account!!.email,account!!.idToken,account!!.id,deviceToken!!)
+            } catch (e: ApiException) {
+                // Google Sign In failed, update UI appropriately
+                Log.w("teu bisa", "Google sign in failed", e)
+            }
+//            firebaseAuthWithGoogle(account!!)
+        }
+    }
     private fun initViewModel() {
 
         viewModel.message.observe(this, Observer {
@@ -206,10 +238,10 @@ class OnBoardingActivity : BaseActivity() {
         btn_login.setOnClickListener {
             bottomSheetBehavior.expand(compositeDisposable)
         }
-        btn_buatakun_talent.setOnClickListener {
-            val intent = Intent(this, RegisterTalentActivity::class.java)
-            startActivity(intent)
-        }
+//        btn_buatakun_talent.setOnClickListener {
+//            val intent = Intent(this, RegisterTalentActivity::class.java)
+//            startActivity(intent)
+//        }
         btn_masuk.setOnClickListener {
             postLoginTalent()
         }
@@ -248,7 +280,7 @@ class OnBoardingActivity : BaseActivity() {
     private fun getDataList(): ArrayList<OnboardingModel> {
         val dataList = ArrayList<OnboardingModel>()
         val item1 = OnboardingModel(
-            R.drawable.img_onboard_talent,
+            R.drawable.img_onboarding_new,
             "Ekrutes For Talent",
             "Portal lowongan pekerjaan yang menghubungkan para kandidat dengan perusahaan sesuai bakat, minat, dan kebutuhan."
         )

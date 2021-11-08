@@ -44,28 +44,41 @@
                 android:layout_marginBottom="16dp"
                 android:orientation="horizontal"
                 tools:ignore="MissingConstraints">
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_buatakun_talent"
-                    style="@style/MaterialRoundedBorderPrimaryStyle"
+
+                <LinearLayout
+                    android:id="@+id/ll_google_"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:text="@string/str_buat_akun"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginBottom="5dp"
+                    android:layout_height="@dimen/_35sdp"
+                    android:elevation="1dp"
                     app:layout_constraintEnd_toStartOf="@id/btn_login_talent"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:background="@drawable/bg_rounded_softgrey"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:drawableLeft="@drawable/icon_google"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/baijamJureeSmall"
+                        android:gravity="center"
+                        android:drawablePadding="10dp"
+                        android:text="Google"/>
+                </LinearLayout>
+
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_login_talent"
                     style="@style/MaterialRoundedPrimaryStyle"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginEnd="24dp"
+                    android:layout_height="@dimen/_45sdp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
                     android:text="@string/str_login"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/btn_buatakun_talent" />
+                    app:layout_constraintStart_toEndOf="@+id/ll_google_" />
             </androidx.constraintlayout.widget.ConstraintLayout>
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/employee"

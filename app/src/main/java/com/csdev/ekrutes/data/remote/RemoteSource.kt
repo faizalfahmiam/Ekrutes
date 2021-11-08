@@ -332,4 +332,6 @@ class RemoteSource(private val remote: RemoteInterface) {
         token: String,id_sesi: String,id_kategori:String
     ) = remote.getDetailSkorTalent(token,id_sesi,id_kategori)
     fun dowloadReport( token: String) = remote.dowloadReport(token)
+    fun postLoginByGoogle(nama_user: String,email: String,token_google: String, id_google: String, tokenFcm: String) =
+        remote.postLoginByGoole(nama_user, email, token_google, id_google, tokenFcm)
 }

@@ -523,4 +523,14 @@ interface RemoteInterface {
         @Header("Authorization") token: String
     ): Observable<ApiResponseString>
 
+    @FormUrlEncoded
+    @POST(RemoteEndPoint.ENDPOINT_LOGIN_BY_GOOGLE)
+    fun postLoginByGoole(
+        @Field("nama_user") nama_user: String,
+        @Field("email") email: String,
+        @Field("token_google") token_google: String,
+        @Field("id_google") id_google: String,
+        @Field("token_fcm") tokenFcm: String
+    ): Observable<ApiDataResponse<Token>>
+
 }

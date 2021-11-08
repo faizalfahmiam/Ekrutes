@@ -16,6 +16,8 @@ import com.csdev.ekrutes.R
 import com.csdev.ekrutes.data.pref.UserSession
 import com.csdev.ekrutes.generalui.onboarding.OnBoardingActivity
 import com.csdev.ekrutes.utils.ext.DateTimeHelper
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.material.snackbar.Snackbar
 import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.google.i18n.phonenumbers.Phonenumber
@@ -168,7 +170,10 @@ object Helper {
                 Toast.LENGTH_SHORT
             ).show()
         }
+        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).build()
 
+        val googleSignInClient = GoogleSignIn.getClient(context, gso)
+        googleSignInClient.signOut()
         val intent = Intent(context, OnBoardingActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         context.startActivity(intent)

@@ -196,5 +196,27 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
     fun setDateAdds(date : String) {
         repository.setDate(date)
     }
+    fun postLoginByGoole(nama_user: String,email: String,token_google: String, id_google: String, tokenFcm: String) {
+        _networkStateIndustri.postValue(NetworkState.LOADING)
+        compositeDisposable.route(repository.postLoginByGoogle(nama_user, email, token_google, id_google, tokenFcm),
+            io = {
+                if (it.status) {
+                    repository.setToken(it.data?.token as String)
+                    getInfoPribadi("Bearer "+it.data.token)
+                } else {
+                    _message.postValue(it.message)
+                    _networkStateIndustri.postValue(NetworkState.FAILED)
+                }
+            },
+            error = { _, code, http ->
+                _networkStateIndustri.postValue(NetworkState.ERROR)
+                if (code == 400) {
+                    val jsonObject = JSONObject(http.response()?.errorBody()?.string() as String)
+                    val userMessage: String = jsonObject.getString("error")
+                    _message.postValue(userMessage)
+                }
+            }
+        )
+    }
 
 }

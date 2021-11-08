@@ -257,4 +257,5 @@ interface EkrutesInterface {
     ): Observable<ApiDataResponse<DataDetailSkor>>
 
     fun dowloadReport(token: String): Observable<ApiResponseString>
+    fun postLoginByGoogle(nama_user: String,email: String,token_google: String, id_google: String, tokenFcm: String):Observable<ApiDataResponse<Token>>
 }

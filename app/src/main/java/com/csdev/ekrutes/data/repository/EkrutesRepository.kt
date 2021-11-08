@@ -423,5 +423,12 @@ class EkrutesRepository constructor(
     ): Observable<ApiDataResponse<DataDetailSkor>>  = remote.getDetailSkorTalent(token,id_sesi,id_kategori)
 
     override fun dowloadReport(token: String): Observable<ApiResponseString> = remote.dowloadReport(token)
+    override fun postLoginByGoogle(
+        nama_user: String,
+        email: String,
+        token_google: String,
+        id_google: String,
+        tokenFcm: String
+    ): Observable<ApiDataResponse<Token>> = remote.postLoginByGoogle(nama_user, email, token_google, id_google, tokenFcm)
 
 }
