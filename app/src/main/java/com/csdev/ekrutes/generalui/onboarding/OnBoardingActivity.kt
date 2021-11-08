@@ -67,6 +67,9 @@ class OnBoardingActivity : BaseActivity() {
         ll_google_.setOnClickListener {
             signInGoogle()
         }
+        ll_google.setOnClickListener {
+            signInGoogle()
+        }
         val uri = intent.data
 
         // checking if the uri is null or not.

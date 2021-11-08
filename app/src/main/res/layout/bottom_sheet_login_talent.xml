@@ -102,7 +102,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="24dp"
         android:text="@string/str_lupa_password"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="10dp"
         android:textColor="@color/colorSecondVariant"
         app:layout_constraintEnd_toEndOf="@+id/btn_masuk"
         app:layout_constraintStart_toStartOf="@+id/btn_masuk"
@@ -115,9 +115,8 @@
         android:gravity="center"
         android:layout_marginRight="20dp"
         android:layout_marginLeft="20dp"
-        android:visibility="gone"
         android:layout_marginBottom="24dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="10dp"
         app:layout_constraintEnd_toEndOf="@+id/tv_lupapass"
         app:layout_constraintStart_toStartOf="@+id/tv_lupapass"
         app:layout_constraintTop_toBottomOf="@+id/tv_lupapass">
@@ -145,9 +144,10 @@
     <LinearLayout
         android:id="@+id/ll_google"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_margin="20dp"
-        android:visibility="gone"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginLeft="25dp"
+        android:layout_marginRight="25dp"
+        android:layout_marginTop="15dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@+id/ll_atau"
         app:layout_constraintStart_toStartOf="@+id/ll_atau"
@@ -162,6 +162,7 @@
             style="@style/baijamJureeSmall"
             android:gravity="center"
             android:drawablePadding="10dp"
+            android:textStyle="bold"
             android:text="MASUK DENGAN GOOGLE"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
