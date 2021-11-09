@@ -128,6 +128,7 @@ class JobTalentFragment : BaseFragment(), SwipeRefreshLayout.OnRefreshListener {
                 if (it.result!!.isNotEmpty()) {
                     isLastPage = false
                     it.result?.let { data -> initAdapter(data) }
+                    tv_header_lowongan.text = it.pagination!!.total.toString()+" LOWONGAN TERBARU"
                 } else {
                     isLastPage = true
                 }

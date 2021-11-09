@@ -180,6 +180,17 @@
                 app:layout_constraintStart_toStartOf="@+id/et_cari_lowongan"
                 app:layout_constraintTop_toBottomOf="@+id/rv_event_banner" />
 
+
+            <TextView
+                android:id="@+id/tv_jml_lowongan"
+                style="@style/baijamJureeBoldExtraSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/colorLihatSemua"
+                android:visibility="visible"
+                app:layout_constraintEnd_toEndOf="@+id/tv_lihat_semua_event"
+                app:layout_constraintTop_toTopOf="@+id/tv_header_lowongan" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </com.google.android.material.appbar.AppBarLayout>
