@@ -180,7 +180,7 @@ class OnBoardingActivity : BaseActivity() {
             try {
                 // Google Sign In was successful, authenticate with Firebase
                 val account = task.getResult(ApiException::class.java)!!
-                viewModel.postLoginByGoole(account!!.displayName,account!!.email,account!!.idToken,account!!.id,deviceToken!!)
+                viewModel.postLoginByGoole(account.displayName,account.email,account.idToken,account.id,deviceToken!!)
             } catch (e: ApiException) {
                 // Google Sign In failed, update UI appropriately
                 Log.w("teu bisa", "Google sign in failed", e)
