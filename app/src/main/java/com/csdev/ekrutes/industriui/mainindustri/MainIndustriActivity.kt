@@ -271,11 +271,8 @@ class MainIndustriActivity : BaseActivity() {
         }
 
         cl_bantuan.setOnClickListener {
-            val msg = "Hallo admin Ekrutes, saya butuh bantuannya/saya ada masukan dan saran..."
-            val url = "https://wa.me/628113210999?text=$msg"
-            val i = Intent(Intent.ACTION_VIEW)
-            i.data = Uri.parse(url)
-            startActivity(i)
+            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://ekrutes.id/faq.html"))
+            startActivity(browserIntent)
         }
 
         cl_infoapp.setOnClickListener {
