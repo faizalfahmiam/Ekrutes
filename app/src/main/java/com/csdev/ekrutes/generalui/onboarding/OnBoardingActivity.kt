@@ -179,13 +179,24 @@ class OnBoardingActivity : BaseActivity() {
             val task = GoogleSignIn.getSignedInAccountFromIntent(data)
             try {
                 // Google Sign In was successful, authenticate with Firebase
-                val account = task.getResult(ApiException::class.java)!!
-                viewModel.postLoginByGoole(account.displayName,account.email,account.idToken,account.id,deviceToken!!)
+                val account = task.getResult(ApiException::class.java)
+
+                if (deviceToken != null) {
+                    viewModel.postLoginByGoole(
+                        account.displayName,
+                        account.email,
+                        account.idToken,
+                        account.id,
+                        deviceToken as String
+                    )
+                }else{
+                    Toast.makeText(this, "Gagal masuk menggunakan google, silahkan keluar (end task aplikasi) dan masuk lagi kedalam aplikasi", Toast.LENGTH_SHORT).show()
+                }
+
             } catch (e: ApiException) {
                 // Google Sign In failed, update UI appropriately
                 Log.w("teu bisa", "Google sign in failed", e)
             }
-//            firebaseAuthWithGoogle(account!!)
         }
     }
     private fun initViewModel() {
