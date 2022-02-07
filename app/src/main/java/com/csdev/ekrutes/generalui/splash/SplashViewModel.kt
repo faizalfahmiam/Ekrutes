@@ -12,8 +12,15 @@ class SplashViewModel(private val repository: EkrutesRepository) : BaseViewModel
     private var _token = SingleLiveEvent<String>()
     val token: SingleLiveEvent<String> get() = _token
 
+    private var _isCompany = SingleLiveEvent<Boolean>()
+    val isCompany: SingleLiveEvent<Boolean> get() = _isCompany
+
     fun getToken() {
         _token.postValue(repository.getToken())
+    }
+
+    fun getIsCompany() {
+        _isCompany.postValue(repository.getIsCompany())
     }
 
 }

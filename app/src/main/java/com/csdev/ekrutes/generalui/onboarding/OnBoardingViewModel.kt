@@ -52,6 +52,7 @@ class OnBoardingViewModel(private val repository: EkrutesRepository) : BaseViewM
             io = {
                 if (it.status) {
                     repository.setToken(it.data?.token as String)
+                    repository.setIsCompany(it.data.isCompany)
                     getInfoPribadi("Bearer "+it.data.token)
                 } else {
                     _message.postValue(it.message)

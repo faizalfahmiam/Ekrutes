@@ -12,6 +12,12 @@ class PrefSource {
     fun setName(name: String) {
         UserSession.keyName = name
     }
+
+    fun getIsCompany() : Boolean = UserSession.keyCompany
+    fun setIsCompany(isCompany: Boolean) {
+        UserSession.keyCompany = isCompany
+    }
+
     fun getImgProfile() : String? = UserSession.keyImg
     fun setImgProfile(img: String) {
         UserSession.keyImg = img

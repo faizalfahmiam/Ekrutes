@@ -30,6 +30,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
 import com.google.firebase.iid.FirebaseInstanceId
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.android.synthetic.main.bottom_sheet_login_education.*
 import kotlinx.android.synthetic.main.bottom_sheet_login_talent.*
 import kotlinx.android.synthetic.main.onboarding_activity.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -42,6 +43,7 @@ class OnBoardingActivity : BaseActivity() {
 
     private val viewModel by viewModel<OnBoardingViewModel>()
     lateinit var bottomSheetBehavior: BottomSheetBehavior<*>
+    lateinit var bottomSheetBehaviorEducation: BottomSheetBehavior<*>
     private val compositeDisposable by lazy { CompositeDisposable() }
     private var deviceToken: String? = null
 
@@ -250,12 +252,10 @@ class OnBoardingActivity : BaseActivity() {
             bottomSheetBehavior.expand(compositeDisposable)
         }
         btn_login.setOnClickListener {
-            bottomSheetBehavior.expand(compositeDisposable)
+            bottomSheetBehaviorEducation.expand(compositeDisposable)
+            ll_transparant.visibility = View.VISIBLE
         }
-//        btn_buatakun_talent.setOnClickListener {
-//            val intent = Intent(this, RegisterTalentActivity::class.java)
-//            startActivity(intent)
-//        }
+
         btn_masuk.setOnClickListener {
             postLoginTalent()
         }
@@ -311,14 +311,14 @@ class OnBoardingActivity : BaseActivity() {
 
         dataList.add(item1)
         //dataList.add(item2)
-        //ataList.add(item3)
+        dataList.add(item3)
 
         return dataList
     }
 
     private fun onBoardingSetup() {
         val boardingItem = OnBoardingAdapter(getDataList())
-        indicator.visibility = View.GONE
+        indicator.visibility = View.VISIBLE
         boardingPager.adapter = boardingItem
         indicator.setViewPager(boardingPager)
         boardingPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
@@ -341,10 +341,10 @@ class OnBoardingActivity : BaseActivity() {
                     employee.visibility = View.GONE
                 } else if (position == 1) {
                     company.visibility = View.GONE
-                    employee.visibility = View.VISIBLE
-                    academy.visibility = View.GONE
-                } else {
+                    employee.visibility = View.GONE
                     academy.visibility = View.VISIBLE
+                } else {
+                    academy.visibility = View.GONE
                     company.visibility = View.GONE
                     employee.visibility = View.GONE
                 }
@@ -372,6 +372,25 @@ class OnBoardingActivity : BaseActivity() {
 
         })
         bottomSheetBehavior.hide()
+
+        bottomSheetBehaviorEducation = BottomSheetBehavior.from(cl_bottomsheet_education)
+        bottomSheetBehaviorEducation.addBottomSheetCallback(object :
+            BottomSheetBehavior.BottomSheetCallback() {
+            override fun onSlide(p0: View, p1: Float) {
+            }
+
+            @SuppressLint("SwitchIntDef")
+            override fun onStateChanged(p0: View, p1: Int) {
+                when (p1) {
+                    BottomSheetBehavior.STATE_COLLAPSED -> {
+                        bottomSheetBehaviorEducation.hide()
+                        ll_transparant.visibility = View.GONE
+                    }
+                }
+            }
+
+        })
+        bottomSheetBehaviorEducation.hide()
     }
 
     private fun postLoginTalent() {
@@ -398,6 +417,8 @@ class OnBoardingActivity : BaseActivity() {
 
     private fun cekState() {
         bottomSheetBehavior.hide()
+        bottomSheetBehaviorEducation.hide()
+
         ll_transparant.visibility = View.GONE
     }
 

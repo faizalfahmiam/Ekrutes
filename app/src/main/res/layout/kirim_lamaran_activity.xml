@@ -207,13 +207,16 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
-                    android:maxLines="1"
+                    android:maxLines="2"
+                    android:layout_marginBottom="16dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/tv_pengalaman"
                     app:layout_constraintStart_toEndOf="@+id/header_email"
                     app:layout_constraintTop_toTopOf="@+id/header_email"
                     tools:text="yudikryn@gmail.com" />
 
                 <TextView
+                    android:visibility="gone"
                     android:id="@+id/header_cv"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -227,6 +230,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/header_email" />
 
                 <TextView
+                    android:visibility="gone"
                     android:id="@+id/tv_cv"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

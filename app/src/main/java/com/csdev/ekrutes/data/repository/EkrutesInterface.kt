@@ -17,6 +17,8 @@ interface EkrutesInterface {
     fun setToken(token: String)
     fun getName(): String?
     fun setName(name: String)
+    fun getIsCompany(): Boolean
+    fun setIsCompany(isCompany: Boolean)
     fun getFoto(): String?
     fun setFoto(foto: String)
     fun getReminder(): String?

@@ -1,5 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="DesignSurface">
+    <option name="filePathToZoomLevelMap">
+      <map>
+        <entry key="app/src/main/res/drawable/bg_rounded_soft.xml" value="0.2085" />
+        <entry key="app/src/main/res/layout/bottom_sheet_login_siswa.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/bottom_sheet_login_talent.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/detail_wawancara_activity.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/home_talent_fragment.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/item_bahasa.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/item_banner_home.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/item_keahlian.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/item_onboarding.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/item_skor.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/item_skor_talent.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/item_sub_facet.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/job_talent_fragment.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/kirim_lamaran_activity.xml" value="0.335" />
+        <entry key="app/src/main/res/layout/onboarding_activity.xml" value="0.24635416666666668" />
+        <entry key="app/src/main/res/layout/test_talent_fragment.xml" value="0.24635416666666668" />
+      </map>
+    </option>
+  </component>
   <component name="EntryPointsManager">
     <list size="1">
       <item index="0" class="java.lang.String" itemvalue="android.webkit.JavascriptInterface" />

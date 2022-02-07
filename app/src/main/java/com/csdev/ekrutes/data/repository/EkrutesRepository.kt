@@ -21,6 +21,9 @@ class EkrutesRepository constructor(
     override fun setToken(token: String) = pref.setToken(token)
     override fun getName(): String? = pref.getName()
     override fun setName(name: String) = pref.setName(name)
+    override fun getIsCompany(): Boolean = pref.getIsCompany()
+    override fun setIsCompany(isCompany: Boolean) = pref.setIsCompany(isCompany)
+
     override fun getFoto(): String? = pref.getImgProfile()
     override fun setFoto(foto: String) = pref.setImgProfile(foto)
     override fun getReminder(): String? = pref.getReminder()

@@ -6,7 +6,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <RelativeLayout
-        android:layout_marginTop="@dimen/_80sdp"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -114,9 +113,10 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_login"
                     style="@style/MaterialRoundedPrimaryStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Login Sebagai Siswa/Guru"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_45sdp"
+                    android:text="Login Sebagai Siswa"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent" />
@@ -133,5 +133,6 @@
         android:visibility="gone" />
 
     <include layout="@layout/bottom_sheet_login_talent"  />
+    <include layout="@layout/bottom_sheet_login_education"  />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

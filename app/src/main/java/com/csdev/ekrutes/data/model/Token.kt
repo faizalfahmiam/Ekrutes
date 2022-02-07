@@ -7,5 +7,7 @@ import com.google.gson.annotations.SerializedName
  */
 data class Token (
     @SerializedName("token_user")
-    val token : String
+    val token : String,
+    @SerializedName("is_company")
+    val isCompany : Boolean = false
 )

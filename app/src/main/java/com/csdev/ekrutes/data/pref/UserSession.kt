@@ -8,6 +8,7 @@ import com.csdev.ekrutes.App
 object UserSession {
     private const val KEY_TOKEN = "Pref.keyToken"
     private const val KEY_NAME = "Pref.keyName"
+    private const val KEY_COMPANY = "Pref.keyCompany"
     private const val KEY_IMG = "Pref.keyImg"
     private const val KEY_REMINDER = "Pref.keyReminder"
     private const val KEY_DATE = "Pref.keyDate"
@@ -19,6 +20,10 @@ object UserSession {
     var keyName: String?
         get() = App.spUser.getString(KEY_NAME, "")
         set(name) = App.spUser.edit().putString(KEY_NAME, name).apply()
+
+    var keyCompany: Boolean
+        get() = App.spUser.getBoolean(KEY_COMPANY, false)
+        set(isCompany) = App.spUser.edit().putBoolean(KEY_COMPANY, isCompany).apply()
 
     var keyImg: String?
         get() = App.spUser.getString(KEY_IMG, "")

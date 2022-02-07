@@ -12,10 +12,7 @@ import com.csdev.ekrutes.generalui.onboarding.OnBoardingActivity
 import com.csdev.ekrutes.industriui.mainindustri.MainIndustriActivity
 import com.csdev.ekrutes.utils.AppConstants
 import com.csdev.ekrutes.utils.base.BaseActivity
-import com.csdev.ekrutes.utils.ext.delay
-import com.csdev.ekrutes.utils.ext.logi
-import com.csdev.ekrutes.utils.ext.observe
-import com.csdev.ekrutes.utils.ext.startActivityWithFade
+import com.csdev.ekrutes.utils.ext.*
 import io.reactivex.disposables.CompositeDisposable
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -31,6 +28,7 @@ class SplashActivity : BaseActivity() {
 
     override fun onInit() {
         viewModel.getToken()
+        viewModel.getIsCompany()
         initPermission()
     }
 
@@ -50,7 +48,7 @@ class SplashActivity : BaseActivity() {
                                 if (it.isEmpty()) {
                                     initBoarding()
                                 } else {
-                                    initIndustri()
+                                    initMain()
                                 }
                             }
                         }
@@ -80,9 +78,16 @@ class SplashActivity : BaseActivity() {
         finish()
     }
 
-    private fun initIndustri() {
-        startActivityWithFade(this, MainIndustriActivity::class.java)
-        finish()
+    private fun initMain() {
+        observe(viewModel.isCompany) {
+            if (it){
+                startActivityWithFade(this, MainIndustriActivity::class.java)
+                finish()
+            }else{
+                toast("SISWA PAGE")
+            }
+        }
+
     }
 
 }

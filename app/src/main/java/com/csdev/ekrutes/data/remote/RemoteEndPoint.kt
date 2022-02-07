@@ -5,6 +5,7 @@ package com.csdev.ekrutes.data.remote
  */
 object RemoteEndPoint {
     //Auth Talent
+    const val TALENT = "v2/"
     const val ENDPOINT_LOGIN = "industry/login-talent"
     const val ENDPOINT_AUTH = "industry/get-auth"
     const val ENDPOINT_CEKVERSION = "check-version-code"
@@ -79,4 +80,6 @@ object RemoteEndPoint {
     const val ENDPOINT_DETAIL_SKOR_TALENT= "industry/get-detail-skor-talent"
     const val ENDPOINT_DOWNLOAD_REPORT_TALENT= "export-hasil-test"
     const val ENDPOINT_LOGIN_BY_GOOGLE= "industry/login-talent-by-gmail"
+    const val ENDPOINT_LOGIN_SISWA= "education/siswa/login"
+    const val ENDPOINT_PROFILE_SISWA= "education/siswa/me"
 }
